@@ -100,6 +100,7 @@ body.ovr #pot{filter:drop-shadow(0 0 14px rgba(255,140,60,.75)) drop-shadow(0 0 
 .shopwrap{flex:0 0 42%;min-height:0;display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border-radius:22px 22px 0 0;padding:8px 8px 0}
 .modes{display:flex;gap:6px;justify-content:center;flex:none}
 .modes button{border:0;border-radius:13px;background:rgba(255,255,255,.08);color:var(--mute);font-weight:700;padding:6px 11px;min-width:56px;white-space:nowrap}
+@media (max-width:389px){.modes:not(#modes){gap:4px}.modes:not(#modes) button{padding:6px 8px;font-size:13px;min-width:0}}
 #modes{gap:5px}#modes button{min-width:0;padding:6px 9px;font-size:14px}#mqb{min-width:58px;font-variant-numeric:tabular-nums;position:relative}#mqb::after{content:'';position:absolute;right:6px;bottom:4px;width:5px;height:5px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);opacity:.45}#mab{display:inline-flex;align-items:center;gap:3px}#mcp{display:inline-grid;place-items:center;padding:5px 8px!important}#mcp svg{width:20px;height:20px;display:block}#mcp.on{background:var(--cy);color:#06202a}
 #shop.cmp{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;align-content:start;gap:6px}#shop.cmp .up{min-height:0;padding:4px 8px 5px 4px;grid-template-columns:34px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:6px;row-gap:0;border-radius:12px;align-items:center}#shop.cmp .up>span:nth-child(2){display:contents}#shop.cmp .up .ds{display:none}#shop.cmp .badge{width:34px;height:34px;border-radius:10px;grid-row:1/3;grid-column:1;align-self:center}#shop.cmp .badge svg,#shop.cmp .badge .ic{width:27px;height:27px}#shop.cmp .up .nm{grid-column:2/4;grid-row:1;font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#shop .up .lvs{display:none}#shop.cmp .up .lv{display:none}#shop.cmp .up .lvs{display:block;grid-column:2;grid-row:2;font-size:10.5px;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute);min-width:0}#shop.cmp .up .co{grid-column:3;grid-row:2;font-size:12px;line-height:1.2}#shop.cmp .badge .ench{bottom:-6px;font-size:8px;line-height:10px;padding:0 3px}#shop.cmp .badge svg.fl{display:none}
 @media (max-width:389px){#modes{gap:3px}#modes button{padding:5px 6px;font-size:12.5px}#mcp{padding:4px 6px!important}#mcp svg{width:17px;height:17px}#mab .ic{width:13px;height:13px}}
@@ -191,6 +192,13 @@ body.ovr #pot{filter:drop-shadow(0 0 14px rgba(255,140,60,.75)) drop-shadow(0 0 
 .chips span{background:rgba(255,255,255,.1);border-radius:10px;padding:3px 8px;font-size:12px;font-weight:700}
 
 /* Grimoire */
+.modes button .ic{width:13px;height:13px;margin-right:3px;vertical-align:-1px;opacity:.8}
+#rasc #rshop{display:flex;flex-direction:column;gap:8px}
+#rasc .shg2{position:sticky;top:0;z-index:4;box-shadow:0 6px 14px rgba(10,4,24,.55)}
+.apph{gap:8px}.apph .row{display:flex;justify-content:space-between;align-items:center}.apph2{display:flex;justify-content:space-between;align-items:center;padding:10px 4px 0;font-size:16px}
+#gapp .skgrid{flex:none}
+.wr{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:10px;border-radius:16px;background:rgba(255,255,255,.06)}.wi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#1a0f3a}.wi .ic{width:28px;height:28px}.wb .row{display:flex;justify-content:space-between;gap:8px;align-items:center}.wb b{font-size:15px}.wv{font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}.wvp{margin:2px 0}.wb{min-width:0}.wb small{display:block;color:var(--mute);font-size:11.5px;line-height:1.3;margin-top:2px}.wb em{font-style:normal;color:var(--ink);font-weight:700}
+#walc{max-height:100%;min-height:0}#wall{gap:8px}
 .gsum{flex:none;border-radius:20px;padding:12px 14px;background:linear-gradient(135deg,#3b2a6e,#5a2f6e);display:grid;gap:8px}
 .gsum .row b{font-size:17px}
 .gsum i{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
@@ -573,7 +581,7 @@ textarea#exa{width:100%;background:rgba(0,0,0,.35);color:var(--ink);border:1px s
   <header>
     <button class="chip" id="chip"><svg class="ic cur"><use href="#i-dia"/></svg><span id="chipn">0</span></button>
     <div class="hc"><div id="score">0</div><div id="rate"></div><div id="tbar"><b></b></div><button id="chb" style="display:none"></button></div>
-    <div class="hr"><button id="t-skins" class="hb" aria-label="Skins"><svg class="ic"><use href="#i-palette"/></svg></button><button id="acb" class="hb" aria-label="Succès"><svg class="ic"><use href="#i-trophy"/></svg></button><button id="gear" aria-label="Réglages"><svg class="ic"><use href="#i-gear"/></svg></button></div>
+    <div class="hr"><button id="gear" aria-label="Réglages"><svg class="ic"><use href="#i-gear"/></svg></button></div>
   </header>
   <main>
     <section id="v-labo" class="view on">
@@ -615,8 +623,10 @@ textarea#exa{width:100%;background:rgba(0,0,0,.35);color:var(--ink);border:1px s
     </section>
 
     <section id="v-spells" class="view">
-      <div class="ph"><b>Sortilèges</b><span class="mute">La cuillère apprend de nouveaux tours</span></div>
+      <div class="gsum"><div class="row"><b id="mq">Sortilèges</b><span class="mute" id="mb"></span></div><i><b></b></i></div>
+      <div class="modes" id="smodes"><button class="on">Sortilèges</button><button>Enchantements</button></div>
       <div class="scroll" id="splist"></div>
+      <div class="scroll" id="enlist" style="display:none"></div>
     </section>
 
     <section id="v-renais" class="view">
@@ -625,7 +635,7 @@ textarea#exa{width:100%;background:rgba(0,0,0,.35);color:var(--ink);border:1px s
         <button id="reborn" class="pb" disabled>Renaître</button>
         <div class="bar2"><b id="rbar"></b></div>
       </div>
-      <div class="modes" id="rmodes"><button class="on">Arbre</button><button>Ascension</button><button>Boutique</button><button>Auto</button><button>Défis</button></div>
+      <div class="modes" id="rmodes"><button class="on">Arbre</button><button>Ascension</button><button>Automates</button><button>Défis</button></div>
       <div class="rsub" id="rtree">
         <div class="scroll"><div id="tree"></div></div>
         <div class="det">
@@ -643,28 +653,24 @@ textarea#exa{width:100%;background:rgba(0,0,0,.35);color:var(--ink);border:1px s
           <div class="bar2"><b id="abar" style="background:var(--gold)"></b></div>
           <button id="ascend" class="pb gold" disabled>Ascension</button>
         </div>
-        <div class="lst">Chaque <b>éclat</b> donne <b>+10 % de gains</b> pour toujours et se dépense dans la <b>Boutique</b> : améliorations permanentes, familiers, artisanat, décors et sons.<br><b>Tu perds :</b> élixir, objets, diamants et compétences.<br><b>Tu gardes :</b> skins, sortilèges, familiers, objets du sac, objectifs, statistiques, éclats et achats de la boutique.<br>Les éclats se gagnent avec les diamants obtenus depuis ta dernière ascension.</div>
+        <div class="lst">Chaque <b>éclat</b> donne <b>+10 % de gains</b> pour toujours et se dépense dans la boutique juste en dessous.<br><b>Tu perds :</b> élixir, objets, diamants et arbre de compétences. <b>Tu gardes</b> tout le reste.</div>
+        <div id="rshop"></div>
       </div>
-      <div class="rsub scroll" id="rshop" style="display:none"></div>
       <div class="rsub scroll" id="rauto" style="display:none"></div>
       <div class="rsub scroll" id="rchl" style="display:none"></div>
     </section>
 
-    <section id="v-skins" class="view">
-      <div class="gsum"><div class="row"><b id="skn">Skins</b><button class="pb sm" id="skorig">Style d’origine</button></div><div class="chips" id="skchips"></div></div>
-      <div class="scroll"><div class="skgrid" id="skgrid"></div></div>
-    </section>
-
     <section id="v-gri" class="view">
       <div class="gsum"><div class="row"><b id="gq">Objectifs</b><span class="mute" id="gb"></span></div><i><b></b></i></div>
-      <div class="modes" id="gmodes"><button class="on">Histoire</button><button>Stats</button><button>Enchantements</button></div>
+      <div class="modes" id="gmodes"><button class="on">Histoire</button><button>Succès</button><button>Apparence</button><button>Stats</button></div>
       <div class="scroll" id="qlist"></div>
+      <div class="scroll" id="aclist" style="display:none"><small id="acs" class="mute" style="padding:0 4px"></small></div>
+      <div class="scroll" id="gapp" style="display:none"><div class="xc apph"><div class="row"><b id="skn">Chaudrons</b><button class="pb sm" id="skorig">Style d’origine</button></div><div class="chips" id="skchips"></div></div><div class="skgrid" id="skgrid"></div><div class="row apph2"><b>Décors et sons</b><span id="shn2" class="cy"></span></div><small class="mute" style="padding:0 4px;font-size:12.5px">Ils s’achètent avec tes éclats d’ascension.</small><div id="gappx" style="display:flex;flex-direction:column;gap:8px"></div></div>
       <div class="scroll" id="slist" style="display:none"></div>
-      <div class="scroll" id="enlist" style="display:none"></div>
     </section>
     <section id="v-plus" class="view">
       <div class="gsum"><div class="row"><b id="pln">Collection</b><span class="mute" id="plb"></span></div></div>
-      <div class="modes" id="pmodes"><button class="on">Familiers</button><button>Expéditions</button><button>Jeux</button><button>Atelier</button></div>
+      <div class="modes" id="pmodes"><button class="on">Familiers</button><button>Expéditions</button><button>Jeux</button><button>Perles</button></div>
       <div class="scroll" id="ptlist"></div>
       <div class="scroll" id="exlist" style="display:none"></div>
       <div class="scroll" id="gmlist" style="display:none"></div>
@@ -673,10 +679,10 @@ textarea#exa{width:100%;background:rgba(0,0,0,.35);color:var(--ink);border:1px s
   </main>
   <nav>
     <button id="t-labo" class="on"><span><svg class="ic"><use href="#i-flask"/></svg></span>Labo</button>
-    <button id="t-spells"><span><svg class="ic"><use href="#i-spark"/></svg></span>Sorts</button>
+    <button id="t-spells"><span><svg class="ic"><use href="#i-spark"/></svg></span>Magie</button>
     <button id="t-renais"><span><svg class="ic"><use href="#i-tree"/></svg></span>Renaître</button>
-    <button id="t-gri"><span><svg class="ic"><use href="#i-book"/></svg></span>Grimoire</button>
     <button id="t-plus"><span><svg class="ic"><use href="#i-pcat"/></svg></span>Familiers</button>
+    <button id="t-gri"><span><svg class="ic"><use href="#i-book"/></svg></span>Grimoire</button>
   </nav>
 </div>
 
@@ -689,7 +695,8 @@ textarea#exa{width:100%;background:rgba(0,0,0,.35);color:var(--ink);border:1px s
 <div id="note"><div id="stt"><span></span><i><b></b></i></div><div id="combo"></div></div>
 <div id="tcine"></div>
 <div id="pnm" class="ov"><div class="card" id="pnc"><div class="row"><b>Notes de version</b><button id="pnx" class="ib" aria-label="Fermer"><svg class="ic" style="width:24px;height:24px"><use href="#i-x"/></svg></button></div><div class="scroll" id="pnl"></div></div></div>
-<div id="acm" class="ov"><div class="card" id="acc"><div class="row"><b id="ach">Succès</b><button id="acx" class="ib" aria-label="Fermer"><svg class="ic" style="width:24px;height:24px"><use href="#i-x"/></svg></button></div><small id="acs" class="mute"></small><div class="scroll" id="aclist"></div></div></div>
+<span id="ach" hidden></span>
+<div id="wal" class="ov"><div class="card" id="walc"><div class="row"><b style="font-size:19px">Mes ressources</b><button class="pb sm" id="walx">Fermer</button></div><small class="mute" style="font-size:12.5px">Ce que tu possèdes, où le gagner et à quoi ça sert.</small><div class="scroll" id="wall"></div></div></div>
 <div id="qdm" class="ov"><div class="card" id="qdc"></div></div>
 <div id="bgm" class="ov"><div class="card" id="bgc"><div class="row"><b style="font-size:19px">Sac à objets</b><button class="pb sm" id="bgx">Fermer</button></div><div class="modes" id="bgmodes"><button class="on">Objets</button><button>Artisanat</button></div><div id="bgact"></div><div class="scroll" id="bgl"></div><div class="scroll" id="bgr" style="display:none"></div></div></div>
 <div id="exm" class="ov"><div class="card"><b id="exh"></b><textarea id="exa" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea><small id="exs" style="color:var(--mute)"></small><div class="row" style="gap:8px"><button class="pb sm" id="exgo"></button><button class="pb sm" id="exx">Fermer</button></div></div></div>
@@ -953,7 +960,7 @@ S.stars=+S.stars||0;
 S.mode=+S.mode||0;if(!S.mv2){S.mode=[0,2,4][S.mode]??0;S.mv2=1;}if(!S.mv3){S.mode=[0,1,1,2,3][S.mode]??0;S.mv3=1;}S.mq=S.mode<3?S.mode:(+S.mq||0);S.mute=!!S.mute;S.pt=P.map((_,i)=>+(S.pt&&S.pt[i])||0);S.ash=S.ash&&typeof S.ash==='object'?S.ash:{};S.pe=(Array.isArray(S.pe)?S.pe:[]).filter(i=>S.pt[i]>0).slice(0,2+((S.ash.col|0)>0?1:0));S.ps=P.map((_,i)=>Math.min(3,+(S.ps&&S.ps[i])||0));S.ch=P.map((_,i)=>S.ch&&S.ch[i]?1:0);S.du=Array.isArray(S.du)?S.du.filter(k=>k>=0&&k<DUO.length):[];S.mg=S.mg&&typeof S.mg==='object'?S.mg:{d:'',n:0};if(!S.mgfix){S.mg={d:'',n:0};S.mgfix=1;}S.mgb=[0,1,2,3].map(k=>+(S.mgb&&S.mgb[k])||0);S.eggs=Math.min(5,+S.eggs||0);S.inc=S.inc&&S.inc.e?S.inc:null;
 S.auto=S.auto&&typeof S.auto==='object'?S.auto:{};S.dfi=[0,1,2,3,4,5].map(k=>Math.min(3,+(Array.isArray(S.dfi)&&S.dfi[k])||0));S.chl=Number.isInteger(S.chl)&&S.chl>=0&&S.chl<6?S.chl:-1;
 S.en=G.map((_,i)=>Math.min(3,+(Array.isArray(S.en)&&S.en[i])||0));S.pnv=+S.pnv||53;
-S.pl=[0,1,2,3,4,5].map(k=>+(Array.isArray(S.pl)&&S.pl[k])||0);if(+S.ing>0){S.pl[0]+=Math.floor(+S.ing);S.pl[1]+=Math.floor(+S.ing/3);}S.ing=0;S.ex=[0,1,2,3,4].map(k=>Array.isArray(S.ex)&&S.ex[k]&&S.ex[k].e?S.ex[k]:null);S.bag=Array.isArray(S.bag)?S.bag.map(v=>Math.max(0,+v||0)):[];S.pot=S.pot&&typeof S.pot==='object'?S.pot:{};S.shc=Array.isArray(S.shc)?S.shc:['bg','snd'];S.vib=S.vib!==false;S.lite=!!S.lite;S.wbE=+S.wbE||0;S.wbM=+S.wbM||0;S.wd=S.wd||'';S.wt=+S.wt||0;S.mgx=Math.min(20,+S.mgx||0);S.wj=+S.wj||0;S.wr=S.wr||'';S.hq=!!S.hq;S.cbS=+S.cbS||0;S.cbG=+S.cbG||0;S.mysT=+S.mysT||0;S.dq=S.dq||null;S.wq=S.wq||null;S.boost=0;S.bcd=S.bcd===undefined?90:Math.max(0,+S.bcd||0);S.t=+S.t||Date.now();
+S.pl=[0,1,2,3,4,5].map(k=>+(Array.isArray(S.pl)&&S.pl[k])||0);if(+S.ing>0){S.pl[0]+=Math.floor(+S.ing);S.pl[1]+=Math.floor(+S.ing/3);}S.ing=0;S.ex=[0,1,2,3,4].map(k=>Array.isArray(S.ex)&&S.ex[k]&&S.ex[k].e?S.ex[k]:null);S.bag=Array.isArray(S.bag)?S.bag.map(v=>Math.max(0,+v||0)):[];S.pot=S.pot&&typeof S.pot==='object'?S.pot:{};S.shc=Array.isArray(S.shc)?S.shc:[];if(!S.shc2){S.shc=S.shc.filter(k=>k!=='bg'&&k!=='snd');S.shc2=1;}S.vib=S.vib!==false;S.lite=!!S.lite;S.wbE=+S.wbE||0;S.wbM=+S.wbM||0;S.wd=S.wd||'';S.wt=+S.wt||0;S.mgx=Math.min(20,+S.mgx||0);S.wj=+S.wj||0;S.wr=S.wr||'';S.hq=!!S.hq;S.cbS=+S.cbS||0;S.cbG=+S.cbG||0;S.mysT=+S.mysT||0;S.dq=S.dq||null;S.wq=S.wq||null;S.boost=0;S.bcd=S.bcd===undefined?90:Math.max(0,+S.bcd||0);S.t=+S.t||Date.now();
 S.q=+S.q||0;
 const ST0=()=>({taps:0,crits:0,gold:0,combo:0,reb:0,buys:0,evo:0,time:0,best:0,off:0,casts:0,asc:0,mx:G.map(()=>0),start:Date.now()});
 S.st=Object.assign(ST0(),S.st||{});
@@ -2160,7 +2167,7 @@ function renderChl(){
 var chbVis=null;function renderChb(){const el=$('#chb'),v=S.chl>=0;if(v!==chbVis){chbVis=v;el.style.display=v?'':'none';setHdr();}if(!v)return;
   const g=chGoal(S.chl),p=Math.min(100,Math.log10(1+S.run)/Math.log10(g)*100);
   setHT(el,'⚔ '+CHL[S.chl].nm+' · '+fmt(S.run)+' / '+fmt(g)+'<i><b style="width:'+p.toFixed(1)+'%"></b></i>');}
-$('#chb').addEventListener('pointerdown',e=>{e.preventDefault();setView('renais');const bs=[...$('#rmodes').children];bs[4].dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));});
+$('#chb').addEventListener('pointerdown',e=>{e.preventDefault();setView('renais');const bs=[...$('#rmodes').children];bs[3].dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));});
 /* ---------- Moments : nouveau palier ---------- */
 const TNAMES=['Émeraude','Azur','Améthyste','Rose sorcière','Or liquide','Rubis','Venin','Ambre','Lumière pure','Menthe glaciale','Saphir','Corail','Lavande','Jade','Lagon','Grenat','Citrine','Indigo','Magma','Aurore','Nébuleuse','Abysse','éternel'];
 function tierCine(t){
@@ -2207,8 +2214,8 @@ enlist.addEventListener('click',e=>{
   rows[i].t=-1;save();render();
 });
 function renderEnch(){
-  setTx($('#gq'),'Enchantements '+ENO.reduce((a,i)=>a+en(i),0)+'/'+ENO.length*3);setHT($('#gb'),ICN('dia')+' '+fmt(S.dia));
-  $('.gsum i b').style.width=(ENO.reduce((a,i)=>a+en(i),0)/(ENO.length*3)*100)+'%';
+  setTx($('#mq'),'Enchantements '+ENO.reduce((a,i)=>a+en(i),0)+'/'+ENO.length*3);setHT($('#mb'),ICN('dia')+' '+fmt(S.dia));
+  $('#v-spells .gsum i b').style.width=(ENO.reduce((a,i)=>a+en(i),0)/(ENO.length*3)*100)+'%';
   ENO.forEach(i=>{
     const R=enR[i],g=G[i],l=en(i),seen=S.lv[i]>0||i<2||S.total>=g.base*.5||l>0;
     R.el.style.display=seen?'':'none';if(!seen)return;
@@ -2223,8 +2230,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=67;
+const VER=68;
 const PN=[
+ [68,'Menus réorganisés : Labo · Magie · Renaître · Familiers · Grimoire','Magie = sortilèges + enchantements','Renaître : la boutique d’éclats est dans Ascension, onglets verrouillés signalés','Grimoire = histoire, succès, apparence (chaudrons, décors, sons) et stats','Touche tes diamants en haut : toutes tes ressources, où les gagner et à quoi elles servent'],
  [67,'Labo redessiné : mur de pierres, rosace au clair de lune, rayons de lumière, lanternes, alcôves','Chaudron en relief (rivets, anses, reflets), âtre en pierre et bûches','Liquide vivant : reflets, écume, ondes à chaque tap','Les familiers sautent quand tu tapes, chiffres plus lisibles'],
  [66,'Écran titre : bouton START, tous les familiers rassemblés derrière le chaudron, musique rétro'],
  [65,'Nouvel écran de lancement animé'],
@@ -2266,9 +2274,9 @@ let psub=1;
   e.preventDefault();psub=i+1;[...$('#pmodes').children].forEach((x,k)=>x.classList.toggle('on',k===i));
   ptlist.style.display=psub===1?'':'none';exlist.style.display=psub===2?'':'none';$('#gmlist').style.display=psub===3?'':'none';$('#atlist').style.display=psub===4?'':'none';blip(440,.06);render();
 }));
-const acm=$('#acm');let acNew=false;
+let acNew=false;
 function renderAch(){
-  {setTx($('#ach'),'Succès '+ACN+'/'+DIAMOND_N);setTx($('#acs'),'Chaque palier débloqué : +0,3 % de gains · total +'+(ACN*.3).toFixed(1).replace('.',',')+' %');
+  {setTx($('#acs'),'Chaque palier débloqué : +0,3 % de gains · total +'+(ACN*.3).toFixed(1).replace('.',',')+' %');
     ACH.forEach((f,i)=>{
       const R=acR[i],v=f.s(),n=f.t.filter(g=>v>=g).length,g=f.t[n],fm=f.fm||fmt;
       R.el.classList.toggle('max',n===f.t.length);
@@ -2280,7 +2288,7 @@ function renderAch(){
 }
 function renderPlus(){
   {
-    setHT($('#pln'),['','Familiers '+nOwn()+'/'+P.length,'Expéditions','Mini-jeux','Atelier'][psub]);{const six=S.pl[5]>0||S.pt[11]>0;setHT($('#plb'),'<span class="pls'+(six?' six':'')+'">'+S.pl.map((v,k)=>k<5||six?PRL(k)+fmt(v):'').join('')+'</span>');}
+    setHT($('#pln'),['','Familiers '+nOwn()+'/'+P.length,'Expéditions','Mini-jeux','Œufs & perles'][psub]);{const six=S.pl[5]>0||S.pt[11]>0;setHT($('#plb'),'<span class="pls'+(six?' six':'')+'">'+S.pl.map((v,k)=>k<5||six?PRL(k)+fmt(v):'').join('')+'</span>');}
     if(psub===1)P.forEach((p,i)=>{
       const R=ptR[i],l=S.pt[i],eq=S.pe.includes(i);
       R.el.classList.toggle('lock',!l);R.el.classList.toggle('eq',eq);
@@ -2366,6 +2374,11 @@ function buySp(i){
   S.n-=c;S.sp[i]++;S.st.buys++;blip(620,.16,'triangle',.08);if(navigator.vibrate)navigator.vibrate(10);
   render();save();
 }
+let ssub=0;
+[...$('#smodes').children].forEach((b,i)=>b.addEventListener('pointerdown',e=>{e.preventDefault();ssub=i;[...$('#smodes').children].forEach((x,k)=>x.classList.toggle('on',k===i));$('#splist').style.display=i===0?'':'none';$('#enlist').style.display=i===1?'':'none';blip(440,.06);render();}));
+function renderMagie(){if(ssub===1){renderEnch();return;}
+  const lv=SP.reduce((a,_,i)=>a+spl(i),0),n=SP.filter((_,i)=>spl(i)>0).length;
+  setTx($('#mq'),'Sortilèges '+n+'/'+SP.length);setTx($('#mb'),'Améliorés avec l’élixir');$('#v-spells .gsum i b').style.width=(lv/(SP.length*SPMAX)*100)+'%';renderSpells();}
 function renderSpells(){
   SP.forEach((s,i)=>{
     const R=sprows[i],l=spl(i);
@@ -2403,7 +2416,7 @@ $('#skorig').addEventListener('pointerdown',e=>{e.preventDefault();S.skin=-1;app
 let chipKey='';
 function renderSkins(){
   const n=S.sk.reduce((a,b)=>a+b,0),vt=SKINS.filter((x,i)=>!x.secret||S.sk[i]).length;
-  setTx($('#skn'),'Skins '+n+'/'+vt);
+  setTx($('#skn'),'Chaudrons '+n+'/'+vt);
   const tot={};SKINS.forEach((s,i)=>{if(S.sk[i])for(const k in s.b)tot[k]=(tot[k]||0)+s.b[k];});
   const key=Object.keys(tot).map(k=>BN[k](tot[k])).join('|');
   if(key!==chipKey){chipKey=key;$('#skchips').innerHTML=key?key.split('|').map(x=>'<span>'+x+'</span>').join(''):'<span>Aucun bonus pour l’instant</span>';}
@@ -2474,7 +2487,8 @@ function renderRenais(){
   setTx($('#dia'),fmt(S.dia));
   setHT($('#pinfo'),g>=1?'Renaître : +'+g+' '+DIA:'Dès '+fmt(PRES)+' d’élixir sur cette vie');
   $('#reborn').disabled=g<1;$('#rbar').style.width=Math.min(100,S.run/PRES*100)+'%';
-  if(rsub===0)renderTree();else if(rsub===1)renderAsc();else if(rsub===2)renderShopS();else if(rsub===3)renderAuto();else renderChl();
+  {const bs=$('#rmodes').children,la=!AUTO[0].ok(),lc=S.st.asc<1;setHT(bs[2],(la?'<svg class="ic"><use href="#i-lock"/></svg>':'')+'Automates');setHT(bs[3],(lc?'<svg class="ic"><use href="#i-lock"/></svg>':'')+'Défis');}
+  if(rsub===0)renderTree();else if(rsub===1){renderAsc();if(!shopBuilt)buildShop();renderShopS();}else if(rsub===2)renderAuto();else renderChl();
 }
 
 /* ---------- Boutique d’éclats : rubriques repliables ---------- */
@@ -2504,11 +2518,11 @@ const ASH=[
 const ASHI={};ASH.forEach(g=>g.a.forEach(it=>ASHI[it.id]=it));
 const CHEV='<svg class="chv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const shG={},ashRows=[];
-function shGroup(key,title,ic){
+function shGroup(key,title,ic,par){
   const w=document.createElement('div');w.className='shgw'+(S.shc.includes(key)?' cl':'');
   w.innerHTML='<button class="shgh">'+ICN(ic)+'<b>'+title+'</b><small></small>'+CHEV+'</button><div class="shgb"></div>';
   w.querySelector('.shgh').addEventListener('click',()=>{const k=S.shc.indexOf(key);if(k>=0)S.shc.splice(k,1);else S.shc.push(key);w.classList.toggle('cl',k<0);blip(440,.06);save();});
-  shopEl.appendChild(w);return{w,body:w.querySelector('.shgb'),sm:w.querySelector('.shgh small')};
+  (par||shopEl).appendChild(w);return{w,body:w.querySelector('.shgb'),sm:w.querySelector('.shgh small')};
 }
 function ashBuy(id){
   const it=ASHI[id],l=ash(id);if(l>=it.max)return;const c=it.c(l);
@@ -2521,7 +2535,7 @@ const shopEl=$('#rshop');let shopBuilt=false;const shopRows=[];
 const FXTH=[['#4ff0b7','#58d6ff','#4ff0b7'],['#ffe38a','#fff','#ffc24d'],['#fff','#cfeaff','#9ad8ff'],['#ffc0dd','#ff8fc0','#fff0f6'],['#ff9a1f','#ffd36a','#ff5a1a']];
 function buildShop(){
   shopBuilt=true;
-  shopEl.innerHTML='<div class="shg2"><span class="mute">Éclats disponibles</span><b class="big" id="shn"></b></div><div class="mute" style="font-size:12.5px;line-height:1.4;padding:0 2px">Gagne des éclats à chaque ascension. Les dépenser ne réduit pas ton bonus permanent. Touche un titre pour replier ou déplier sa rubrique.</div>';
+  shopEl.innerHTML='<div class="shg2"><span class="mute">Éclats disponibles</span><b class="big" id="shn"></b></div><div class="mute" style="font-size:12.5px;line-height:1.4;padding:0 2px">Les dépenser ne réduit pas ton bonus permanent. Touche un titre pour replier ou déplier sa rubrique. Décors et sons : Grimoire › Apparence.</div>';
   ASH.forEach(g=>{
     const G2=shG[g.k]=shGroup(g.k,g.t,g.ic);
     g.a.forEach(it=>{
@@ -2532,7 +2546,7 @@ function buildShop(){
     });
   });
   SHK.forEach(k=>{
-    const G2=shG[k]=shGroup(k,SHOP[k].t,k==='bg'?'palette':'note');
+    const G2=shG[k]=shGroup(k,SHOP[k].t,k==='bg'?'palette':'note',$('#gappx'));
     SHOP[k].a.forEach((it,i)=>{
       const d=document.createElement('div');d.className='shi';
       let th;
@@ -2561,7 +2575,7 @@ function shopAct(k,i){
 }
 function renderShopS(){
   if(!shopBuilt)buildShop();
-  setHT($('#shn'),SHD+' '+fmt(S.sh));
+  setHT($('#shn'),SHD+' '+fmt(S.sh));setHT($('#shn2'),SHD+' '+fmt(S.sh));
   ashRows.forEach(R=>{const l=ash(R.it.id),max=l>=R.it.max,c=max?0:R.it.c(l);
     setTx(R.ef,'Niv '+l+'/'+R.it.max+' · '+(l?R.it.e(l):'aucun effet')+(max?'':' → '+R.it.e(l+1)));
     R.el.classList.toggle('eq',max);setHT(R.btn,max?'Max':SHD+' '+c);R.btn.disabled=max||S.sh<c;});
@@ -2578,7 +2592,7 @@ function renderShopS(){
 [...$('#rmodes').children].forEach((b,i)=>b.addEventListener('pointerdown',e=>{
   e.preventDefault();rsub=i;
   [...$('#rmodes').children].forEach((x,k)=>x.classList.toggle('on',k===i));
-  $('#rtree').style.display=i===0?'':'none';$('#rasc').style.display=i===1?'':'none';$('#rshop').style.display=i===2?'':'none';$('#rauto').style.display=i===3?'':'none';$('#rchl').style.display=i===4?'':'none';
+  $('#rtree').style.display=i===0?'':'none';$('#rasc').style.display=i===1?'':'none';$('#rauto').style.display=i===2?'':'none';$('#rchl').style.display=i===3?'':'none';
   blip(440,.06);render();
 }));
 
@@ -2620,9 +2634,12 @@ const srows=STATS.map(s=>{
   slist.appendChild(d);return d.querySelector('b');
 });
 function renderGri(){
-  if(gsub===2){renderEnch();return;}
-  setTx($('#gq'),'Objectifs '+S.q+'/'+QUESTS.length);setTx($('#gb'),'+'+(S.q*.4).toFixed(1)+' % de gains');
-  $('.gsum i b').style.width=(S.q/QUESTS.length*100)+'%';
+  const hb=$('#v-gri .gsum i b');
+  if(gsub===1){acNew=false;renderAch();setTx($('#gq'),'Succès '+ACN+'/'+DIAMOND_N);setTx($('#gb'),'+'+(ACN*.3).toFixed(1).replace('.',',')+' % de gains');hb.style.width=(ACN/DIAMOND_N*100)+'%';return;}
+  if(gsub===2){skNew=false;renderSkins();if(!shopBuilt)buildShop();renderShopS();const n=S.sk.reduce((a,b)=>a+b,0),vt=SKINS.filter((x,i)=>!x.secret||S.sk[i]).length;setTx($('#gq'),'Apparence');setTx($('#gb'),n+'/'+vt+' chaudrons');hb.style.width=(n/vt*100)+'%';return;}
+  if(gsub===3){setTx($('#gq'),'Statistiques');setTx($('#gb'),fmtTime(S.st.time)+' de jeu');hb.style.width='100%';STATS.forEach((s,i)=>setTx(srows[i],s[1]()));return;}
+  qnew=false;setTx($('#gq'),'Objectifs '+S.q+'/'+QUESTS.length);setTx($('#gb'),'+'+(S.q*.4).toFixed(1)+' % de gains');
+  hb.style.width=(S.q/QUESTS.length*100)+'%';
   if(gsub===0){
     QUESTS.forEach((q,i)=>{
       const R=qrows[i],st=i<S.q?2:i===S.q?1:0;
@@ -2669,7 +2686,7 @@ $('#qok').addEventListener('pointerdown',e=>{e.preventDefault();$('#qmodal').cla
 [...$('#gmodes').children].forEach((b,i)=>b.addEventListener('pointerdown',e=>{
   e.preventDefault();gsub=i;
   [...$('#gmodes').children].forEach((x,k)=>x.classList.toggle('on',k===i));
-  qlist.style.display=i===0?'':'none';slist.style.display=i===1?'':'none';$('#enlist').style.display=i===2?'':'none';
+  qlist.style.display=i===0?'':'none';$('#aclist').style.display=i===1?'':'none';$('#gapp').style.display=i===2?'':'none';slist.style.display=i===3?'':'none';
   blip(440,.06);render();
 }));
 
@@ -2691,36 +2708,32 @@ function render(){
   const can=pg()>=1||ascGain()>=1||UP.some((u,i)=>S.up[i]<u.max&&reqOk(u)&&S.dia>=upCost(i));
   $('#t-renais').classList.toggle('dot',can&&view!=='renais');
   $('#t-spells').classList.toggle('dot',spNew&&view!=='spells');
-  $('#t-skins').classList.toggle('dot',skNew&&view!=='skins');
-  $('#t-gri').classList.toggle('dot',qnew&&view!=='gri');
+  $('#t-gri').classList.toggle('dot',(qnew||skNew||acNew)&&view!=='gri');
   $('#t-plus').classList.toggle('dot',(plNew||exReady()||!!(S.inc&&Date.now()>=S.inc.e))&&view!=='plus');
-  $('#acb').classList.toggle('dot',acNew);{const pn=(S.pnv||0)<VER;$('#gear').classList.toggle('dot',pn);$('#pnb').classList.toggle('dot',pn);}if(acm.classList.contains('on'))renderAch();
+  {const pn=(S.pnv||0)<VER;$('#gear').classList.toggle('dot',pn);$('#pnb').classList.toggle('dot',pn);}
   renderChb();setHdr();renderFz();renderGoal();checkQuests();checkUnlocks();updateSpoon();
   if(view==='labo')renderShop();
-  else if(view==='spells')renderSpells();
+  else if(view==='spells')renderMagie();
   else if(view==='renais')renderRenais();
-  else if(view==='skins')renderSkins();
   else if(view==='plus')renderPlus();
   else renderGri();
   plusTick();
 }
 
 /* ---------- Navigation ---------- */
-const VIEWS=['labo','spells','renais','skins','gri','plus'];
+function goTo(v,k){setView(v);if(k===undefined)return;const m={spells:'#smodes',renais:'#rmodes',gri:'#gmodes',plus:'#pmodes'}[v];const b=m&&$(m).children[k];if(b)b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));}
+const VIEWS=['labo','spells','renais','gri','plus'];
 function setView(v){
   view=v;document.body.classList.toggle('inlab',v==='labo');if(v!=='labo')noteEl.querySelectorAll('.tst:not(.out)').forEach(tOut);
   VIEWS.forEach(n=>{$('#v-'+n).classList.toggle('on',n===v);$('#t-'+n).classList.toggle('on',n===v);});
-  if(v==='gri')qnew=false;if(v==='plus')plNew=false;if(v==='spells')spNew=false;if(v==='skins')skNew=false;
+  if(v==='gri'&&gsub===0)qnew=false;if(v==='plus')plNew=false;if(v==='spells')spNew=false;
   blip(440,.06);render();
 }
 VIEWS.forEach(n=>$('#t-'+n).addEventListener('pointerdown',e=>{e.preventDefault();setView(n);}));
-goal.addEventListener('click',()=>setView('gri'));
-$('#chip').addEventListener('pointerdown',e=>{e.preventDefault();setView('renais');});
+goal.addEventListener('click',()=>goTo('gri',0));
+$('#chip').addEventListener('pointerdown',e=>{e.preventDefault();openWal();});
 const sh=$('#sheet');
 $('#gear').addEventListener('pointerdown',e=>{e.preventDefault();cloudTxt();setTx($('#ver'),'Version '+VER+' · '+innerWidth+'×'+innerHeight+' / écran '+screen.height+(navigator.standalone?' · app':'')+' · écart '+getComputedStyle(document.documentElement).getPropertyValue('--gapb'));sh.classList.add('on');});
-$('#acb').addEventListener('pointerdown',e=>{e.preventDefault();acNew=false;renderAch();acm.classList.add('on');$('#acb').classList.remove('dot');blip(520,.08);});
-$('#acx').addEventListener('pointerdown',e=>{e.preventDefault();acm.classList.remove('on');});
-acm.addEventListener('pointerdown',e=>{if(e.target===acm)acm.classList.remove('on');});
 $('#x').addEventListener('pointerdown',e=>{e.preventDefault();sh.classList.remove('on');});
 sh.addEventListener('pointerdown',e=>{if(e.target===sh)sh.classList.remove('on');});
 $('#ok').addEventListener('pointerdown',e=>{e.preventDefault();$('#modal').classList.remove('on');});
@@ -2732,6 +2745,27 @@ const modeUI=()=>{const q=$('#mqb'),x=$('#mmx');if(q){setTx(q,'×'+QTY[S.mode<3?
  const x=document.createElement('button');x.id='mmx';x.textContent='Max';x.addEventListener('pointerdown',e=>{e.preventDefault();S.mode=3;modeUI();render();blip(440,.06);save();});md.appendChild(x);}
 {const ab=document.createElement('button');ab.id='mab';ab.innerHTML=ICN('coin')+'Auto';ab.style.display='none';ab.addEventListener('pointerdown',e=>{e.preventDefault();S.auto.buy=S.auto.buy?0:1;blip(S.auto.buy?660:330,.08,'triangle',.06);say('Achat automatique '+(S.auto.buy?'activé':'désactivé'));modeUI();save();render();});md.appendChild(ab);}
 {const cb=document.createElement('button');cb.id='mcp';cb.setAttribute('aria-label','Vue compacte');cb.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';cb.addEventListener('pointerdown',e=>{e.preventDefault();S.cmp=!S.cmp;applyCmp();blip(440,.06);say(S.cmp?'Vue compacte : plus d’objets visibles d’un coup':'Vue détaillée');save();});md.appendChild(cb);}
+
+/* ---------- Portefeuille : toutes les ressources au même endroit ---------- */
+const wal=$('#wal');let walT=0;
+function walRows(){
+  const items=S.bag.reduce((a,b)=>a+b,0),six=S.pl[5]>0||S.pt[11]>0;
+  return [
+   ['flask','Élixir',fmt(S.n),'Se gagne en tapant et avec tes objets du labo.','Achète les objets du labo et améliore les sortilèges.','labo'],
+   ['dia','Diamants',fmt(S.dia),'Renaissances, histoire du grimoire, expéditions.','Arbre de compétences et enchantements.','renais',0],
+   ['shard','Éclats',fmt(S.sh),'À chaque ascension (+10 % de gains chacun, pour toujours).','Boutique d’éclats, décors et sons.','renais',1],
+   ['pearl','Perles','<span class="pls">'+S.pl.map((v,k)=>k<5||six?PRL(k)+fmt(v):'').join('')+'</span>','Expéditions, mini-jeux, œufs.','Font monter et éveiller tes familiers.','plus',0],
+   ['xbag','Objets du sac',fmt(items),'Expéditions, coffres de quêtes, défis, mini-jeux, roue.','Fabriquer des potions (Sac › Artisanat).','sac'],
+   ['clover','Tickets de jeu',tickD()+'/'+tkM()+(S.mgx?' + '+S.mgx:''),'Chaque jour à minuit, roue, artisanat.','Jouer aux mini-jeux des familiers.','plus',2],
+   ['egg','Œufs',String(S.eggs),'Expéditions et mini-jeux.','À faire éclore dans la couveuse.','plus',3]
+  ];
+}
+function renderWal(){setHT($('#wall'),walRows().map((r,k)=>'<div class="wr"><span class="wi">'+ICN(r[0])+'</span><div class="wb">'+(r[0]==='pearl'?'<b>'+r[1]+'</b><div class="wv wvp">'+r[2]+'</div>':'<div class="row"><b>'+r[1]+'</b><span class="wv">'+r[2]+'</span></div>')+'<small><em>Gagner :</em> '+r[3]+'</small><small><em>Sert à :</em> '+r[4]+'</small></div><button class="pb sm" data-w="'+k+'">Voir</button></div>').join(''));}
+function openWal(){renderWal();walT=Date.now();wal.classList.add('on');blip(520,.08);}
+wal.addEventListener('click',e=>{if(Date.now()-walT<400)return;if(e.target===wal||e.target.id==='walx'){wal.classList.remove('on');return;}
+  const b=e.target.closest('button[data-w]');if(!b)return;const r=walRows()[+b.dataset.w];wal.classList.remove('on');
+  if(r[5]==='sac'){setView('labo');$('#bgb').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));}else goTo(r[5],r[6]);});
+setInterval(()=>{if(wal.classList.contains('on'))renderWal();},1000);
 
 /* ---------- Renaissance, ascension, remise à zéro ---------- */
 const rb=$('#reborn'),asb=$('#ascend'),rs=$('#rst');let rbT=0,asT=0,rsT=0;
