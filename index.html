@@ -399,6 +399,8 @@ textarea#exa{width:100%;background:rgba(0,0,0,.35);color:var(--ink);border:1px s
 .xc i{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}.xc i b{display:block;height:100%;background:var(--cy)}
 .gstar.gs0 .ic{filter:grayscale(1) brightness(1.15)}.gstar.gs0{filter:drop-shadow(0 0 10px #cfd6e6)}
 .gstar.gs2 .ic{animation:hue 1.1s linear infinite}.gstar.gs2{filter:drop-shadow(0 0 14px #fff)}
+.gstar.gs4 .ic{filter:hue-rotate(185deg) saturate(1.8) brightness(1.25);animation:astr 2.4s linear infinite;width:84px;height:84px}.gstar.gs4{filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 22px #7fd7ff) drop-shadow(0 0 36px #b06bff);animation-duration:8.5s}
+@keyframes astr{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.12)}100%{transform:rotate(360deg) scale(1)}}
 .gstar.gs3 .ic{filter:hue-rotate(-38deg) saturate(2.2);animation:flk .25s ease-in-out infinite alternate;width:74px;height:74px}.gstar.gs3{filter:drop-shadow(0 0 18px #ff5a1a)}
 @keyframes hue{to{filter:hue-rotate(360deg) saturate(1.8)}}@keyframes flk{to{transform:scale(1.1) rotate(4deg)}}
 </style>
@@ -597,7 +599,7 @@ const UP=[
  {id:'cri',ic:'target',nm:'Œil de lynx',b:2,g:1.8,max:10,col:0,row:1,req:['fee'],d:'Tes taps ont plus de chances d’être critiques.',eff:l=>'+'+l+' % crit'},
  {id:'mul',ic:'burst',nm:'Coup de maître',b:4,g:2,max:5,col:0,row:2,req:['cri','gol'],d:'Les coups critiques rapportent davantage.',eff:l=>'crit ×'+(5+l/2)},
  {id:'rag',ic:'watch',nm:'Maîtrise des sorts',b:3,g:1.8,max:10,col:3,row:2,req:['inc','her'],d:'Tes sortilèges se rechargent plus vite.',eff:l=>'−'+1.5*l+' % recharge'},
- {id:'fre',ic:'volcano',nm:'Fournaise',b:3,g:1.9,max:5,col:1,row:3,req:['mar'],fl:1,d:'Boost flamme : le boost est plus puissant.',eff:l=>'boost +'+(.2*l).toFixed(1)},
+ {id:'fre',ic:'volcano',nm:'Fournaise',b:3,g:1.9,max:5,col:1,row:3,req:['mar'],fl:1,d:'Boost flamme : le boost est plus puissant.',eff:l=>'boost +'+2*l},
  {id:'ult',ic:'galaxy',nm:'Éveil astral',b:60,g:2.2,max:5,col:2,row:8,req:['se1','se2'],d:'Le sommet de l’arbre : tous tes gains augmentent.',eff:l=>'+'+6*l+' % gains'},
  {id:'com',ic:'note',nm:'Rythme',b:3,g:1.9,max:5,col:0,row:3,req:['mul','mar'],d:'Ton combo de taps reste actif plus longtemps entre deux taps.',eff:l=>'+'+30*l+' ms de marge'},
  {id:'pui',ic:'flame',nm:'Pouce d’or',b:6,g:2,max:10,col:0,row:4,req:['com'],d:'Chaque tap ajoute une part de ta production par seconde.',eff:l=>'+'+l/2+' % de la prod./s'},
@@ -615,8 +617,8 @@ const UP=[
  {id:'al3',ic:'tornado',nm:'Alliance du savoir',b:10,g:2.1,max:10,col:3.5,row:6,req:['arc','ten'],d:'Unit les sorts et la sagesse : tous les gains augmentent.',eff:l=>'+'+2*l+' % gains'},
  {id:'se1',ic:'dia',nm:'Sceau de l’aube',b:15,g:2.2,max:10,col:1.25,row:7,req:['al1','al2'],d:'Un sceau qui scelle deux alliances : tous les gains augmentent.',eff:l=>'+'+2*l+' % gains'},
  {id:'se2',ic:'gear',nm:'Sceau du crépuscule',b:15,g:2.2,max:10,col:2.75,row:7,req:['al2','al3'],d:'Un sceau qui scelle deux alliances : tous les gains augmentent.',eff:l=>'+'+2*l+' % gains'},
- {id:'fdu',ic:'hourglass',nm:'Brasier durable',b:4,g:1.9,max:5,col:1,row:4,req:['fre'],fl:1,d:'Boost flamme : il dure plus longtemps.',eff:l=>'+'+2*l+' s de boost'},
- {id:'fcd',ic:'watch',nm:'Allumage rapide',b:5,g:2,max:5,col:1,row:5,req:['fdu'],fl:1,d:'Boost flamme : il est de nouveau prêt plus tôt.',eff:l=>'−'+5*l+' s de recharge'},
+ {id:'fdu',ic:'hourglass',nm:'Brasier durable',b:4,g:1.9,max:5,col:1,row:4,req:['fre'],fl:1,d:'Boost flamme : il dure plus longtemps.',eff:l=>'+'+3*l+' s de boost'},
+ {id:'fcd',ic:'watch',nm:'Allumage rapide',b:5,g:2,max:5,col:1,row:5,req:['fdu'],fl:1,d:'Boost flamme : il est de nouveau prêt plus tôt.',eff:l=>'−'+6*l+' s de recharge'},
  {id:'ul2',ic:'portal',nm:'Singularité',b:150,g:2.5,max:3,col:2,row:9,req:['ult'],d:'Au-delà du sommet : les gains explosent.',eff:l=>'+'+15*l+' % gains'}
 ];
 const UPI={};UP.forEach((u,i)=>UPI[u.id]=i);
@@ -757,7 +759,7 @@ const P=[
  {nm:'Corbeau',ic:'praven',col:'#6a6fa0',r:1,k:'p',c:.02,u:'Produis 1M d’élixir',g:1e6,cur:()=>S.total,dt:v=>'Production +'+pPct(v)+' % par niveau'},
  {nm:'Lutin',ic:'pimp',col:'#2f9e4f',r:1,k:'s',c:.03,u:'Attrape 20 étoiles',g:20,cur:()=>S.st.gold,dt:v=>'Durée des étoiles +'+pPct(v)+' % par niveau'},
  {nm:'Hibou veilleur',ic:'powl',col:'#c58a4f',r:2,k:'o',c:.03,u:'Joue 5 h',g:18000,f:t=>fmtTime(t),cur:()=>S.st.time,dt:v=>'Gains hors ligne +'+pPct(v)+' % par niveau'},
- {nm:'Salamandre',ic:'psala',col:'#ff7a2f',r:0,k:'f',c:.03,u:'Allume la flamme 5 fois',g:5,cur:()=>S.st.fl||0,dt:v=>'Boost de la flamme +'+(Math.round(v*100)/100).toString().replace('.',',')+' par niveau'},
+ {nm:'Salamandre',ic:'psala',col:'#ff7a2f',r:0,k:'f',c:.3,u:'Allume la flamme 5 fois',g:5,cur:()=>S.st.fl||0,dt:v=>'Boost de la flamme +'+(Math.round(v*100)/100).toString().replace('.',',')+' par niveau'},
  {nm:'Fée',ic:'pfairy',col:'#e85fb0',r:1,k:'c',c:.004,u:'Réussis 100 critiques',g:100,cur:()=>S.st.crits,dt:v=>'Critique +'+pPct(v)+' % par niveau'},
  {nm:'Dragonneau',ic:'pdrake',col:'#2fbf9a',r:2,k:'x',c:.02,u:'Termine 3 expéditions',g:3,cur:()=>S.st.exp||0,dt:v=>'Expéditions −'+pPct(v)+' % de durée par niveau'},
  {nm:'Phénix',ic:'pphx',col:'#ff7a2f',r:3,k:'g',c:.02,u:'Renais 5 fois',g:5,cur:()=>S.st.reb,dt:v=>'Tous les gains +'+pPct(v)+' % par niveau'},
@@ -768,7 +770,7 @@ const petTot=(p,l)=>p.dt(p.ce*l).replace(' par niveau','');
 const petM=i=>(1+.25*((S.ps&&S.ps[i])||0))*((S.ch&&S.ch[i])?1.1:1)*(1+.15*((S.dfi&&S.dfi[5])||0));
 const petTotI=(i,l)=>P[i].dt(P[i].ce*l*petM(i)).replace(' par niveau','');
 const DUO=[
- {a:4,b:7,k:'f',v:.5,nm:'Duo de feu',t:'Boost de la flamme +0,5'},
+ {a:4,b:7,k:'f',v:4,nm:'Duo de feu',t:'Boost de la flamme +4'},
  {a:3,b:1,k:'o',v:.3,nm:'Duo nocturne',t:'Gains hors ligne +30 %'},
  {a:0,b:5,k:'c',v:.03,nm:'Duo câlin',t:'Critique +3 %'},
  {a:2,b:5,k:'s',v:.25,nm:'Duo enchanté',t:'Durée des étoiles +25 %'},
@@ -809,7 +811,7 @@ function initShop(r){
 }
 initShop();
 
-const evs=[0,0,0,0],evc=[0,0,0,0],STARM=[2,5,10,20];
+const evs=[0,0,0,0,0],evc=[0,0,0,0,0],STARM=[5,10,25,50,100];
 const evM=()=>{let m=0;evs.forEach((t,k)=>{if(t>0)m+=STARM[k]*Math.max(1,evc[k]);});return m||1;},evT=()=>Math.max(...evs);
 const chestM=()=>{const n=Date.now();return (S.cbS>n?2:0)+(S.cbG>n?5:0)+(S.wbE>n?S.wbM:0)||1;};
 let combo=0,lastTap=0,tier=0,view='labo',qnew=false,spNew=false,skNew=false,gsub=0,rsub=0,selN=0,torAcc=0;
@@ -832,14 +834,14 @@ const auto=()=>gens()+autoT()*perTap();
 const clv=()=>.75*(1-Math.exp(-S.lv[2]/60))/(1-Math.exp(-200/60));
 const chance=()=>Math.min(.85,clv()+.01*up('cri')+sk('c')+petB('c'));
 const critM=()=>(5+up('mul')/2)*ms(2);
-const cd=()=>Math.max(30,90-5*up('fcd'));
-const dur=()=>(S.st.reb>0?18:15)+2*up('fdu');
-const fz=()=>(S.st.reb>0?2.2:2)+.2*up('fre')+petB('f');
+const cd=()=>Math.max(45,90-6*up('fcd'));
+const dur=()=>(S.st.reb>0?25:20)+3*up('fdu');
+const fz=()=>(S.st.reb>0?8:6)+2*up('fre')+petB('f');
 const disc=()=>Math.max(.4,1-.015*up('mar')-sk('k')-.04*S.dfi[3]);
 const spl=i=>S.sp[i];
 const ragM=()=>act[2]>0?(2.5+.4*spl(2))*(1+.04*up('arc')):1;
 const warpM=()=>act[4]>0?(3+.4*spl(4))*(1+.04*up('arc')):1;
-const boostM=()=>{if(S.chl===2)return 1;let m=0;const n=Date.now();if(S.boost>0)m+=fz();if(evT()>0)m+=evM();if(S.cbS>n)m+=2;if(S.cbG>n)m+=5;if(S.wbE>n)m+=S.wbM;if(bloodT>0)m+=7;if(m>0)m+=S.dfi[2];return m||1;};
+const boostM=()=>{if(S.chl===2)return 1;let m=0;const n=Date.now();if(S.boost>0)m+=fz();if(evT()>0)m+=evM();if(S.cbS>n)m+=2;if(S.cbG>n)m+=5;if(S.wbE>n)m+=S.wbM;if(bloodT>0)m+=30;if(m>0)m+=5*S.dfi[2];return m||1;};
 const mult=()=>boostM()*gm();
 const DSC=1e11,diaRaw=r=>r>DSC?Math.sqrt(DSC/PRES)*Math.cbrt(r/DSC):Math.sqrt(r/PRES);
 const pg=()=>Math.floor(diaRaw(S.run)*(1+.075*up('ala')+sk('d')+.12*S.dfi[4]));
@@ -1179,10 +1181,10 @@ function addN(v){
 }
 
 /* ---------- Étoile dorée ---------- */
-const STAR=[{m:2,d:20},{m:5,d:15},{m:10,d:10},{m:20,d:6}];
+const STAR=[{m:5,d:15},{m:10,d:12},{m:25,d:10},{m:50,d:8},{m:100,d:6}];
 function spawnGold(fk){
-  const r0=Math.random(),k=fk>=0?fk:r0<.6?0:r0<.9?1:r0<.98?2:3;
-  const b=document.createElement('button');b.className='gstar gs'+k;b.dataset.k=k;if(k===3)speak('Une étoile enflammée !');else if(k===2)speak('Un arc-en-ciel !');b.innerHTML=ICN('gstar');
+  const r0=Math.random(),k=fk>=0?fk:r0<.5?0:r0<.8?1:r0<.93?2:r0<.98?3:4;
+  const b=document.createElement('button');b.className='gstar gs'+k;b.dataset.k=k;if(k===4){speak('Une étoile astrale !!');if(fk<0){say('Une étoile astrale traverse le ciel : ×100 !');flash('#7fd7ff');}}else if(k===3)speak('Une étoile enflammée !');else if(k===2)speak('Un arc-en-ciel !');b.innerHTML=ICN('gstar');
   b.style.top=(10+Math.random()*30)+'%';
   b.addEventListener('animationend',()=>b.remove());
   b.addEventListener('pointerdown',e=>{
@@ -1350,8 +1352,8 @@ function ignite(){
 }
 
 
-/* ---------- Étoile mystère (toutes les 3 h) ---------- */
-const myB=$('#my'),myC=myB.querySelector('.fzc'),MY3=3*3600*1000;myB.querySelector('.fi').innerHTML=ICN('gstar');
+/* ---------- Étoile mystère (toutes les heures) ---------- */
+const myB=$('#my'),myC=myB.querySelector('.fzc'),MY3=3600*1000;if(S.mysT>Date.now()+MY3)S.mysT=Date.now()+MY3;myB.querySelector('.fi').innerHTML=ICN('gstar');
 const hm=ms=>{const m=Math.ceil(ms/60000);return Math.floor(m/60)+'h'+String(m%60).padStart(2,'0');};
 function myRing(){
   const left=S.mysT-Date.now(),rdy=left<=0;
@@ -1362,8 +1364,8 @@ myB.addEventListener('pointerdown',e=>{
   e.preventDefault();e.stopPropagation();
   if(S.mysT>Date.now()){blip(150,.1,'square',.04);myB.animate([{transform:'translateX(0)'},{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(0)'}],{duration:160});return;}
   S.mysT=Date.now()+MY3;S.st.mys=S.st.mys||0;S.st.mys=(S.st.mys||0)+1;
-  const f=Math.random()<.6?2:3;spawnGold(f);say(f===2?'Étoile mystère : arc-en-ciel ×10 !':'Étoile mystère : étoile enflammée ×20 !');
-  flash(f===2?'#a98bff':'#ff6a1f');jingle(4);save();
+  const r=Math.random(),f=r<.6?2:r<.92?3:4;spawnGold(f);say(['','','Étoile mystère : arc-en-ciel ×25 !','Étoile mystère : étoile enflammée ×50 !','Étoile mystère : étoile astrale ×100 !!'][f]);
+  flash(['','','#a98bff','#ff6a1f','#7fd7ff'][f]);jingle(4);save();
 });
 /* ---------- Quêtes quotidiennes & hebdomadaires ---------- */
 const QP=[
@@ -1764,7 +1766,7 @@ function renderAuto(){
 const CHL=[
  {nm:'Mains liées',g:[1e10,1e20,1e22],ic:'wand',d:'Tes taps et la Tornade ne rapportent rien (mains fantômes et golem fonctionnent).',r:l=>'Production +'+15*l+' %'},
  {nm:'Labo désert',g:[1e10,1e13,1e16],ic:'mage',d:'Les générateurs ne produisent rien : tout repose sur tes taps.',r:l=>'Taps +'+40*l+' %'},
- {nm:'Chaudron froid',g:[1e10,1e20,1e22],ic:'flame',d:'Flamme, étoiles, coffres, roue et lune de sang sans effet.',r:l=>'Boost total +'+l+' quand un boost est actif'},
+ {nm:'Chaudron froid',g:[1e10,1e20,1e22],ic:'flame',d:'Flamme, étoiles, coffres, roue et lune de sang sans effet.',r:l=>'Boost total +'+5*l+' quand un boost est actif'},
  {nm:'Inflation',g:[1e10,1e20,1e22],ic:'coin',d:'Tous les objets du labo coûtent 10 fois plus cher.',r:l=>'Prix du labo −'+4*l+' %'},
  {nm:'Amnésie',g:[1e10,1e13,1e16],ic:'tree',d:'L’arbre de compétences est désactivé.',r:l=>'Diamants +'+12*l+' %'},
  {nm:'Solitude',g:[1e10,1e20,1e22],ic:'pcat',d:'Tes familiers n’ont aucun effet.',r:l=>'Effets des familiers +'+15*l+' %'}
@@ -1821,7 +1823,7 @@ setInterval(()=>{
 },60000);
 function startBlood(){
   bloodT=60;S.st.bm=(S.st.bm||0)+1;document.body.classList.add('blood');
-  say('Lune de sang ! Boost +7 pendant 60 secondes');flash('#ff2e4d');jingle(6);if(navigator.vibrate)navigator.vibrate([40,60,40]);
+  say('Lune de sang ! Boost +30 pendant 60 secondes');flash('#ff2e4d');jingle(6);if(navigator.vibrate)navigator.vibrate([40,60,40]);
   clearInterval(bloodHB);bloodHB=setInterval(()=>{if(bloodT<=0){clearInterval(bloodHB);document.body.classList.remove('blood');say('La lune de sang s’efface…');return;}if(!document.hidden){blip(55,.18,'sine',.14);setTimeout(()=>blip(50,.14,'sine',.1),220);}},1000);
 }
 
@@ -2189,7 +2191,7 @@ $('#qok').addEventListener('pointerdown',e=>{e.preventDefault();$('#qmodal').cla
 function render(){
   setTx(score,fmt(S.n));
   const a=auto()*mult()*warpM();
-  {const bm=boostM(),t=Math.min(1,Math.log(bm)/Math.log(80)),bs=bm>1?'<b style="font-size:'+Math.round(15+17*t)+'px;color:hsl('+Math.round(48-46*t)+' 95% '+Math.round(62-6*t)+'%)">'+(a>0?' · ':'')+'Boost ×'+(Math.round(bm*10)/10)+'</b>':'';
+  {const bm=boostM(),t=Math.min(1,Math.log(bm)/Math.log(400)),bs=bm>1?'<b style="font-size:'+Math.round(15+17*t)+'px;color:hsl('+Math.round(48-46*t)+' 95% '+Math.round(62-6*t)+'%)">'+(a>0?' · ':'')+'Boost ×'+(Math.round(bm*10)/10)+'</b>':'';
   setHT($('#rate'),(a>0?fmt(a)+' /s':'')+bs);}
   document.body.classList.toggle('frenzy',S.boost>0||evT()>0);
   document.body.classList.toggle('rage',act[2]>0);
@@ -2226,7 +2228,7 @@ VIEWS.forEach(n=>$('#t-'+n).addEventListener('pointerdown',e=>{e.preventDefault(
 goal.addEventListener('click',()=>setView('gri'));
 $('#chip').addEventListener('pointerdown',e=>{e.preventDefault();setView('renais');});
 const sh=$('#sheet');
-$('#gear').addEventListener('pointerdown',e=>{e.preventDefault();cloudTxt();setTx($('#ver'),'Version 52 · '+innerWidth+'×'+innerHeight+' / écran '+screen.height+(navigator.standalone?' · app':'')+' · écart '+getComputedStyle(document.documentElement).getPropertyValue('--gapb'));sh.classList.add('on');});
+$('#gear').addEventListener('pointerdown',e=>{e.preventDefault();cloudTxt();setTx($('#ver'),'Version 53 · '+innerWidth+'×'+innerHeight+' / écran '+screen.height+(navigator.standalone?' · app':'')+' · écart '+getComputedStyle(document.documentElement).getPropertyValue('--gapb'));sh.classList.add('on');});
 $('#acb').addEventListener('pointerdown',e=>{e.preventDefault();acNew=false;renderAch();acm.classList.add('on');$('#acb').classList.remove('dot');blip(520,.08);});
 $('#acx').addEventListener('pointerdown',e=>{e.preventDefault();acm.classList.remove('on');});
 acm.addEventListener('pointerdown',e=>{if(e.target===acm)acm.classList.remove('on');});
@@ -2288,7 +2290,7 @@ setInterval(()=>{
   }
   if(view==='labo'&&!document.hidden&&autoT()>0){ghAcc+=Math.min(autoT(),S.lite?2:5)*dt;if(ghAcc>=1){ghAcc=ghAcc>3?0:ghAcc-1;ghostTap();}}else ghAcc=0;
   for(let k=0;k<5;k++)if(act[k]>0)act[k]=Math.max(0,act[k]-dt);
-  for(let k=0;k<4;k++)if(evs[k]>0)evs[k]=Math.max(0,evs[k]-dt);
+  for(let k=0;k<5;k++)if(evs[k]>0)evs[k]=Math.max(0,evs[k]-dt);
   if(combo&&now-lastTap>700+30*up('com'))combo=0;
   if(S.boost>0){S.boost=Math.max(0,S.boost-dt);if(S.boost===0)S.bcd=cd();}else if(S.bcd>0)S.bcd=Math.max(0,S.bcd-dt);
   if(bloodT>0)bloodT=Math.max(0,bloodT-dt);chCheck();
