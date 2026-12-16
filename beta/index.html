@@ -650,6 +650,44 @@ textarea#exa{width:100%;background:rgba(0,0,0,.35);color:var(--ink);border:1px s
 .strc small{font-size:12.5px;line-height:1.35}
 .strc div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
 .stv{text-align:center;color:var(--mute);font-size:11.5px;opacity:.7;margin-top:-6px}
+#grb{position:absolute;left:0;top:44px;display:flex;align-items:center;gap:7px;border:0;background:rgba(20,10,48,.55);border-radius:16px;padding:3px 10px 3px 3px;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12);z-index:2}
+.gre{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 55%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 55%,#000));box-shadow:0 0 0 2px #0b0620,0 0 0 3.5px var(--c);flex:none;color:#fff}
+.gre .ic{width:16px;height:16px;filter:drop-shadow(0 1px 1px #0007)}
+.gre.big{width:66px;height:66px;box-shadow:0 0 0 3px #0b0620,0 0 0 6px var(--c),0 0 26px var(--c)}.gre.big .ic{width:38px;height:38px}
+.grbt{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.grbt b{font-size:12px;white-space:nowrap;line-height:1}
+.grbt i,.grtt i{display:block;width:54px;height:4px;border-radius:2px;background:rgba(255,255,255,.15);overflow:hidden;font-style:normal}
+.grbt u,.grtt u{display:block;height:100%;background:var(--gold);text-decoration:none}
+#grb.rdy{box-shadow:inset 0 0 0 2px var(--gold),0 0 16px rgba(255,215,106,.65);animation:grp 1.4s ease-in-out infinite}
+#grb.rdy b{color:var(--gold)}
+@keyframes grp{50%{transform:scale(1.06)}}
+.grc{gap:14px;max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain}
+#grb2{display:flex;flex-direction:column;gap:14px}
+.grh{display:flex;gap:18px;align-items:center;padding:6px 8px}
+.grh>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.grh b{font-size:23px;line-height:1.15}
+.grh small{font-size:12.5px}
+.grn{background:rgba(255,255,255,.06);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.grn .stl{margin:0 0 -2px 2px}
+.grnn{display:flex;gap:12px;align-items:center}.grnn>div{display:flex;flex-direction:column;gap:2px}.grnn b{font-size:17px}.grnn small{font-size:12.5px;line-height:1.3}
+.grt{display:flex;flex-direction:column}
+.grr{display:flex;align-items:center;gap:11px;padding:8px 2px}
+.grr+.grr{border-top:1px solid rgba(255,255,255,.07)}
+.gri{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.09);display:grid;place-items:center;flex:none}.gri .ic{width:20px;height:20px}
+.grr.ok .gri{background:#36b86c}
+.grr.ok .grtt b{color:var(--mute)}
+.grtt{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
+.grtt b{font-size:14px;font-weight:700;line-height:1.25}
+.grtt i{width:100%;height:5px}
+.grtt small{font-size:11.5px;color:var(--mute);line-height:1}
+.grgo{width:34px;height:34px;border-radius:11px;border:0;background:rgba(255,255,255,.12);color:var(--ink);font:800 24px system-ui,sans-serif;padding:0 0 3px;flex:none;line-height:1}
+#grup{width:100%}
+.grl summary{font-weight:800;color:var(--mute);padding:4px 8px;list-style:none;font-size:14px}
+.grl summary::-webkit-details-marker{display:none}
+.grl summary::before{content:'▸ '}.grl[open] summary::before{content:'▾ '}
+.grli{display:flex;align-items:center;gap:11px;padding:6px 8px;opacity:.42}
+.grli b{flex:1;font-size:14px}.grli small{color:var(--mute);font-size:12px;text-align:right}
+.grli.pa{opacity:.75}.grli.cu{opacity:1;background:rgba(255,215,106,.1);border-radius:12px}
 </style>
 </head>
 <body class="inlab">
@@ -689,6 +727,7 @@ textarea#exa{width:100%;background:rgba(0,0,0,.35);color:var(--ink);border:1px s
 <div id="app">
   <header>
     <button class="chip" id="chip"><svg class="ic cur"><use href="#i-dia"/></svg><span id="chipn">0</span></button>
+    <button id="grb" aria-label="Grade d’alchimiste"></button>
     <div class="hc"><div id="score">0</div><div id="rate"></div><div id="tbar"><b></b></div><button id="chb" style="display:none"></button></div>
     <div class="hr"><button id="gear" aria-label="Réglages"><svg class="ic"><use href="#i-gear"/></svg></button></div>
   </header>
@@ -804,6 +843,7 @@ textarea#exa{width:100%;background:rgba(0,0,0,.35);color:var(--ink);border:1px s
 <div id="tcine"></div>
 <div id="pnm" class="ov"><div class="card" id="pnc"><div class="row"><b>Notes de version</b><button id="pnx" class="ib" aria-label="Fermer"><svg class="ic" style="width:24px;height:24px"><use href="#i-x"/></svg></button></div><div class="scroll" id="pnl"></div></div></div>
 <span id="ach" hidden></span>
+<div id="grd" class="ov"><div class="card grc"><div class="row"><b class="sth">Grade d’alchimiste</b><button id="grx" class="ib" aria-label="Fermer"><svg class="ic" style="width:24px;height:24px"><use href="#i-x"/></svg></button></div><div id="grb2"></div></div></div>
 <div id="cpop" class="ov"><div class="card cpc"><div class="cpi" id="cpi"></div><b id="cpn"></b><small id="cpt"></small><div class="cpl" id="cpl"></div><div class="mute" id="cpd"></div><div id="cpe"></div><small class="mute" id="cpk"></small><div class="cpr" id="cpr"></div><button class="pb" id="cpb"></button><button class="pb" id="cpx">Fermer</button></div></div>
 <div id="wal" class="ov"><div class="card" id="walc"><div class="row"><b style="font-size:19px">Mes ressources</b><button class="pb sm" id="walx">Fermer</button></div><small class="mute" style="font-size:12.5px">Ce que tu possèdes, où le gagner et à quoi ça sert.</small><div class="scroll" id="wall"></div></div></div>
 <div id="wmo" class="ov"><div class="card" id="wmc"><div class="row"><b style="font-size:19px">Carte des mondes</b><button class="pb sm" id="wmx">Fermer</button></div><div class="scroll" id="wml"></div></div></div>
@@ -1109,7 +1149,7 @@ tier=tierOf(S.total);
 const sk=k=>{let s=0;SKINS.forEach((x,i)=>{if(S.sk[i]&&x.b[k])s+=x.b[k];});return s*(1+.05*up('ten'));};
 
 /* ---------- Formules ---------- */
-const gm=()=>(1+(.05+.01*up('cha'))*Math.min(tier,8)+.02*Math.max(0,tier-8))*(1+.03*Math.pow(S.ess,.5))*(1+.004*S.q*(1+.125*up('etu')))*(1+(.1+.005*up('aus'))*S.stars)*(1+.06*up('ult'))*(1+.15*up('ul2'))*(1+.02*(up('al1')+up('al2')+up('al3')+up('se1')+up('se2')))*(1+ACN*.003)*(1+petB('g'))*(1+.05*en(12))*(1+.25*ash('pow'))*(potA('roy')?3:1)*worldM()*Math.pow(1.2,up('gmx'))*Math.pow(2,up('nx'));
+const gm=()=>(1+(.05+.01*up('cha'))*Math.min(tier,8)+.02*Math.max(0,tier-8))*(1+.03*Math.pow(S.ess,.5))*(1+.004*S.q*(1+.125*up('etu')))*(1+(.1+.005*up('aus'))*S.stars)*(1+.06*up('ult'))*(1+.15*up('ul2'))*(1+.02*(up('al1')+up('al2')+up('al3')+up('se1')+up('se2')))*(1+ACN*.003)*(1+petB('g'))*(1+.05*en(12))*(1+.25*ash('pow'))*(potA('roy')?3:1)*worldM()*Math.pow(1.2,up('gmx'))*Math.pow(2,up('nx'))*grBon();
 const perTap=()=>((1+S.lv[0])*ms(0)*(1+.2*up('fee'))+gens()*.005*up('pui'))*(1+sk('t'))*(1+petB('t'))*(1+.4*S.dfi[1])*(1+.15*en(0))*(potA('vig')?3:1)*(rel(0)?3:1)*(twk(3)?.5:1)*Math.pow(1.5,up('tpx'));
 const gpm=()=>(1+.125*up('bou'))*(1+.075*up('ren'))*(1+sk('p'))*(1+petB('p'))*(1+.15*S.dfi[0])*(1+.05*en(1))*(potA('atl')?2:1)*(twk(4)?.5:1)*Math.pow(1.3,up('prx'));
 const gens=()=>{if(S.chl===1)return 0;let s=0;G.forEach((g,i)=>{if(g.p)s+=S.lv[i]*g.p*ms(i);});return s*gpm();};
@@ -1142,7 +1182,7 @@ function lvCost(g,l){let lc=0,prev=0;for(let k=0;k<CSEG.length&&l>prev;k++){lc+=
 function sumCost(g,l,n){let t=0;while(n>0){const k=segOf(l),r=segR(g,k),m=Math.min(n,CSEG[k][0]-l),a=lvCost(g,l);t+=a*(Math.pow(r,m)-1)/(r-1);l+=m;n-=m;}return t;}
 function bulk(i,m){
   if(m===undefined)m=S.mode;
-  const g=G[i],lv=S.lv[i],room=g.max-lv;
+  const g=G[i],lv=S.lv[i],room=lvCap(i)-lv;
   if(room<=0)return[0,0];
   const f=disc()*(S.chl===3?10:1)*(twk(1)?3:1)*(twk(5)?5:1),sum=k=>Math.ceil(sumCost(g,lv,k)*f);
   const q=QTY[m]||0;let k;
@@ -1636,7 +1676,7 @@ G.forEach((g,i)=>{
 shop.insertBefore(rows[HI].el,rows[G.findIndex(g=>g.ic==='dragon')].el);
 function buy(i){
   const g=G[i];
-  if(g.max&&S.lv[i]>=g.max)return;
+  if(S.lv[i]>=lvCap(i)){if(S.lv[i]<(g.max||MAXL))grOpen();return;}
   const [k,c]=bulk(i,i===3?0:S.mode);
   if(!k||S.n<c){blip(150,.12,'square',.04);rows[i].el.animate([{transform:'translateX(0)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:180});return;}
   const t0=tierItem(i);
@@ -1676,8 +1716,8 @@ function renderShop(){
     const t=tierItem(i);
     if(R.t!==t||R.lk||R.e!==en(i)){R.t=t;R.e=en(i);R.lk=false;R.badge.innerHTML=iconHTML(i,t)+enStars(en(i));styleBadge(R.badge,t);}
     setTx(R.nm,g.names[t]);setTx(R.lv,detail(i));setTx(R.lvs,'Niv '+S.lv[i]);
-    const maxed=g.max&&S.lv[i]>=g.max,[k,c]=bulk(i);
-    setTx(R.co,maxed?'max':(k>1?'×'+k+' · ':'')+fmt(c));
+    const maxed=S.lv[i]>=lvCap(i),capd=maxed&&S.lv[i]<(g.max||MAXL),[k,c]=bulk(i);
+    setHT(R.co,capd?ICN('lock')+' Grade '+(grFor(S.lv[i]+1)+1):maxed?'max':(k>1?'×'+k+' · ':'')+fmt(c));R.el.classList.toggle('capd',capd);
     R.el.classList.toggle('ok',!maxed&&S.n>=c);
     const nx=MS.find(m=>m>S.lv[i]);
     R.bar.style.width=(i===3&&S.boost>0?S.boost/dur()*100:(nx?S.lv[i]/nx*100:100))+'%';
@@ -2003,6 +2043,7 @@ atlist.addEventListener('click',e=>{
   save();render();
 });
 function hatchEgg(){
+  S.st.hat=(S.st.hat|0)+1;
   const own=P.map((p,i)=>i).filter(i=>S.pt[i]>0),cand=own.filter(i=>!S.ch[i]);
   if(cand.length&&Math.random()<.5){const i=cand[Math.floor(Math.random()*cand.length)];S.ch[i]=1;petKey='';say('L’œuf éclot : '+P[i].nm+' chromatique ! (+10 % sur son effet)');flash('#ff9ad5');centerBurst('#c58cff');jingle(5);}
   else{const mr=own.length?Math.max(...own.map(i=>P[i].r)):0,r=Math.floor(Math.random()*(mr+1)),n=[10,8,6,4,3,2][r];S.pl[r]+=n;const it=bagGive([[2,0]],null,true);say('L’œuf éclot : +'+n+' perles '+PRAR[r].pn+'s · '+it);flash(PRAR[r].c);jingle(4);}
@@ -2049,7 +2090,7 @@ function mgStart(k){
   MG.iv.push(setInterval(()=>{if(!MG||MG.done)return;MG.t=Math.max(0,D-(performance.now()-t0)/1000);mgHud();if(MG.t<=0)mgEnd();},100));
 }
 function mgEnd(){
-  if(!MG||MG.done)return;MG.done=true;MG.iv.forEach(clearInterval);
+  if(!MG||MG.done)return;MG.done=true;S.st.mgp=(S.st.mgp|0)+1;MG.iv.forEach(clearInterval);
   const k=MG.k,s=MG.s,r=mgRew(s,k),best=s>(S.mgb[k]||0);if(best)S.mgb[k]=s;
   S.pl[0]+=r.p0;S.pl[1]+=r.p1;S.pl[2]+=r.p2;S.pl[3]+=r.p3;if(r.egg&&S.eggs<5)S.eggs++;const itx=r.it.length?bagGive(r.it,null,true):'';
   save();jingle(best?5:3);
@@ -2257,7 +2298,8 @@ function renderMap(){
         else{const p=1-o.bh.hp/o.bh.max,eta=o.bh.hp/Math.max(1,dps);body='<div class="bhp"><b style="width:'+(100-p*100).toFixed(1)+'%"></b></div><small>'+fmt(o.bh.hp)+' / '+fmt(o.bh.max)+' PV · environ '+fmtTime(eta)+' à ton rythme</small>';}
         h+=stepRow(e,2,body,btn);}
     });
-    if(o.beat)h+='<button class="pb gold wtrav" data-tv="1">'+(trConf?'Confirmer le voyage ?':(o.w<6?'Voyager vers : '+WORLDS[o.w+1].nm:''))+'</button><small class="mute" style="text-align:center;display:block">Tu repars de zéro (élixir, objets, étoiles bleues, diamants, ascensions et éclats) mais tu gardes familiers, sac, sorts, skins, succès, défis, achats d’éclats et reliques. Gains ×25 en plus.</small>';
+    if(o.beat&&o.w<6&&S.gr<WGR[o.w+1])h+='<button class="pb wtrav" data-gr="1">'+ICN('lock')+' Grade '+GR[WGR[o.w+1]].nm+' requis pour voyager</button>';
+    else if(o.beat)h+='<button class="pb gold wtrav" data-tv="1">'+(trConf?'Confirmer le voyage ?':(o.w<6?'Voyager vers : '+WORLDS[o.w+1].nm:''))+'</button><small class="mute" style="text-align:center;display:block">Tu repars de zéro (élixir, objets, étoiles bleues, diamants, ascensions et éclats) mais tu gardes familiers, sac, sorts, skins, succès, défis, achats d’éclats et reliques. Gains ×25 en plus.</small>';
   }
   h+='<div class="wpath">'+WORLDS.map((x,k)=>'<span class="'+(k<o.w||o.done?'done':k===o.w?'cur':'')+'">'+(k<o.w||(o.done&&k<=6)?ICN('check'):'')+x.nm+'</span>').join('')+'</div>';
   if(o.rel.length)h+='<div class="wrel"><b>Reliques</b>'+o.rel.map(k=>'<small>'+ICN('crown')+' '+WORLDS[k].rel+' · '+WORLDS[k].rd+'</small>').join('')+'</div>';
@@ -2270,6 +2312,7 @@ wmo.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;
   if(b.dataset.f!==undefined){wmo.classList.remove('on');fightStart(WORLDS[S.wo.w].en[+b.dataset.f],wReq(S.wo.w,+b.dataset.f),'g');}
   else if(b.dataset.sg){siegeStart();renderMap();}
+  else if(b.dataset.gr){wmo.classList.remove('on');grOpen();}
   else if(b.dataset.tv){if(!trConf){trConf=1;setTimeout(()=>{trConf=0;},4000);renderMap();return;}trConf=0;wmo.classList.remove('on');travel();}
   else if(b.dataset.tw){wmo.classList.remove('on');const f=S.wo.tw.f;fightStart(towEnemy(f),towReq(f),'t');}
 });
@@ -2325,7 +2368,7 @@ setInterval(()=>{const o=S.wo;if(!o.bh||up('kcu')||document.hidden||view!=='labo
   b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();clearTimeout(to);b.remove();const v=dpsNow()*20;siegeHit(v);say('Malédiction brisée ! −'+fmt(v)+' PV au boss');jingle(4);centerBurst('#c58cff');});
 },1000);
 /* --- voyage vers le monde suivant --- */
-function travel(){const o=S.wo;if(!o.beat||o.w>=6)return;
+function travel(){const o=S.wo;if(!o.beat||o.w>=6||S.gr<WGR[o.w+1])return;
   o.w++;o.g=0;o.bh=null;o.beat=false;o.cd=0;o.pk=0;S.st.wtrav=(S.st.wtrav||0)+1;
   S.chl=-1;S.n=0;S.run=0;S.ess=0;S.dia=0;S.essA=0;S.stars=0;S.sh=0;S.boost=0;evs.fill(0);combo=0;
   S.lv=G.map(()=>0);cnResetD();act.fill(0);startLv();
@@ -2349,7 +2392,7 @@ function tapVal(){return perTap()*(S.chl===0?0:1)*(autoT()+2.5)*(1+chance()*(cri
 function autoBuy(){
   for(let n=0;n<12;n++){
     let bi=-1,br=0;const base=gens()+tapVal()+autoT()*perTap();
-    G.forEach((g,i)=>{if(g.dead||(g.max&&S.lv[i]>=g.max))return;if(!(S.lv[i]>0||i<2||S.total>=g.base*.5))return;
+    G.forEach((g,i)=>{if(g.dead||S.lv[i]>=lvCap(i))return;if(!(S.lv[i]>0||i<2||S.total>=g.base*.5))return;
       const c=bulk(i,0)[1];if(c>S.n)return;S.lv[i]++;const d=gens()+tapVal()+autoT()*perTap()-base;S.lv[i]--;const r=d/c;if(r>br){br=r;bi=i;}});
     if(bi<0)break;const c=bulk(bi,0)[1],t0=tierItem(bi);S.n-=c;S.lv[bi]++;S.st.buys++;if(tierItem(bi)>t0)evolveFx(bi,tierItem(bi));
   }
@@ -2490,8 +2533,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=74;
+const VER=75;
 const PN=[
+ [75,'Nouveau : les grades d’alchimiste ! 12 grades à gagner en réussissant des épreuves variées','Chaque grade relève le niveau maximum des objets et ouvre le voyage vers les mondes suivants','Insigne en haut à gauche : touche-le pour voir tes prochaines épreuves'],
  [74,'Réglages repensés : interrupteurs, état de la sauvegarde en un coup d’œil, réinitialisation mieux protégée'],
  [73,'Nouveau : la Constellation ! Une carte de 128 étoiles à zoomer, qui remplace l’arbre et la boutique d’éclats (tes achats y sont transférés)','Étoiles bleues (diamants) rachetées à chaque ascension, étoiles dorées (éclats) permanentes','8 étoiles majeures qui changent ta façon de jouer, et des régions qui s’éclairent à chaque nouveau monde'],
  [72,'Les décors se gagnent en atteignant chaque monde (les anciens achats sont remboursés en éclats)','Nouveau décor : le Néant','Chaque monde a son propre son de tap, lié au décor (les sons achetés sont remboursés)'],
@@ -2834,6 +2878,107 @@ const cnRad=()=>{const w=S.wo?S.wo.w:0;return [5.9,6.6,7.9,8.6,9.6,11.5,11.5][Ma
   new ResizeObserver(()=>{if(rsub===0&&view==='renais')cvApply();}).observe(cmap);
 }
 function cnPing(){}
+function grCaps(){return [100,150,200,300,400,500,600,700,800,900,1000,1000];}
+function grCap(){return grCaps()[S.gr|0];}
+function lvCap(i){return Math.min(G[i].max||MAXL,grCap());}
+function grFor(lv){return grCaps().findIndex(c=>c>=lv);}
+function grBon(){return Math.pow(1.25,S.gr|0);}
+/* ---------- Grades d’alchimiste : freinent la progression et poussent à explorer tout le jeu ---------- */
+const sumA=a=>a.reduce((x,y)=>x+(+y||0),0);
+const nPets=()=>S.pt.filter(x=>x>0).length,nKs=()=>CN.filter(n=>n.ks&&cnL(n.id)>0).length,nCn=()=>Object.keys(S.cn).length;
+const GT={
+  lv0:g=>({ic:'wand',t:'Monter la Cuillère au niveau '+g,cur:()=>S.lv[0],go:()=>goTo('labo')}),
+  q:g=>({ic:'scroll',t:'Accomplir '+g+' quêtes',cur:()=>S.q,go:()=>{$('#grd').classList.remove('on');$('#qb').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));}}),
+  reb:g=>({ic:'dia',t:g>1?'Renaître '+g+' fois':'Renaître une première fois',cur:()=>S.st.reb,go:()=>goTo('renais',1)}),
+  gold:g=>({ic:'gstar',t:'Attraper '+g+' étoiles dorées',cur:()=>S.st.gold,go:()=>goTo('labo')}),
+  exp:g=>({ic:'portal',t:g>1?'Terminer '+g+' expéditions':'Terminer une expédition',cur:()=>S.st.exp|0,go:()=>goTo('plus',2)}),
+  asc:g=>({ic:'shard',t:g>1?'Faire '+g+' ascensions':'Faire une première ascension',cur:()=>S.st.asc,go:()=>goTo('renais',1)}),
+  pets:g=>({ic:'pcat',t:'Avoir '+g+' familiers',cur:nPets,go:()=>goTo('plus',1)}),
+  craft:g=>({ic:'xbag',t:g>1?'Fabriquer '+g+' objets':'Fabriquer un objet dans le sac',cur:()=>S.st.craft|0,go:()=>{$('#grd').classList.remove('on');$('#bgb').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));}}),
+  days:g=>({ic:'moon',t:'Jouer '+g+' jours différents',cur:()=>S.days,go:null}),
+  boss0:()=>({ic:'xsword',t:'Vaincre le boss du Labo',cur:()=>S.wo.w>=1||S.wo.beat?1:0,go:grMap}),
+  dfi:g=>({ic:'trophy',t:'Réussir '+g+' paliers de défis',cur:()=>sumA(S.dfi),go:()=>goTo('renais',3)}),
+  cn:g=>({ic:'constel',t:'Allumer '+g+' étoiles de la Constellation',cur:nCn,go:()=>goTo('renais',0)}),
+  en:g=>({ic:'spark',t:'Poser '+g+' enchantements',cur:()=>sumA(S.en),go:()=>goTo('spells',1)}),
+  hat:g=>({ic:'egg',t:g>1?'Faire éclore '+g+' œufs':'Faire éclore un œuf',cur:()=>S.st.hat|0,go:()=>goTo('plus',4)}),
+  mg:g=>({ic:'target',t:'Jouer '+g+' parties de mini-jeux',cur:()=>S.st.mgp|0,go:()=>goTo('plus',3)}),
+  ks:g=>({ic:'burst',t:g>1?'Allumer '+g+' étoiles majeures':'Allumer une étoile majeure',cur:nKs,go:()=>goTo('renais',0)}),
+  w:g=>({ic:'galaxy',t:'Atteindre le monde '+(g+1)+' : '+WORLDS[g].nm,cur:()=>S.wo.w>=g?1:0,go:grMap}),
+  done:()=>({ic:'hole',t:'Vaincre le boss du Néant',cur:()=>S.wo.done?1:0,go:grMap}),
+  tow:g=>({ic:'xsword',t:'Atteindre l’étage '+g+' de la Tour',cur:()=>S.wo.tw.best|0,go:grMap}),
+};
+const GR=[
+ {nm:'Apprenti',ic:'xpot',c:'#c08a55',cap:100},
+ {nm:'Commis',ic:'flask',c:'#7fd06a',cap:150,tr:[['lv0',100],['q',5],['reb',1]]},
+ {nm:'Préparateur',ic:'herb',c:'#4fc98f',cap:200,tr:[['reb',5],['exp',1],['gold',10]]},
+ {nm:'Alchimiste',ic:'alembic',c:'#3fb5d8',cap:300,tr:[['asc',1],['pets',3],['craft',1],['days',2]]},
+ {nm:'Distillateur',ic:'urn',c:'#4f8ef0',cap:400,tr:[['boss0',1],['dfi',1],['exp',5],['cn',25]]},
+ {nm:'Enchanteur',ic:'spark',c:'#7a6cf0',cap:500,tr:[['w',1],['asc',5],['en',3],['hat',1],['days',4]]},
+ {nm:'Maître alchimiste',ic:'book',c:'#a15cf0',cap:600,tr:[['w',2],['dfi',4],['pets',6],['exp',20],['days',7]]},
+ {nm:'Sage',ic:'orb',c:'#d05ce0',cap:700,tr:[['w',3],['asc',15],['craft',10],['mg',10],['days',12]]},
+ {nm:'Grand Sage',ic:'moon',c:'#e85ca8',cap:800,tr:[['w',4],['dfi',8],['ks',1],['exp',50],['days',18]]},
+ {nm:'Archimage',ic:'crown',c:'#f0705a',cap:900,tr:[['w',5],['asc',40],['pets',10],['cn',80],['days',26]]},
+ {nm:'Archimage étoilé',ic:'constel',c:'#f0a040',cap:1000,tr:[['w',6],['dfi',13],['ks',4],['days',36]]},
+ {nm:'Archimage du Néant',ic:'hole',c:'#ffd76a',cap:1000,tr:[['done',1],['tow',20],['dfi',18],['exp',150],['days',50]]},
+];
+GR.forEach(g=>{if(g.tr)g.T=g.tr.map(([k,v])=>Object.assign(GT[k](v),{g:v}));});
+const WGR=[0,4,5,6,7,8,9];               /* grade requis pour voyager vers chaque monde */
+
+function grMap(){$('#grd').classList.remove('on');bsb.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));}
+let grMig=0;
+/* jours de jeu */
+function grDay(){const k=todayK();if(S.dayK!==k){S.dayK=k;S.days=(S.days|0)+1;}}
+if(!Number.isInteger(S.gr)){
+  const st=+S.st.start||Date.now(),fresh=!S.total;
+  S.days=fresh?0:Math.max(1,Math.min(60,Math.ceil((Date.now()-st)/864e5)));S.dayK=fresh?'':todayK();
+  if(fresh)S.gr=0;
+  else{const mx=Math.max(...G.map((g,i)=>g.dead?0:S.lv[i]));let gL=grFor(mx);if(gL<0)gL=GR.length-1;
+    const gW=S.wo.done?10:S.wo.w>=1?Math.min(10,S.wo.w+4):0;S.gr=Math.max(gL,gW);grMig=S.gr;}
+}
+S.gr=Math.max(0,Math.min(GR.length-1,S.gr|0));S.days=S.days|0;grDay();
+const grNext=()=>GR[S.gr+1]||null;
+const grDone=t=>Math.min(t.g,t.cur())>=t.g;
+const grReady=()=>{const n=grNext();return !!n&&n.T.every(grDone);};
+let grRdyS=false;
+function grUp(){
+  const n=grNext();if(!n||!grReady())return;
+  S.gr++;const g=GR[S.gr];if(S.eggs<5)S.eggs++;
+  $('#grd').classList.remove('on');jingle(6);flash(g.c);centerBurst(g.c);if(navigator.vibrate)navigator.vibrate([20,40,30]);
+  const wk=WGR.indexOf(S.gr);
+  showStory('Nouveau grade',g.nm,'Le conseil des alchimistes te remet un nouvel insigne. Tes objets peuvent maintenant monter jusqu’au niveau '+g.cap+'.'+(wk>0?' Tu as aussi le droit de voyager vers '+WORLDS[wk].nm+'.':''),
+    '<span style="font-size:15px;display:block">Gains ×1,25 pour toujours (total ×'+grBon().toFixed(2).replace('.',',')+')</span><span style="font-size:15px;display:block">+1 œuf pour la couveuse</span>');
+  grRdyS=false;save();render();
+}
+/* bouton du bandeau */
+const grb=$('#grb');
+grb.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();grOpen();});
+function grOpen(){renderGr(true);$('#grd').classList.add('on');blip(520,.08);}
+$('#grx').addEventListener('pointerdown',e=>{e.preventDefault();$('#grd').classList.remove('on');});
+$('#grd').addEventListener('pointerdown',e=>{if(e.target.id==='grd')$('#grd').classList.remove('on');});
+const emb=(g,big)=>'<span class="gre'+(big?' big':'')+'" style="--c:'+g.c+'">'+ICN(g.ic)+'</span>';
+let grKey='';
+function renderGrb(){
+  const g=GR[S.gr],n=grNext(),rd=grReady(),k=S.gr+'|'+rd+'|'+(n?n.T.filter(grDone).length:0);
+  if(k===grKey)return;grKey=k;
+  grb.innerHTML=emb(g)+'<span class="grbt"><b>'+(rd?'Grade prêt !':'Grade '+(S.gr+1))+'</b><i><u style="width:'+(n?Math.round(n.T.filter(grDone).length/n.T.length*100):100)+'%"></u></i></span>';
+  grb.classList.toggle('rdy',rd);
+  if(rd&&!grRdyS){grRdyS=true;say('Grade '+n.nm+' prêt : touche l’insigne en haut à gauche');}
+}
+function renderGr(full){
+  const g=GR[S.gr],n=grNext();
+  let h='<div class="grh">'+emb(g,1)+'<div><small class="mute">Grade '+(S.gr+1)+' sur '+GR.length+'</small><b>'+g.nm+'</b><small class="mute">Objets jusqu’au niveau '+g.cap+' · gains ×'+grBon().toFixed(2).replace('.',',')+'</small></div></div>';
+  if(n){const dn=n.T.filter(grDone).length,wk=WGR.indexOf(S.gr+1);
+    h+='<div class="grn"><small class="stl">Prochain grade</small><div class="grnn">'+emb(n)+'<div><b>'+n.nm+'</b><small class="mute">Débloque : objets jusqu’au niveau '+n.cap+(wk>0?' · voyage vers '+WORLDS[wk].nm:'')+' · gains ×1,25</small></div></div><div class="grt">';
+    n.T.forEach((t,j)=>{const c=Math.min(t.g,t.cur()),ok=c>=t.g;
+      h+='<div class="grr'+(ok?' ok':'')+'"><span class="gri">'+ICN(ok?'check':t.ic)+'</span><span class="grtt"><b>'+t.t+'</b>'+(t.g>1?'<i><u style="width:'+Math.round(c/t.g*100)+'%"></u></i><small>'+fmt(c)+' / '+fmt(t.g)+'</small>':'')+'</span>'+(!ok&&t.go?'<button class="grgo" data-j="'+j+'" aria-label="Y aller">›</button>':'')+'</div>';});
+    h+='</div><button class="pb'+(dn===n.T.length?' gold':'')+'" id="grup"'+(dn===n.T.length?'':' disabled')+'>'+(dn===n.T.length?'Devenir '+n.nm:'Encore '+(n.T.length-dn)+' épreuve'+(n.T.length-dn>1?'s':''))+'</button></div>';}
+  else h+='<div class="grn" style="text-align:center"><b>Tu as atteint le grade suprême.</b><small class="mute">Le Néant lui-même s’incline devant ton chaudron.</small></div>';
+  h+='<details class="grl"><summary>Tous les grades</summary>'+GR.map((x,i)=>'<div class="grli'+(i<S.gr?' pa':i===S.gr?' cu':'')+'">'+emb(x)+'<b>'+x.nm+'</b><small>niv '+x.cap+(WGR.indexOf(i)>0?' · '+WORLDS[WGR.indexOf(i)].nm:'')+'</small></div>').join('')+'</details>';
+  const box=$('#grb2'),op=box.querySelector('details')?.open;box.innerHTML=h;if(op)box.querySelector('details').open=true;
+  const b=$('#grup');if(b)b.addEventListener('click',grUp);
+  box.querySelectorAll('.grgo').forEach(x=>x.addEventListener('click',()=>{const t=n.T[+x.dataset.j];$('#grd').classList.remove('on');t.go();}));
+}
+
 setHT($('#cba'),'Tout acheter '+DIA);
 let cnKey='';
 function renderCN(){
@@ -3045,7 +3190,7 @@ $('#qok').addEventListener('pointerdown',e=>{e.preventDefault();$('#qmodal').cla
 
 /* ---------- Rendu général ---------- */
 function render(){
-  setTx(score,fmt(S.n));
+  setTx(score,fmt(S.n));renderGrb();if($('#grd').classList.contains('on'))renderGr();
   const a=auto()*mult()*warpM();
   {const bm=boostM(),t=Math.min(1,Math.log(bm)/Math.log(400)),bs=bm>1?'<b style="font-size:'+Math.round(15+13*t)+'px;color:hsl('+Math.round(48-46*t)+' 95% '+Math.round(62-6*t)+'%)">'+(a>0?' · ':'')+'Boost ×'+(Math.round(bm*10)/10)+'</b>':'';
   setHT($('#rate'),(a>0?fmt(a)+' /s':'')+bs);}
@@ -3154,7 +3299,7 @@ rs.addEventListener('pointerdown',e=>{e.preventDefault();rs.hidden=true;$('#rstc
 $('#rstn').addEventListener('pointerdown',e=>{e.preventDefault();$('#rstc').hidden=true;rs.hidden=false;});
 $('#rsty').addEventListener('pointerdown',e=>{
   e.preventDefault();$('#rstc').hidden=true;rs.hidden=false;
-  S.n=0;S.total=0;S.run=0;S.ess=0;S.dia=0;S.essA=0;S.stars=0;S.lv=G.map(()=>0);S.cn={};S.boost=0;S.bcd=90;S.pt=P.map(()=>0);S.pe=[];S.ing=0;S.en=G.map(()=>0);S.auto={};S.dfi=[0,0,0,0,0,0];S.chl=-1;S.ps=P.map(()=>0);S.ch=P.map(()=>0);S.du=[];S.eggs=0;S.inc=null;S.wo={w:0,g:0,bh:null,cd:0,rel:[],gk:0,cu:0,pk:0,beat:false,done:false,tw:{f:1,best:0,cd:0}};S.mgb=[0,0,0,0];S.ex=[null,null,null,null,null];S.bag=IT.map(()=>0);S.pot={};S.pl=[0,0,0,0,0,0];S.wj=0;S.wd='';S.wbE=0;S.mode=0;evs.fill(0);combo=0;tier=0;
+  S.n=0;S.total=0;S.run=0;S.ess=0;S.dia=0;S.essA=0;S.stars=0;S.lv=G.map(()=>0);S.cn={};S.gr=0;S.days=1;S.dayK=todayK();S.boost=0;S.bcd=90;S.pt=P.map(()=>0);S.pe=[];S.ing=0;S.en=G.map(()=>0);S.auto={};S.dfi=[0,0,0,0,0,0];S.chl=-1;S.ps=P.map(()=>0);S.ch=P.map(()=>0);S.du=[];S.eggs=0;S.inc=null;S.wo={w:0,g:0,bh:null,cd:0,rel:[],gk:0,cu:0,pk:0,beat:false,done:false,tw:{f:1,best:0,cd:0}};S.mgb=[0,0,0,0];S.ex=[null,null,null,null,null];S.bag=IT.map(()=>0);S.pot={};S.pl=[0,0,0,0,0,0];S.wj=0;S.wd='';S.wbE=0;S.mode=0;evs.fill(0);combo=0;tier=0;
   S.q=0;S.st=ST0();S.intro=0;initShop(true);bgSync();cfRe();setBG(0);S.sk=SKINS.map(()=>0);S.skin=-1;S.sp=SP.map(()=>0);S.cd=SP.map(()=>0);act.fill(0);
   rows.forEach(r=>{r.t=-1;r.lk=false;});spoonT=-1;
   applyTier();modeUI();sh.classList.remove('on');save();cloudWrite(true);render();
@@ -3179,6 +3324,7 @@ setInterval(()=>{
   if(bloodT>0)bloodT=Math.max(0,bloodT-dt);chCheck();
   fzRing();myRing();
   updSpellBar();
+  if(tk%200===0)grDay();
   if(++tk%2===0)render();else setTx(score,fmt(S.n));
 },150);
 function save(){if(window.__ns)return;try{S.t=Date.now();localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}cloudQ();}
@@ -3541,7 +3687,7 @@ if(reduce)drawBG(0);else requestAnimationFrame(loopBG);
   go.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();end();});
   sp.addEventListener('pointerdown',e=>{e.preventDefault();if(!done)mOn();});
 })();
-sndIcon();modeUI();applyTier();if(fxRefund)setTimeout(()=>say('Les effets de tap ont été retirés de la boutique : '+fxRefund+' éclats remboursés'),1500);if(cnMig)setTimeout(()=>say('Ton arbre et ta boutique d’éclats ont rejoint la Constellation (Renaître) : rien n’est perdu'),3600);if(sndRefund)setTimeout(()=>say('Les sons de tap suivent maintenant le monde : '+sndRefund+' éclats remboursés'),2900);if(bgRefund)setTimeout(()=>say('Les décors se gagnent désormais en voyageant : '+bgRefund+' éclats remboursés'),2200);updateSpoon();setBG(S.sel.bg);
+sndIcon();modeUI();applyTier();if(fxRefund)setTimeout(()=>say('Les effets de tap ont été retirés de la boutique : '+fxRefund+' éclats remboursés'),1500);if(grMig)setTimeout(()=>say('Nouveau : les grades ! Selon ta progression, tu es '+GR[grMig].nm),4300);if(cnMig)setTimeout(()=>say('Ton arbre et ta boutique d’éclats ont rejoint la Constellation (Renaître) : rien n’est perdu'),3600);if(sndRefund)setTimeout(()=>say('Les sons de tap suivent maintenant le monde : '+sndRefund+' éclats remboursés'),2900);if(bgRefund)setTimeout(()=>say('Les décors se gagnent désormais en voyageant : '+bgRefund+' éclats remboursés'),2200);updateSpoon();setBG(S.sel.bg);
 offline();
 if(!S.intro){S.intro=1;if(S.total<=0&&S.st.taps===0)showStory('Prologue','Le labo de grand-mère','Grand-mère a disparu en laissant son laboratoire… et un vieux chaudron muet. Tape dessus pour le réveiller : chaque objectif du grimoire racontera la suite.','');}
 goldLoop(15000);
