@@ -1,4 +1,4 @@
-# Chaudron
+# Ça mijote !
 
 Jeu incrémental (idle/clicker) en une seule page, installable comme une application.
 
