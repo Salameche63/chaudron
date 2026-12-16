@@ -906,7 +906,7 @@ body:not(.u-exp) #pmodes>:nth-child(2),body:not(.u-mg) #pmodes>:nth-child(3),bod
 <div style="position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 1px);transform:translateX(-50%);font:800 9px system-ui;letter-spacing:.12em;color:#ffd76a;opacity:.75;z-index:99;pointer-events:none">BÊTA</div>
 <script>
 (()=>{
-const KEY='chaudron-beta',GNAME='Ça mijote !';
+const KEY='chaudron-beta',GNAME='Ça mijote\u00a0!';
 const $=s=>document.querySelector(s);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ICN=n=>'<svg class="ic"><use href="#i-'+n+'"/></svg>';
@@ -1152,8 +1152,17 @@ const DUO=[
 const petB=k=>{if(S.chl===5)return 0;let v=0;if(S.pe)for(const i of S.pe)if(P[i]&&P[i].k===k)v+=P[i].ce*(S.pt[i]||0)*petM(i);if(S.pe&&S.pe.length>=2)for(const d of DUO)if(d.k===k&&S.pe.includes(d.a)&&S.pe.includes(d.b))v+=d.v;return v;};
 
 /* ---------- État ---------- */
-let S={n:0,lv:[],boost:0,mute:false,t:Date.now()};
-try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object')S=Object.assign(S,r);}catch(e){}
+let S={n:0,lv:[],boost:0,mute:false,t:Date.now()},WIPED=0;
+/* Version 1.0 : tout le monde repart de zéro, une seule fois (S.w1 marque les parties 1.0).
+   L'ancienne partie est gardée sur l'appareil sous KEY+'-avant-1.0'. En bêta : ?wipe pour tester. */
+try{const raw=localStorage.getItem(KEY),r=JSON.parse(raw||'null');
+  const tw=KEY!=='chaudron-v2'&&/[?&]wipe\b/.test(location.search);
+  if(tw)try{history.replaceState(null,'',location.pathname);}catch(e){}
+  if(r&&typeof r==='object'){
+    if(tw||(!r.w1&&((+r.total||0)>0||(r.st&&+r.st.taps>0)))){try{localStorage.setItem(KEY+'-avant-1.0',raw);}catch(e){}WIPED=1;}
+    else S=Object.assign(S,r);}
+}catch(e){}
+S.w1=1;
 S.n=+S.n||0;
 S.lv=G.map((_,i)=>+(S.lv&&S.lv[i])||0);
 S.up=UP.map((_,i)=>+(S.up&&S.up[i])||0);
@@ -2630,7 +2639,7 @@ function renderEnch(){
 /* ---------- Notes de version ---------- */
 const VER=79,VERS='1.0';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
- [79,'1.0','Le jeu a été refait sur de nombreux points.','Nouveau nom : '+GNAME,'Ta progression est conservée : à toi de découvrir le reste en jouant !']
+ [79,'1.0','Le jeu a été refait sur de nombreux points.','Nouveau nom : '+GNAME,'Pour en profiter pleinement, tout le monde repart de zéro : bonne découverte !']
 ];
 const pnm=$('#pnm');
 function openPN(){
@@ -2723,7 +2732,7 @@ exgo.addEventListener('click',()=>{
   }else{
     try{
       let t=exa.value.replace(/\s+/g,'');
-      const load=o=>{if(!o||typeof o!=='object'||!Array.isArray(o.lv))throw 0;window.__ns=1;localStorage.setItem(KEY,JSON.stringify(o));location.reload();};
+      const load=o=>{if(!o||typeof o!=='object'||!Array.isArray(o.lv))throw 0;if(!o.w1){setTx($('#exs'),'Cette sauvegarde date d’avant la version 1.0 : elle n’est plus compatible.');return;}window.__ns=1;localStorage.setItem(KEY,JSON.stringify(o));location.reload();};
       if(/^[a-z0-9_-]{1,24}$/i.test(t)){setTx($('#exs'),'Chargement…');fetch('../saves/'+t.toLowerCase()+'.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(load).catch(()=>setTx($('#exs'),'Aucune sauvegarde trouvée sous ce nom.'));return;}
       if(t.startsWith('CHD1:'))t=t.slice(5);
       load(JSON.parse(decodeURIComponent(escape(atob(t)))));
@@ -3512,9 +3521,10 @@ function cloudTxt(){const el=$('#cls');if(!el)return;const m=cloudW?Math.max(0,M
 async function cloudWrite(force){
   if(!cloudRef||cloudBusy||cloudAsk||window.__ns)return;if(!force&&Date.now()-cloudW<45000)return;
   cloudBusy=true;try{
-    if(force!==true){const sn=await cloudRef.get();const c=sn.exists?sn.data():null;if(c&&typeof c.s==='string'&&(+c.total||0)>(S.total||0)*1.001+100){cloudBusy=false;cloudPrompt(c);return;}}
+    if(force!==true){const sn=await cloudRef.get();const c=sn.exists?sn.data():null;if(c&&typeof c.s==='string'&&cloudNew(c)&&(+c.total||0)>(S.total||0)*1.001+100){cloudBusy=false;cloudPrompt(c);return;}}
     S.t=Date.now();const str=JSON.stringify(S);await cloudRef.set({s:str,t:S.t,total:S.total||0,v:1});cloudW=Date.now();cloudOk=true;}catch(e){}cloudBusy=false;cloudTxt();
 }
+const cloudNew=c=>{try{return !!JSON.parse(c.s).w1;}catch(e){return false;}};
 function cloudQ(){if(cloudRef&&!cloudAsk&&Date.now()-cloudW>=45000)cloudWrite(false);}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&cloudRef){save();cloudWrite('h');}});
 (async()=>{
@@ -3529,7 +3539,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&cloudRef){
     if(snap==='to')return fail();
     cloudRef=ref;cloudOk=true;
     const c=snap.exists?snap.data():null;
-    if(c&&typeof c.s==='string'&&(+c.total||0)>(S.total||0)*1.001+100)cloudPrompt(c);
+    if(c&&typeof c.s==='string'&&cloudNew(c)&&(+c.total||0)>(S.total||0)*1.001+100)cloudPrompt(c);
     else cloudWrite(true);
     cloudTxt();
   }catch(e){fail();}
@@ -3867,8 +3877,8 @@ if(reduce)drawBG(0);else requestAnimationFrame(loopBG);
 })();
 sndIcon();modeUI();applyTier();updateSpoon();setBG(S.sel.bg);
 offline();
-if(!S.intro){S.intro=1;if(S.total<=0&&S.st.taps===0)showStory('Prologue','Le labo de grand-mère','Grand-mère a disparu en laissant son laboratoire… et un vieux chaudron muet. Tape dessus pour le réveiller : chaque objectif du grimoire racontera la suite.','');}
-if(!S.v1){S.v1=1;if(S.total>0&&S.st.taps>0){const v1Show=()=>{if($('#splash')||document.querySelector('.ov.on'))return setTimeout(v1Show,800);showStory('Version 1.0','Le chaudron a changé','Pendant ton absence, le laboratoire de grand-mère a été entièrement repensé : beaucoup de choses ont été refaites ou ajoutées. Ta progression est conservée… à toi de découvrir le reste !<br><br>Et le jeu porte désormais un nouveau nom : <b>'+GNAME+'</b>','');};setTimeout(v1Show,1200);}}
+if(!S.intro){S.intro=1;if(WIPED)showStory('Version 1.0','Un nouveau départ','Le jeu a été entièrement refait et s’appelle désormais «\u00a0'+GNAME+'\u00a0». Pour le découvrir dans les meilleures conditions, tout le monde repart de zéro. Grand-mère a disparu en laissant son laboratoire… et un vieux chaudron muet. Tape dessus pour le réveiller\u00a0!','');else if(S.total<=0&&S.st.taps===0)showStory('Prologue','Le labo de grand-mère','Grand-mère a disparu en laissant son laboratoire… et un vieux chaudron muet. Tape dessus pour le réveiller : chaque objectif du grimoire racontera la suite.','');}
+if(!S.v1){S.v1=1;if(S.total>0&&S.st.taps>0){const v1Show=()=>{if($('#splash')||document.querySelector('.ov.on'))return setTimeout(v1Show,800);showStory('Version 1.0','Le chaudron a changé','Pendant ton absence, le laboratoire de grand-mère a été entièrement repensé : beaucoup de choses ont été refaites ou ajoutées. Ta progression est conservée… à toi de découvrir le reste ! Nouveau nom du jeu : «\u00a0'+GNAME+'\u00a0».','');};setTimeout(v1Show,1200);}}
 goldLoop(15000);
 render();save();
 })();
