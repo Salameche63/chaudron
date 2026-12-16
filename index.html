@@ -1509,7 +1509,7 @@ function wheelReward(k){
 }
 function renderW(){
   const av=wAvail(),nd={getTime:()=>S.wt+W6};
-  wc.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;width:100%"><b style="font-size:19px">Roue magique</b><button class="pb sm" id="wx">Fermer</button></div><div id="wheel"><div id="wptr"></div>'+wheelSVG()+'</div><div id="wres">'+(av?'Un tour gratuit toutes les 6 h !':(S.wr||'')+'<br><small style="color:var(--mute);font-weight:600">Prochain tour dans '+untilTxt(nd.getTime())+'</small>')+'</div><button class="pb gold" id="wgo"'+(av?'':' disabled')+'>Tourner</button><div class="sub" style="font-size:12px;color:var(--mute)">Boosts ×2 / ×5 / ×10, élixir selon ta production, diamants… et un grand prix très rare.</div>';
+  wc.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;width:100%"><b style="font-size:19px">Roue magique</b><button class="pb sm" id="wx">Fermer</button></div><div id="wheel"><div id="wptr"></div>'+wheelSVG()+'</div><div id="wres">'+(av?'Un tour gratuit toutes les 6 h !':(S.wr||'')+'<br><small style="color:var(--mute);font-weight:600">Prochain tour dans '+untilTxt(nd.getTime())+'</small>')+'</div><button class="pb gold" id="wgo"'+(av?'':' disabled')+'>Tourner</button><div class="sub" style="font-size:12px;color:var(--mute)">Boosts ×10 / ×25 / ×50, élixir selon ta production, diamants, ticket de jeu… et un grand prix très rare.</div>';
 }
 function wSetDot(){const a=wAvail();wb.classList.toggle('n',a);hb.classList.toggle('n',a||qb.classList.contains('n'));}
 wb.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();renderW();wOpenT=Date.now();wm.classList.add('on');});
