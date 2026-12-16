@@ -1727,11 +1727,12 @@ exgo.addEventListener('click',()=>{
     setTx($('#exs'),ok?'Code copié !':'Si rien ne s’est copié, garde le texte sélectionné et copie-le manuellement.');
   }else{
     try{
-      let t=exa.value.trim();if(!t.startsWith('CHD1:'))throw 0;
-      const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(5)))));
-      if(!o||typeof o!=='object'||!Array.isArray(o.lv))throw 0;
-      window.__ns=1;localStorage.setItem(KEY,JSON.stringify(o));location.reload();
-    }catch(err){setTx($('#exs'),'Code invalide : vérifie que tu as tout copié.');}
+      let t=exa.value.replace(/\s+/g,'');
+      const load=o=>{if(!o||typeof o!=='object'||!Array.isArray(o.lv))throw 0;window.__ns=1;localStorage.setItem(KEY,JSON.stringify(o));location.reload();};
+      if(/^[a-z0-9_-]{1,24}$/i.test(t)){setTx($('#exs'),'Chargement…');fetch('saves/'+t.toLowerCase()+'.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(load).catch(()=>setTx($('#exs'),'Aucune sauvegarde trouvée sous ce nom.'));return;}
+      if(t.startsWith('CHD1:'))t=t.slice(5);
+      load(JSON.parse(decodeURIComponent(escape(atob(t)))));
+    }catch(err){setTx($('#exs'),'Code invalide : vérifie que tu as tout copié (le code commence par CHD1: et finit souvent par =).');}
   }
 });
 
@@ -2046,7 +2047,7 @@ VIEWS.forEach(n=>$('#t-'+n).addEventListener('pointerdown',e=>{e.preventDefault(
 goal.addEventListener('click',()=>setView('gri'));
 $('#chip').addEventListener('pointerdown',e=>{e.preventDefault();setView('renais');});
 const sh=$('#sheet');
-$('#gear').addEventListener('pointerdown',e=>{e.preventDefault();cloudTxt();setTx($('#ver'),'Version 47 · '+innerWidth+'×'+innerHeight+' / écran '+screen.height+(navigator.standalone?' · app':'')+' · écart '+getComputedStyle(document.documentElement).getPropertyValue('--gapb'));sh.classList.add('on');});
+$('#gear').addEventListener('pointerdown',e=>{e.preventDefault();cloudTxt();setTx($('#ver'),'Version 48 · '+innerWidth+'×'+innerHeight+' / écran '+screen.height+(navigator.standalone?' · app':'')+' · écart '+getComputedStyle(document.documentElement).getPropertyValue('--gapb'));sh.classList.add('on');});
 $('#acb').addEventListener('pointerdown',e=>{e.preventDefault();acNew=false;renderAch();acm.classList.add('on');$('#acb').classList.remove('dot');blip(520,.08);});
 $('#acx').addEventListener('pointerdown',e=>{e.preventDefault();acm.classList.remove('on');});
 acm.addEventListener('pointerdown',e=>{if(e.target===acm)acm.classList.remove('on');});
