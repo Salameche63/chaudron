@@ -2587,48 +2587,13 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=78;
+const VER=79,VERS='1.0';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
- [78,'La Tour récompense : un bonus permanent tous les 10 étages, une récompense unique tous les 50 (skins secrets, familier divin, titres)','Nouveau : ta carte de joueur (Grimoire › Stats) à partager et comparer avec tes amis'],
- [77,'L’histoire du grimoire est réécrite : un chapitre par monde, jusqu’aux retrouvailles et à l’épilogue','L’Ordre des étoiles remet désormais les grades'],
- [76,'Découverte progressive : les fonctions du jeu s’ouvrent au fil de la partie, avec une petite carte qui explique chaque nouveauté','Rééquilibrage : chaque rang d’objet donne +15 % au lieu de ×2, les objets coûtent moins cher à monter','Potions moins puissantes (1 h maximum), étoiles dorées cumulables jusqu’à ×5','Gardiens, boss et Tour recalibrés ; les éclats comptent un peu moins au-delà de 100','Correctifs : épreuve « Atteindre le monde » qui ne se validait pas, textes de l’histoire mis à jour'],
- [75,'Nouveau : les grades d’alchimiste ! 12 grades à gagner en réussissant des épreuves variées','Chaque grade relève le niveau maximum des objets et ouvre le voyage vers les mondes suivants','Insigne en haut à gauche : touche-le pour voir tes prochaines épreuves'],
- [74,'Réglages repensés : interrupteurs, état de la sauvegarde en un coup d’œil, réinitialisation mieux protégée'],
- [73,'Nouveau : la Constellation ! Une carte de 128 étoiles à zoomer, qui remplace l’arbre et la boutique d’éclats (tes achats y sont transférés)','Étoiles bleues (diamants) rachetées à chaque ascension, étoiles dorées (éclats) permanentes','8 étoiles majeures qui changent ta façon de jouer, et des régions qui s’éclairent à chaque nouveau monde'],
- [72,'Les décors se gagnent en atteignant chaque monde (les anciens achats sont remboursés en éclats)','Nouveau décor : le Néant','Chaque monde a son propre son de tap, lié au décor (les sons achetés sont remboursés)'],
- [71,'Nouveau : les Mondes ! Touche les épées sur le labo','7 mondes avec chacun 2 gardiens (combat de 45 s) et un boss (siège long, même hors ligne)','Chaque boss vaincu donne une relique et ouvre un monde plus dur, avec gains ×25','Malédictions du boss à briser pendant le siège','Tour infinie après le Néant'],
- [70,'Les 5 décors à débloquer sont redessinés : forêt, volcan, abysses, cosmos et palais','Chaque décor a son propre cadre derrière le chaudron et ses lumières animées'],
- [69,'Correctif : l’en-tête repasse au premier plan, la rosace ne déborde plus','Histoire : le chapitre en cours s’affiche en haut'],
- [68,'Menus réorganisés : Labo · Magie · Renaître · Familiers · Grimoire','Magie = sortilèges + enchantements','Renaître : la boutique d’éclats est dans Ascension, onglets verrouillés signalés','Grimoire = histoire, succès, apparence (chaudrons, décors, sons) et stats','Touche tes diamants en haut : toutes tes ressources, où les gagner et à quoi elles servent'],
- [67,'Labo redessiné : mur de pierres, rosace au clair de lune, rayons de lumière, lanternes, alcôves','Chaudron en relief (rivets, anses, reflets), âtre en pierre et bûches','Liquide vivant : reflets, écume, ondes à chaque tap','Les familiers sautent quand tu tapes, chiffres plus lisibles'],
- [66,'Écran titre : bouton START, tous les familiers rassemblés derrière le chaudron, musique rétro'],
- [65,'Nouvel écran de lancement animé'],
- [64,'Mini-jeux verrouillés : le familier requis et ta progression sont affichés','L’objet « Dragonneau » du labo s’appelle maintenant « Jeune dragon » pour ne plus le confondre avec le familier'],
- [63,'Objets du labo jusqu’au niveau 1000 : 14 rangs, chacun double la production','Nouveaux noms et nouveaux badges (rubis, saphir, runique, lunaire, solaire, cosmique, éternel, divin)','Prix recalibrés après le niveau 100 pour pouvoir monter plus haut','Trèfle : critiques jusqu’au niveau 200, puis ses rangs doublent les critiques','Bouton unique ×1 / ×10 / ×50 (touche pour changer) + Max','Solde d’éclats toujours visible dans la boutique d’ascension','Plus de messages de bonus en dehors du labo'],
- [62,'3e apprenti d’expédition à la 10e renaissance, 4e à la 30e','Bouton vue compacte dans le labo, à côté de Auto'],
- [61,'Boutique d’ascension refaite : améliorations permanentes en rubriques repliables (effets de tap retirés et remboursés)','3 nouveaux familiers : Kraken (10 ascensions), Griffon d’or (50), Kitsune céleste (100, rareté Divin)','Nouveau mini-jeu plus difficile : Cache-cache du Dragonneau','Minuteur avant la prochaine partie de mini-jeu','Sac à objets : 15 objets à trouver et 14 potions à fabriquer'],
- [60,'La flamme devient le Turbo (nouvelle icône)','Achat ×5 et ×50, bouton Auto à côté de Max','Minuteur sous la roue, petite vibration quand un sort ou le Turbo est prêt','Sablier de renaissance réparé'],
- [59,'Roue toutes les 6 h, gains revus (×10, ×25, ×50) et ticket de jeu à gagner','Coffres de quêtes : argent ×5, or ×15'],
- [58,'Quêtes de temps de jeu affichées en heures et minutes'],
- [57,'Surcharge : au-delà de ×100 de boost, l’élixir s’embrase'],
- [56,'23 couleurs d’élixir au lieu de 9','Dernier palier : l’élixir éternel change de couleur sans fin'],
- [55,'Étoiles plus longues : jusqu’à 30 s pour l’astrale','Compte à rebours visible pendant les étoiles'],
- [54,'Skins dans une bulle en haut, à côté des succès','Notes de version dans les réglages','Enchantements dans le Grimoire : une étoile dans le badge des objets enchantés'],
- [53,'Étoiles ×5 à ×100, nouvelle étoile astrale','Étoile mystère toutes les heures','Flamme bien plus forte (×6, puis ×8)'],
- [52,'Automates et défis (page Renaître)','Cinématique de nouveau palier, lune de sang','Équilibrage des ascensions'],
- [50,'Coulures de potion réalistes'],
- [49,'Messages empilés sous le score, visibles partout'],
- [48,'Import d’une sauvegarde par son nom'],
- [47,'Plein écran iPhone corrigé'],
- [44,'Le jeu devient une app installable'],
- [41,'Sauvegarde en ligne dans la page Claude'],
- [38,'Mini-jeux, éveil, duos, œufs et atelier de perles'],
- [35,'Perles par rareté, expéditions à 5 niveaux'],
- [34,'Rareté des familiers, Licorne astrale']
+ [79,'1.0','Le jeu a été refait sur de nombreux points.','Ta progression est conservée : à toi de découvrir le reste en jouant !']
 ];
 const pnm=$('#pnm');
 function openPN(){
-  setHT($('#pnl'),PN.map(([v,...l])=>'<div class="pnv'+(v>(S.pnv||0)?' nw':'')+'"><b>Version '+v+'</b><ul>'+l.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join(''));
+  setHT($('#pnl'),PN.map(([v,lb,...l])=>'<div class="pnv'+(v>(S.pnv||0)?' nw':'')+'"><b>Version '+lb+'</b><ul>'+l.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join(''));
   S.pnv=VER;save();pnm.classList.add('on');render();
 }
 $('#pnb').addEventListener('pointerdown',e=>{e.preventDefault();openPN();});
@@ -3403,7 +3368,7 @@ VIEWS.forEach(n=>$('#t-'+n).addEventListener('pointerdown',e=>{e.preventDefault(
 goal.addEventListener('click',()=>{if(!ulOn('gri')){blip(150,.12,'square',.04);say('Réussis cet objectif pour ouvrir le grimoire de grand-mère');return;}goTo('gri',0);});
 $('#chip').addEventListener('pointerdown',e=>{e.preventDefault();openWal();});
 const sh=$('#sheet');
-$('#gear').addEventListener('pointerdown',e=>{e.preventDefault();cloudTxt();applyOpt();sndIcon();$('#rstc').hidden=true;rs.hidden=false;setTx($('#ver'),'Chaudron · version '+VER);sh.classList.add('on');});
+$('#gear').addEventListener('pointerdown',e=>{e.preventDefault();cloudTxt();applyOpt();sndIcon();$('#rstc').hidden=true;rs.hidden=false;setTx($('#ver'),'Chaudron · version '+VERS);sh.classList.add('on');});
 $('#x').addEventListener('pointerdown',e=>{e.preventDefault();sh.classList.remove('on');});
 sh.addEventListener('pointerdown',e=>{if(e.target===sh)sh.classList.remove('on');});
 $('#ok').addEventListener('pointerdown',e=>{e.preventDefault();$('#modal').classList.remove('on');});
@@ -3859,9 +3824,10 @@ if(reduce)drawBG(0);else requestAnimationFrame(loopBG);
   go.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();end();});
   sp.addEventListener('pointerdown',e=>{e.preventDefault();if(!done)mOn();});
 })();
-sndIcon();modeUI();applyTier();if(fxRefund)setTimeout(()=>say('Les effets de tap ont été retirés de la boutique : '+fxRefund+' éclats remboursés'),1500);if(grMig)setTimeout(()=>say('Nouveau : les grades ! Selon ta progression, tu es '+GR[grMig].nm),4300);if(cnMig)setTimeout(()=>say('Ton arbre et ta boutique d’éclats ont rejoint la Constellation (Renaître) : rien n’est perdu'),3600);if(sndRefund)setTimeout(()=>say('Les sons de tap suivent maintenant le monde : '+sndRefund+' éclats remboursés'),2900);if(bgRefund)setTimeout(()=>say('Les décors se gagnent désormais en voyageant : '+bgRefund+' éclats remboursés'),2200);updateSpoon();setBG(S.sel.bg);
+sndIcon();modeUI();applyTier();updateSpoon();setBG(S.sel.bg);
 offline();
 if(!S.intro){S.intro=1;if(S.total<=0&&S.st.taps===0)showStory('Prologue','Le labo de grand-mère','Grand-mère a disparu en laissant son laboratoire… et un vieux chaudron muet. Tape dessus pour le réveiller : chaque objectif du grimoire racontera la suite.','');}
+if(!S.v1){S.v1=1;if(S.total>0&&S.st.taps>0){const v1Show=()=>{if($('#splash')||document.querySelector('.ov.on'))return setTimeout(v1Show,800);showStory('Version 1.0','Le chaudron a changé','Pendant ton absence, le laboratoire de grand-mère a été entièrement repensé : beaucoup de choses ont été refaites ou ajoutées. Ta progression est conservée… à toi de découvrir le reste !','');};setTimeout(v1Show,1200);}}
 goldLoop(15000);
 render();save();
 })();
