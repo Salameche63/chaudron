@@ -23,7 +23,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-
 #bg{position:fixed;inset:0;width:100%;height:calc(100% + var(--gapb,0px));z-index:0;pointer-events:none}
 #moon{position:fixed;left:50%;top:34%;width:min(78vw,56vh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(235,228,255,.1) 0,rgba(235,228,255,.07) 60%,rgba(160,140,255,.04) 70%,transparent 71%);pointer-events:none;z-index:0}
 #app{position:fixed;top:0;left:0;right:0;bottom:calc(-1 * var(--gapb,0px));z-index:1;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 6px) 12px 0;gap:6px}
-header{flex:none;display:grid;grid-template-columns:104px minmax(0,1fr) 104px;align-items:start}
+header{flex:none;position:relative;z-index:7;display:grid;grid-template-columns:104px minmax(0,1fr) 104px;align-items:start}
 .hc{text-align:center}
 #score{font-size:clamp(38px,12vw,56px);font-weight:800;color:var(--brew);line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 0 28px color-mix(in srgb,var(--brew) 45%,transparent)}
 #rate{color:var(--mute);font-size:14px;margin-top:3px;height:30px;line-height:30px;white-space:nowrap;display:flex;justify-content:center;align-items:center;gap:0 4px}.hc{min-width:0}#rate b{font-weight:800;text-shadow:0 0 10px currentColor;transition:font-size .25s,color .25s;vertical-align:middle}
@@ -1432,6 +1432,10 @@ function goldLoop(d){setTimeout(()=>{if(!document.hidden)spawnGold();goldLoop((2
 /* ---------- Tap ---------- */
 const cm=()=>combo>=50?2:combo>=20?1.5:1;
 let petHopT=0;const rplG=document.getElementById('rpl');
+const winEl=document.getElementById('win'),stgEl=document.getElementById('stage');
+function fitWin(){if(!winEl||!stgEl)return;const st=stgEl.getBoundingClientRect(),pr=pot.getBoundingClientRect();if(!pr.width)return;
+  const cy=pr.top+pr.height*.42,r=Math.max(pr.width*.54,Math.min(pr.width*.61,cy-st.top-6));winEl.style.width=(2*r/pr.width*100).toFixed(1)+'%';}
+if(window.ResizeObserver){const ro=new ResizeObserver(fitWin);ro.observe(stgEl);ro.observe(pot);}addEventListener('resize',fitWin);setTimeout(fitWin,300);
 function ripple(px,big){
   if(S.lite||!rplG||rplG.childElementCount>5)return;
   const e=document.createElementNS('http://www.w3.org/2000/svg','ellipse');const x=Math.max(56,Math.min(144,px));
@@ -2230,8 +2234,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=68;
+const VER=69;
 const PN=[
+ [69,'Correctif : l’en-tête repasse au premier plan, la rosace ne déborde plus','Histoire : le chapitre en cours s’affiche en haut'],
  [68,'Menus réorganisés : Labo · Magie · Renaître · Familiers · Grimoire','Magie = sortilèges + enchantements','Renaître : la boutique d’éclats est dans Ascension, onglets verrouillés signalés','Grimoire = histoire, succès, apparence (chaudrons, décors, sons) et stats','Touche tes diamants en haut : toutes tes ressources, où les gagner et à quoi elles servent'],
  [67,'Labo redessiné : mur de pierres, rosace au clair de lune, rayons de lumière, lanternes, alcôves','Chaudron en relief (rivets, anses, reflets), âtre en pierre et bûches','Liquide vivant : reflets, écume, ondes à chaque tap','Les familiers sautent quand tu tapes, chiffres plus lisibles'],
  [66,'Écran titre : bouton START, tous les familiers rassemblés derrière le chaudron, musique rétro'],
@@ -2606,6 +2611,8 @@ QUESTS.forEach((q,i)=>{
   qlist.appendChild(d);
   qrows.push({el:d,t:d.querySelector('.qt span'),r:d.querySelector('.qr'),d:d.querySelector('.qd'),bar:d.querySelector('i'),b:d.querySelector('i b'),s:d.querySelector('.qs'),st:-2});
 });
+/* chapitres du plus récent au plus ancien : l’objectif en cours est en haut */
+{const gr=chEls.map((h,k)=>({h:h.el,qs:qrows.slice(h.first,(chEls[k+1]||{first:QUESTS.length}).first).map(r=>r.el)}));qlist.textContent='';gr.reverse().forEach(g=>{qlist.appendChild(g.h);g.qs.reverse().forEach(e=>qlist.appendChild(e));});}
 const STATS=[
  ['Taps du pouce',()=>fmt(S.st.taps)],
  ['Coups critiques',()=>fmt(S.st.crits)],
@@ -2686,7 +2693,7 @@ $('#qok').addEventListener('pointerdown',e=>{e.preventDefault();$('#qmodal').cla
 [...$('#gmodes').children].forEach((b,i)=>b.addEventListener('pointerdown',e=>{
   e.preventDefault();gsub=i;
   [...$('#gmodes').children].forEach((x,k)=>x.classList.toggle('on',k===i));
-  qlist.style.display=i===0?'':'none';$('#aclist').style.display=i===1?'':'none';$('#gapp').style.display=i===2?'':'none';slist.style.display=i===3?'':'none';
+  if(i===0)qlist.scrollTop=0;qlist.style.display=i===0?'':'none';$('#aclist').style.display=i===1?'':'none';$('#gapp').style.display=i===2?'':'none';slist.style.display=i===3?'':'none';
   blip(440,.06);render();
 }));
 
@@ -2724,7 +2731,7 @@ function render(){
 function goTo(v,k){setView(v);if(k===undefined)return;const m={spells:'#smodes',renais:'#rmodes',gri:'#gmodes',plus:'#pmodes'}[v];const b=m&&$(m).children[k];if(b)b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));}
 const VIEWS=['labo','spells','renais','gri','plus'];
 function setView(v){
-  view=v;document.body.classList.toggle('inlab',v==='labo');if(v!=='labo')noteEl.querySelectorAll('.tst:not(.out)').forEach(tOut);
+  view=v;document.body.classList.toggle('inlab',v==='labo');if(v==='labo')setTimeout(fitWin,30);if(v!=='labo')noteEl.querySelectorAll('.tst:not(.out)').forEach(tOut);
   VIEWS.forEach(n=>{$('#v-'+n).classList.toggle('on',n===v);$('#t-'+n).classList.toggle('on',n===v);});
   if(v==='gri'&&gsub===0)qnew=false;if(v==='plus')plNew=false;if(v==='spells')spNew=false;
   blip(440,.06);render();
