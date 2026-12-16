@@ -75,6 +75,7 @@ body.rage #glow{background:radial-gradient(circle,rgba(255,94,147,.5),transparen
 #note{position:fixed;left:0;right:0;top:var(--hdr,84px);z-index:45;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;padding:0 16px}
 #stt{display:none;flex-direction:column;gap:3px;align-items:stretch;min-width:190px;padding:5px 14px 6px;border-radius:14px;background:rgba(18,10,36,.92);box-shadow:0 0 16px color-mix(in srgb,var(--sc) 55%,transparent),inset 0 0 0 1.5px var(--sc);color:var(--sc);font-weight:800;font-size:15px;text-align:center;font-variant-numeric:tabular-nums}
 #stt.on{display:flex;animation:tin .2s ease-out}#stt i{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}#stt i b{display:block;height:100%;background:var(--sc);transition:width .3s linear}
+body.ovr #pot{filter:drop-shadow(0 0 14px rgba(255,140,60,.75)) drop-shadow(0 0 30px rgba(255,60,130,.45))}
 .tst{max-width:min(420px,100%);background:rgba(26,13,56,.95);color:var(--ink);padding:8px 14px;border-radius:14px;font-weight:700;font-size:14px;line-height:1.3;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 0 0 1.5px rgba(255,194,77,.5);animation:tin .25s ease-out;transition:opacity .3s,transform .3s}
 .tst.out{opacity:0;transform:translateY(-8px)}.tst .ic{width:1.15em;height:1.15em;vertical-align:-3px}
 @keyframes tin{from{opacity:0;transform:translateY(-8px) scale(.96)}}
@@ -1191,9 +1192,18 @@ function applyTier(){
   moteCol=COL[tier];brewFire=p.fire==='brew';if(tier>=TLAST)cycleBrew(true);
 }
 /* Élixir éternel : au dernier palier, la couleur ne s'arrête plus d'évoluer */
-var brewH=150,brewFire=false;
+var brewH=150,brewFire=false,ovr=false,ovrP=0;
 function cycleBrew(now){
-  if(tier<TLAST||document.hidden||(!now&&view!=='labo'))return;
+  if(document.hidden)return;
+  /* Surcharge : boost cumulé ≥ ×100, l'élixir s'embrase le temps du bonus */
+  if(boostM()>=100){
+    if(!ovr){ovr=true;document.body.classList.add('ovr');say('Surcharge ! L’élixir s’embrase (boost ×'+Math.round(boostM())+')');}
+    if(!now&&view!=='labo')return;
+    ovrP+=.25;const t=(Math.sin(ovrP*2.4)+1)/2,c='hsl('+(48-78*t).toFixed(1)+' 100% '+(60+8*(1-t)).toFixed(1)+'%)';
+    document.documentElement.style.setProperty('--brew',c);if(brewFire)pot.style.setProperty('--fire',c);moteCol=c;return;
+  }
+  if(ovr){ovr=false;document.body.classList.remove('ovr');applyTier();return;}
+  if(tier<TLAST||(!now&&view!=='labo'))return;
   brewH=(brewH+(S.lite?6:1.5))%360;const c='hsl('+brewH.toFixed(1)+' 92% 66%)';
   document.documentElement.style.setProperty('--brew',c);if(brewFire)pot.style.setProperty('--fire',c);moteCol=c;
 }
@@ -1896,8 +1906,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=56;
+const VER=57;
 const PN=[
+ [57,'Surcharge : au-delà de ×100 de boost, l’élixir s’embrase'],
  [56,'23 couleurs d’élixir au lieu de 9','Dernier palier : l’élixir éternel change de couleur sans fin'],
  [55,'Étoiles plus longues : jusqu’à 30 s pour l’astrale','Compte à rebours visible pendant les étoiles'],
  [54,'Skins dans une bulle en haut, à côté des succès','Notes de version dans les réglages','Enchantements dans le Grimoire : une étoile dans le badge des objets enchantés'],
