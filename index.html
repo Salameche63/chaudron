@@ -744,7 +744,7 @@ const QUESTS=[
  {c:6,r:3,t:'Cent mille milliards',d:'Produis 100T d’élixir',g:1e14,cur:()=>S.total,s:'Les chiffres n’ont plus de sens. Seul compte le bruit du bouillon.'},
  {c:7,r:3,t:'Quinze vies',d:'Renais 15 fois',g:15,cur:()=>S.st.reb,s:'Tu as oublié combien de fois tu as tout recommencé. Le chaudron, lui, s’en souvient.'},
  {c:7,r:3,t:'Cuillère astrale',d:'Cuillère niveau 200',g:200,cur:()=>S.lv[0],s:'La cuillère trace des constellations dans l’élixir. Chaque tour dessine un nouveau ciel.'},
- {c:7,r:3,t:'Veilleur du chaudron',d:'Joue 6 h au total',g:21600,cur:()=>S.st.time,s:'Les saisons passent derrière la fenêtre. Le labo ne dort jamais.'},
+ {c:7,r:3,t:'Veilleur du chaudron',d:'Joue 6 h au total',g:21600,f:fmtTime,cur:()=>S.st.time,s:'Les saisons passent derrière la fenêtre. Le labo ne dort jamais.'},
  {c:7,r:3,t:'Un fleuve d’élixir',d:'Atteins 10B d’élixir par seconde',g:1e10,cur:()=>auto()*gm(),s:'L’élixir coule dans les canalisations du village. On dit qu’il guérit les chagrins.'},
  {c:7,r:3,t:'Collectionneur',d:'Possède 5 skins',g:5,cur:skN,s:'Une galerie entière de chaudrons. Chacun a son histoire, et aucun ne ressemble à l’autre.'},
  {c:8,r:4,t:'Cinq ascensions',d:'Ascensionne 5 fois',g:5,cur:()=>S.st.asc,s:'Là-haut, les anciens alchimistes t’observent. L’un d’eux te salue de la tête.'},
@@ -756,7 +756,7 @@ const QUESTS=[
  {c:9,r:5,t:'Quarante vies',d:'Renais 40 fois',g:40,cur:()=>S.st.reb,s:'Tu renais comme on respire. Le cycle est devenu ta seconde nature.'},
  {c:9,r:5,t:'Dix ascensions',d:'Ascensionne 10 fois',g:10,cur:()=>S.st.asc,s:'Les étoiles forment désormais un chemin sous tes pas.'},
  {c:9,r:5,t:'Quintillion',d:'Produis 1Qi d’élixir',g:1e18,cur:()=>S.total,s:'Les nombres dansent autour du chaudron, trop nombreux pour être comptés.'},
- {c:9,r:5,t:'Une journée complète',d:'Joue 24 h au total',g:86400,cur:()=>S.st.time,s:'Un jour entier au service du chaudron. Grand-mère serait fière.'},
+ {c:9,r:5,t:'Une journée complète',d:'Joue 24 h au total',g:86400,f:fmtTime,cur:()=>S.st.time,s:'Un jour entier au service du chaudron. Grand-mère serait fière.'},
  {c:10,r:6,t:'Vingt-cinq ascensions',d:'Ascensionne 25 fois',g:25,cur:()=>S.st.asc,s:'Le trône de joyaux apparaît à l’horizon, étincelant. Tu le rejoindras bientôt.'},
  {c:10,r:6,t:'Maître des sorts',d:'Tous les sortilèges au niveau 10',g:10,cur:()=>Math.min(...S.sp),s:'Plus aucun sort n’a de secret pour toi. La cuillère les chante en chœur.'},
  {c:10,r:6,t:'Cent vies',d:'Renais 100 fois',g:100,cur:()=>S.st.reb,s:'Cent vies, cent chaudrons, un seul labo. Le cycle est complet.'},
@@ -1906,8 +1906,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=57;
+const VER=58;
 const PN=[
+ [58,'Quêtes de temps de jeu affichées en heures et minutes'],
  [57,'Surcharge : au-delà de ×100 de boost, l’élixir s’embrase'],
  [56,'23 couleurs d’élixir au lieu de 9','Dernier palier : l’élixir éternel change de couleur sans fin'],
  [55,'Étoiles plus longues : jusqu’à 30 s pour l’astrale','Compte à rebours visible pendant les étoiles'],
@@ -2252,7 +2253,7 @@ function renderGri(){
       R.el.classList.toggle('done',st===2);R.el.classList.toggle('cur',st===1);
       setHT(R.t,(st===2?ICN('check')+' ':'')+q.t);setHT(R.r,'+'+q.r+' '+DIA);
       if(R.st!==st){R.st=st;R.s.style.display=st===2?'':'none';R.s.textContent=q.s;R.bar.style.display=st===1?'':'none';R.d.style.display=st===1?'':'none';}
-      if(st===1){const c=Math.min(q.cur(),q.g);R.b.style.width=(c/q.g*100)+'%';setTx(R.d,q.d+' · '+fmt(c)+' / '+fmt(q.g));}
+      if(st===1){const c=Math.min(q.cur(),q.g);R.b.style.width=(c/q.g*100)+'%';setTx(R.d,q.d+' · '+(q.f||fmt)(c)+' / '+(q.f||fmt)(q.g));}
     });
     chEls.forEach(h=>{h.el.style.display=h.first<=S.q?'':'none';});
   }else STATS.forEach((s,i)=>setTx(srows[i],s[1]()));
@@ -2263,7 +2264,7 @@ function renderGoal(){
   goal.classList.toggle('hide',!q);
   if(!q)return;
   const c=Math.min(q.cur(),q.g);
-  setHT($('#gt'),ICN('scroll')+' '+q.d);setTx($('#gp'),fmt(c)+' / '+fmt(q.g));
+  setHT($('#gt'),ICN('scroll')+' '+q.d);setTx($('#gp'),(q.f||fmt)(c)+' / '+(q.f||fmt)(q.g));
   $('#goal i b').style.width=(c/q.g*100)+'%';
 }
 function showStory(c,h,s,r){
