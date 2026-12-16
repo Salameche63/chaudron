@@ -688,7 +688,7 @@ textarea#exa{width:100%;background:rgba(0,0,0,.35);color:var(--ink);border:1px s
 .grli{display:flex;align-items:center;gap:11px;padding:6px 8px;opacity:.42}
 .grli b{flex:1;font-size:14px}.grli small{color:var(--mute);font-size:12px;text-align:right}
 .grli.pa{opacity:.75}.grli.cu{opacity:1;background:rgba(255,215,106,.1);border-radius:12px}
-body:not(.u-nav) nav{display:none}
+body:not(.u-nav).inlab nav{display:none}
 body:not(.u-spells) #t-spells::before,body:not(.u-renais) #t-renais::before,body:not(.u-plus) #t-plus::before,body:not(.u-gri) #t-gri::before{content:'';position:absolute;right:calc(50% - 22px);top:5px;width:13px;height:13px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='10' width='14' height='11' rx='2.5' fill='%23c9b8f0'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3' fill='none' stroke='%23c9b8f0' stroke-width='2.6'/%3E%3C/svg%3E")}
 body:not(.u-spells) #t-spells,body:not(.u-renais) #t-renais,body:not(.u-plus) #t-plus,body:not(.u-gri) #t-gri{opacity:.38}
 body:not(.u-fz) #fz,body:not(.u-qb) #qb,body:not(.u-my) #my,body:not(.u-wb) #wb,body:not(.u-bgb) #bgb,body:not(.u-bsb) #bsb,body:not(.u-grade) #grb,body:not(.u-hb) #hb{display:none!important}
@@ -3317,7 +3317,7 @@ function setView(v){
   blip(440,.06);render();
 }
 VIEWS.forEach(n=>$('#t-'+n).addEventListener('pointerdown',e=>{e.preventDefault();if(ulTab(n))return;setView(n);}));
-goal.addEventListener('click',()=>goTo('gri',0));
+goal.addEventListener('click',()=>{if(!ulOn('gri')){blip(150,.12,'square',.04);say('Réussis cet objectif pour ouvrir le grimoire de grand-mère');return;}goTo('gri',0);});
 $('#chip').addEventListener('pointerdown',e=>{e.preventDefault();openWal();});
 const sh=$('#sheet');
 $('#gear').addEventListener('pointerdown',e=>{e.preventDefault();cloudTxt();applyOpt();sndIcon();$('#rstc').hidden=true;rs.hidden=false;setTx($('#ver'),'Chaudron · version '+VER);sh.classList.add('on');});
