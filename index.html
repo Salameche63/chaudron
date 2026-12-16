@@ -812,7 +812,7 @@ S.stars=+S.stars||0;
 S.mode=+S.mode||0;S.mute=!!S.mute;S.pt=P.map((_,i)=>+(S.pt&&S.pt[i])||0);S.pe=(Array.isArray(S.pe)?S.pe:[]).filter(i=>S.pt[i]>0).slice(0,2);S.ps=P.map((_,i)=>Math.min(3,+(S.ps&&S.ps[i])||0));S.ch=P.map((_,i)=>S.ch&&S.ch[i]?1:0);S.du=Array.isArray(S.du)?S.du.filter(k=>k>=0&&k<7):[];S.mg=S.mg&&typeof S.mg==='object'?S.mg:{d:'',n:0};if(!S.mgfix){S.mg={d:'',n:0};S.mgfix=1;}S.mgb=[0,1,2].map(k=>+(S.mgb&&S.mgb[k])||0);S.eggs=Math.min(5,+S.eggs||0);S.inc=S.inc&&S.inc.e?S.inc:null;
 S.auto=S.auto&&typeof S.auto==='object'?S.auto:{};S.dfi=[0,1,2,3,4,5].map(k=>Math.min(3,+(Array.isArray(S.dfi)&&S.dfi[k])||0));S.chl=Number.isInteger(S.chl)&&S.chl>=0&&S.chl<6?S.chl:-1;
 S.en=G.map((_,i)=>Math.min(3,+(Array.isArray(S.en)&&S.en[i])||0));S.pnv=+S.pnv||53;
-S.pl=[0,1,2,3,4].map(k=>+(Array.isArray(S.pl)&&S.pl[k])||0);if(+S.ing>0){S.pl[0]+=Math.floor(+S.ing);S.pl[1]+=Math.floor(+S.ing/3);}S.ing=0;S.ex=Array.isArray(S.ex)?S.ex:[null,null];S.vib=S.vib!==false;S.lite=!!S.lite;S.wbE=+S.wbE||0;S.wbM=+S.wbM||0;S.wd=S.wd||'';S.wj=+S.wj||0;S.wr=S.wr||'';S.hq=!!S.hq;S.cbS=+S.cbS||0;S.cbG=+S.cbG||0;S.mysT=+S.mysT||0;S.dq=S.dq||null;S.wq=S.wq||null;S.boost=0;S.bcd=S.bcd===undefined?90:Math.max(0,+S.bcd||0);S.t=+S.t||Date.now();
+S.pl=[0,1,2,3,4].map(k=>+(Array.isArray(S.pl)&&S.pl[k])||0);if(+S.ing>0){S.pl[0]+=Math.floor(+S.ing);S.pl[1]+=Math.floor(+S.ing/3);}S.ing=0;S.ex=Array.isArray(S.ex)?S.ex:[null,null];S.vib=S.vib!==false;S.lite=!!S.lite;S.wbE=+S.wbE||0;S.wbM=+S.wbM||0;S.wd=S.wd||'';S.wt=+S.wt||0;S.mgx=Math.min(20,+S.mgx||0);S.wj=+S.wj||0;S.wr=S.wr||'';S.hq=!!S.hq;S.cbS=+S.cbS||0;S.cbG=+S.cbG||0;S.mysT=+S.mysT||0;S.dq=S.dq||null;S.wq=S.wq||null;S.boost=0;S.bcd=S.bcd===undefined?90:Math.max(0,+S.bcd||0);S.t=+S.t||Date.now();
 S.q=+S.q||0;
 const ST0=()=>({taps:0,crits:0,gold:0,combo:0,reb:0,buys:0,evo:0,time:0,best:0,off:0,casts:0,asc:0,mx:G.map(()=>0),start:Date.now()});
 S.st=Object.assign(ST0(),S.st||{});
@@ -831,7 +831,7 @@ initShop();
 
 const evs=[0,0,0,0,0],evc=[0,0,0,0,0],STARM=[5,10,25,50,100];
 const evM=()=>{let m=0;evs.forEach((t,k)=>{if(t>0)m+=STARM[k]*Math.max(1,evc[k]);});return m||1;},evT=()=>Math.max(...evs);
-const chestM=()=>{const n=Date.now();return (S.cbS>n?2:0)+(S.cbG>n?5:0)+(S.wbE>n?S.wbM:0)||1;};
+const chestM=()=>{const n=Date.now();return (S.cbS>n?5:0)+(S.cbG>n?15:0)+(S.wbE>n?S.wbM:0)||1;};
 let combo=0,lastTap=0,tier=0,view='labo',qnew=false,spNew=false,skNew=false,gsub=0,rsub=0,selN=0,torAcc=0;
 const act=[0,0,0,0,0];
 const up=k=>S.chl===4?0:S.up[UPI[k]];
@@ -860,7 +860,7 @@ const disc=()=>Math.max(.4,1-.015*up('mar')-sk('k')-.04*S.dfi[3]-.02*en(5));
 const spl=i=>S.sp[i];
 const ragM=()=>act[2]>0?(2.5+.4*spl(2))*(1+.04*up('arc')):1;
 const warpM=()=>act[4]>0?(3+.4*spl(4))*(1+.04*up('arc')):1;
-const boostM=()=>{if(S.chl===2)return 1;let m=0;const n=Date.now();if(S.boost>0)m+=fz();if(evT()>0)m+=evM();if(S.cbS>n)m+=2;if(S.cbG>n)m+=5;if(S.wbE>n)m+=S.wbM;if(bloodT>0)m+=30;if(m>0)m+=5*S.dfi[2];return m||1;};
+const boostM=()=>{if(S.chl===2)return 1;let m=0;const n=Date.now();if(S.boost>0)m+=fz();if(evT()>0)m+=evM();if(S.cbS>n)m+=5;if(S.cbG>n)m+=15;if(S.wbE>n)m+=S.wbM;if(bloodT>0)m+=30;if(m>0)m+=5*S.dfi[2];return m||1;};
 const mult=()=>boostM()*gm();
 const DSC=1e11,diaRaw=r=>r>DSC?Math.sqrt(DSC/PRES)*Math.cbrt(r/DSC):Math.sqrt(r/PRES);
 const pg=()=>Math.floor(diaRaw(S.run)*(1+.075*up('ala')+sk('d')+.12*S.dfi[4]+.04*en(11)));
@@ -1451,8 +1451,8 @@ function renderQD(){
   qdCheck();
   const nd=new Date();nd.setHours(24,0,0,0);const nw=weekStart();nw.setDate(nw.getDate()+7);
   qdc.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:19px">Quêtes</b><button class="pb sm" id="qdx">Fermer</button></div>'
-   +qdBlock(S.dq,'Quotidiennes','3 quêtes','#e6ecf7','#7b879e','Coffre d’argent · ×2 pendant 10 min',nd.getTime())
-   +qdBlock(S.wq,'Hebdomadaires','7 quêtes','#ffd76a','#a86a00','Coffre d’or · ×5 pendant 10 min',nw.getTime());
+   +qdBlock(S.dq,'Quotidiennes','3 quêtes','#e6ecf7','#7b879e','Coffre d’argent · ×5 pendant 10 min',nd.getTime())
+   +qdBlock(S.wq,'Hebdomadaires','7 quêtes','#ffd76a','#a86a00','Coffre d’or · ×15 pendant 10 min',nw.getTime());
 }
 function qdDot(){qdCheck();qb.classList.toggle('n',(qDone(S.dq)&&!S.dq.o)||(qDone(S.wq)&&!S.wq.o));}
 qb.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();renderQD();qdOpenT=Date.now();qdm.classList.add('on');});
@@ -1463,8 +1463,8 @@ qdm.addEventListener('click',e=>{
   const b=e.target.closest('button[data-k]');if(!b||b.disabled)return;
   const B=b.dataset.k==='d'?S.dq:S.wq;if(B.o||!qDone(B))return;
   B.o=1;S.st.chests=(S.st.chests||0)+1;const n=Date.now(),add=600000;
-  if(b.dataset.k==='d'){S.cbS=Math.max(S.cbS,n)+add;say('Coffre d’argent : ×2 pendant 10 min !');flash('#cfd6e6');}
-  else{S.cbG=Math.max(S.cbG,n)+add;say('Coffre d’or : ×5 pendant 10 min !');flash('#ffc24d');}
+  if(b.dataset.k==='d'){S.cbS=Math.max(S.cbS,n)+add;say('Coffre d’argent : ×5 pendant 10 min !');flash('#cfd6e6');}
+  else{S.cbG=Math.max(S.cbG,n)+add;say('Coffre d’or : ×15 pendant 10 min !');flash('#ffc24d');}
   jingle(5);if(navigator.vibrate)navigator.vibrate([20,40,20]);
   renderQD();qdDot();save();
 });
@@ -1473,12 +1473,12 @@ setInterval(qdDot,3000);qdDot();
 
 
 /* ---------- Roue du jour ---------- */
-const WS=[['x2','#3b6fd8','×2'],['es','#2f9e6a','Élixir'],['di','#7a4bd1','1-2'],['x5','#d8873b','×5'],['em','#2f9e6a','Élixir+'],['di','#7a4bd1','1-2'],['x2','#3b6fd8','×2'],['x10','#d83b6a','×10'],['el','#1f7a52','Élixir++'],['jp','#c9a227','']];
-const WW=[['x2',.26],['es',.25],['di',.18],['x5',.12],['em',.10],['x10',.05],['el',.03],['jp',.01]];
+const WS=[['x10','#3b6fd8','×10'],['es','#2f9e6a','Élixir'],['di','#7a4bd1',''],['x25','#d8873b','×25'],['em','#2f9e6a','Élixir+'],['di','#7a4bd1',''],['tk','#e85fb0','Ticket'],['x50','#d83b6a','×50'],['el','#1f7a52','Élixir++'],['jp','#c9a227','']];
+const WW=[['x10',.22],['es',.22],['di',.16],['tk',.12],['x25',.10],['em',.09],['x50',.05],['el',.03],['jp',.01]];
 const wb=$('#wb'),hb=$('#hb'),wm=$('#wm'),wc=$('#wc'),stg=$('#stage');
 wb.querySelector('.fi').innerHTML='<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#3b6fd8" stroke="#fff" stroke-width="2.5"/><path d="M24 24L24 4A20 20 0 0 1 41.3 14Z" fill="#ffc24d"/><path d="M24 24L41.3 34A20 20 0 0 1 24 44Z" fill="#d83b6a"/><path d="M24 24L6.7 34A20 20 0 0 1 6.7 14Z" fill="#2f9e6a"/><circle cx="24" cy="24" r="5" fill="#fff"/></svg>';
 let wOpenT=0,wSpin=false;
-const wAvail=()=>S.wd!==dayKey();
+const W6=6*3600*1000,wAvail=()=>Date.now()>=S.wt+W6;
 function wheelSVG(){
   const R=118;let h='<svg viewBox="0 0 250 250"><circle cx="125" cy="125" r="123" fill="#2a1a50" stroke="#ffd76a" stroke-width="4"/><g id="wg">';
   WS.forEach((w,i)=>{
@@ -1487,7 +1487,7 @@ function wheelSVG(){
     h+='<path d="M125 125L'+x0.toFixed(1)+' '+y0.toFixed(1)+'A'+R+' '+R+' 0 0 1 '+x1.toFixed(1)+' '+y1.toFixed(1)+'Z" fill="'+w[1]+'" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>';
     h+='<g transform="rotate('+i*36+' 125 125)">';
     if(w[0]==='jp')h+='<use href="#i-crown" x="111" y="22" width="28" height="28"/>';
-    else if(w[0]==='di')h+='<use href="#i-dia" x="113" y="20" width="24" height="24"/><text x="125" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">1-2</text>';
+    else if(w[0]==='di')h+='<use href="#i-dia" x="111" y="24" width="28" height="28"/>';
     else h+='<text x="125" y="'+(w[2].length>3?44:48)+'" text-anchor="middle" font-size="'+(w[2].length>3?12:20)+'" font-weight="800" fill="#fff" stroke="rgba(0,0,0,.4)" stroke-width=".6">'+w[2]+'</text>';
     h+='</g>';
   });
@@ -1495,20 +1495,21 @@ function wheelSVG(){
 }
 function wheelReward(k){
   const n=Date.now();
-  if(k==='jp'&&S.wj)k='x10';
+  if(k==='jp'&&S.wj)k='x50';
   if(k[0]==='x'){
-    const m=+k.slice(1),mn={2:10,5:5,10:2}[m];
+    const m=+k.slice(1),mn={10:10,25:5,50:3}[m];
     if(S.wbE>n&&S.wbM>m)S.wbE+=mn*60000;else if(S.wbE>n&&S.wbM===m)S.wbE+=mn*60000;else{S.wbM=m;S.wbE=n+mn*60000;}
     if(k==='x10'&&S.wj&&false){}
     return 'Boost ×'+m+' pendant '+mn+' min !';
   }
-  if(k==='di'){const d=Math.random()<.7?1:2;S.dia+=d;return '+'+d+' diamant'+(d>1?'s':'')+' !';}
+  if(k==='tk'){S.mgx=Math.min(20,S.mgx+1);return '+1 ticket de jeu pour les familiers !';}
+  if(k==='di'){const d=Math.max(Math.random()<.7?1:2,Math.floor(pg()*.15));S.dia+=d;return '+'+d+' diamant'+(d>1?'s':'')+' !';}
   if(k==='jp'){S.wj=1;return 'GRAND PRIX : skin secret débloqué !';}
-  const secs={es:1200,em:3600,el:14400}[k],v=Math.max(auto(),perTap()*5)*gm()*secs;addN(v);return '+'+fmt(v)+' d’élixir !';
+  const secs={es:1800,em:7200,el:21600}[k],v=Math.max(auto(),perTap()*5)*gm()*secs;addN(v);return '+'+fmt(v)+' d’élixir !';
 }
 function renderW(){
-  const av=wAvail(),nd=new Date();nd.setHours(24,0,0,0);
-  wc.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;width:100%"><b style="font-size:19px">Roue du jour</b><button class="pb sm" id="wx">Fermer</button></div><div id="wheel"><div id="wptr"></div>'+wheelSVG()+'</div><div id="wres">'+(av?'Un tour gratuit par jour !':(S.wr||'')+'<br><small style="color:var(--mute);font-weight:600">Prochain tour dans '+untilTxt(nd.getTime())+'</small>')+'</div><button class="pb gold" id="wgo"'+(av?'':' disabled')+'>Tourner</button><div class="sub" style="font-size:12px;color:var(--mute)">Boosts ×2 / ×5 / ×10, élixir selon ta production, diamants… et un grand prix très rare.</div>';
+  const av=wAvail(),nd={getTime:()=>S.wt+W6};
+  wc.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;width:100%"><b style="font-size:19px">Roue magique</b><button class="pb sm" id="wx">Fermer</button></div><div id="wheel"><div id="wptr"></div>'+wheelSVG()+'</div><div id="wres">'+(av?'Un tour gratuit toutes les 6 h !':(S.wr||'')+'<br><small style="color:var(--mute);font-weight:600">Prochain tour dans '+untilTxt(nd.getTime())+'</small>')+'</div><button class="pb gold" id="wgo"'+(av?'':' disabled')+'>Tourner</button><div class="sub" style="font-size:12px;color:var(--mute)">Boosts ×2 / ×5 / ×10, élixir selon ta production, diamants… et un grand prix très rare.</div>';
 }
 function wSetDot(){const a=wAvail();wb.classList.toggle('n',a);hb.classList.toggle('n',a||qb.classList.contains('n'));}
 wb.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();renderW();wOpenT=Date.now();wm.classList.add('on');});
@@ -1520,13 +1521,13 @@ wm.addEventListener('click',e=>{
   let r=Math.random(),k='x2';for(const [t,p] of WW){if(r<p){k=t;break;}r-=p;}
   const idx=[];WS.forEach((w,i)=>{if(w[0]===k||(k==='di'&&w[0]==='di'))idx.push(i);});
   const i=idx[Math.floor(Math.random()*idx.length)],off=(Math.random()-.5)*20;
-  S.wd=dayKey();const txt=wheelReward(k);S.wr=txt;save();
+  S.wt=Date.now();const txt=wheelReward(k);S.wr=txt;save();
   const g=$('#wg');void g.getBoundingClientRect();
   g.style.transform='rotate('+(360*6-i*36+off)+'deg)';
   setTimeout(()=>{
     wSpin=false;$('#wres').textContent=txt;flash(k==='jp'?'#ffc24d':'#7ef0ff');jingle(k==='jp'?6:3);
     if(navigator.vibrate)navigator.vibrate([20,40,20]);render();wSetDot();
-    const nd=new Date();nd.setHours(24,0,0,0);$('#wres').innerHTML=txt+'<br><small style="color:var(--mute);font-weight:600">Prochain tour dans '+untilTxt(nd.getTime())+'</small>';
+    const nd={getTime:()=>S.wt+W6};$('#wres').innerHTML=txt+'<br><small style="color:var(--mute);font-weight:600">Prochain tour dans '+untilTxt(nd.getTime())+'</small>';
   },4900);
 });
 function applyHq(){stg.classList.toggle('hq',!!S.hq);}
@@ -1634,7 +1635,7 @@ function renderEx(){
 /* ---------- Duos, éveil, œufs, atelier, mini-jeux ---------- */
 const AWC=[8,20,40],awR=p=>Math.min(4,p.r+1);
 const todayK=()=>new Date().toDateString();
-const tickets=()=>S.mg.d===todayK()?Math.max(0,3-S.mg.n):3;
+const tickD=()=>S.mg.d===todayK()?Math.max(0,3-S.mg.n):3,tickets=()=>tickD()+(S.mgx||0);
 function awaken(i){
   const p=P[i],st=S.ps[i]||0;if(st>=3)return;const r=awR(p),c=AWC[st];if(S.pl[r]<c){blip(150,.12,'square',.04);return;}
   S.pl[r]-=c;S.ps[i]=st+1;say(p.nm+' éveillé '+'★'.repeat(st+1)+' : '+petTotI(i,10));flash(PRAR[p.r].c);jingle(5);centerBurst(PRAR[p.r].c);
@@ -1695,7 +1696,7 @@ const gmR=MGS.map((g,k)=>{
 });
 gmlist.addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b||b.disabled)return;mgStart(+b.dataset.g);});
 function renderGames(){
-  const t=tickets();setHT(gmHead,'<b>Tickets de jeu : '+t+'/3</b><small>3 parties par jour, rechargées à minuit. Plus ton score est haut, plus tu gagnes de perles (et parfois un œuf).</small>');
+  const t=tickets();setHT(gmHead,'<b>Tickets de jeu : '+tickD()+'/3'+(S.mgx?' + '+S.mgx+' bonus':'')+'</b><small>3 parties par jour, rechargées à minuit, plus les tickets bonus gagnés à la roue. Plus ton score est haut, plus tu gagnes de perles (et parfois un œuf).</small>');
   MGS.forEach((g,k)=>{const R=gmR[k],own=S.pt[g.pet]>0;R.el.classList.toggle('lock',!own);
     setTx(R.l,own?'Record : '+(S.mgb[k]||0):'Débloque '+P[g.pet].nm+' pour jouer');R.b.disabled=!own||t<1;R.b.style.display=own?'':'none';});
 }
@@ -1705,7 +1706,7 @@ function mgHud(){setTx(mgI,Math.ceil(MG.t)+' s · score '+MG.s);}
 function mgAdd(v,x,y){MG.s=Math.max(0,MG.s+v);mgHud();const f=document.createElement('div');f.className='mgf'+(v<0?' neg':'');f.textContent=(v>0?'+':'')+v;f.style.left=x+'px';f.style.top=y+'px';mgA.appendChild(f);f.addEventListener('animationend',()=>f.remove());}
 function mgStart(k){
   if(tickets()<1||MG)return;
-  if(S.mg.d!==todayK())S.mg={d:todayK(),n:0};S.mg.n++;save();
+  if(S.mg.d!==todayK())S.mg={d:todayK(),n:0};if(tickD()>0)S.mg.n++;else S.mgx--;save();
   MG={k,s:0,t:MGS[k].dur,iv:[],done:false};mgA.innerHTML='';mgA.className='g'+k;mgRs.innerHTML='';mgRs.style.display='none';mgA.style.display='';
   setTx($('#mgt'),MGS[k].nm);mgHud();mgO.classList.add('on');
   [mgClover,mgMemory,mgBubbles][k]();
@@ -1906,8 +1907,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=58;
+const VER=59;
 const PN=[
+ [59,'Roue toutes les 6 h, gains revus (×10, ×25, ×50) et ticket de jeu à gagner','Coffres de quêtes : argent ×5, or ×15'],
  [58,'Quêtes de temps de jeu affichées en heures et minutes'],
  [57,'Surcharge : au-delà de ×100 de boost, l’élixir s’embrase'],
  [56,'23 couleurs d’élixir au lieu de 9','Dernier palier : l’élixir éternel change de couleur sans fin'],
