@@ -639,7 +639,7 @@ const G=[
  {ic:'owl',base:1100,g:1.15,p:8,d:'Chasse les ingrédients rares : production passive.',names:['Chouette','Hibou','Hibou sage','Hibou doré','Hibou de cristal','Hibou de rubis','Hibou de saphir','Hibou runique','Hibou astral','Hibou-phénix','Hibou lunaire','Hibou solaire','Hibou cosmique','Hibou éternel','Hibou divin']},
  {ic:'herb',base:12000,g:1.15,p:47,d:'Fait pousser des herbes magiques sans effort.',names:['Pot d’herbes','Potager','Jardin','Serre','Jardin enchanté','Jardin suspendu','Forêt magique','Bosquet runique','Jardin astral','Jardin de braises','Jardin lunaire','Éden','Jardin cosmique','Jardin éternel','Jardin divin']},
  {ic:'orb',base:130000,g:1.15,p:260,d:'Prédit les meilleures recettes : production passive.',names:['Verre fêlé','Boule de cristal','Orbe','Orbe runique','Orbe prismatique','Orbe de rubis','Orbe de saphir','Œil du devin','Œil cosmique','Œil de flamme','Œil lunaire','Œil solaire','Œil des mondes','Œil éternel','Œil divin']},
- {ic:'dragon',base:1.4e6,g:1.15,p:1400,d:'Crache des flammes qui font bouillir l’élixir.',names:['Œuf de dragon','Dragonneau','Dragon','Dragon d’or','Dragon de diamant','Dragon de rubis','Dragon de saphir','Dragon runique','Dragon ancestral','Dragon infernal','Dragon lunaire','Dragon solaire','Dragon cosmique','Dragon éternel','Dragon divin']},
+ {ic:'dragon',base:1.4e6,g:1.15,p:1400,d:'Crache des flammes qui font bouillir l’élixir.',names:['Œuf de dragon','Jeune dragon','Dragon','Dragon d’or','Dragon de diamant','Dragon de rubis','Dragon de saphir','Dragon runique','Dragon ancestral','Dragon infernal','Dragon lunaire','Dragon solaire','Dragon cosmique','Dragon éternel','Dragon divin']},
  {ic:'portal',base:2e7,g:1.15,p:7800,d:'Ouvre un passage vers un chaudron infini.',names:['Fissure','Portail','Vortex','Porte astrale','Nexus','Portail de rubis','Portail de saphir','Portail runique','Infini','Vortex ardent','Portail lunaire','Portail solaire','Portail cosmique','Portail éternel','Portail divin']},
  {ic:'galaxy',base:3.3e8,g:1.15,p:44000,d:'Fait naître des étoiles dans ton chaudron.',names:['Nuage de gaz','Nébuleuse','Nébuleuse rouge','Pouponnière d’étoiles','Nébuleuse prismatique','Amas d’étoiles','Galaxie naine','Galaxie spirale','Nébuleuse astrale','Nébuleuse ardente','Galaxie lunaire','Galaxie solaire','Superamas','Galaxie éternelle','Galaxie divine']},
  {ic:'hourglass',base:5e9,g:1.15,p:2.6e5,d:'Remonte le temps pour brasser plus longtemps.',names:['Sablier','Horloge de sable','Horloge d’argent','Horloge d’or','Horloge de diamant','Horloge de rubis','Horloge de saphir','Horloge runique','Horloge cosmique','Horloge ardente','Horloge lunaire','Horloge solaire','Horloge des âges','Horloge éternelle','Horloge divine']},
@@ -1766,7 +1766,7 @@ gmlist.addEventListener('click',e=>{const b=e.target.closest('button[data-g]');i
 function renderGames(){
   const t=tickets(),wait=untilTxt(midnight());setHT(gmHead,'<b>Tickets de jeu : '+tickD()+'/'+tkM()+(S.mgx?' + '+S.mgx+' bonus':'')+'</b>'+(t<1?'<em class="gmt">'+ICN('hourglass')+'Prochaine partie dans '+wait+'</em>':tickD()<tkM()?'<em class="gmt dim">'+ICN('hourglass')+'Recharge complète dans '+wait+'</em>':'')+'<small>'+tkM()+' parties par jour, rechargées à minuit, plus les tickets bonus (roue, artisanat). Plus ton score est haut, plus tu gagnes de perles et d’objets pour ton sac (et parfois un œuf).</small>');
   MGS.forEach((g,k)=>{const R=gmR[k],own=S.pt[g.pet]>0;R.el.classList.toggle('lock',!own);
-    setTx(R.l,own?'Record : '+(S.mgb[k]||0):'Débloque '+P[g.pet].nm+' pour jouer');R.b.disabled=!own||t<1;R.b.style.display=own?'':'none';setTx(R.b,t<1?'Dans '+wait:'Jouer');});
+    {const q=P[g.pet],c=Math.min(q.cur(),q.g),F=q.f||fmt;setTx(R.l,own?'Record : '+(S.mgb[k]||0):'Il faut le familier '+q.nm+' (pas l’objet du labo) · '+q.u+' : '+F(c)+' / '+F(q.g));}R.b.disabled=!own||t<1;R.b.style.display=own?'':'none';setTx(R.b,t<1?'Dans '+wait:'Jouer');});
 }
 const mgO=$('#mgo'),mgA=$('#mga'),mgI=$('#mgi'),mgRs=$('#mgr');let MG=null;
 const mgRew=(s,k)=>{const h=MGS[k].hard,m=(h?1.15:1)*(1+.2*ash('prl'));return{p0:Math.floor(s/4*m),p1:Math.floor(s/12*m),p2:(s>=(h?30:40)?1:0)+(h&&s>=45?1:0),p3:h&&s>=55?1:0,egg:s>=25&&Math.random()<(h?.22:.15),it:[].concat(s>=15?[[0,0]]:[],s>=(h?28:35)?[[1,1]]:[],h&&s>=40?[[2,1]]:[])};};
@@ -2088,8 +2088,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=63;
+const VER=64;
 const PN=[
+ [64,'Mini-jeux verrouillés : le familier requis et ta progression sont affichés','L’objet « Dragonneau » du labo s’appelle maintenant « Jeune dragon » pour ne plus le confondre avec le familier'],
  [63,'Objets du labo jusqu’au niveau 1000 : 14 rangs, chacun double la production','Nouveaux noms et nouveaux badges (rubis, saphir, runique, lunaire, solaire, cosmique, éternel, divin)','Prix recalibrés après le niveau 100 pour pouvoir monter plus haut','Trèfle : critiques jusqu’au niveau 200, puis ses rangs doublent les critiques','Bouton unique ×1 / ×10 / ×50 (touche pour changer) + Max','Solde d’éclats toujours visible dans la boutique d’ascension','Plus de messages de bonus en dehors du labo'],
  [62,'3e apprenti d’expédition à la 10e renaissance, 4e à la 30e','Bouton vue compacte dans le labo, à côté de Auto'],
  [61,'Boutique d’ascension refaite : améliorations permanentes en rubriques repliables (effets de tap retirés et remboursés)','3 nouveaux familiers : Kraken (10 ascensions), Griffon d’or (50), Kitsune céleste (100, rareté Divin)','Nouveau mini-jeu plus difficile : Cache-cache du Dragonneau','Minuteur avant la prochaine partie de mini-jeu','Sac à objets : 15 objets à trouver et 14 potions à fabriquer'],
