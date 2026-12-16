@@ -672,8 +672,9 @@ const pc=v=>(Math.round(v*1000)/10)+' %';
 const BN={p:v=>'Production +'+pc(v),t:v=>'Tap +'+pc(v),c:v=>'Chance critique +'+pc(v),g:v=>'Étoile dorée −'+pc(v)+' d’attente',d:v=>'Diamants gagnés +'+pc(v),o:v=>'Hors ligne +'+pc(v),k:v=>'Coûts −'+pc(v),s:v=>'Recharge des sorts −'+pc(v)};
 const bonusLines=b=>Object.keys(b).map(k=>BN[k](b[k])).join('<br>');
 
-const COL=['#4ff0b7','#58d6ff','#a98bff','#ff7ad9','#ffc24d','#ff6b6b','#b6ff5c','#ff9f43','#ffffff'];
-const TH=[0,500,5e3,5e4,5e5,5e6,5e7,5e8,5e9];
+const COL=['#4ff0b7','#58d6ff','#a98bff','#ff7ad9','#ffc24d','#ff6b6b','#b6ff5c','#ff9f43','#ffffff','#9ffff0','#3d7bff','#ff8f70','#d3a6ff','#29c48a','#2fe0d0','#e0306e','#f6e05e','#7b5cff','#ff5a1f','#7dffb0','#e05cff','#1fa2c9','#ffffff'];
+const TH=[0,500,5e3,5e4,5e5,5e6,5e7,5e8,5e9,5e10,5e11,5e12,5e13,5e14,5e15,5e16,5e17,5e18,5e19,5e20,5e22,5e24,5e27];
+const TLAST=COL.length-1;
 const SKIN=[
  {body:'#36206e',rim:'#4b2f96',trim:'#8a6cf0',leg:'#1c1138',fire:'#ff9a3d'},
  {body:'#5a3a22',rim:'#8a5a2e',trim:'#e0914f',leg:'#2a170b',fire:'#ff9a3d'},
@@ -841,7 +842,7 @@ tier=tierOf(S.total);
 const sk=k=>{let s=0;SKINS.forEach((x,i)=>{if(S.sk[i]&&x.b[k])s+=x.b[k];});return s*(1+.05*up('ten'));};
 
 /* ---------- Formules ---------- */
-const gm=()=>(1+(.05+.01*up('cha'))*tier)*(1+.03*Math.pow(S.ess,.5))*(1+.004*S.q*(1+.125*up('etu')))*(1+(.1+.005*up('aus'))*S.stars)*(1+.06*up('ult'))*(1+.15*up('ul2'))*(1+.02*(up('al1')+up('al2')+up('al3')+up('se1')+up('se2')))*(1+ACN*.003)*(1+petB('g'))*(1+.05*en(12));
+const gm=()=>(1+(.05+.01*up('cha'))*Math.min(tier,8)+.02*Math.max(0,tier-8))*(1+.03*Math.pow(S.ess,.5))*(1+.004*S.q*(1+.125*up('etu')))*(1+(.1+.005*up('aus'))*S.stars)*(1+.06*up('ult'))*(1+.15*up('ul2'))*(1+.02*(up('al1')+up('al2')+up('al3')+up('se1')+up('se2')))*(1+ACN*.003)*(1+petB('g'))*(1+.05*en(12));
 const perTap=()=>((1+S.lv[0])*ms(0)*(1+.2*up('fee'))+gens()*.005*up('pui'))*(1+sk('t'))*(1+petB('t'))*(1+.4*S.dfi[1])*(1+.15*en(0));
 const gpm=()=>(1+.125*up('bou'))*(1+.075*up('ren'))*(1+sk('p'))*(1+petB('p'))*(1+.15*S.dfi[0])*(1+.05*en(1));
 const gens=()=>{if(S.chl===1)return 0;let s=0;G.forEach((g,i)=>{if(g.p)s+=S.lv[i]*g.p*ms(i);});return s*gpm();};
@@ -1187,8 +1188,16 @@ function applyTier(){
   s.setProperty('--body',p.body);s.setProperty('--rim',p.rim);s.setProperty('--trim',p.trim);s.setProperty('--leg',p.leg);
   s.setProperty('--fire',p.fire==='brew'?COL[tier]:p.fire);
   $('#gems').style.display=(!eq&&tier>=3)?'':'none';setArt();
-  moteCol=COL[tier];
+  moteCol=COL[tier];brewFire=p.fire==='brew';if(tier>=TLAST)cycleBrew(true);
 }
+/* Élixir éternel : au dernier palier, la couleur ne s'arrête plus d'évoluer */
+var brewH=150,brewFire=false;
+function cycleBrew(now){
+  if(tier<TLAST||document.hidden||(!now&&view!=='labo'))return;
+  brewH=(brewH+(S.lite?6:1.5))%360;const c='hsl('+brewH.toFixed(1)+' 92% 66%)';
+  document.documentElement.style.setProperty('--brew',c);if(brewFire)pot.style.setProperty('--fire',c);moteCol=c;
+}
+setInterval(cycleBrew,250);
 function addN(v){
   S.n+=v;S.total+=v;S.run+=v;
   const t=tierOf(S.total);
@@ -1826,10 +1835,10 @@ var chbVis=null;function renderChb(){const el=$('#chb'),v=S.chl>=0;if(v!==chbVis
   setHT(el,'⚔ '+CHL[S.chl].nm+' · '+fmt(S.run)+' / '+fmt(g)+'<i><b style="width:'+p.toFixed(1)+'%"></b></i>');}
 $('#chb').addEventListener('pointerdown',e=>{e.preventDefault();setView('renais');const bs=[...$('#rmodes').children];bs[4].dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));});
 /* ---------- Moments : nouveau palier ---------- */
-const TNAMES=['Émeraude','Azur','Améthyste','Rose sorcière','Or liquide','Rubis','Venin','Ambre','Lumière pure'];
+const TNAMES=['Émeraude','Azur','Améthyste','Rose sorcière','Or liquide','Rubis','Venin','Ambre','Lumière pure','Menthe glaciale','Saphir','Corail','Lavande','Jade','Lagon','Grenat','Citrine','Indigo','Magma','Aurore','Nébuleuse','Abysse','éternel'];
 function tierCine(t){
   const el=$('#tcine');el.style.setProperty('--tc',COL[t]);
-  setHT(el,'<div class="tr"></div><div class="tt"><small>Nouveau palier '+t+'/'+(COL.length-1)+'</small><b>Élixir '+TNAMES[t]+'</b><em>+'+Math.round((.05+.01*up('cha'))*100)+' % de gains</em></div>');
+  setHT(el,'<div class="tr"></div><div class="tt"><small>Nouveau palier '+t+'/'+(COL.length-1)+'</small><b>Élixir '+TNAMES[t]+'</b><em>'+(t>=TLAST?'Ses couleurs ne cesseront plus jamais de changer':'+'+(t>8?2:Math.round((.05+.01*up('cha'))*100))+' % de gains')+'</em></div>');
   el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(tierCine.t);tierCine.t=setTimeout(()=>el.classList.remove('on'),2600);
   jingle(t+1);if(navigator.vibrate)navigator.vibrate([15,40,15,40,30]);
 }
@@ -1887,8 +1896,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=55;
+const VER=56;
 const PN=[
+ [56,'23 couleurs d’élixir au lieu de 9','Dernier palier : l’élixir éternel change de couleur sans fin'],
  [55,'Étoiles plus longues : jusqu’à 30 s pour l’astrale','Compte à rebours visible pendant les étoiles'],
  [54,'Skins dans une bulle en haut, à côté des succès','Notes de version dans les réglages','Enchantements dans le Grimoire : une étoile dans le badge des objets enchantés'],
  [53,'Étoiles ×5 à ×100, nouvelle étoile astrale','Étoile mystère toutes les heures','Flamme bien plus forte (×6, puis ×8)'],
