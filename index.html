@@ -101,7 +101,8 @@ body.ovr #pot{filter:drop-shadow(0 0 14px rgba(255,140,60,.75)) drop-shadow(0 0 
 .modes{display:flex;gap:6px;justify-content:center;flex:none}
 .modes button{border:0;border-radius:13px;background:rgba(255,255,255,.08);color:var(--mute);font-weight:700;padding:6px 11px;min-width:56px;white-space:nowrap}
 @media (max-width:389px){.modes:not(#modes){gap:4px}.modes:not(#modes) button{padding:6px 8px;font-size:13px;min-width:0}}
-#modes{gap:5px}#modes button{min-width:0;padding:6px 9px;font-size:14px}#mqb{min-width:58px;font-variant-numeric:tabular-nums;position:relative}#mqb::after{content:'';position:absolute;right:6px;bottom:4px;width:5px;height:5px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);opacity:.45}#mab{display:inline-flex;align-items:center;gap:3px}#mcp{display:inline-grid;place-items:center;padding:5px 8px!important}#mcp svg{width:20px;height:20px;display:block}#mcp.on{background:var(--cy);color:#06202a}
+#modes{gap:5px}#modes button{min-width:0;padding:6px 9px;font-size:14px}#mqb{min-width:58px;font-variant-numeric:tabular-nums;position:relative}#mqb::after{content:'';position:absolute;right:6px;bottom:4px;width:5px;height:5px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);opacity:.45}#mab{display:inline-flex;align-items:center;gap:3px}
+body:not(.u-ab) #mab{display:none!important}#mcp{display:inline-grid;place-items:center;padding:5px 8px!important}#mcp svg{width:20px;height:20px;display:block}#mcp.on{background:var(--cy);color:#06202a}
 #shop.cmp{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;align-content:start;gap:6px}#shop.cmp .up{min-height:0;padding:4px 8px 5px 4px;grid-template-columns:34px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:6px;row-gap:0;border-radius:12px;align-items:center}#shop.cmp .up>span:nth-child(2){display:contents}#shop.cmp .up .ds{display:none}#shop.cmp .badge{width:34px;height:34px;border-radius:10px;grid-row:1/3;grid-column:1;align-self:center}#shop.cmp .badge svg,#shop.cmp .badge .ic{width:27px;height:27px}#shop.cmp .up .nm{grid-column:2/4;grid-row:1;font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#shop .up .lvs{display:none}#shop.cmp .up .lv{display:none}#shop.cmp .up .lvs{display:block;grid-column:2;grid-row:2;font-size:10.5px;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute);min-width:0}#shop.cmp .up .co{grid-column:3;grid-row:2;font-size:12px;line-height:1.2}#shop.cmp .badge .ench{bottom:-6px;font-size:8px;line-height:10px;padding:0 3px}#shop.cmp .badge svg.fl{display:none}
 @media (max-width:389px){#modes{gap:3px}#modes button{padding:5px 6px;font-size:12.5px}#mcp{padding:4px 6px!important}#mcp svg{width:17px;height:17px}#mab .ic{width:13px;height:13px}}
 .modes button.on{background:var(--brew);color:#10061f}
@@ -2330,7 +2331,7 @@ const WORLDS=[
  {nm:'Le Néant',bg:6,tw:'Tous les gains ÷4 : le défi final.',rel:'Chaudron originel',rd:'Tous les gains ×10',fl:'Le Néant se déchire. Derrière, grand-mère sourit près d’un chaudron d’or : « Je savais que tu viendrais. » Le chaudron originel est à toi… et une tour sans fin s’élève dans le ciel.',
   en:[{nm:'Ombre affamée',ic:'ghand',col:'#7a7aa0'},{nm:'Portail du néant',ic:'portal',col:'#7a3aff'},{nm:'Le Néant',ic:'hole',col:'#3a1a6a',boss:1}]}
 ];
-const wReq=(w,i)=>w===0?[1e8,1e12][i]:1e18*Math.pow(2000,w)*Math.pow(1000,i);
+const wReq=(w,i)=>w===0?[2e6,4e8][i]:1e18*Math.pow(2000,w)*Math.pow(1000,i);
 const dpsNow=()=>auto()*mult()*warpM();
 const FACE='<path d="M27 41l15 6M73 41l-15 6" stroke="#1a0010" stroke-width="5" stroke-linecap="round"/><ellipse cx="39" cy="53" rx="8" ry="7" fill="#fff" stroke="#1a0010" stroke-width="2.6"/><ellipse cx="61" cy="53" rx="8" ry="7" fill="#fff" stroke="#1a0010" stroke-width="2.6"/><circle cx="41" cy="54" r="3.6" fill="#e0103c"/><circle cx="59" cy="54" r="3.6" fill="#e0103c"/><path d="M38 69q12 8 24 0" stroke="#1a0010" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M42 70l2 5 2-4zM54 71l2 4 2-5z" fill="#fff"/>';
 const CROWN='<path d="M33 18l4-12 8 8 5-11 5 11 8-8 4 12z" fill="#ffd36a" stroke="#6a4a00" stroke-width="1.8" stroke-linejoin="round"/><circle cx="50" cy="7" r="2.4" fill="#e0243c"/>';
@@ -2452,7 +2453,9 @@ function fightEnd(win){
 }
 $('#bfq').addEventListener('pointerdown',e=>{e.preventDefault();if(BF&&!BF.done){BF.t=0;fightEnd(false);}});
 /* --- siège du boss --- */
-function siegeStart(){const o=S.wo;if(o.g<2||o.bh||o.beat)return;const mx=Math.max(wReq(o.w,1)*1500,Math.max(o.pk||0,auto()*gm())*3600);o.bh={hp:mx,max:mx};say('Siège lancé contre '+WORLDS[o.w].en[2].nm+' !');jingle(4);flash(WORLDS[o.w].en[2].col);save();bsTick();}
+/* PV des boss (dégâts totaux) : de ~1 jour au labo à ~10 jours dans le Néant pour un joueur régulier */
+const SHP=[3e12,8e29,2.5e32,5e35,7e38,2.5e42,1.2e46];
+function siegeStart(){const o=S.wo;if(o.g<2||o.bh||o.beat)return;const mx=Math.max(SHP[Math.min(o.w,6)],Math.max(o.pk||0,auto()*gm())*3600);o.bh={hp:mx,max:mx};say('Siège lancé contre '+WORLDS[o.w].en[2].nm+' !');jingle(4);flash(WORLDS[o.w].en[2].col);save();bsTick();}
 function siegeHit(v){const o=S.wo;if(!o.bh||o.beat)return;o.bh.hp-=v;if(o.bh.hp<=0)bossDown();}
 function bossDown(){const o=S.wo,w=WORLDS[o.w];o.bh=null;o.beat=true;if(!Array.isArray(o.bt))o.bt=[];if(o.bt[o.w]==null)o.bt[o.w]=S.days|0;if(!o.rel.includes(o.w))o.rel.push(o.w);S.st.wkill=(S.st.wkill||0)+1;
   const it=bagGive([[4,3],[4,2],[3,2]],[14],true);if(S.eggs<5)S.eggs++;
@@ -2635,8 +2638,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=79,VERS='1.0';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
+const VER=80,VERS='1.1';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
+ [80,'1.1','Le rythme du jeu a été revu : les débuts vont plus vite, les mondes suivants demandent davantage d’efforts.','Les boss des mondes sont plus coriaces : leurs sièges durent plus longtemps.','Le bouton « Auto » des achats réapparaît dans le labo dès qu’il est débloqué.'],
  [79,'1.0','Le jeu a été refait sur de nombreux points.','Nouveau nom : '+GNAME,'Pour en profiter pleinement, tout le monde repart de zéro : bonne découverte !']
 ];
 const pnm=$('#pnm');
@@ -2982,13 +2986,13 @@ const GR=[
  {nm:'Commis',ic:'flask',c:'#7fd06a',cap:150,tr:[['lv0',100],['q',5],['reb',1]]},
  {nm:'Préparateur',ic:'herb',c:'#4fc98f',cap:200,tr:[['reb',5],['exp',1],['gold',10]]},
  {nm:'Alchimiste',ic:'alembic',c:'#3fb5d8',cap:300,tr:[['asc',1],['pets',3],['craft',1],['days',2]]},
- {nm:'Distillateur',ic:'urn',c:'#4f8ef0',cap:400,tr:[['boss0',1],['dfi',1],['exp',5],['cn',25]]},
- {nm:'Enchanteur',ic:'spark',c:'#7a6cf0',cap:500,tr:[['w',1],['asc',5],['en',3],['hat',1],['days',4]]},
- {nm:'Maître alchimiste',ic:'book',c:'#a15cf0',cap:600,tr:[['w',2],['dfi',4],['pets',6],['exp',20],['days',8]]},
- {nm:'Sage',ic:'orb',c:'#d05ce0',cap:700,tr:[['w',3],['asc',15],['craft',10],['mg',10],['days',14]]},
- {nm:'Grand Sage',ic:'moon',c:'#e85ca8',cap:800,tr:[['w',4],['dfi',8],['ks',1],['exp',50],['days',21]]},
- {nm:'Archimage',ic:'crown',c:'#f0705a',cap:900,tr:[['w',5],['asc',40],['pets',10],['cn',80],['days',30]]},
- {nm:'Archimage étoilé',ic:'constel',c:'#f0a040',cap:1000,tr:[['w',6],['dfi',13],['ks',4],['days',42]]},
+ {nm:'Distillateur',ic:'urn',c:'#4f8ef0',cap:400,tr:[['boss0',1],['dfi',1],['exp',5],['cn',15]]},
+ {nm:'Enchanteur',ic:'spark',c:'#7a6cf0',cap:500,tr:[['w',1],['asc',5],['en',3],['hat',1],['days',8]]},
+ {nm:'Maître alchimiste',ic:'book',c:'#a15cf0',cap:600,tr:[['w',2],['dfi',4],['pets',6],['exp',20],['days',14]]},
+ {nm:'Sage',ic:'orb',c:'#d05ce0',cap:700,tr:[['w',3],['asc',15],['craft',10],['mg',10],['days',21]]},
+ {nm:'Grand Sage',ic:'moon',c:'#e85ca8',cap:800,tr:[['w',4],['dfi',8],['ks',1],['exp',50],['days',29]]},
+ {nm:'Archimage',ic:'crown',c:'#f0705a',cap:900,tr:[['w',5],['asc',40],['pets',10],['cn',80],['days',38]]},
+ {nm:'Archimage étoilé',ic:'constel',c:'#f0a040',cap:1000,tr:[['w',6],['dfi',13],['ks',4],['days',45]]},
  {nm:'Archimage du Néant',ic:'hole',c:'#ffd76a',cap:1000,tr:[['done',1],['tow',20],['dfi',18],['exp',150],['days',60]]},
 ];
 GR.forEach(g=>{if(g.tr)g.T=g.tr.map(([k,v])=>Object.assign({g:v},GT[k](v)));});
@@ -3062,6 +3066,7 @@ const UL=[
  {k:'grade',sel:'#grb',ic:'xpot',t:'Les grades',d:'Tes objets plafonnent au niveau 100. Réussis les épreuves de ton grade pour lever la limite.',c:()=>S.st.reb>=1,go:()=>grOpen()},
  {k:'exp',sel:'#pmodes>:nth-child(2)',ic:'portal',t:'Les expéditions',d:'Envoie tes apprentis en mission pendant que tu joues ou que tu dors : ils rapportent élixir, perles et objets.',c:()=>S.st.reb>=2&&S.pt.some(x=>x>0),go:()=>goTo('plus',1)},
  {k:'en',sel:'#smodes>:nth-child(2)',ic:'spark',t:'Les enchantements',d:'Dépense des diamants pour enchanter tes objets du labo une fois leur niveau atteint.',c:()=>S.st.reb>=3,go:()=>goTo('spells',1)},
+ {k:'ab',sel:'#mab',ic:'coin',t:'L’achat automatique',d:'Touche « Auto » à côté de Max : le labo achète tout seul l’objet le plus rentable. Touche-le à nouveau pour l’arrêter.',c:()=>S.st.reb>=3},
  {k:'bgb',sel:'#bgb',ic:'xbag',t:'Le sac',d:'Les objets que tu trouves arrivent ici. Combine-les dans l’atelier pour fabriquer des potions.',c:()=>sumA(S.bag)>0||(S.st.craft|0)>0},
  {k:'prl',sel:'#pmodes>:nth-child(4)',ic:'pearl',t:'Perles et couveuse',d:'Les perles font monter tes familiers, et la couveuse fait éclore tes œufs.',c:()=>sumA(S.pl)>0||S.eggs>0||!!S.inc,go:()=>goTo('plus',3)},
  {k:'mg',sel:'#pmodes>:nth-child(3)',ic:'target',t:'Les mini-jeux',d:'Tes familiers t’invitent à jouer : quelques tickets par jour, des perles et des œufs à gagner.',c:()=>nPets()>=4&&S.st.reb>=3,go:()=>goTo('plus',2)},
@@ -3375,7 +3380,7 @@ $('#qok').addEventListener('pointerdown',e=>{e.preventDefault();$('#qmodal').cla
 
 /* ---------- Rendu général ---------- */
 function render(){
-  setTx(score,fmt(S.n));ulCheck();renderGrb();if($('#grd').classList.contains('on'))renderGr();
+  setTx(score,fmt(S.n));ulCheck();{const ab=$('#mab');if(ab){const ok=AUTO[0].ok();if(ab.style.display!==(ok?'':'none'))ab.style.display=ok?'':'none';ab.classList.toggle('on',!!S.auto.buy);}}renderGrb();if($('#grd').classList.contains('on'))renderGr();
   const a=auto()*mult()*warpM();
   {const bm=boostM(),t=Math.min(1,Math.log(bm)/Math.log(400)),bs=bm>1?'<b style="font-size:'+Math.round(15+13*t)+'px;color:hsl('+Math.round(48-46*t)+' 95% '+Math.round(62-6*t)+'%)">'+(a>0?' · ':'')+'Boost ×'+(Math.round(bm*10)/10)+'</b>':'';
   setHT($('#rate'),(a>0?fmt(a)+' /s':'')+bs);}
