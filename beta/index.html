@@ -695,7 +695,7 @@ textarea#exa{width:100%;background:rgba(0,0,0,.35);color:var(--ink);border:1px s
       <div class="modes" id="gmodes"><button class="on">Histoire</button><button>Succès</button><button>Apparence</button><button>Stats</button></div>
       <div class="scroll" id="qlist"></div>
       <div class="scroll" id="aclist" style="display:none"><small id="acs" class="mute" style="padding:0 4px"></small></div>
-      <div class="scroll" id="gapp" style="display:none"><div class="xc apph"><div class="row"><b id="skn">Chaudrons</b><button class="pb sm" id="skorig">Style d’origine</button></div><div class="chips" id="skchips"></div></div><div class="skgrid" id="skgrid"></div><div class="row apph2"><b>Décors et sons</b><span id="shn2" class="cy"></span></div><small class="mute" style="padding:0 4px;font-size:12.5px">Les décors se débloquent en atteignant chaque monde. Les sons s’achètent avec tes éclats.</small><div id="gappx" style="display:flex;flex-direction:column;gap:8px"></div></div>
+      <div class="scroll" id="gapp" style="display:none"><div class="xc apph"><div class="row"><b id="skn">Chaudrons</b><button class="pb sm" id="skorig">Style d’origine</button></div><div class="chips" id="skchips"></div></div><div class="skgrid" id="skgrid"></div><div class="row apph2"><b>Décors et sons</b><span id="shn2" class="cy" style="display:none"></span></div><small class="mute" style="padding:0 4px;font-size:12.5px">Chaque monde a son décor et son propre son de tap : tu les gagnes en y arrivant. Touche une image pour écouter le son.</small><div id="gappx" style="display:flex;flex-direction:column;gap:8px"></div></div>
       <div class="scroll" id="slist" style="display:none"></div>
     </section>
     <section id="v-plus" class="view">
@@ -865,22 +865,16 @@ const SKIN=[
  {body:'#134a6a',rim:'#2aa9d0',trim:'#c8fbff',leg:'#0a2a3d',fire:'brew'}
 ];
 
-/* Boutique d’éclats ✦ : décors, sons de tap, effets de tap. */
+/* Décors (et leur son de tap), gagnés en atteignant chaque monde. */
 const SHOP={
  bg:{t:'Décors',a:[
-  {nm:'Laboratoire',c:0,d:'Le labo de grand-mère, étagères et bougies.'},
-  {nm:'Forêt enchantée',c:3,d:'Pins, champignons lumineux et lucioles.'},
-  {nm:'Volcan',c:6,d:'Cratères en fusion et braises.'},
-  {nm:'Abysses',c:10,d:'Rayons de lumière, coraux et bulles.'},
-  {nm:'Cosmos',c:16,d:'Nébuleuses, planète à anneaux, étoiles filantes.'},
-  {nm:'Palais royal',c:30,d:'Colonnes, rideaux de velours et lustre d’or.'},
-  {nm:'Le Néant',c:0,d:'Un vide fissuré de lumière, où flottent des fragments de tous les mondes.'}]},
- snd:{t:'Sons de tap',a:[
-  {nm:'Magie',c:0,d:'Le petit bip du chaudron.'},
-  {nm:'Cristal',c:2,d:'Tintement cristallin.'},
-  {nm:'Tambour',c:4,d:'Un coup sourd et rond.'},
-  {nm:'Pièces',c:6,d:'Cliquetis de pièces d’or.'},
-  {nm:'Harpe',c:9,d:'Notes pincées au hasard.'}]}
+  {nm:'Laboratoire',c:0,d:'Le labo de grand-mère, étagères et bougies. Son : bulle.'},
+  {nm:'Forêt enchantée',c:3,d:'Pins, champignons lumineux et lucioles. Son : bois creux.'},
+  {nm:'Volcan',c:6,d:'Cratères en fusion et braises. Son : crépitement.'},
+  {nm:'Abysses',c:10,d:'Rayons de lumière, coraux et bulles. Son : goutte d’eau.'},
+  {nm:'Cosmos',c:16,d:'Nébuleuses, planète à anneaux, étoiles filantes. Son : laser.'},
+  {nm:'Palais royal',c:30,d:'Colonnes, rideaux de velours et lustre d’or. Son : harpe.'},
+  {nm:'Le Néant',c:0,d:'Un vide fissuré de lumière, où flottent des fragments de tous les mondes. Son : écho.'}]}
 };
 
 const CH=['Chapitre 1 · L’héritage','Chapitre 2 · Les murmures','Chapitre 3 · Le jardin interdit','Chapitre 4 · L’œil de cristal','Chapitre 5 · Le dragon endormi','Chapitre 6 · Le portail','Chapitre 7 · L’ordre des étoiles','Chapitre 8 · Les sables du temps','Chapitre 9 · La cour des légendes','Chapitre 10 · L’embrasement','Chapitre 11 · Le trône de joyaux','Épilogue'];
@@ -1005,13 +999,14 @@ S.skin=(S.skin===undefined||S.skin===null)?-1:+S.skin;
 if(!(S.skin>=0&&S.sk[S.skin]))S.skin=-1;
 S.sp=SP.map((_,i)=>+(S.sp&&S.sp[i])||0);
 S.cd=SP.map((_,i)=>+(S.sp&&S.cd&&S.cd[i])||0);
-var fxRefund=0,bgRefund=0;
+var fxRefund=0,bgRefund=0,sndRefund=0;
 function bgSync(){if(!S.wo||!S.own||!S.own.bg)return;const w=Math.min(6,S.wo.w);if(!S.bgmig){const C=[0,3,6,10,16,30,0];S.own.bg.forEach((o,k)=>{if(o&&k>w)bgRefund+=C[k]||0;});if(bgRefund)S.sh+=bgRefund;S.bgmig=1;}S.own.bg=S.own.bg.map((_,k)=>k<=w?1:0);if(!S.own.bg[S.sel.bg])S.sel.bg=w;}
 function initShop(r){
   if(r){S.own=null;S.sel=null;S.sh=0;}
   S.sh=+S.sh||0;S.own=S.own||{};S.sel=S.sel||{};
   if(S.own.fxs){const rf=[0,3,6,10,15].reduce((a,c,i)=>a+(S.own.fxs[i]?c:0),0);if(rf>0){S.sh+=rf;fxRefund=rf;}delete S.own.fxs;delete S.sel.fxs;}
-  ['bg','snd'].forEach(k=>{const n=SHOP[k].a.length;S.own[k]=Array.from({length:n},(_,i)=>i===0||(S.own[k]&&S.own[k][i])?1:0);S.sel[k]=+S.sel[k]||0;if(!S.own[k][S.sel[k]])S.sel[k]=0;});
+  if(S.own.snd){const rf=[0,2,4,6,9].reduce((a,c,i)=>a+(S.own.snd[i]?c:0),0);if(rf>0){S.sh+=rf;sndRefund=rf;}delete S.own.snd;delete S.sel.snd;}
+  ['bg'].forEach(k=>{const n=SHOP[k].a.length;S.own[k]=Array.from({length:n},(_,i)=>i===0||(S.own[k]&&S.own[k][i])?1:0);S.sel[k]=+S.sel[k]||0;if(!S.own[k][S.sel[k]])S.sel[k]=0;});
 }
 initShop();
 
@@ -1232,12 +1227,15 @@ function blip(f,d,type,v,r){
   }catch(e){}
 }
 function tapSnd(crit,k){
-  k=k===undefined?S.sel.snd:k;const f=Math.random();
-  if(k===0){if(crit)blip(760,.18,'triangle',.09);else blip(360+f*160,.09);}
-  else if(k===1){const b=1000+f*500;blip(b,.2,'sine',.06,1.01);setTimeout(()=>blip(b*1.5,crit?.28:.12,'sine',.04,1.01),crit?70:35);}
-  else if(k===2){blip(crit?190:140,.16,'sine',.18,.45);}
-  else if(k===3){blip(1400,.05,'square',.03,1.15);setTimeout(()=>blip(1900,.12,'square',.03,1.05),45);if(crit)setTimeout(()=>blip(2400,.14,'square',.03),110);}
-  else{const N=[523,587,659,784,880,1047],n=N[Math.floor(f*N.length)];blip(crit?n*2:n,.3,'triangle',.07,1.003);}
+  /* un son de tap par monde : il suit le décor équipé */
+  k=k===undefined?S.sel.bg:k;const f=Math.random(),T=(ms,fn)=>setTimeout(fn,ms);
+  if(k===1){blip(480+f*140,.07,'triangle',.13,.55);T(30,()=>blip(240+f*60,.05,'sine',.08,.7));if(crit)T(70,()=>{blip(2300,.1,'sine',.05,1.4);T(90,()=>blip(2700,.1,'sine',.04,1.3));});}
+  else if(k===2){blip(110+f*30,.2,'sawtooth',.05,.5);blip(1800+f*900,.03,'square',.02,.7);if(crit){T(40,()=>blip(2600,.03,'square',.025,.6));T(90,()=>blip(1500,.04,'square',.025,.6));blip(70,.3,'sine',.15,.6);}}
+  else if(k===3){blip(480+f*220,.12,'sine',.11,2.6);if(crit){T(110,()=>blip(700+f*200,.1,'sine',.06,2.4));T(220,()=>blip(900,.08,'sine',.035,2.2));}}
+  else if(k===4){blip(1500+f*400,.14,'square',.03,.22);if(crit)T(60,()=>blip(2400,.18,'sawtooth',.03,.18));}
+  else if(k===5){const N=[523,587,659,784,880,1047],n=N[Math.floor(f*N.length)];blip(crit?n*2:n,.3,'triangle',.07,1.003);if(crit)T(80,()=>blip(n*1.5,.3,'triangle',.05,1.003));}
+  else if(k===6){const n=f<.5?196:294;[0,140,280].forEach((ms,j)=>T(ms,()=>blip(n*(crit&&j?.5:1),.36,'sine',.1/(j+1),.97)));blip(n*2.01,.25,'triangle',.02,.99);}
+  else{if(crit)blip(760,.18,'triangle',.09);else blip(360+f*160,.09);}
 }
 function jingle(t){[0,1,2,3].forEach(k=>setTimeout(()=>blip(380*Math.pow(1.26,k)*(1+t*.08),.22,'triangle',.09),k*90));}
 function sndIcon(){$('#snd2').textContent=S.mute?'Son coupé':'Son activé';}
@@ -2412,7 +2410,7 @@ function renderEnch(){
 /* ---------- Notes de version ---------- */
 const VER=72;
 const PN=[
- [72,'Les décors se gagnent en atteignant chaque monde (les anciens achats sont remboursés en éclats)','Nouveau décor : le Néant'],
+ [72,'Les décors se gagnent en atteignant chaque monde (les anciens achats sont remboursés en éclats)','Nouveau décor : le Néant','Chaque monde a son propre son de tap, lié au décor (les sons achetés sont remboursés)'],
  [71,'Nouveau : les Mondes ! Touche les épées sur le labo','7 mondes avec chacun 2 gardiens (combat de 45 s) et un boss (siège long, même hors ligne)','Chaque boss vaincu donne une relique et ouvre un monde plus dur, avec gains ×25','Malédictions du boss à briser pendant le siège','Tour infinie après le Néant'],
  [70,'Les 5 décors à débloquer sont redessinés : forêt, volcan, abysses, cosmos et palais','Chaque décor a son propre cadre derrière le chaudron et ses lumières animées'],
  [69,'Correctif : l’en-tête repasse au premier plan, la rosace ne déborde plus','Histoire : le chapitre en cours s’affiche en haut'],
@@ -2714,13 +2712,13 @@ function ashBuy(id){
   S.sh-=c;S.ash[id]=l+1;S.st.buys++;jingle(3);flash('#ffc24d');say(it.nm+' niv '+(l+1)+' : '+it.e(l+1));
   petKey='';blip(620,.12,'triangle',.07);render();save();
 }
-const SHK=['bg','snd'];
+const SHK=['bg'];
 bgSync();
 const shopEl=$('#rshop');let shopBuilt=false;const shopRows=[];
 const FXTH=[['#4ff0b7','#58d6ff','#4ff0b7'],['#ffe38a','#fff','#ffc24d'],['#fff','#cfeaff','#9ad8ff'],['#ffc0dd','#ff8fc0','#fff0f6'],['#ff9a1f','#ffd36a','#ff5a1a']];
 function buildShop(){
   shopBuilt=true;
-  shopEl.innerHTML='<div class="shg2"><span class="mute">Éclats disponibles</span><b class="big" id="shn"></b></div><div class="mute" style="font-size:12.5px;line-height:1.4;padding:0 2px">Les dépenser ne réduit pas ton bonus permanent. Touche un titre pour replier ou déplier sa rubrique. Sons de tap : Grimoire › Apparence.</div>';
+  shopEl.innerHTML='<div class="shg2"><span class="mute">Éclats disponibles</span><b class="big" id="shn"></b></div><div class="mute" style="font-size:12.5px;line-height:1.4;padding:0 2px">Les dépenser ne réduit pas ton bonus permanent. Touche un titre pour replier ou déplier sa rubrique.</div>';
   ASH.forEach(g=>{
     const G2=shG[g.k]=shGroup(g.k,g.t,g.ic);
     g.a.forEach(it=>{
@@ -2741,7 +2739,7 @@ function buildShop(){
       d.innerHTML='<span class="shp k-'+k+'">'+th+'</span><div><b class="nm">'+(k==='bg'&&!S.own.bg[i]?'Décor secret':it.nm)+'</b><span class="ds">'+(k==='bg'&&!S.own.bg[i]?'Se débloque en atteignant le monde '+(i+1)+' : '+WORLDS[i].nm+'.':it.d)+'</span></div><button class="pb sm"></button>';
       const btn=d.querySelector('button');
       btn.addEventListener('click',()=>shopAct(k,i));
-      if(k==='snd')d.querySelector('.shp').addEventListener('pointerdown',e=>{e.preventDefault();tapSnd(false,i);});
+      d.querySelector('.shp').addEventListener('pointerdown',e=>{e.preventDefault();if(S.own.bg[i])tapSnd(false,i);});
       G2.body.appendChild(d);
       shopRows.push({k,i,el:d,btn,shp:d.querySelector('.shp'),nm:d.querySelector('.nm'),ds:d.querySelector('.ds'),rev:k!=='bg'||!!S.own.bg[i]});if(k==='bg'&&S.own.bg[i]){d.querySelector('.shp').innerHTML='<svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">'+SCN[i]()+'</svg>';}
     });
@@ -2755,9 +2753,7 @@ function shopAct(k,i){
     S.sh-=it.c;S.own[k][i]=1;S.st.buys++;jingle(2);
   }
   S.sel[k]=i;
-  if(k==='bg')setBG(i);
-  else if(k==='snd')tapSnd(true,i);
-  blip(520,.12,'triangle',.07);render();save();
+  setBG(i);tapSnd(true,i);render();save();
 }
 function renderShopS(){
   if(!shopBuilt)buildShop();
@@ -2944,7 +2940,7 @@ function walRows(){
   return [
    ['flask','Élixir',fmt(S.n),'Se gagne en tapant et avec tes objets du labo.','Achète les objets du labo et améliore les sortilèges.','labo'],
    ['dia','Diamants',fmt(S.dia),'Renaissances, histoire du grimoire, expéditions.','Arbre de compétences et enchantements.','renais',0],
-   ['shard','Éclats',fmt(S.sh),'À chaque ascension (+10 % de gains chacun, pour toujours).','Boutique d’éclats et sons de tap.','renais',1],
+   ['shard','Éclats',fmt(S.sh),'À chaque ascension (+10 % de gains chacun, pour toujours).','Boutique d’éclats.','renais',1],
    ['pearl','Perles','<span class="pls">'+S.pl.map((v,k)=>k<5||six?PRL(k)+fmt(v):'').join('')+'</span>','Expéditions, mini-jeux, œufs.','Font monter et éveiller tes familiers.','plus',0],
    ['xbag','Objets du sac',fmt(items),'Expéditions, coffres de quêtes, défis, mini-jeux, roue.','Fabriquer des potions (Sac › Artisanat).','sac'],
    ['clover','Tickets de jeu',tickD()+'/'+tkM()+(S.mgx?' + '+S.mgx:''),'Chaque jour à minuit, roue, artisanat.','Jouer aux mini-jeux des familiers.','plus',2],
@@ -3379,7 +3375,7 @@ if(reduce)drawBG(0);else requestAnimationFrame(loopBG);
   go.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();end();});
   sp.addEventListener('pointerdown',e=>{e.preventDefault();if(!done)mOn();});
 })();
-sndIcon();modeUI();applyTier();if(fxRefund)setTimeout(()=>say('Les effets de tap ont été retirés de la boutique : '+fxRefund+' éclats remboursés'),1500);if(bgRefund)setTimeout(()=>say('Les décors se gagnent désormais en voyageant : '+bgRefund+' éclats remboursés'),2200);updateSpoon();setBG(S.sel.bg);
+sndIcon();modeUI();applyTier();if(fxRefund)setTimeout(()=>say('Les effets de tap ont été retirés de la boutique : '+fxRefund+' éclats remboursés'),1500);if(sndRefund)setTimeout(()=>say('Les sons de tap suivent maintenant le monde : '+sndRefund+' éclats remboursés'),2900);if(bgRefund)setTimeout(()=>say('Les décors se gagnent désormais en voyageant : '+bgRefund+' éclats remboursés'),2200);updateSpoon();setBG(S.sel.bg);
 offline();
 if(!S.intro){S.intro=1;if(S.total<=0&&S.st.taps===0)showStory('Prologue','Le labo de grand-mère','Grand-mère a disparu en laissant son laboratoire… et un vieux chaudron muet. Tape dessus pour le réveiller : chaque objectif du grimoire racontera la suite.','');}
 goldLoop(15000);
