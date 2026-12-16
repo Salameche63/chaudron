@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Chaudron">
 <link rel="manifest" href="manifest.webmanifest">
+<script>(function(){function f(){var g=0;try{if(navigator.standalone===true){var sh=innerWidth<innerHeight?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);g=Math.round(sh-innerHeight);if(g<0||g>120)g=0;}}catch(e){}document.documentElement.style.setProperty("--gapb",g+"px");}f();addEventListener("resize",f);addEventListener("orientationchange",function(){setTimeout(f,300);});})();</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="theme-color" content="#120a24">
@@ -20,9 +21,9 @@ html,body{height:100%;margin:0;background:var(--bg)}
 html{-webkit-text-size-adjust:100%;touch-action:manipulation}
 body{color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;background:radial-gradient(120% 70% at 50% 32%,#33206a 0%,var(--bg) 72%)}
 button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#bg{position:fixed;inset:0;width:100%;height:calc(100% + var(--gapb,0px));z-index:0;pointer-events:none}
 #moon{position:fixed;left:50%;top:34%;width:min(78vw,56vh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(235,228,255,.1) 0,rgba(235,228,255,.07) 60%,rgba(160,140,255,.04) 70%,transparent 71%);pointer-events:none;z-index:0}
-#app{position:fixed;top:0;left:0;right:0;bottom:0;z-index:1;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 6px) 12px 0;gap:6px}
+#app{position:fixed;top:0;left:0;right:0;bottom:calc(-1 * var(--gapb,0px));z-index:1;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 6px) 12px 0;gap:6px}
 header{flex:none;display:grid;grid-template-columns:78px 1fr 78px;align-items:start}
 .hc{text-align:center}
 #score{font-size:clamp(38px,12vw,56px);font-weight:800;color:var(--brew);line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 0 28px color-mix(in srgb,var(--brew) 45%,transparent)}
@@ -200,7 +201,7 @@ nav button{height:52px;border:0;border-radius:16px;background:rgba(255,255,255,.
 nav button span{font-size:19px;line-height:1}
 nav button.on{background:rgba(255,255,255,.17);color:var(--ink)}
 nav button.dot::after{content:'';position:absolute;right:calc(50% - 24px);top:6px;width:9px;height:9px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy)}
-.ov{position:fixed;inset:0;background:rgba(10,4,24,.72);display:none;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));z-index:30}
+.ov{position:fixed;inset:0;bottom:calc(-1 * var(--gapb,0px));background:rgba(10,4,24,.72);display:none;align-items:flex-end;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(16px + env(safe-area-inset-bottom,0px));z-index:30}
 .ov.on{display:flex}
 .card{width:100%;max-width:420px;background:var(--bg2);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px;animation:up .25s ease-out}
 @keyframes up{from{transform:translateY(30px);opacity:0}}
@@ -219,7 +220,7 @@ nav button.dot::after{content:'';position:absolute;right:calc(50% - 24px);top:6p
 html{overflow:hidden}
 
 /* ===== Refonte visuelle ===== */
-#scene{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity .3s}
+#scene{position:fixed;inset:0;bottom:calc(-1 * var(--gapb,0px));z-index:0;pointer-events:none;transition:opacity .3s}
 body:not(.inlab) #scene{opacity:.28}
 #scene svg{width:100%;height:100%;display:block}
 .cf{transform-box:fill-box;transform-origin:50% 100%;animation:cf .35s ease-in-out infinite alternate}
@@ -312,7 +313,7 @@ nav button.on{background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,2
 #my.rdy .fi .ic{filter:none;animation:hue 1.1s linear infinite}#my.rdy .rg{stroke:#c8a0ff}
 #my .fzc,#qb .fzc,#wb .fzc,#fz .fzc{background:rgba(14,6,32,.72);padding:1px 6px;border-radius:8px;position:absolute;top:46px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10.5px;font-weight:800;color:var(--ink);text-shadow:0 1px 3px #000,0 0 6px #000;white-space:nowrap}
 #qb .qd{position:absolute;right:-3px;top:-3px;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);display:none}#qb.n .qd{display:block}
-#qdc{max-height:86vh;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;font-size:14px}
+#qdc{max-height:100%;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;font-size:14px}
 #qdc h3{margin:6px 0 0;font-size:16px}#qdc .sub{color:var(--mute);font-size:12px}
 .qi{display:flex;flex-direction:column;gap:4px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.06)}
 .qi.ok{box-shadow:inset 0 0 0 1.5px var(--brew)}.qi .qt{display:flex;justify-content:space-between;gap:8px;font-weight:600}.qi .qt em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -370,7 +371,7 @@ body:not(.inlab) .fire *,body:not(.inlab) .bub,body:not(.inlab) .stm,body:not(.i
 .hr{justify-self:end;display:flex;gap:6px;align-items:center}
 #acb{position:relative;width:32px;height:32px;border:0;border-radius:50%;padding:0;background:rgba(255,255,255,.08);display:grid;place-items:center}#acb .ic{width:20px;height:20px}
 #acb.dot::after{content:'';position:absolute;right:-1px;top:-1px;width:9px;height:9px;border-radius:50%;background:var(--crit);box-shadow:0 0 0 2px var(--bg)}
-#acc{max-height:86vh;display:flex;flex-direction:column;gap:6px}#acc .row{display:flex;justify-content:space-between;align-items:center}#acc #ach{font-size:17px}#acc #acs{font-size:12px}
+#acc{max-height:100%;display:flex;flex-direction:column;gap:6px}#acc .row{display:flex;justify-content:space-between;align-items:center}#acc #ach{font-size:17px}#acc #acs{font-size:12px}
 #acc #aclist{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:8px}
 .lite .bb,.lite .rp,.lite .fire .em,.lite .stm,.lite .bub{display:none!important}
 textarea#exa{width:100%;background:rgba(0,0,0,.35);color:var(--ink);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:10px;font:12px/1.3 ui-monospace,monospace;-webkit-user-select:text;user-select:text;resize:none}
@@ -519,7 +520,7 @@ textarea#exa{width:100%;background:rgba(0,0,0,.35);color:var(--ink);border:1px s
 
 <div id="flash"></div>
 <div id="evo"></div>
-<div id="sheet" class="ov"><div class="card"><div class="row"><b>Réglages</b><button id="x" class="ib" aria-label="Fermer"><svg class="ic" style="width:24px;height:24px"><use href="#i-x"/></svg></button></div><button id="snd2" class="ln"></button><button id="vib" class="ln"></button><button id="lite" class="ln"></button><small id="cls" class="mute" style="text-align:center;font-size:12px"></small><button id="exp" class="ln">Exporter ma sauvegarde</button><button id="imp" class="ln">Importer une sauvegarde</button><button id="rst" class="ln danger">Réinitialiser la sauvegarde</button></div></div>
+<div id="sheet" class="ov"><div class="card"><div class="row"><b>Réglages</b><button id="x" class="ib" aria-label="Fermer"><svg class="ic" style="width:24px;height:24px"><use href="#i-x"/></svg></button></div><button id="snd2" class="ln"></button><button id="vib" class="ln"></button><button id="lite" class="ln"></button><small id="cls" class="mute" style="text-align:center;font-size:12px"></small><small id="ver" class="mute" style="text-align:center;font-size:10.5px;opacity:.7"></small><button id="exp" class="ln">Exporter ma sauvegarde</button><button id="imp" class="ln">Importer une sauvegarde</button><button id="rst" class="ln danger">Réinitialiser la sauvegarde</button></div></div>
 <div id="qmodal" class="ov"><div class="card center"><div class="bigic"><svg class="ic"><use href="#i-scroll"/></svg></div><div class="mute" id="qc"></div><b id="qh" style="font-size:20px"></b><div class="story" id="qs"></div><div id="qr" class="big cy"></div><button id="qok" class="pb brew">Continuer</button></div></div>
 <div id="mgo" class="ov"><div class="card" id="mgc"><div class="row"><b id="mgt"></b><span id="mgi"></span></div><div id="mga"></div><div id="mgr"></div></div></div>
 <div id="cldm" class="ov"><div class="card center"><b>Sauvegarde en ligne trouvée</b><small id="cldt" class="mute" style="font-size:14px;line-height:1.4"></small><button class="pb gold" id="cldy" style="width:100%">Charger cette partie</button><button class="pb" id="cldn" style="width:100%">Garder la partie actuelle</button></div></div>
@@ -2046,7 +2047,7 @@ VIEWS.forEach(n=>$('#t-'+n).addEventListener('pointerdown',e=>{e.preventDefault(
 goal.addEventListener('click',()=>setView('gri'));
 $('#chip').addEventListener('pointerdown',e=>{e.preventDefault();setView('renais');});
 const sh=$('#sheet');
-$('#gear').addEventListener('pointerdown',e=>{e.preventDefault();cloudTxt();sh.classList.add('on');});
+$('#gear').addEventListener('pointerdown',e=>{e.preventDefault();cloudTxt();setTx($('#ver'),'Version 45 · '+innerWidth+'×'+innerHeight+' / écran '+screen.height+(navigator.standalone?' · app':'')+' · écart '+getComputedStyle(document.documentElement).getPropertyValue('--gapb'));sh.classList.add('on');});
 $('#acb').addEventListener('pointerdown',e=>{e.preventDefault();acNew=false;renderAch();acm.classList.add('on');$('#acb').classList.remove('dot');blip(520,.08);});
 $('#acx').addEventListener('pointerdown',e=>{e.preventDefault();acm.classList.remove('on');});
 acm.addEventListener('pointerdown',e=>{if(e.target===acm)acm.classList.remove('on');});
