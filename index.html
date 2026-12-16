@@ -22,7 +22,7 @@ body{color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-s
 button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 #moon{position:fixed;left:50%;top:34%;width:min(78vw,56vh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(235,228,255,.1) 0,rgba(235,228,255,.07) 60%,rgba(160,140,255,.04) 70%,transparent 71%);pointer-events:none;z-index:0}
-#app{position:relative;z-index:1;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 6px) 12px 0;gap:6px}
+#app{position:fixed;top:0;left:0;right:0;bottom:0;z-index:1;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 6px) 12px 0;gap:6px}
 header{flex:none;display:grid;grid-template-columns:78px 1fr 78px;align-items:start}
 .hc{text-align:center}
 #score{font-size:clamp(38px,12vw,56px);font-weight:800;color:var(--brew);line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 0 28px color-mix(in srgb,var(--brew) 45%,transparent)}
@@ -195,7 +195,7 @@ body.rage #glow{background:radial-gradient(circle,rgba(255,94,147,.5),transparen
 .story{font-size:15px;line-height:1.45;font-style:italic;opacity:.9}
 
 /* Navigation et fenêtres */
-nav{flex:none;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:6px 0 calc(8px + env(safe-area-inset-bottom,0px))}
+nav{flex:none;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:6px 0 max(8px,calc(env(safe-area-inset-bottom,0px) - 6px))}
 nav button{height:52px;border:0;border-radius:16px;background:rgba(255,255,255,.07);color:var(--mute);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;padding:0}
 nav button span{font-size:19px;line-height:1}
 nav button.on{background:rgba(255,255,255,.17);color:var(--ink)}
