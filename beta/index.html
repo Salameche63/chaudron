@@ -622,6 +622,34 @@ textarea#exa{width:100%;background:rgba(0,0,0,.35);color:var(--ink);border:1px s
 .cpr:empty,#cpe:empty,.cpl:empty,#cpk:empty{display:none}
 #cpb,#cpx{width:100%}
 #cpx{background:linear-gradient(180deg,#e0463a,#a81e16);color:#fff;box-shadow:0 3px 0 #6a120c}
+
+.stc{gap:16px;max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain}
+.sth{font-size:22px}
+.stl{display:block;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:0 0 7px 8px}
+.stb{background:rgba(255,255,255,.06);border-radius:18px;overflow:hidden}
+.str{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border:0;border-radius:0;background:none;color:var(--ink);text-align:left;font:inherit;position:relative}
+.str+.str{border-top:1px solid rgba(255,255,255,.07)}
+.str:active:not(.sts){background:rgba(255,255,255,.05)}
+.sti{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--c);flex:none;color:#fff}
+.sti .ic{width:21px;height:21px}
+.stt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.stt b{font-size:15.5px}.stt small{color:var(--mute);font-size:12.5px;line-height:1.3;font-weight:500}
+.sw{width:50px;height:30px;border-radius:15px;background:rgba(255,255,255,.2);position:relative;flex:none;transition:background .2s}
+.sw::after{content:'';position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 2px 5px #0006}
+.str.on .sw{background:#42c97a}.str.on .sw::after{transform:translateX(20px)}
+.chev{font-style:normal;color:var(--mute);font-size:26px;line-height:1;margin-right:2px}
+.cdot{width:12px;height:12px;border-radius:50%;background:#ffb02e;flex:none;margin:0 12px;box-shadow:0 0 10px #ffb02e}.cdot.ok{background:#42c97a;box-shadow:0 0 10px #42c97a}
+.st2{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 12px}
+.stbn{border:0;border-radius:13px;padding:11px;background:rgba(255,255,255,.1);color:var(--ink);font-weight:800;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:7px}
+.stbn .ic{width:19px;height:19px}
+.stbn.red{background:linear-gradient(180deg,#e0463a,#a81e16);color:#fff}
+.strst{border:0;background:none;color:var(--crit);font-weight:700;font-size:14px;padding:4px 10px;align-self:center}
+.strst[hidden]{display:none}
+.strc{background:rgba(255,80,100,.1);border:1.5px solid rgba(255,80,100,.35);border-radius:16px;padding:14px;text-align:center;display:flex;flex-direction:column;gap:8px}
+.strc[hidden]{display:none}
+.strc small{font-size:12.5px;line-height:1.35}
+.strc div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.stv{text-align:center;color:var(--mute);font-size:11.5px;opacity:.7;margin-top:-6px}
 </style>
 </head>
 <body class="inlab">
@@ -768,7 +796,7 @@ textarea#exa{width:100%;background:rgba(0,0,0,.35);color:var(--ink);border:1px s
 
 <div id="flash"></div>
 <div id="evo"></div>
-<div id="sheet" class="ov"><div class="card"><div class="row"><b>Réglages</b><button id="x" class="ib" aria-label="Fermer"><svg class="ic" style="width:24px;height:24px"><use href="#i-x"/></svg></button></div><button id="snd2" class="ln"></button><button id="vib" class="ln"></button><button id="lite" class="ln"></button><small id="cls" class="mute" style="text-align:center;font-size:12px"></small><small id="ver" class="mute" style="text-align:center;font-size:10.5px;opacity:.7"></small><button id="pnb" class="ln">Notes de version</button><button id="exp" class="ln">Exporter ma sauvegarde</button><button id="imp" class="ln">Importer une sauvegarde</button><button id="rst" class="ln danger">Réinitialiser la sauvegarde</button></div></div>
+<div id="sheet" class="ov"><div class="card stc"><div class="row"><b class="sth">Réglages</b><button id="x" class="ib" aria-label="Fermer"><svg class="ic" style="width:24px;height:24px"><use href="#i-x"/></svg></button></div><div><small class="stl">Jeu</small><div class="stb"><button id="snd2" class="str"><span class="sti" style="--c:#2f7fd0"><svg class="ic"><use href="#i-note"/></svg></span><span class="stt"><b>Son</b><small>Bruitages et musique</small></span><i class="sw"></i></button><button id="vib" class="str"><span class="sti" style="--c:#d9692c"><svg class="ic" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="2" fill="#fff"/><path d="M4.5 8v8M19.5 8v8M2 10.5v3M22 10.5v3" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span><span class="stt"><b>Vibrations</b><small>Aux coups critiques et aux bonus</small></span><i class="sw"></i></button><button id="lite" class="str"><span class="sti" style="--c:#7a4fe0"><svg class="ic"><use href="#i-spark"/></svg></span><span class="stt"><b>Effets réduits</b><small>Moins d’animations, plus de batterie</small></span><i class="sw"></i></button></div></div><div><small class="stl">Sauvegarde</small><div class="stb"><div class="str sts" id="cls"></div><div class="st2"><button id="exp" class="stbn"><svg class="ic" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M5 15v4h14v-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Exporter</button><button id="imp" class="stbn"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 15v4h14v-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Importer</button></div></div></div><div><small class="stl">À propos</small><div class="stb"><button id="pnb" class="str"><span class="sti" style="--c:#c98d14"><svg class="ic"><use href="#i-scroll"/></svg></span><span class="stt"><b>Nouveautés</b><small>Tout ce qui a changé dans le jeu</small></span><i class="chev">›</i></button></div></div><button id="rst" class="strst">Réinitialiser la partie</button><div id="rstc" class="strc" hidden><b>Tout effacer ?</b><small class="mute">Ta partie repart de zéro, sur cet appareil et en ligne. C’est définitif : exporte-la d’abord si tu veux la garder.</small><div><button id="rstn" class="stbn">Annuler</button><button id="rsty" class="stbn red">Effacer</button></div></div><small id="ver" class="stv"></small></div></div>
 <div id="qmodal" class="ov"><div class="card center"><div class="bigic"><svg class="ic"><use href="#i-scroll"/></svg></div><div class="mute" id="qc"></div><b id="qh" style="font-size:20px"></b><div class="story" id="qs"></div><div id="qr" class="big cy"></div><button id="qok" class="pb brew">Continuer</button></div></div>
 <div id="mgo" class="ov"><div class="card" id="mgc"><div class="row"><b id="mgt"></b><span id="mgi"></span></div><div id="mga"></div><div id="mgr"></div></div></div>
 <div id="cldm" class="ov"><div class="card center"><b>Sauvegarde en ligne trouvée</b><small id="cldt" class="mute" style="font-size:14px;line-height:1.4"></small><button class="pb gold" id="cldy" style="width:100%">Charger cette partie</button><button class="pb" id="cldn" style="width:100%">Garder la partie actuelle</button></div></div>
@@ -1290,7 +1318,7 @@ function tapSnd(crit,k){
   else{if(crit)blip(760,.18,'triangle',.09);else blip(360+f*160,.09);}
 }
 function jingle(t){[0,1,2,3].forEach(k=>setTimeout(()=>blip(380*Math.pow(1.26,k)*(1+t*.08),.22,'triangle',.09),k*90));}
-function sndIcon(){$('#snd2').textContent=S.mute?'Son coupé':'Son activé';}
+function sndIcon(){$('#snd2').classList.toggle('on',!S.mute);}
 
 /* musique d’écran titre : chiptune rétro générée à la volée */
 const MUS=(function(){
@@ -2462,8 +2490,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=73;
+const VER=74;
 const PN=[
+ [74,'Réglages repensés : interrupteurs, état de la sauvegarde en un coup d’œil, réinitialisation mieux protégée'],
  [73,'Nouveau : la Constellation ! Une carte de 128 étoiles à zoomer, qui remplace l’arbre et la boutique d’éclats (tes achats y sont transférés)','Étoiles bleues (diamants) rachetées à chaque ascension, étoiles dorées (éclats) permanentes','8 étoiles majeures qui changent ta façon de jouer, et des régions qui s’éclairent à chaque nouveau monde'],
  [72,'Les décors se gagnent en atteignant chaque monde (les anciens achats sont remboursés en éclats)','Nouveau décor : le Néant','Chaque monde a son propre son de tap, lié au décor (les sons achetés sont remboursés)'],
  [71,'Nouveau : les Mondes ! Touche les épées sur le labo','7 mondes avec chacun 2 gardiens (combat de 45 s) et un boss (siège long, même hors ligne)','Chaque boss vaincu donne une relique et ouvre un monde plus dur, avec gains ×25','Malédictions du boss à briser pendant le siège','Tour infinie après le Néant'],
@@ -2558,7 +2587,7 @@ setInterval(()=>{if(!document.hidden&&view==='labo'&&performance.now()-lastTap>4
 /* réglages : vibrations, effets réduits, export / import */
 const _vib=navigator.vibrate?navigator.vibrate.bind(navigator):null;
 try{navigator.vibrate=function(p){return S.vib===false?false:(_vib?_vib(p):false);};}catch(e){}
-function applyOpt(){document.body.classList.toggle('lite',!!S.lite);setTx($('#vib'),'Vibrations : '+(S.vib?'activées':'coupées'));setTx($('#lite'),'Effets réduits : '+(S.lite?'oui (téléphone économe)':'non'));}
+function applyOpt(){document.body.classList.toggle('lite',!!S.lite);$('#vib').classList.toggle('on',!!S.vib);$('#vib').style.display=_vib?'':'none';$('#lite').classList.toggle('on',!!S.lite);}
 $('#vib').addEventListener('pointerdown',e=>{e.preventDefault();S.vib=!S.vib;if(S.vib&&_vib)_vib(30);applyOpt();save();});
 $('#lite').addEventListener('pointerdown',e=>{e.preventDefault();S.lite=!S.lite;applyOpt();save();});
 applyOpt();
@@ -3057,7 +3086,7 @@ VIEWS.forEach(n=>$('#t-'+n).addEventListener('pointerdown',e=>{e.preventDefault(
 goal.addEventListener('click',()=>goTo('gri',0));
 $('#chip').addEventListener('pointerdown',e=>{e.preventDefault();openWal();});
 const sh=$('#sheet');
-$('#gear').addEventListener('pointerdown',e=>{e.preventDefault();cloudTxt();setTx($('#ver'),'Version '+VER+' · '+innerWidth+'×'+innerHeight+' / écran '+screen.height+(navigator.standalone?' · app':'')+' · écart '+getComputedStyle(document.documentElement).getPropertyValue('--gapb'));sh.classList.add('on');});
+$('#gear').addEventListener('pointerdown',e=>{e.preventDefault();cloudTxt();applyOpt();sndIcon();$('#rstc').hidden=true;rs.hidden=false;setTx($('#ver'),'Chaudron · version '+VER);sh.classList.add('on');});
 $('#x').addEventListener('pointerdown',e=>{e.preventDefault();sh.classList.remove('on');});
 sh.addEventListener('pointerdown',e=>{if(e.target===sh)sh.classList.remove('on');});
 $('#ok').addEventListener('pointerdown',e=>{e.preventDefault();$('#modal').classList.remove('on');});
@@ -3121,10 +3150,10 @@ asb.addEventListener('pointerdown',e=>{
   showStory('Ascension','Tu t’élèves au-dessus du chaudron','Les étoiles se souviennent de toi. Tout recommence, mais tu brilles plus fort.','+'+ge+' '+SHD+'<br><small>Sac : '+itx+'</small>');
   save();render();
 });
-rs.addEventListener('pointerdown',e=>{
-  e.preventDefault();
-  if(!rsT){rs.textContent='Confirmer la remise à zéro ?';rsT=setTimeout(()=>{rsT=0;rs.textContent='Réinitialiser la sauvegarde';},3000);return;}
-  clearTimeout(rsT);rsT=0;rs.textContent='Réinitialiser la sauvegarde';
+rs.addEventListener('pointerdown',e=>{e.preventDefault();rs.hidden=true;$('#rstc').hidden=false;blip(300,.08);});
+$('#rstn').addEventListener('pointerdown',e=>{e.preventDefault();$('#rstc').hidden=true;rs.hidden=false;});
+$('#rsty').addEventListener('pointerdown',e=>{
+  e.preventDefault();$('#rstc').hidden=true;rs.hidden=false;
   S.n=0;S.total=0;S.run=0;S.ess=0;S.dia=0;S.essA=0;S.stars=0;S.lv=G.map(()=>0);S.cn={};S.boost=0;S.bcd=90;S.pt=P.map(()=>0);S.pe=[];S.ing=0;S.en=G.map(()=>0);S.auto={};S.dfi=[0,0,0,0,0,0];S.chl=-1;S.ps=P.map(()=>0);S.ch=P.map(()=>0);S.du=[];S.eggs=0;S.inc=null;S.wo={w:0,g:0,bh:null,cd:0,rel:[],gk:0,cu:0,pk:0,beat:false,done:false,tw:{f:1,best:0,cd:0}};S.mgb=[0,0,0,0];S.ex=[null,null,null,null,null];S.bag=IT.map(()=>0);S.pot={};S.pl=[0,0,0,0,0,0];S.wj=0;S.wd='';S.wbE=0;S.mode=0;evs.fill(0);combo=0;tier=0;
   S.q=0;S.st=ST0();S.intro=0;initShop(true);bgSync();cfRe();setBG(0);S.sk=SKINS.map(()=>0);S.skin=-1;S.sp=SP.map(()=>0);S.cd=SP.map(()=>0);act.fill(0);
   rows.forEach(r=>{r.t=-1;r.lk=false;});spoonT=-1;
@@ -3155,7 +3184,7 @@ setInterval(()=>{
 function save(){if(window.__ns)return;try{S.t=Date.now();localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}cloudQ();}
 /* ---------- Sauvegarde en ligne (liée au compte Claude) ---------- */
 var cloudRef=null,cloudW=0,cloudBusy=false,cloudOk=null,cloudAsk=false;
-function cloudTxt(){const el=$('#cls');if(!el)return;setTx(el,cloudOk===null?'Sauvegarde en ligne : connexion…':cloudOk?'Sauvegarde en ligne active'+(cloudW?' · dernière il y a '+Math.max(0,Math.round((Date.now()-cloudW)/60000))+' min':''):'Sauvegarde sur cet appareil · pense à exporter ta partie de temps en temps.');}
+function cloudTxt(){const el=$('#cls');if(!el)return;const m=cloudW?Math.max(0,Math.round((Date.now()-cloudW)/60000)):-1;setHT(el,cloudOk===null?'<i class="cdot"></i><span class="stt"><b>Connexion…</b><small>Recherche de ta sauvegarde en ligne</small></span>':cloudOk?'<i class="cdot ok"></i><span class="stt"><b>Sauvegardée en ligne</b><small>'+(m<0?'Synchronisée avec ton compte':m<1?'À l’instant':'Il y a '+m+' min')+'</small></span>':'<i class="cdot"></i><span class="stt"><b>Sur cet appareil</b><small>Exporte ta partie de temps en temps pour ne rien perdre</small></span>');}
 async function cloudWrite(force){
   if(!cloudRef||cloudBusy||cloudAsk||window.__ns)return;if(!force&&Date.now()-cloudW<45000)return;
   cloudBusy=true;try{
