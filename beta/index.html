@@ -1159,7 +1159,7 @@ try{const raw=localStorage.getItem(KEY),r=JSON.parse(raw||'null');
   const tw=KEY!=='chaudron-v2'&&/[?&]wipe\b/.test(location.search);
   if(tw)try{history.replaceState(null,'',location.pathname);}catch(e){}
   if(r&&typeof r==='object'){
-    if(tw||(!r.w1&&((+r.total||0)>0||(r.st&&+r.st.taps>0)))){try{localStorage.setItem(KEY+'-avant-1.0',raw);}catch(e){}WIPED=1;}
+    if(tw||(KEY==='chaudron-v2'&&!r.w1&&((+r.total||0)>0||(r.st&&+r.st.taps>0)))){try{localStorage.setItem(KEY+'-avant-1.0',raw);}catch(e){}WIPED=1;}
     else S=Object.assign(S,r);}
 }catch(e){}
 S.w1=1;
