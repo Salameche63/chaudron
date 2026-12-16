@@ -695,7 +695,7 @@ textarea#exa{width:100%;background:rgba(0,0,0,.35);color:var(--ink);border:1px s
       <div class="modes" id="gmodes"><button class="on">Histoire</button><button>Succès</button><button>Apparence</button><button>Stats</button></div>
       <div class="scroll" id="qlist"></div>
       <div class="scroll" id="aclist" style="display:none"><small id="acs" class="mute" style="padding:0 4px"></small></div>
-      <div class="scroll" id="gapp" style="display:none"><div class="xc apph"><div class="row"><b id="skn">Chaudrons</b><button class="pb sm" id="skorig">Style d’origine</button></div><div class="chips" id="skchips"></div></div><div class="skgrid" id="skgrid"></div><div class="row apph2"><b>Décors et sons</b><span id="shn2" class="cy"></span></div><small class="mute" style="padding:0 4px;font-size:12.5px">Ils s’achètent avec tes éclats d’ascension.</small><div id="gappx" style="display:flex;flex-direction:column;gap:8px"></div></div>
+      <div class="scroll" id="gapp" style="display:none"><div class="xc apph"><div class="row"><b id="skn">Chaudrons</b><button class="pb sm" id="skorig">Style d’origine</button></div><div class="chips" id="skchips"></div></div><div class="skgrid" id="skgrid"></div><div class="row apph2"><b>Décors et sons</b><span id="shn2" class="cy"></span></div><small class="mute" style="padding:0 4px;font-size:12.5px">Les décors se débloquent en atteignant chaque monde. Les sons s’achètent avec tes éclats.</small><div id="gappx" style="display:flex;flex-direction:column;gap:8px"></div></div>
       <div class="scroll" id="slist" style="display:none"></div>
     </section>
     <section id="v-plus" class="view">
@@ -873,7 +873,8 @@ const SHOP={
   {nm:'Volcan',c:6,d:'Cratères en fusion et braises.'},
   {nm:'Abysses',c:10,d:'Rayons de lumière, coraux et bulles.'},
   {nm:'Cosmos',c:16,d:'Nébuleuses, planète à anneaux, étoiles filantes.'},
-  {nm:'Palais royal',c:30,d:'Colonnes, rideaux de velours et lustre d’or.'}]},
+  {nm:'Palais royal',c:30,d:'Colonnes, rideaux de velours et lustre d’or.'},
+  {nm:'Le Néant',c:0,d:'Un vide fissuré de lumière, où flottent des fragments de tous les mondes.'}]},
  snd:{t:'Sons de tap',a:[
   {nm:'Magie',c:0,d:'Le petit bip du chaudron.'},
   {nm:'Cristal',c:2,d:'Tintement cristallin.'},
@@ -1004,7 +1005,8 @@ S.skin=(S.skin===undefined||S.skin===null)?-1:+S.skin;
 if(!(S.skin>=0&&S.sk[S.skin]))S.skin=-1;
 S.sp=SP.map((_,i)=>+(S.sp&&S.sp[i])||0);
 S.cd=SP.map((_,i)=>+(S.sp&&S.cd&&S.cd[i])||0);
-var fxRefund=0;
+var fxRefund=0,bgRefund=0;
+function bgSync(){if(!S.wo||!S.own||!S.own.bg)return;const w=Math.min(6,S.wo.w);if(!S.bgmig){const C=[0,3,6,10,16,30,0];S.own.bg.forEach((o,k)=>{if(o&&k>w)bgRefund+=C[k]||0;});if(bgRefund)S.sh+=bgRefund;S.bgmig=1;}S.own.bg=S.own.bg.map((_,k)=>k<=w?1:0);if(!S.own.bg[S.sel.bg])S.sel.bg=w;}
 function initShop(r){
   if(r){S.own=null;S.sel=null;S.sh=0;}
   S.sh=+S.sh||0;S.own=S.own||{};S.sel=S.sel||{};
@@ -2133,7 +2135,7 @@ const WORLDS=[
   en:[{nm:'Météore vivant',ic:'meteor',col:'#ffb030'},{nm:'Tisseuse d’étoiles',ic:'constel',col:'#7fd7ff'},{nm:'Dévoreur d’étoiles',ic:'galaxy',col:'#a02bff',boss:1}]},
  {nm:'Palais royal',bg:5,tw:'Diamants ×2, mais les objets coûtent ×5.',rel:'Couronne du Roi-Sorcier',rd:'Diamants ×2',fl:'Le Roi-Sorcier ôte sa couronne : « Ta grand-mère m’a vaincu jadis. Elle t’attend… dans le Néant. »',
   en:[{nm:'Sablier du roi',ic:'hourglass',col:'#ffd36a'},{nm:'Trône hanté',ic:'crown',col:'#e0243c'},{nm:'Roi-Sorcier',ic:'mage',col:'#9a5cf0',boss:1}]},
- {nm:'Le Néant',bg:4,tw:'Tous les gains ÷4 : le défi final.',rel:'Chaudron originel',rd:'Tous les gains ×10',fl:'Le Néant se déchire. Derrière, grand-mère sourit près d’un chaudron d’or : « Je savais que tu viendrais. » Le chaudron originel est à toi… et une tour sans fin s’élève dans le ciel.',
+ {nm:'Le Néant',bg:6,tw:'Tous les gains ÷4 : le défi final.',rel:'Chaudron originel',rd:'Tous les gains ×10',fl:'Le Néant se déchire. Derrière, grand-mère sourit près d’un chaudron d’or : « Je savais que tu viendrais. » Le chaudron originel est à toi… et une tour sans fin s’élève dans le ciel.',
   en:[{nm:'Ombre affamée',ic:'ghand',col:'#7a7aa0'},{nm:'Portail du néant',ic:'portal',col:'#7a3aff'},{nm:'Le Néant',ic:'hole',col:'#3a1a6a',boss:1}]}
 ];
 const wReq=(w,i)=>Math.pow(10,10+3*w+5*i);
@@ -2247,7 +2249,7 @@ function travel(){const o=S.wo;if(!o.beat||o.w>=6)return;
   o.w++;o.g=0;o.bh=null;o.beat=false;o.cd=0;o.pk=0;S.st.wtrav=(S.st.wtrav||0)+1;
   S.chl=-1;S.n=0;S.run=0;S.ess=0;S.dia=0;S.essA=0;S.stars=0;S.sh=0;S.boost=0;evs.fill(0);combo=0;
   S.lv=G.map(()=>0);S.up=UP.map(()=>0);act.fill(0);startLv();
-  const b=WORLDS[o.w].bg;S.own.bg[b]=1;S.sel.bg=b;setBG(b);
+  bgSync();const b=WORLDS[o.w].bg;S.own.bg[b]=1;S.sel.bg=b;setBG(b);
   showStory('Nouveau monde','Bienvenue : '+WORLDS[o.w].nm,'Tout recommence ici, mais tes reliques et tes familiers t’accompagnent. Les gardiens de ce monde sont bien plus coriaces. Particularité : '+WORLDS[o.w].tw,'<span style="font-size:22px">Gains ×'+fmt(Math.pow(25,o.w))+'</span>');
   flash('#7ef0ff');centerBurst('#7ef0ff');jingle(6);save();render();bsTick();}
 /* --- Tour infinie --- */
@@ -2408,8 +2410,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=71;
+const VER=72;
 const PN=[
+ [72,'Les décors se gagnent en atteignant chaque monde (les anciens achats sont remboursés en éclats)','Nouveau décor : le Néant'],
  [71,'Nouveau : les Mondes ! Touche les épées sur le labo','7 mondes avec chacun 2 gardiens (combat de 45 s) et un boss (siège long, même hors ligne)','Chaque boss vaincu donne une relique et ouvre un monde plus dur, avec gains ×25','Malédictions du boss à briser pendant le siège','Tour infinie après le Néant'],
  [70,'Les 5 décors à débloquer sont redessinés : forêt, volcan, abysses, cosmos et palais','Chaque décor a son propre cadre derrière le chaudron et ses lumières animées'],
  [69,'Correctif : l’en-tête repasse au premier plan, la rosace ne déborde plus','Histoire : le chapitre en cours s’affiche en haut'],
@@ -2712,11 +2715,12 @@ function ashBuy(id){
   petKey='';blip(620,.12,'triangle',.07);render();save();
 }
 const SHK=['bg','snd'];
+bgSync();
 const shopEl=$('#rshop');let shopBuilt=false;const shopRows=[];
 const FXTH=[['#4ff0b7','#58d6ff','#4ff0b7'],['#ffe38a','#fff','#ffc24d'],['#fff','#cfeaff','#9ad8ff'],['#ffc0dd','#ff8fc0','#fff0f6'],['#ff9a1f','#ffd36a','#ff5a1a']];
 function buildShop(){
   shopBuilt=true;
-  shopEl.innerHTML='<div class="shg2"><span class="mute">Éclats disponibles</span><b class="big" id="shn"></b></div><div class="mute" style="font-size:12.5px;line-height:1.4;padding:0 2px">Les dépenser ne réduit pas ton bonus permanent. Touche un titre pour replier ou déplier sa rubrique. Décors et sons : Grimoire › Apparence.</div>';
+  shopEl.innerHTML='<div class="shg2"><span class="mute">Éclats disponibles</span><b class="big" id="shn"></b></div><div class="mute" style="font-size:12.5px;line-height:1.4;padding:0 2px">Les dépenser ne réduit pas ton bonus permanent. Touche un titre pour replier ou déplier sa rubrique. Sons de tap : Grimoire › Apparence.</div>';
   ASH.forEach(g=>{
     const G2=shG[g.k]=shGroup(g.k,g.t,g.ic);
     g.a.forEach(it=>{
@@ -2734,7 +2738,7 @@ function buildShop(){
       if(k==='bg')th='<span class="mys">'+ICN('lock')+'</span>';
       else if(k==='snd')th=ICN('note');
       else th='<svg viewBox="0 0 64 64" style="width:100%;height:100%">'+FXTH[i].map((c,j)=>'<circle cx="'+(16+j*16)+'" cy="'+(20+(j%2)*24)+'" r="'+(6-j)+'" fill="'+c+'"/>').join('')+'<circle cx="22" cy="46" r="3" fill="'+FXTH[i][0]+'"/></svg>';
-      d.innerHTML='<span class="shp k-'+k+'">'+th+'</span><div><b class="nm">'+(k==='bg'&&!S.own.bg[i]?'Décor secret':it.nm)+'</b><span class="ds">'+(k==='bg'&&!S.own.bg[i]?'À découvrir en le débloquant.':it.d)+'</span></div><button class="pb sm"></button>';
+      d.innerHTML='<span class="shp k-'+k+'">'+th+'</span><div><b class="nm">'+(k==='bg'&&!S.own.bg[i]?'Décor secret':it.nm)+'</b><span class="ds">'+(k==='bg'&&!S.own.bg[i]?'Se débloque en atteignant le monde '+(i+1)+' : '+WORLDS[i].nm+'.':it.d)+'</span></div><button class="pb sm"></button>';
       const btn=d.querySelector('button');
       btn.addEventListener('click',()=>shopAct(k,i));
       if(k==='snd')d.querySelector('.shp').addEventListener('pointerdown',e=>{e.preventDefault();tapSnd(false,i);});
@@ -2746,6 +2750,7 @@ function buildShop(){
 function shopAct(k,i){
   const it=SHOP[k].a[i];
   if(!S.own[k][i]){
+    if(k==='bg'){blip(150,.12,'square',.04);say('Ce décor se débloque en atteignant le monde : '+WORLDS[i].nm);return;}
     if(S.sh<it.c){blip(150,.12,'square',.04);return;}
     S.sh-=it.c;S.own[k][i]=1;S.st.buys++;jingle(2);
   }
@@ -2766,8 +2771,8 @@ function renderShopS(){
     const it=SHOP[R.k].a[R.i],own=S.own[R.k][R.i],on=S.sel[R.k]===R.i;
     if(!R.rev&&own){R.rev=true;R.shp.innerHTML='<svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">'+SCN[R.i]()+'</svg>';setTx(R.nm,it.nm);setTx(R.ds,it.d);}
     R.el.classList.toggle('eq',on);
-    setHT(R.btn,on?'Équipé':own?'Équiper':SHD+' '+it.c);
-    R.btn.disabled=on||(!own&&S.sh<it.c);
+    setHT(R.btn,on?'Équipé':own?'Équiper':R.k==='bg'?ICN('lock')+' Monde '+(R.i+1):SHD+' '+it.c);
+    R.btn.disabled=on||(!own&&(R.k==='bg'||S.sh<it.c));
   });
 }
 [...$('#rmodes').children].forEach((b,i)=>b.addEventListener('pointerdown',e=>{
@@ -2939,7 +2944,7 @@ function walRows(){
   return [
    ['flask','Élixir',fmt(S.n),'Se gagne en tapant et avec tes objets du labo.','Achète les objets du labo et améliore les sortilèges.','labo'],
    ['dia','Diamants',fmt(S.dia),'Renaissances, histoire du grimoire, expéditions.','Arbre de compétences et enchantements.','renais',0],
-   ['shard','Éclats',fmt(S.sh),'À chaque ascension (+10 % de gains chacun, pour toujours).','Boutique d’éclats, décors et sons.','renais',1],
+   ['shard','Éclats',fmt(S.sh),'À chaque ascension (+10 % de gains chacun, pour toujours).','Boutique d’éclats et sons de tap.','renais',1],
    ['pearl','Perles','<span class="pls">'+S.pl.map((v,k)=>k<5||six?PRL(k)+fmt(v):'').join('')+'</span>','Expéditions, mini-jeux, œufs.','Font monter et éveiller tes familiers.','plus',0],
    ['xbag','Objets du sac',fmt(items),'Expéditions, coffres de quêtes, défis, mini-jeux, roue.','Fabriquer des potions (Sac › Artisanat).','sac'],
    ['clover','Tickets de jeu',tickD()+'/'+tkM()+(S.mgx?' + '+S.mgx:''),'Chaque jour à minuit, roue, artisanat.','Jouer aux mini-jeux des familiers.','plus',2],
@@ -2988,7 +2993,7 @@ rs.addEventListener('pointerdown',e=>{
   if(!rsT){rs.textContent='Confirmer la remise à zéro ?';rsT=setTimeout(()=>{rsT=0;rs.textContent='Réinitialiser la sauvegarde';},3000);return;}
   clearTimeout(rsT);rsT=0;rs.textContent='Réinitialiser la sauvegarde';
   S.n=0;S.total=0;S.run=0;S.ess=0;S.dia=0;S.essA=0;S.stars=0;S.lv=G.map(()=>0);S.up=UP.map(()=>0);S.boost=0;S.bcd=90;S.pt=P.map(()=>0);S.pe=[];S.ing=0;S.en=G.map(()=>0);S.auto={};S.dfi=[0,0,0,0,0,0];S.chl=-1;S.ps=P.map(()=>0);S.ch=P.map(()=>0);S.du=[];S.eggs=0;S.inc=null;S.wo={w:0,g:0,bh:null,cd:0,rel:[],gk:0,cu:0,pk:0,beat:false,done:false,tw:{f:1,best:0,cd:0}};S.mgb=[0,0,0,0];S.ex=[null,null,null,null,null];S.ash={};S.bag=IT.map(()=>0);S.pot={};S.pl=[0,0,0,0,0,0];S.wj=0;S.wd='';S.wbE=0;S.mode=0;evs.fill(0);combo=0;tier=0;
-  S.q=0;S.st=ST0();S.intro=0;initShop(true);setBG(0);S.sk=SKINS.map(()=>0);S.skin=-1;S.sp=SP.map(()=>0);S.cd=SP.map(()=>0);act.fill(0);
+  S.q=0;S.st=ST0();S.intro=0;initShop(true);bgSync();setBG(0);S.sk=SKINS.map(()=>0);S.skin=-1;S.sp=SP.map(()=>0);S.cd=SP.map(()=>0);act.fill(0);
   rows.forEach(r=>{r.t=-1;r.lk=false;});spoonT=-1;
   applyTier();modeUI();sh.classList.remove('on');save();cloudWrite(true);render();
 });
@@ -3277,10 +3282,30 @@ const SFX=[
  [[71,294,40],[318,328,36],[34,300,22],[362,320,22]].map(([x,y,w],i)=>'<i class="gp lava" style="'+pcp(x,y)+';width:'+w+'%;animation-delay:-'+(i*.6)+'s"></i>').join(''),
  '<i class="jf" style="'+pcp(340,150)+'"><svg viewBox="0 0 40 60"><path d="M2 20a18 16 0 0 1 36 0Z" fill="#e0b0ff" opacity=".8"/><path d="M8 20q-4 20 2 34M16 20q0 24-3 36M24 20q3 22 0 34M32 20q-2 18 3 30" fill="none" stroke="#e0b0ff" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></svg></i><i class="jf b" style="'+pcp(52,196)+'"><svg viewBox="0 0 40 60"><path d="M2 20a18 16 0 0 1 36 0Z" fill="#7ef0ff" opacity=".8"/><path d="M8 20q-4 20 2 34M16 20q0 24-3 36M24 20q3 22 0 34M32 20q-2 18 3 30" fill="none" stroke="#7ef0ff" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></svg></i><i class="gp" style="'+pcp(320,490)+';--c:#ffd76a;width:20%"></i>',
  '<i class="gp" style="'+pcp(60,230)+';--c:#a02bff;width:70%;animation-duration:7s"></i><i class="gp" style="'+pcp(340,150)+';--c:#2a6bff;width:70%;animation-duration:8s;animation-delay:-3s"></i>'+[[40,288],[372,228],[54,428],[364,402]].map(([x,y],i)=>'<i class="gp" style="'+pcp(x,y)+';--c:#7ef0ff;width:7%;animation-delay:-'+i+'s"></i>').join(''),
- '<i class="gp" style="'+pcp(100,126)+';--c:#ffd76a;width:24%"></i><i class="gp" style="'+pcp(290,126)+';--c:#ffd76a;width:24%;animation-delay:-1.2s"></i><i class="cd" style="'+pcp(100,128)+'"></i><i class="cd" style="'+pcp(290,128)+';animation-delay:-.2s"></i>'
+ '<i class="gp" style="'+pcp(100,126)+';--c:#ffd76a;width:24%"></i><i class="gp" style="'+pcp(290,126)+';--c:#ffd76a;width:24%;animation-delay:-1.2s"></i><i class="cd" style="'+pcp(100,128)+'"></i><i class="cd" style="'+pcp(290,128)+';animation-delay:-.2s"></i>',
+ [[120,200],[280,360],[90,480],[320,120]].map(([x,y],i)=>'<i class="gp" style="'+pcp(x,y)+';--c:#b06aff;width:'+(30+i*6)+'%;animation-delay:-'+i+'s;animation-duration:4.5s"></i>').join('')
 ];
 
-const SCN=[scn0,scn1,scn2,scn3,scn4,scn5];
+function scn6(){
+ const r=mkr(66);let st='',cr='';
+ for(let i=0;i<70;i++)st+='<circle cx="'+(r()*390).toFixed(0)+'" cy="'+(r()*620).toFixed(0)+'" r="'+(.4+r()*1).toFixed(1)+'" fill="#d8c8ff" opacity="'+(.2+r()*.6).toFixed(2)+'"/>';
+ for(let i=0;i<6;i++){let x=r()*390,y=r()*600,d='M'+x.toFixed(0)+' '+y.toFixed(0);for(let k=0;k<6;k++){x+=(r()-.5)*70;y+=(r()-.5)*70;d+='L'+x.toFixed(0)+' '+y.toFixed(0);}cr+=d;}
+ const isl=(x,y,k,top)=>'<g transform="translate('+x+' '+y+') scale('+k+')"><path d="M-34 0Q-30 -6 -20 -8H22Q32 -6 34 0Q24 20 8 34Q0 44 -6 34Q-24 20 -34 0Z" fill="#1a1230" stroke="#3a2a6a" stroke-width="2"/><path d="M-26 6q10 6 20 4M4 14q8 2 14-4" stroke="#2a1f4a" stroke-width="2" fill="none"/><path d="M-34 0Q0 -12 34 0" stroke="#8a6cf0" stroke-width="1.5" fill="none" opacity=".6"/>'+top+'</g>';
+ let s='<defs>'+LGs('a6',['#020008','#0a0420','#140830','#06020f'])+RGs('v6','#8a3aff',.35,0)+RGs('v6b','#ff4fd8',.2,0)+VIG+'</defs>'+rect(0,0,390,844,'url(#a6)')
+  +'<circle cx="195" cy="300" r="300" fill="url(#v6)"/><circle cx="90" cy="520" r="200" fill="url(#v6b)"/>'+st
+  +'<path d="'+cr+'" stroke="#b06aff" stroke-width="3" fill="none" opacity=".55" stroke-linejoin="round"/><path d="'+cr+'" stroke="#fff" stroke-width=".8" fill="none" opacity=".7" stroke-linejoin="round"/>'
+  +isl(40,250,1,'<path d="M-6 -8v-26" stroke="#3a2416" stroke-width="5"/><circle cx="-6" cy="-40" r="14" fill="#2f8a4a"/><circle cx="4" cy="-34" r="10" fill="#1f6a3a"/>')
+  +isl(352,200,.85,'<path d="M-14 -8l10-24 10 24z" fill="#2a0c08"/><ellipse cx="-4" cy="-30" rx="6" ry="2" fill="#ffb030"/><path d="M-4 -28l-3 12" stroke="#ff5a1a" stroke-width="2"/>')
+  +isl(30,430,.8,'<path d="M-10 -8v-20M-10 -18l-8-8M-10 -20l8-10" stroke="#ff6f8f" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M8 -8v-14M8 -16l6-6" stroke="#ff9a3d" stroke-width="4" stroke-linecap="round" fill="none"/>')
+  +isl(360,400,.9,'<rect x="-8" y="-46" width="14" height="38" fill="#ffd76a" opacity=".85"/><rect x="-11" y="-50" width="20" height="6" fill="#ffe08a"/>')
+  +isl(200,600,1.4,'')+'<path d="M0 620Q195 590 390 620V900H0Z" fill="#05020c"/>';
+ return s+vig;
+}
+function win6(){const r=mkr(61);let sh='';for(let i=0;i<14;i++){const a0=i/14*6.2832+r()*.1,a1=a0+.32+r()*.08,r1=84+r()*3,r2=96+r()*8,p=[PT(r1,a0),PT(r2,a0+.04),PT(r2+3,(a0+a1)/2),PT(r2,a1-.03),PT(r1,a1)],dx=(r()-.5)*6,dy=(r()-.5)*6;sh+='<path transform="translate('+dx.toFixed(1)+' '+dy.toFixed(1)+')" d="M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z" fill="'+(i%2?'#1a1230':'#241a42')+'" stroke="#8a6cf0" stroke-width="1.2"/>';}
+ return '<defs><radialGradient id="w6s" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#000"/><stop offset=".35" stop-color="#05010f"/><stop offset=".7" stop-color="#2a0a5a"/><stop offset="1" stop-color="#0a0420"/></radialGradient><linearGradient id="w6a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff7ad9"/><stop offset=".5" stop-color="#ffb030"/><stop offset="1" stop-color="#8a3aff"/></linearGradient><clipPath id="w6c"><circle cx="100" cy="100" r="84"/></clipPath></defs>'
+ +'<circle cx="100" cy="100" r="110" fill="#8a3aff" opacity=".2"/><circle class="wsky" cx="100" cy="100" r="84" fill="url(#w6s)"/>'
+ +'<g clip-path="url(#w6c)">'+dots(r,30,20,180,20,180,'#d8c8ff',.4,1.1,.8)+'<ellipse cx="100" cy="100" rx="70" ry="16" fill="none" stroke="url(#w6a)" stroke-width="9" opacity=".85" transform="rotate(-14 100 100)"/><circle cx="100" cy="100" r="30" fill="#000"/><circle cx="100" cy="100" r="33" fill="none" stroke="#ffd0f8" stroke-width="2" opacity=".7"/><path d="M30 100a70 16 0 0 0 140 0" fill="none" stroke="url(#w6a)" stroke-width="9" opacity=".95" transform="rotate(-14 100 100)" stroke-linecap="round"/></g>'+sh;}
+const SCN=[scn0,scn1,scn2,scn3,scn4,scn5,scn6];
 const SCV='<svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">';
 const BGC=[
  {st:40,col:null,dir:-1,n:14,v:1,sz:1,mode:'mote'},
@@ -3288,7 +3313,8 @@ const BGC=[
  {st:0,col:'#ff8a3d',dir:-1,n:34,v:2.4,sz:1,mode:'mote'},
  {st:0,col:'#d8f6ff',dir:-1,n:20,v:1.4,sz:2.6,mode:'bub'},
  {st:90,col:null,dir:0,n:0,v:1,sz:1,mode:'star'},
- {st:0,col:'#ffd76a',dir:1,n:30,v:1.1,sz:.9,mode:'dust'}
+ {st:0,col:'#ffd76a',dir:1,n:30,v:1.1,sz:.9,mode:'dust'},
+ {st:40,col:'#c58cff',dir:-1,n:24,v:.8,sz:1.2,mode:'mote'}
 ];
 const cv=$('#bg'),cx=cv.getContext('2d');
 let W=0,H=0,stars=[],motes=[],cfg=BGC[0],shoot=null,bgK=-1;
@@ -3304,8 +3330,8 @@ function sizeBG(){
   motes=Array.from({length:cfg.n},()=>newMote(true));
 }
 function setBG(k){
-  if(k===bgK)return;bgK=k;cfg=BGC[k];for(let q=0;q<6;q++)document.body.classList.toggle('bg'+q,q===k);
-  if(winEl){if(!winEl._w0)winEl._w0=winEl.innerHTML;winEl.innerHTML=k===0?winEl._w0:[0,win1,win2,win3,win4,win5][k]();}
+  if(k===bgK)return;bgK=k;cfg=BGC[k];for(let q=0;q<7;q++)document.body.classList.toggle('bg'+q,q===k);
+  if(winEl){if(!winEl._w0)winEl._w0=winEl.innerHTML;winEl.innerHTML=k===0?winEl._w0:[0,win1,win2,win3,win4,win5,win6][k]();}
   {const fx2=document.getElementById('scfx');if(fx2)fx2.innerHTML=SFX[k]||'';}
   $('#scene').innerHTML=SCV+SCN[k]()+'</svg>';
   sizeBG();
@@ -3353,7 +3379,7 @@ if(reduce)drawBG(0);else requestAnimationFrame(loopBG);
   go.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();end();});
   sp.addEventListener('pointerdown',e=>{e.preventDefault();if(!done)mOn();});
 })();
-sndIcon();modeUI();applyTier();if(fxRefund)setTimeout(()=>say('Les effets de tap ont été retirés de la boutique : '+fxRefund+' éclats remboursés'),1500);updateSpoon();setBG(S.sel.bg);
+sndIcon();modeUI();applyTier();if(fxRefund)setTimeout(()=>say('Les effets de tap ont été retirés de la boutique : '+fxRefund+' éclats remboursés'),1500);if(bgRefund)setTimeout(()=>say('Les décors se gagnent désormais en voyageant : '+bgRefund+' éclats remboursés'),2200);updateSpoon();setBG(S.sel.bg);
 offline();
 if(!S.intro){S.intro=1;if(S.total<=0&&S.st.taps===0)showStory('Prologue','Le labo de grand-mère','Grand-mère a disparu en laissant son laboratoire… et un vieux chaudron muet. Tape dessus pour le réveiller : chaque objectif du grimoire racontera la suite.','');}
 goldLoop(15000);
