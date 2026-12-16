@@ -1016,9 +1016,10 @@ const SHOP={
   {nm:'Le Néant',c:0,d:'Un vide fissuré de lumière, où flottent des fragments de tous les mondes. Son : écho.'}]}
 };
 
-const CH=['Chapitre 1 · L’héritage','Chapitre 2 · Les murmures','Chapitre 3 · Le jardin interdit','Chapitre 4 · L’œil de cristal','Chapitre 5 · Le dragon endormi','Chapitre 6 · Le portail','Chapitre 7 · L’ordre des étoiles','Chapitre 8 · Les sables du temps','Chapitre 9 · La cour des légendes','Chapitre 10 · L’embrasement','Chapitre 11 · Le trône de joyaux','Épilogue'];
+const CH=['Chapitre 1 · L’héritage','Chapitre 2 · Les murmures','Chapitre 3 · Le jardin interdit','Chapitre 4 · L’œil de cristal','Chapitre 5 · Le dragon endormi','Chapitre 6 · Le portail','Chapitre 7 · L’ordre des étoiles','Chapitre 8 · Le golem de poussière','Chapitre 9 · La forêt enchantée','Chapitre 10 · Le volcan','Chapitre 11 · Les abysses','Chapitre 12 · Le cosmos','Chapitre 13 · Le palais royal','Chapitre 14 · Le Néant','Épilogue'];
 const spSum=()=>S.sp.reduce((a,b)=>a+b,0);
 const skN=()=>S.sk.slice(0,10).reduce((a,b)=>a+b,0);
+const wB=k=>(S.wo.w>k||(S.wo.w===k&&S.wo.beat)||(k===6&&S.wo.done))?1:0;
 const QUESTS=[
  {c:0,r:1,t:'Le chaudron s’éveille',d:'Brasse 100 fois',g:100,cur:()=>S.st.taps,s:'Sous la poussière, la vieille marmite de ta grand-mère frémit enfin. « Un chaudron, ça s’écoute », disait-elle.'},
  {c:0,r:1,t:'Première goutte',d:'Produis 5k d’élixir',g:5e3,cur:()=>S.total,s:'L’élixir fume dans la pénombre. Le grimoire de grand-mère s’ouvre de lui-même à la première page.'},
@@ -1047,33 +1048,39 @@ const QUESTS=[
  {c:5,r:2,t:'Diamant pur',d:'Cuillère niveau 100',g:100,cur:()=>S.lv[0],s:'Taillée dans un seul diamant, la cuillère chante à chaque tour.'},
  {c:5,r:2,t:'Cinq vies',d:'Renais 5 fois',g:5,cur:()=>S.st.reb,s:'Chaque vie t’a rendu plus sage. Le chaudron te reconnaît, quelle que soit ta forme.'},
  {c:5,r:2,t:'Le premier trésor',d:'Possède 3 skins',g:3,cur:skN,s:'Ta collection de chaudrons grandit. Chacun garde un peu de l’âme de son artisan.'},
- {c:6,r:3,t:'Dix mille caresses',d:'Tape 10 000 fois',g:1e4,cur:()=>S.st.taps,s:'Ton pouce connaît le chaudron mieux que tes yeux. Il a ses habitudes, et toi les tiennes.'},
+ {c:6,r:3,t:'Au-dessus du chaudron',d:'Ascensionne une fois',g:1,cur:()=>S.st.asc,s:'Tu t’élèves au-dessus de la fumée. Tout recommence, mais les étoiles se souviennent de toi… et une voix, tout là-haut, murmure ton nom.'},
+ {c:6,r:3,t:'L’insigne d’Alchimiste',d:'Atteins le grade Alchimiste',g:1,cur:()=>S.gr>=3?1:0,s:'Trois silhouettes encapuchonnées sortent de la fumée : l’Ordre des étoiles. « Ta grand-mère était des nôtres. Montre-nous que tu es digne de son chaudron. »'},
  {c:6,r:3,t:'Chasseur d’étoiles',d:'Attrape 60 étoiles dorées',g:60,cur:()=>S.st.gold,s:'Le bocal de grand-mère déborde d’étoiles. Chacune murmure une recette oubliée.'},
- {c:6,r:3,t:'Le grimoire des sorts',d:'Total de 15 niveaux de sortilèges',g:15,cur:spSum,s:'Les pages du grimoire se tournent seules. Les sorts se répondent entre eux.'},
- {c:6,r:3,t:'Au-dessus du chaudron',d:'Ascensionne une fois',g:1,cur:()=>S.st.asc,s:'Tu t’élèves au-dessus de la fumée. Tout recommence, mais les étoiles se souviennent de toi.'},
- {c:6,r:3,t:'Cent mille milliards',d:'Produis 100T d’élixir',g:1e14,cur:()=>S.total,s:'Les chiffres n’ont plus de sens. Seul compte le bruit du bouillon.'},
- {c:7,r:3,t:'Quinze vies',d:'Renais 15 fois',g:15,cur:()=>S.st.reb,s:'Tu as oublié combien de fois tu as tout recommencé. Le chaudron, lui, s’en souvient.'},
- {c:7,r:3,t:'Saphir profond',d:'Cuillère niveau 200',g:200,cur:()=>S.lv[0],s:'La cuillère se teinte d’un bleu de nuit. Chaque tour dessine un nouveau ciel dans l’élixir.'},
- {c:7,r:3,t:'Veilleur du chaudron',d:'Joue 6 h au total',g:21600,f:fmtTime,cur:()=>S.st.time,s:'Les saisons passent derrière la fenêtre. Le labo ne dort jamais.'},
- {c:7,r:3,t:'Un fleuve d’élixir',d:'Atteins 10B d’élixir par seconde',g:1e10,cur:()=>auto()*gm(),s:'L’élixir coule dans les canalisations du village. On dit qu’il guérit les chagrins.'},
- {c:7,r:3,t:'Collectionneur',d:'Possède 5 skins',g:5,cur:skN,s:'Une galerie entière de chaudrons. Chacun a son histoire, et aucun ne ressemble à l’autre.'},
- {c:8,r:4,t:'Cinq ascensions',d:'Ascensionne 5 fois',g:5,cur:()=>S.st.asc,s:'Là-haut, les anciens alchimistes t’observent. L’un d’eux te salue de la tête.'},
- {c:8,r:4,t:'Maître des tempêtes',d:'Tous les sortilèges au niveau 5',g:5,cur:()=>Math.min(...S.sp),s:'Éclairs, tourbillons et météores : la cuillère commande désormais au ciel.'},
- {c:8,r:4,t:'Dix millions de milliards',d:'Produis 10Qa d’élixir',g:1e16,cur:()=>S.total,s:'Même le portail se tait devant tant d’élixir.'},
- {c:8,r:4,t:'Le réveil du dragon',d:'Dragon niveau 150',g:150,cur:()=>S.lv[7],s:'Le dragon ouvre un œil, puis l’autre. Il te reconnaît : « Tu es la petite-fille… »'},
- {c:8,r:4,t:'Main de fer, doigts de fée',d:'Réussis 5 000 coups critiques',g:5000,cur:()=>S.st.crits,s:'Chaque tap est un coup de génie. Le chaudron tremble de bonheur.'},
- {c:9,r:5,t:'La cuillère en feu',d:'Cuillère niveau 500',g:500,cur:()=>S.lv[0],s:'La cuillère s’embrase sans jamais brûler. Un nouveau badge de flammes danse dans le grimoire.'},
- {c:9,r:5,t:'Quarante vies',d:'Renais 40 fois',g:40,cur:()=>S.st.reb,s:'Tu renais comme on respire. Le cycle est devenu ta seconde nature.'},
- {c:9,r:5,t:'Dix ascensions',d:'Ascensionne 10 fois',g:10,cur:()=>S.st.asc,s:'Les étoiles forment désormais un chemin sous tes pas.'},
- {c:9,r:5,t:'Quintillion',d:'Produis 1Qi d’élixir',g:1e18,cur:()=>S.total,s:'Les nombres dansent autour du chaudron, trop nombreux pour être comptés.'},
- {c:9,r:5,t:'Une journée complète',d:'Joue 24 h au total',g:86400,f:fmtTime,cur:()=>S.st.time,s:'Un jour entier au service du chaudron. Grand-mère serait fière.'},
- {c:10,r:6,t:'Vingt-cinq ascensions',d:'Ascensionne 25 fois',g:25,cur:()=>S.st.asc,s:'Le trône de joyaux apparaît à l’horizon, étincelant. Tu le rejoindras bientôt.'},
- {c:10,r:6,t:'Maître des sorts',d:'Tous les sortilèges au niveau 10',g:10,cur:()=>Math.min(...S.sp),s:'Plus aucun sort n’a de secret pour toi. La cuillère les chante en chœur.'},
- {c:10,r:6,t:'Cent vies',d:'Renais 100 fois',g:100,cur:()=>S.st.reb,s:'Cent vies, cent chaudrons, un seul labo. Le cycle est complet.'},
- {c:10,r:6,t:'Neuf chaudrons',d:'Possède 9 skins',g:9,cur:skN,s:'Il n’en manque plus qu’un : le plus précieux de tous.'},
- {c:10,r:6,t:'Cent quintillions',d:'Produis 100Qi d’élixir',g:1e20,cur:()=>S.total,s:'Les étoiles se penchent pour regarder ton chaudron déborder.'},
- {c:11,r:10,t:'La couronne',d:'Ascensionne 50 fois',g:50,cur:()=>S.st.asc,s:'Le chaudron royal t’attend, serti de mille joyaux. Sur l’accoudoir, un mot de grand-mère : « Ce trône n’est qu’une étape. Continue. »'},
- {c:11,r:10,t:'Le chaudron infini',d:'Produis 10Sx d’élixir',g:1e22,cur:()=>S.total,s:'Le portail s’ouvre en grand. De l’autre côté, une silhouette familière disparaît dans la brume. Sur le sol, la dernière page du grimoire : une carte des sept mondes. Grand-mère t’attend au bout du voyage.'}
+ {c:6,r:3,t:'Le plan caché',d:'Allume 25 étoiles de la Constellation',g:25,cur:()=>nCn(),s:'Reliées entre elles, tes étoiles dessinent le plan du laboratoire… avec une porte, tout en bas, que tu n’avais jamais vue.'},
+ {c:7,r:4,t:'La porte du sous-sol',d:'Vaincs le premier gardien du Labo',g:1,cur:()=>(S.wo.w>=1||S.wo.g>=1||S.wo.beat)?1:0,s:'Derrière la porte, une fiole rebelle te barre le passage. Elle éclate en mille bulles : le chemin est libre.'},
+ {c:7,r:4,t:'Sous la contrainte',d:'Réussis un palier de défi',g:1,cur:()=>sumA(S.dfi),s:'L’Ordre t’impose sa première épreuve. Grand-mère disait qu’on ne connaît vraiment un chaudron qu’en le privant de tout.'},
+ {c:7,r:4,t:'Des rumeurs dans les bois',d:'Termine 5 expéditions',g:5,cur:()=>S.st.exp|0,s:'Tes apprentis reviennent les poches pleines de perles… et d’une rumeur : au-delà du village, une forêt chante la nuit.'},
+ {c:7,r:4,t:'Le golem de poussière',d:'Vaincs le boss du Labo',g:1,cur:()=>wB(0),s:'Le golem gardait le labo depuis le départ de grand-mère. Dans sa poussière, une carte usée : sept mondes, reliés par un seul chemin.'},
+ {c:8,r:5,t:'Le chemin des pins',d:'Atteins la Forêt enchantée',g:1,cur:()=>S.wo.w>=1?1:0,s:'Les arbres s’écartent sur ton passage. Sur une écorce, tu reconnais l’écriture de grand-mère : « Par ici. »'},
+ {c:8,r:5,t:'La meute',d:'Rassemble 6 familiers',g:6,cur:()=>nPets(),s:'Les bêtes de la forêt te suivent sans un bruit. Elles reconnaissent l’odeur du chaudron.'},
+ {c:8,r:5,t:'Une coquille fêlée',d:'Fais éclore un œuf',g:1,cur:()=>S.st.hat|0,s:'Dans la couveuse, une coquille craque. La petite créature ouvre les yeux et te fixe, comme si elle t’attendait depuis toujours.'},
+ {c:8,r:5,t:'L’Ent ancestral',d:'Vaincs le boss de la Forêt',g:1,cur:()=>wB(1),s:'Le vieil Ent murmure : « Ta grand-mère est passée par ici, il y a bien longtemps. Elle courait… vers le feu. »'},
+ {c:9,r:6,t:'La montagne qui fume',d:'Atteins le Volcan',g:1,cur:()=>S.wo.w>=2?1:0,s:'Le sol brûle sous tes pieds. Au loin, quelque chose de gigantesque respire dans la lave.'},
+ {c:9,r:6,t:'Deux frères',d:'Dragon niveau 150',g:150,cur:()=>S.lv[7],s:'Ton dragon du labo s’agite : il a senti l’odeur de son frère dans le volcan. Il crache une flamme bleue, comme un salut.'},
+ {c:9,r:6,t:'La cuillère en feu',d:'Cuillère niveau 500',g:500,cur:()=>S.lv[0],s:'La cuillère s’embrase sans jamais brûler. Un nouveau badge de flammes danse dans le grimoire.'},
+ {c:9,r:6,t:'Le cœur de lave',d:'Vaincs le boss du Volcan',g:1,cur:()=>wB(2),s:'Le dragon de lave s’incline devant le tien. Dans les cendres, une page arrachée au grimoire : « La mer garde ce que le ciel a perdu. »'},
+ {c:10,r:7,t:'Sous la surface',d:'Atteins les Abysses',g:1,cur:()=>S.wo.w>=3?1:0,s:'La lumière s’éteint mètre après mètre. Les méduses éclairent ton chaudron comme des lanternes.'},
+ {c:10,r:7,t:'Quinze ascensions',d:'Ascensionne 15 fois',g:15,cur:()=>S.st.asc,s:'Même au fond de l’océan, les étoiles te trouvent. Chaque ascension t’en rapproche un peu plus.'},
+ {c:10,r:7,t:'Maître des épreuves',d:'Réussis 8 paliers de défis',g:8,cur:()=>sumA(S.dfi),s:'L’Ordre des étoiles hoche la tête : « Elle aussi avait réussi ces épreuves. Au même âge que toi. »'},
+ {c:10,r:7,t:'Le Léviathan',d:'Vaincs le boss des Abysses',g:1,cur:()=>wB(3),s:'Le Léviathan s’endort. Dans le reflet de sa perle, tu vois grand-mère, plus jeune, s’envoler vers les étoiles.'},
+ {c:11,r:8,t:'Hors du monde',d:'Atteins le Cosmos',g:1,cur:()=>S.wo.w>=4?1:0,s:'Ton chaudron flotte entre les planètes. L’élixir monte en spirale, sans jamais retomber.'},
+ {c:11,r:8,t:'Une étoile majeure',d:'Allume une étoile majeure de la Constellation',g:1,cur:()=>nKs(),s:'Une étoile s’allume plus fort que toutes les autres. Le ciel entier semble retenir son souffle.'},
+ {c:11,r:8,t:'Cent vies',d:'Renais 100 fois',g:100,cur:()=>S.st.reb,s:'Cent vies, cent chaudrons, un seul labo. Le cycle te connaît par cœur.'},
+ {c:11,r:8,t:'Le Dévoreur',d:'Vaincs le boss du Cosmos',g:1,cur:()=>wB(4),s:'Le Dévoreur rend les étoiles qu’il avait avalées. L’une d’elles porte une couronne et file vers un palais d’or.'},
+ {c:12,r:9,t:'Le trône de joyaux',d:'Atteins le Palais royal',g:1,cur:()=>S.wo.w>=5?1:0,s:'Le trône de joyaux de tes rêves est bien réel. Un roi en armure de verre y est assis, et il t’attendait.'},
+ {c:12,r:9,t:'Le Roi-Sorcier',d:'Vaincs le boss du Palais',g:1,cur:()=>wB(5),s:'Le grimoire se remplit d’une écriture nouvelle : grand-mère n’a jamais disparu. Elle garde la porte du Néant depuis toutes ces années.'},
+ {c:12,r:9,t:'Quarante ascensions',d:'Ascensionne 40 fois',g:40,cur:()=>S.st.asc,s:'Les anciens de l’Ordre s’écartent sur ton passage. Plus personne ne doute de toi.'},
+ {c:12,r:9,t:'La clé du Néant',d:'Atteins le grade Archimage',g:1,cur:()=>S.gr>=9?1:0,s:'L’Ordre des étoiles te confie une clé noire comme le vide : « Elle n’attendait que toi. »'},
+ {c:13,r:10,t:'La porte du Néant',d:'Atteins le Néant',g:1,cur:()=>S.wo.w>=6?1:0,s:'Plus de sol, plus de ciel : seulement des fragments de tous les mondes traversés, qui flottent autour de ton chaudron.'},
+ {c:13,r:10,t:'Les retrouvailles',d:'Vaincs le boss du Néant',g:1,cur:()=>S.wo.done?1:0,s:'Grand-mère prend tes mains : « J’ai gardé cette porte fermée toutes ces années. Maintenant, nous serons deux. » Elle te tend son grimoire : les pages suivantes sont blanches.'},
+ {c:13,r:10,t:'Sur ses traces',d:'Réussis les 18 paliers de défis',g:18,cur:()=>sumA(S.dfi),s:'Plus aucune épreuve de l’Ordre ne te résiste. Grand-mère sourit : « Moi, je n’en avais réussi que dix-sept. »'},
+ {c:14,r:12,t:'La tour sans fin',d:'Atteins l’étage 20 de la Tour',g:20,cur:()=>S.wo.tw.best|0,s:'Étage après étage, la tour monte vers un ciel que personne n’a jamais vu. Grand-mère te regarde grimper depuis le chaudron d’or.'},
+ {c:14,r:15,t:'Archimage du Néant',d:'Atteins le grade suprême',g:1,cur:()=>S.gr>=11?1:0,s:'L’Ordre des étoiles s’incline. Grand-mère referme le grimoire et le pose dans tes mains : « À toi d’écrire la suite. » Le chaudron, lui, ne s’arrête jamais.'}
 ];
 
 /* ---------- Familiers & succès : données ---------- */
@@ -1129,7 +1136,7 @@ S.mode=+S.mode||0;if(!S.mv2){S.mode=[0,2,4][S.mode]??0;S.mv2=1;}if(!S.mv3){S.mod
 S.auto=S.auto&&typeof S.auto==='object'?S.auto:{};S.dfi=[0,1,2,3,4,5].map(k=>Math.min(3,+(Array.isArray(S.dfi)&&S.dfi[k])||0));S.chl=Number.isInteger(S.chl)&&S.chl>=0&&S.chl<6?S.chl:-1;
 S.en=G.map((_,i)=>Math.min(3,+(Array.isArray(S.en)&&S.en[i])||0));S.pnv=+S.pnv||53;
 S.pl=[0,1,2,3,4,5].map(k=>+(Array.isArray(S.pl)&&S.pl[k])||0);if(+S.ing>0){S.pl[0]+=Math.floor(+S.ing);S.pl[1]+=Math.floor(+S.ing/3);}S.ing=0;S.ex=[0,1,2,3,4].map(k=>Array.isArray(S.ex)&&S.ex[k]&&S.ex[k].e?S.ex[k]:null);{const d={w:0,g:0,bh:null,cd:0,rel:[],gk:0,cu:0,pk:0,beat:false,done:false,tw:{f:1,best:0,cd:0}};S.wo=Object.assign(d,S.wo&&typeof S.wo==='object'?S.wo:{});S.wo.tw=Object.assign({f:1,best:0,cd:0},S.wo.tw||{});if(!Array.isArray(S.wo.rel))S.wo.rel=[];}S.bag=Array.isArray(S.bag)?S.bag.map(v=>Math.max(0,+v||0)):[];S.pot=S.pot&&typeof S.pot==='object'?S.pot:{};for(const k in S.pot)if(S.pot[k]>Date.now()+3600000)S.pot[k]=Date.now()+3600000;S.shc=Array.isArray(S.shc)?S.shc:[];if(!S.shc2){S.shc=S.shc.filter(k=>k!=='bg'&&k!=='snd');S.shc2=1;}S.vib=S.vib!==false;S.lite=!!S.lite;S.wbE=+S.wbE||0;S.wbM=+S.wbM||0;S.wd=S.wd||'';S.wt=+S.wt||0;S.mgx=Math.min(20,+S.mgx||0);S.wj=+S.wj||0;S.wr=S.wr||'';S.hq=!!S.hq;S.cbS=+S.cbS||0;S.cbG=+S.cbG||0;S.mysT=+S.mysT||0;S.dq=S.dq||null;S.wq=S.wq||null;S.boost=0;S.bcd=S.bcd===undefined?90:Math.max(0,+S.bcd||0);S.t=+S.t||Date.now();
-S.q=+S.q||0;
+S.q=+S.q||0;if((S.qv|0)<2){if(S.q>27)S.q=27;S.qv=2;}
 const ST0=()=>({taps:0,crits:0,gold:0,combo:0,reb:0,buys:0,evo:0,time:0,best:0,off:0,casts:0,asc:0,mx:G.map(()=>0),start:Date.now()});
 S.st=Object.assign(ST0(),S.st||{});
 S.st.mx=G.map((_,i)=>+(S.st.mx&&S.st.mx[i])||0);
@@ -2555,8 +2562,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=76;
+const VER=77;
 const PN=[
+  [77,'L’histoire du grimoire est réécrite : un chapitre par monde, jusqu’aux retrouvailles et à l’épilogue','L’Ordre des étoiles remet désormais les grades'],
  [76,'Découverte progressive : les fonctions du jeu s’ouvrent au fil de la partie, avec une petite carte qui explique chaque nouveauté','Rééquilibrage : chaque rang d’objet donne +15 % au lieu de ×2, les objets coûtent moins cher à monter','Potions moins puissantes (1 h maximum), étoiles dorées cumulables jusqu’à ×5','Gardiens, boss et Tour recalibrés ; les éclats comptent un peu moins au-delà de 100','Correctifs : épreuve « Atteindre le monde » qui ne se validait pas, textes de l’histoire mis à jour'],
  [75,'Nouveau : les grades d’alchimiste ! 12 grades à gagner en réussissant des épreuves variées','Chaque grade relève le niveau maximum des objets et ouvre le voyage vers les mondes suivants','Insigne en haut à gauche : touche-le pour voir tes prochaines épreuves'],
  [74,'Réglages repensés : interrupteurs, état de la sauvegarde en un coup d’œil, réinitialisation mieux protégée'],
@@ -2968,7 +2976,7 @@ function grUp(){
   S.gr++;const g=GR[S.gr];if(S.eggs<5)S.eggs++;
   $('#grd').classList.remove('on');jingle(6);flash(g.c);centerBurst(g.c);if(navigator.vibrate)navigator.vibrate([20,40,30]);
   const wk=WGR.indexOf(S.gr);
-  showStory('Nouveau grade',g.nm,'Le conseil des alchimistes te remet un nouvel insigne. Tes objets peuvent maintenant monter jusqu’au niveau '+g.cap+'.'+(wk>0?' Tu as aussi le droit de voyager vers '+WORLDS[wk].nm+'.':''),
+  showStory('Nouveau grade',g.nm,'L’Ordre des étoiles te remet un nouvel insigne. Tes objets peuvent maintenant monter jusqu’au niveau '+g.cap+'.'+(wk>0?' Tu as aussi le droit de voyager vers '+WORLDS[wk].nm+'.':''),
     '<span style="font-size:15px;display:block">Gains ×1,25 pour toujours (total ×'+grBon().toFixed(2).replace('.',',')+')</span><span style="font-size:15px;display:block">+1 œuf pour la couveuse</span>');
   grRdyS=false;save();render();
 }
