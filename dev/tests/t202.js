@@ -1,0 +1,15 @@
+const {chromium,devices}=require('playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch();const sv=JSON.parse(fs.readFileSync(require('path').resolve(__dirname,'../beta_seed.json'),'utf8'));
+const p=await (await b.newContext({...devices['iPhone 13'],viewport:{width:390,height:844}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file:///tmp/testw.html');await p.waitForTimeout(1200);const E=c=>p.evaluate(c=>window.__E(c),c);
+await E("window.__ns=1;document.getElementById('splash')?.remove();document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'))");
+const enc=o=>Buffer.from(unescape(encodeURIComponent(JSON.stringify(o)))).toString('base64');
+const old={...sv};delete old.w1;
+await E("openEx('in');exa.value='CHD1:"+enc(old)+"';exgo.click()");await p.waitForTimeout(300);
+console.log('vieux code :',await E("$('#exs').textContent"), await E("S.total"));
+await E("openEx('in');exa.value='10h';exgo.click()");await p.waitForTimeout(800);
+console.log('nom 10h :',await E("$('#exs').textContent"));
+let nav=false;p.on('load',()=>nav=true);
+await E("openEx('in');exa.value='CHD1:"+enc(sv)+"';exgo.click()");await p.waitForTimeout(1500);
+console.log('code 1.0 : rechargé =',nav, await E("S.total"));
+console.log(errs);await b.close();})();

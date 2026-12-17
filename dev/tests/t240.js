@@ -1,0 +1,18 @@
+const {chromium,devices}=require('playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch();const sv=JSON.parse(fs.readFileSync(require('path').resolve(__dirname,'../beta_seed.json'),'utf8'));
+const p=await (await b.newContext({...devices['iPhone 13']})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.addInitScript(()=>{window.__req=[];const files={};window.fetch=async(u,o={})=>{window.__req.push([o.method||'GET',u,o.headers&&o.headers.Authorization,o.body?JSON.parse(o.body):null]);
+ if((o.method||'GET')==='GET'){return files[u]?{ok:true,json:async()=>({sha:files[u]})}:{ok:false,status:404};}files[u]='sha'+Object.keys(files).length;return {ok:true,status:201};};});
+await p.goto('file:///tmp/tests.html');await p.evaluate(s=>{window.__ns=1;localStorage['chaudron-v2']=s;localStorage['chaudron-errs']=JSON.stringify([[1,'TypeError: x is undefined @12:3']]);},JSON.stringify({...sv,t:Date.now(),pnv:99,v1:1}));
+await p.reload();await p.waitForTimeout(1200);const E=c=>p.evaluate(c=>window.__E(c),c);
+await E("document.getElementById('splash')?.remove();SYNC.k=btoa('github_pat_TEST123').split('').reverse().join('');applyOpt()");
+await E("syncUp(true)");await p.waitForTimeout(500);
+let r=await p.evaluate(()=>window.__req);console.log(r.map(x=>x[0]+' '+x[1].replace('https://api.github.com/repos/','')+' '+x[2]).join('\n'));
+const put=r.find(x=>x[0]==='PUT');const body=JSON.parse(Buffer.from(put[3].content,'base64').toString('utf8'));
+console.log('payload',body.v,body.ver,body.did,body.ecran,body.err.length,Object.keys(body.s).length,'taille',put[3].content.length);
+await E("syncUp()");await p.waitForTimeout(300);console.log('2e appel sans force (doit rien faire):',(await p.evaluate(()=>window.__req)).length);
+await E("syncUp(true)");await p.waitForTimeout(300);r=await p.evaluate(()=>window.__req);console.log('mise à jour avec sha:',r[r.length-1][3].sha);
+console.log('toggle visible:',await E("getComputedStyle($('#shr')).display+' on:'+$('#shr').classList.contains('on')"));
+await E("$('#shr').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))");console.log('après clic: sync=',await E("S.sync"));
+const n=(await p.evaluate(()=>window.__req)).length;await E("syncUp(true)");await p.waitForTimeout(200);console.log('désactivé, aucun envoi:',(await p.evaluate(()=>window.__req)).length===n);
+console.log(errs);await b.close();})();

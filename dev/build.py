@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Outils de construction de « Ça mijote ! ».
+Source unique : dev/master.txt (le jeu complet, un seul fichier HTML).
+  python3 dev/build.py check    -> vérifie la syntaxe JS du master (node --check)
+  python3 dev/build.py test     -> fabrique /tmp/test.html et /tmp/testw.html pour les tests Playwright
+  python3 dev/build.py beta     -> écrit beta/index.html (sauvegarde séparée 'chaudron-beta', partie de test injectée)
+  python3 dev/build.py release  -> écrit index.html (jeu officiel) + incrémente le cache du service worker
+                                   ⚠ seulement quand l'utilisateur a dit « passe en officiel »
+"""
+import re,sys,os,subprocess
+D=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(D)
+M=os.path.join(D,'master.txt')
+def master():return open(M,encoding='utf8').read()
+def check(s=None):
+    s=s or master();js=max(re.findall(r'<script>(.*?)</script>',s,re.S),key=len)
+    open('/tmp/x.js','w').write(js);r=subprocess.run(['node','--check','/tmp/x.js']);
+    if r.returncode:sys.exit('ERREUR de syntaxe JS');print('syntaxe OK')
+def test():
+    s=master();i=s.find("/* ---------- Démarrage ---------- */");assert i>0
+    s=s[:i]+"window.__S=()=>S;window.__E=(c)=>eval(c);\n"+s[i:]
+    open('/tmp/testw.html','w').write(s)  # sans cale : teste la remise à zéro 1.0
+    shim="<script>try{const k='chaudron-v2',r=JSON.parse(localStorage.getItem(k)||'null');if(r&&!r.w1){r.w1=1;localStorage.setItem(k,JSON.stringify(r));}}catch(e){}</script>\n"
+    assert s.count('<script>\n(()=>{')==1
+    open('/tmp/test.html','w').write(s.replace('<script>\n(()=>{',shim+'<script>\n(()=>{'))
+    s2=open('/tmp/test.html').read().replace("location.protocol!=='https:'",'false');open('/tmp/tests.html','w').write(s2)
+    print('/tmp/test.html, /tmp/testw.html, /tmp/tests.html prêts')
+def beta():
+    s=master();check(s)
+    for a,b in [('<title>','<title>[BETA] '),('href="manifest.webmanifest"','href="../manifest.webmanifest"'),('href="apple-touch-icon.png"','href="../apple-touch-icon.png"'),('href="icon-192.png"','href="../icon-192.png"'),("const KEY='chaudron-v2',","const KEY='chaudron-beta',"),("fetch('saves/'+t.toLowerCase()","fetch('../saves/'+t.toLowerCase()")]:
+        assert s.count(a)==1,a;s=s.replace(a,b)
+    s=s.replace('<script>\n(()=>{',open(os.path.join(D,'beta_inject.html'),encoding='utf8').read()+'<script>\n(()=>{')
+    open(os.path.join(R,'beta','index.html'),'w',encoding='utf8').write(s);print('beta/index.html écrit')
+def release():
+    s=master();check(s);open(os.path.join(R,'index.html'),'w',encoding='utf8').write(s)
+    sw=os.path.join(R,'sw.js');w=open(sw).read();m=re.search(r"chaudron-v(\d+)",w);w=w.replace(m.group(0),'chaudron-v'+str(int(m.group(1))+1),1);open(sw,'w').write(w)
+    print('index.html écrit, cache',m.group(0),'->','chaudron-v'+str(int(m.group(1))+1))
+{'check':check,'test':test,'beta':beta,'release':release}[sys.argv[1] if len(sys.argv)>1 else 'check']()

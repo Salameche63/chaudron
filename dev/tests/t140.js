@@ -1,0 +1,16 @@
+const {chromium,devices}=require('playwright');
+(async()=>{const b=await chromium.launch();
+const p=await (await b.newContext({...devices['iPhone 13'],viewport:{width:390,height:844}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/vibrate/.test(m.text()))errs.push(m.text())});
+await p.goto('file:///tmp/test.html');await p.evaluate(()=>{localStorage.clear();});await p.reload();await p.waitForTimeout(1200);
+const E=c=>p.evaluate(c=>window.__E(c),c);
+await E("document.getElementById('splash')?.remove();document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'))");await p.waitForTimeout(300);
+await p.screenshot({path:'u0.png'});
+const tap=async n=>{await E("for(let i=0;i<"+n+";i++){lastAct=performance.now();pot.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:200,clientY:300}))}");};
+await tap(100);await p.waitForTimeout(700);await p.screenshot({path:'u1.png'});
+console.log('ul1',await E("JSON.stringify([S.ul,S.uln,S.q])"));
+await E("S.n+=1e4;buy(1);buy(0);render()");await p.waitForTimeout(400);
+await E("for(let i=0;i<12;i++){S.n+=1e5;buy(0)}render()");await p.waitForTimeout(600);await p.screenshot({path:'u2.png'});
+console.log('ul2',await E("JSON.stringify([S.ul,S.uln,S.lv.slice(0,3)])"));
+await E("$('#t-renais').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))");await p.waitForTimeout(300);await p.screenshot({path:'u3.png'});
+console.log('view',await E("view"));
+console.log(errs);await b.close();})();

@@ -1,0 +1,15 @@
+const {chromium,devices}=require('playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch();const f=process.argv[2]||require('path').resolve(__dirname,'../save10h.json');const sv=JSON.parse(fs.readFileSync(f,'utf8'));
+const p=await (await b.newContext({...devices['iPhone 13'],viewport:{width:390,height:844}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/vibrate/.test(m.text()))errs.push(m.text())});
+await p.goto('file:///tmp/test.html');await p.evaluate(s=>{window.__ns=1;localStorage['chaudron-v2']=s;},JSON.stringify({...sv,t:Date.now(),pnv:99}));
+await p.reload();await p.waitForTimeout(1000);const E=c=>p.evaluate(c=>window.__E(c),c);
+await E("document.getElementById('splash')?.remove();document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));document.querySelectorAll('.tst').forEach(t=>t.remove())");
+console.log('mig',await E("JSON.stringify([S.gr,grMig,S.days,S.dayK,grCap(),GR[S.gr+1]&&GR[S.gr+1].T.map(t=>t.t+':'+t.cur()+'/'+t.g)])"));
+await p.waitForTimeout(300);await E("document.querySelectorAll('.tst').forEach(t=>t.remove())");await p.screenshot({path:'g1.png'});
+await E("grOpen()");await p.waitForTimeout(300);await p.screenshot({path:'g2.png'});
+await E("$('#grd').classList.remove('on');S.lv[0]=150;S.n=1e30;render()");console.log('cap',await E("JSON.stringify([bulk(0),lvCap(0)])"));
+await E("buy(0)");await p.waitForTimeout(200);console.log('buy capped opens',await E("$('#grd').classList.contains('on')+' '+S.lv[0]"));
+await E("$('#grd').classList.remove('on');S.lv[0]=100;render()");await p.waitForTimeout(300);
+await E("document.querySelectorAll('.tst').forEach(t=>t.remove());$('#grb').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))");await p.waitForTimeout(300);await p.screenshot({path:'g3.png'});
+await E("$('#grup')&&$('#grup').click()");await p.waitForTimeout(400);console.log('up',await E("S.gr+' '+grCap()+' '+$('#qmodal').classList.contains('on')"));await p.screenshot({path:'g4.png'});
+console.log(errs);await b.close();})();

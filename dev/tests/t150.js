@@ -1,0 +1,15 @@
+const {chromium,devices}=require('playwright');
+(async()=>{const b=await chromium.launch();
+const p=await (await b.newContext({...devices['iPhone 13'],viewport:{width:390,height:844}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file:///tmp/test.html');await p.evaluate(()=>{localStorage.clear();});await p.reload();await p.waitForTimeout(1200);
+const E=c=>p.evaluate(c=>window.__E(c),c);
+await E("document.getElementById('splash')?.remove();document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'))");await p.waitForTimeout(300);
+await p.locator('#goal').click();await p.waitForTimeout(400);
+console.log('après clic objectif',await E("view+' nav:'+getComputedStyle(document.querySelector('nav')).display"));
+await p.screenshot({path:'w1.png'});
+await E("goTo('gri',0)");await p.waitForTimeout(300);
+console.log('vue forcée',await E("view+' nav:'+getComputedStyle(document.querySelector('nav')).display"));
+await p.screenshot({path:'w2.png'});
+await p.locator('#t-labo').click();await p.waitForTimeout(300);
+console.log('retour',await E("view+' nav:'+getComputedStyle(document.querySelector('nav')).display"));
+console.log(errs);await b.close();})();

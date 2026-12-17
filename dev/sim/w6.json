@@ -1,0 +1,11 @@
+[["const wReq=(w,i)=>w===0?[1e8,1e12][i]:", "const wReq=(w,i)=>w===0?[2e6,4e8][i]:"],
+ ["const mx=Math.max(wReq(o.w,1)*1500,Math.max(o.pk||0,auto()*gm())*3600);", "const mx=Math.max(SHP[Math.min(o.w,6)],Math.max(o.pk||0,auto()*gm())*3600);"],
+ ["function siegeStart(){", "const SHP=[3e12,8e29,2.5e32,5e35,7e38,2.5e42,1.2e46];\nfunction siegeStart(){"],
+ ["['exp',5],['cn',25]]", "['exp',5],['cn',15]]"],
+ ["['hat',1],['days',4]]", "['hat',1],['days',8]]"],
+ ["['exp',20],['days',8]]", "['exp',20],['days',14]]"],
+ ["['mg',10],['days',14]]", "['mg',10],['days',21]]"],
+ ["['exp',50],['days',21]]", "['exp',50],['days',29]]"],
+ ["['cn',80],['days',30]]", "['cn',80],['days',38]]"],
+ ["['ks',4],['days',42]]", "['ks',4],['days',45]]"]
+]

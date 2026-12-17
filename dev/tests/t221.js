@@ -1,0 +1,14 @@
+const {chromium,devices}=require('playwright');
+(async()=>{const b=await chromium.launch();
+const p=await (await b.newContext({...devices['iPhone 13'],viewport:{width:390,height:844}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file:///tmp/test.html');await p.evaluate(()=>{window.__ns=1;localStorage.clear();});await p.reload();await p.waitForTimeout(1500);const E=c=>p.evaluate(c=>window.__E(c),c);
+await E("document.getElementById('splash')?.remove();document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'))");
+const st=()=>E("const ab=$('#mab');getComputedStyle(ab).display+' on:'+ab.classList.contains('on')+' ul:'+!!S.ul.ab");
+console.log('début',await st());
+await E("S.st.buys=30;S.st.reb=2;render()");await p.waitForTimeout(300);console.log('reb2',await st());
+await E("S.st.reb=3;render()");await p.waitForTimeout(1200);console.log('reb3',await st(), await E("$('#disc').classList.contains('on')?$('#dsn').textContent:'(pas de carte)'"));
+await p.screenshot({path:'/tmp/m2.png'});
+const bb=await p.locator('#mab').boundingBox();await p.mouse.click(bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(300);
+console.log('clic',await st(),await E("S.auto.buy"));
+await E("S.auto.buy=0;render()");console.log('arrêt via Automates',await st());
+console.log(errs);await b.close();})();

@@ -1,0 +1,11 @@
+const {chromium,devices}=require('playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch();const sv=JSON.parse(fs.readFileSync(require('path').resolve(__dirname,'../save10h.json'),'utf8'));
+const p=await (await b.newContext({...devices['iPhone 13'],viewport:{width:390,height:844}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file:///tmp/test.html');await p.evaluate(s=>{window.__ns=1;localStorage['chaudron-v2']=s;},JSON.stringify({...sv,t:Date.now()}));
+await p.reload();await p.waitForTimeout(1200);const E=c=>p.evaluate(c=>window.__E(c),c);
+await E("document.getElementById('splash')?.remove();document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'))");await p.waitForTimeout(1500);
+await E("document.querySelectorAll('.tst').forEach(t=>t.remove())");await p.screenshot({path:'x1.png'});
+console.log('modal',await E("$('#qmodal').classList.contains('on')+' '+$('#qh').textContent+' toasts:'+[...document.querySelectorAll('.tst')].length"));
+await E("document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));openPN()");await p.waitForTimeout(300);await p.screenshot({path:'x2.png'});
+await E("document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));$('#gear').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))");await p.waitForTimeout(300);console.log('ver',await E("$('#ver').textContent"));
+console.log(errs);await b.close();})();
