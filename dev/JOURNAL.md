@@ -40,3 +40,4 @@
 - Demande : retrouver la sensation d’Idle Slayer (jamais bloqué à attendre, progression en jouant ET hors ligne). Analyse de sa vidéo + de la nôtre : Forêt « finie » en 1 h (objets 400, arbre rempli en 5 UA), puis seulement des murs (jours, boss, 5 UA/j).
 - Fait : objets au-delà du plafond du grade (surcoût 10^(d²/700)), étoiles sans fin (3 boosts en diamants, sans maximum), marques de puissance avant chaque gardien + paliers du siège (éclats + perles), heures d’alchimie à la place de « jouer N jours » (×3 en jouant), PV des boss ×10 (mondes 2–7).
 - Sims : normal → Forêt quittée j10,8 (avant 12,9), Volcan j16,9, Abysses j25,5 ; gros joueur → boss et grade quasi simultanés (Forêt j6,9, Volcan j11,6). Tests OK (+t270). Notes 2.0 sans spoiler.
+- 2026-12-18 : 2.0 passée en officiel à la demande de l’utilisateur.
