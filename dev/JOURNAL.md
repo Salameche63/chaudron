@@ -22,3 +22,4 @@
 - Visuel : badge de flammes (orange, rouge, bleue), bouton « Flamme · éclats », carte encadrée quand complète, message « les flammes s’allument au Volcan » avant.
 - L’épreuve de grade « Poser N enchantements » ne compte que les étoiles (inchangée).
 - Sim joueur normal 60 j : rythme inchangé (grade 12 au jour 59). Tests OK + nouveau t262.
+- 2026-12-17 : 1.6 passée en officiel à la demande de l’utilisateur.
