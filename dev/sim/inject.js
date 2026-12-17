@@ -3,12 +3,12 @@ function gmParts(){return {tier:(1+(.05+.01*up('cha'))*Math.min(tier,8)+.02*Math
 window.__simRun=function(cfg){
   const L=[],log=(t)=>L.push([+(simT/3600).toFixed(2),t]);
   let simT=cfg.t0||0;
-  render=function(){};renderPets=function(){};duoTick=function(){};save=function(){};say=function(){};blip=function(){};jingle=function(){};flash=function(){};spawn=function(){};drops=function(){};pulse=function(){};centerBurst=function(){};splash=function(){};speak=function(){};showStory=function(){};
+  render=function(){};renderPets=function(){};evolveFx=function(){};duoTick=function(){};save=function(){};say=function(){};blip=function(){};jingle=function(){};flash=function(){};spawn=function(){};drops=function(){};pulse=function(){};centerBurst=function(){};splash=function(){};speak=function(){};showStory=function(){};
   const adv=dt=>{window.__off+=dt*1000;simT+=dt;};
   const tps=cfg.tps||6;
   let lastTow=-1e9,pk=0,bestRate=0,sessEnd=0,peakRun=0,chT=0,dfiS=0;
   let lastReb=simT,lastAsc=simT,lastGold=simT,lastFight=simT,lastSample=-1e9,nReb=S.st.reb,nAsc=S.st.asc,gr0=S.gr,w0=S.wo.w,g0=S.wo.g,beat0=S.wo.beat;
-  function buyAll(){S.mode=3;for(let pass=0;pass<2;pass++)for(let i=G.length-1;i>=0;i--){const g=G[i];if(g.dead)continue;if(!(S.lv[i]>0||i<2||S.total>=g.base*.5))continue;if(S.lv[i]>=lvCap(i))continue;const r=bulk(i,3);if(r[0]>0&&S.n>=r[1]){buy(i);}}}
+  function buyAll(){S.mode=3;for(let pass=0;pass<2;pass++)for(let i=G.length-1;i>=0;i--){const g=G[i];if(g.dead)continue;if(!(S.lv[i]>0||i<2||S.total>=g.base*.5))continue;if(S.lv[i]>=lvMax(i))continue;const r=bulk(i,3);if(r[0]>0&&S.n>=r[1]){buy(i);}}}
   function step(dt,active){
     // production
     addN(auto()*dt*mult()*warpM());
@@ -21,10 +21,10 @@ window.__simRun=function(cfg){
     for(let k=0;k<5;k++)if(act[k]>0)act[k]=Math.max(0,act[k]-dt);
     for(let k=0;k<5;k++)if(evs[k]>0)evs[k]=Math.max(0,evs[k]-dt);
     if(S.boost>0){S.boost=Math.max(0,S.boost-dt);if(S.boost===0)S.bcd=cd();}else if(S.bcd>0)S.bcd=Math.max(0,S.bcd-dt*(potA('trb')?2:1));
-    {const pr=auto()*gm();if(pr>pk)pk=pr;if(window.__pkD){const b=dpsNow();if(b>(S.wo.pk||0))S.wo.pk=b;}}S.st.time+=dt;adv(dt);
+    {const pr=auto()*gm();if(pr>pk)pk=pr;if(window.__pkD){const b=dpsNow();if(b>(S.wo.pk||0))S.wo.pk=b;}}S.st.time+=dt;adv(dt);S.sag=(S.sag||0)+dt/3600*(active?3:1);S.sagT=Date.now();
   }
   function bot(active){
-    const now=Date.now();
+    const now=Date.now();try{mkCheck(wStage());}catch(e){}
     if(active){
       if(S.boost<=0&&S.bcd<=0&&ulOn('fz'))ignite();
       SP.forEach((s,i)=>{if(spl(i)>0&&S.cd[i]<=now)cast(i);});
@@ -86,12 +86,12 @@ window.__simRun=function(cfg){
   for(let d=0;d<days;d++){
     let h=0;
     for(const [a,b] of sess){
-      if(a>h){S.t=Date.now();adv((a-h)*3600);offline();document.querySelectorAll('.ov.on').forEach(x=>x.classList.remove('on'));h=a;bot(false);}
+      if(a>h){S.t=Date.now();adv((a-h)*3600);S.sag=(S.sag||0)+(a-h);S.sagT=Date.now();offline();document.querySelectorAll('.ov.on').forEach(x=>x.classList.remove('on'));h=a;bot(false);}
       const dt=cfg.dt||2;let t=(b-a)*3600,k=0;sessEnd=simT+t;
       while(t>0){step(dt,true);if(++k%(cfg.botEvery||5)===0)bot(true);t-=dt;}
       h=b;grDay();if(ulOn('mg')){S.st.mgp=(S.st.mgp|0)+1;}
     }
-    if(h<24){S.t=Date.now();adv((24-h)*3600);offline();document.querySelectorAll('.ov.on').forEach(x=>x.classList.remove('on'));bot(false);}
+    if(h<24){S.t=Date.now();adv((24-h)*3600);S.sag=(S.sag||0)+(24-h);S.sagT=Date.now();offline();document.querySelectorAll('.ov.on').forEach(x=>x.classList.remove('on'));bot(false);}
     grDay();
     {const n=grNext();log('== fin jour : gr '+(S.gr+1)+' '+GR[S.gr].nm+' monde '+(S.wo.w+1)+' jours '+S.days+' pic '+fmt(pk)+' TOT '+S.total.toExponential(2)+(S.wo.bh?' SIEGE '+Math.round((1-S.wo.bh.hp/S.wo.bh.max)*100)+'% hp '+fmt(S.wo.bh.max):'')+' exp '+(S.st.exp|0)+(n?' | '+n.T.map(t=>t.t.slice(0,18)+' '+fmt(Math.min(t.g,t.cur()))+'/'+fmt(t.g)).join(' ; '):''));}
   }

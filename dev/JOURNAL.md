@@ -35,3 +35,8 @@
 - Forêt après ~50 min : objets au plafond 400, 38/39 étoiles d’enchantement, sorts 13/14/12/12/9, constellation 66, 4 Ultra (3 aujourd’hui), défis Forêt : Chaudron froid fait en normal puis difficile (terminé pendant le hors-ligne), Solitude pas commencé.
 - Grade 5 : il manque Solitude en Difficile, 1 Ultra (demain) et surtout « Jouer 8 jours » (2/8) → longue étape Forêt prévue (cohérent avec la sim : grade 5 vers le jour 7).
 - À surveiller : 11,8 M de diamants sans emploi (comptoir jamais utilisé), couveuse pleine (5 œufs), familiers faibles (niv. 1–4). Rien corrigé.
+
+## 2026-12-18 nuit — 2.0 (bêta) : « toujours quelque chose à faire »
+- Demande : retrouver la sensation d’Idle Slayer (jamais bloqué à attendre, progression en jouant ET hors ligne). Analyse de sa vidéo + de la nôtre : Forêt « finie » en 1 h (objets 400, arbre rempli en 5 UA), puis seulement des murs (jours, boss, 5 UA/j).
+- Fait : objets au-delà du plafond du grade (surcoût 10^(d²/700)), étoiles sans fin (3 boosts en diamants, sans maximum), marques de puissance avant chaque gardien + paliers du siège (éclats + perles), heures d’alchimie à la place de « jouer N jours » (×3 en jouant), PV des boss ×10 (mondes 2–7).
+- Sims : normal → Forêt quittée j10,8 (avant 12,9), Volcan j16,9, Abysses j25,5 ; gros joueur → boss et grade quasi simultanés (Forêt j6,9, Volcan j11,6). Tests OK (+t270). Notes 2.0 sans spoiler.

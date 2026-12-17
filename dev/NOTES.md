@@ -57,3 +57,13 @@ Simulation 1.4 (joueur normal) : Labo ~3,8 j, Forêt ~5,7, Volcan ~7, Abysses ~9
 ## Enchantements (1.6)
 - `S.en[i]` = niveau brut 0–6 (`enL`), 1–3 étoiles (diamants), 4–6 flammes (éclats, dès `S.wo.w>=ENW`=2). Effet `en(i)=enL/2` : tous les coefficients historiques sont « par étoile de l’ancien système ». Textes `ENC0` en demi-niveaux via `ENC`.
 - Ne pas réintroduire `Math.min(3,…)` dans le nettoyage de `S.en` (plafond 6).
+
+## 2.0 : « toujours quelque chose à faire » (demande du 17/12, référence Idle Slayer)
+Principe : plus de cadenas durs qui font attendre sans rien faire ; des prix qui s’envolent à la place.
+- **Objets au-delà du plafond du grade** : `lvMax(i)` (= `G.max`/`MAXL`) est la vraie limite ; `lvCap(i)` (grade) n’est plus qu’un seuil de prix. Au-delà, le d-ième niveau coûte ×`ovF(d)=10^(d²/OVK)` (`OVK=700`) en plus du coût normal (`sumCostX`, avec plafond `lim` pour la recherche « Max »). Ligne affichée en orange avec ▲. En sim, ~+100 niveaux au-delà du plafond. Ne pas utiliser `lvCap` pour bloquer un achat (sauf `GT.lv0` etc.).
+- **Étoiles sans fin** (`CI`, `S.ci[3]`, `ciL/ciCost/ciBuy`) : bouton « ∞ Étoiles sans fin » sur la carte de la Constellation (`#cinb`, panneau `#cinf`). Diamants, prix `b×DWF()×1,45^niv`, remises à zéro avec l’arbre en diamants (`cnResetD`). Effets : gains +4 %/niv (dans `gm`), taps +10 %/niv (`perTap`), hors ligne +8 %/niv (`offline`). « Tout acheter » les achète une fois l’arbre fini.
+- **Marques de puissance** : 5 marques avant chaque gardien (`mkTh(w,g,k)=wReq·10^(−3+0,5(k+1))`), et 3 paliers du siège du boss (25/50/75 %) ; état `S.wo.mk`, contrôle dans `bsTick` (`mkCheck`). Récompense `mkRew` : 1 éclat (2 dès les Abysses) + 4 perles du monde.
+- **Heures d’alchimie** remplacent « Jouer N jours » : `S.sag` (heures), `sagTick(actif)` à chaque tour de boucle (horloge réelle : 1 h hors jeu = 1, en jouant ×3). Épreuve `days:d` → `d×SAGD` h (`SAGD=26`). Migration : max(jours×26, heures écoulées + 2×temps de jeu). `S.days` existe toujours (carte de joueur, statistiques).
+- PV des boss ×10 pour les mondes 2 à 7 (`SHP=[3e12,2.5e30,2.5e33,5e36,7e39,2.5e43,8e46]`) : sinon, avec la puissance en plus, le boss tombait 3 jours avant que le grade le permette (attente à vide).
+- Rythme 2.0 (sim) — joueur normal 1h30/j : Labo 2,8 j, Forêt quittée 10,8 (boss), Volcan 16,9, Abysses 25,5. Gros joueur 4 h/j (`sessions [[13,15],[21,23]]`, `dt:4`) : Forêt 1,9→6,9 j, Volcan →11,6 ; boss et grade arrivent presque en même temps (plus de longue attente).
+- Sim : `evolveFx` doit être neutralisé dans inject.js (sinon 10 s par jour simulé).
