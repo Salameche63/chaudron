@@ -12,3 +12,4 @@
 - 15h20 : à la demande de l'utilisateur, les grades qui ouvrent chaque monde exigent les 2 défis du monde actuel en Difficile (épreuve `dfw`). Simulation : rythme inchangé (Labo ~4,5 j).
 - 15h30 : analyse de la partie de l'ami (vidéo + sauvegarde `scx8xito`, en 1.3) : 4 h 42 de jeu, 100 Ultra Ascensions le premier jour, constellation, enchantements et sortilèges au max, objets plafonnés à 200, 500k diamants sans usage ; bloqué par « Jouer 2 jours » (grade 3). La limite de 5 Ultra/jour (1.4) coupe l'essentiel de cet emballement. Ajout de débouchés pour les diamants (comptoir de perles/œuf, accélérations payantes). Les diamants, éclats et étoiles bleues repartent de toute façon à zéro à chaque voyage.
 - 15h55 : **1.4 publiée en officiel**.
+- 16h00 : bêta 1.5 — la fenêtre des grades affiche d'avance le grade qui ouvre le monde suivant (avec l'épreuve des défis) ; accords « 1 familier » dans les succès.

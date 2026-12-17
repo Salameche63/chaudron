@@ -798,6 +798,7 @@ body:not(.u-exp) #pmodes>:nth-child(2),body:not(.u-mg) #pmodes>:nth-child(3),bod
 #bfs.in.hit{animation:bfhit .18s ease-out}
 @keyframes bflow{50%{filter:drop-shadow(0 0 18px #ff3a3a) brightness(1.15) saturate(1.3)}}
 .wsp .bart{filter:drop-shadow(0 2px 3px #0008)}
+.grn.grlt{opacity:.85}
 </style>
 </head>
 <body class="inlab">
@@ -2114,11 +2115,11 @@ const ACH=[
  {nm:'Combo infernal',ic:'burst',s:()=>S.st.combo,t:[20,50,100,300],f:g=>'Atteins un combo de '+g},
  {nm:'Pilote',ic:'rocket',s:()=>S.st.fl||0,t:[5,25,100,500],f:g=>'Lance le turbo '+g+' fois'},
  {nm:'Phénix',ic:'volcano',s:()=>S.st.reb,t:[1,5,25,100],f:g=>'Fais '+g+' ascension'+(g>1?'s':'')},
- {nm:'Ultra Ascension',ic:'tree',s:()=>S.st.asc,t:[1,5,15,50],f:g=>'Fais '+g+' Ultra Ascensions'},
+ {nm:'Ultra Ascension',ic:'tree',s:()=>S.st.asc,t:[1,5,15,50],f:g=>'Fais '+g+' Ultra Ascension'+(g>1?'s':'')},
  {nm:'Sorcier',ic:'spark',s:()=>S.st.casts,t:[5,50,500,3000],f:g=>'Lance '+fmt(g)+' sortilèges'},
  {nm:'Alchimiste fortuné',ic:'alembic',s:()=>S.total,t:[1e6,1e9,1e12,1e15,1e18,1e21],f:g=>'Produis '+fmt(g)+' d’élixir'},
  {nm:'Dévoué',ic:'hourglass',s:()=>S.st.time,t:[3600,36000,180000,720000],f:g=>'Joue '+Math.round(g/3600)+' h',fm:fmtTime},
- {nm:'Collectionneur',ic:'palette',s:()=>skN(),t:[1,3,6,10],f:g=>'Possède '+g+' skins'},
+ {nm:'Collectionneur',ic:'palette',s:()=>skN(),t:[1,3,6,10],f:g=>'Possède '+g+' skin'+(g>1?'s':'')},
  {nm:'Cuillère légendaire',ic:'golem',s:()=>S.st.mx[0],t:[10,50,100,250,500,1000],f:g=>'Cuillère niveau '+g},
  {nm:'Maître des objets',ic:'urn',s:()=>S.st.mx.filter((v,i)=>!G[i].dead&&v>=100).length,t:[1,3,6,10],f:g=>g+' objets au niveau 100'},
  {nm:'Millénaire',ic:'crown',s:()=>S.st.mx.filter((v,i)=>!G[i].dead&&v>=1000).length,t:[1,3,6,13],f:g=>g+' objet'+(g>1?'s':'')+' au niveau 1000'},
@@ -2126,9 +2127,9 @@ const ACH=[
  {nm:'Conteur',ic:'scroll',s:()=>S.q,t:[5,15,30,54],f:g=>g+' objectifs de l’histoire'},
  {nm:'Mystère',ic:'moon',s:()=>S.st.mys||0,t:[1,5,20],f:g=>'Utilise l’étoile mystère '+g+' fois'},
  {nm:'Roue de la fortune',ic:'orb',s:()=>S.st.wheel||0,t:[1,7,30],f:g=>'Tourne la roue '+g+' fois'},
- {nm:'Chasseur de coffres',ic:'shard',s:()=>S.st.chests||0,t:[1,10,50],f:g=>'Ouvre '+g+' coffres'},
- {nm:'Explorateur',ic:'portal',s:()=>S.st.exp||0,t:[1,10,50],f:g=>'Termine '+g+' expéditions'},
- {nm:'Ménagerie',ic:'owl',s:nOwn,t:[1,4,8],f:g=>'Possède '+g+' familiers'},
+ {nm:'Chasseur de coffres',ic:'shard',s:()=>S.st.chests||0,t:[1,10,50],f:g=>'Ouvre '+g+' coffre'+(g>1?'s':'')},
+ {nm:'Explorateur',ic:'portal',s:()=>S.st.exp||0,t:[1,10,50],f:g=>'Termine '+g+' expédition'+(g>1?'s':'')},
+ {nm:'Ménagerie',ic:'owl',s:nOwn,t:[1,4,8],f:g=>'Possède '+g+' familier'+(g>1?'s':'')},
  {nm:'Glaneur',ic:'xbag',s:()=>S.st.items||0,t:[10,100,500],f:g=>'Trouve '+g+' objets pour ton sac'},
  {nm:'Apothicaire',ic:'xpot',s:()=>S.st.craft||0,t:[1,10,50],f:g=>'Fabrique '+g+' potion'+(g>1?'s':'')},
  {nm:'Chasseur de gardiens',ic:'xsword',s:()=>S.st.gkill||0,t:[1,4,14],f:g=>'Bats '+g+' gardien'+(g>1?'s':'')},
@@ -2879,8 +2880,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=83,VERS='1.4';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
+const VER=84,VERS='1.5';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
+ [84,'1.5','La fenêtre des grades montre à l’avance ce que demandera le grade qui ouvre le monde suivant (dont les défis à réussir).'],
  [83,'1.4','Les défis sont réorganisés monde par monde, avec plusieurs niveaux de difficulté.','Les renaissances deviennent des « ascensions », et les ascensions des « Ultra Ascensions » (5 par jour au maximum).','Les sortilèges sont rééquilibrés… et peuvent aller plus loin.','Les mini-jeux des familiers sont plus difficiles, plus beaux, et un peu moins généreux en perles.','Il se murmure que certains familiers s’entendent… vraiment très bien.','Nouveau : le comptoir du marchand échange tes diamants contre des perles, et tu peux terminer tout de suite une expédition, une couvaison ou une fusion en payant des diamants.','Les étoiles ne s’accumulent plus quand tu quittes le labo.'],
  [82,'1.3','Ta progression est désormais envoyée chaque jour pour aider à repérer les bugs et à ajuster l’équilibrage.'],
  [81,'1.2','Affichage corrigé sur les écrans moins hauts (certains Android) : les icônes ne se chevauchent plus.','Le bouton pour replier Quêtes, Roue et Sac est de nouveau bien visible, sous le Sac.'],
@@ -3248,7 +3250,7 @@ const GT={
   craft:g=>({ic:'xbag',t:g>1?'Fabriquer '+g+' objets':'Fabriquer un objet dans le sac',cur:()=>S.st.craft|0,go:()=>{$('#grd').classList.remove('on');$('#bgb').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));}}),
   days:g=>({ic:'moon',t:'Jouer '+g+' jours différents',cur:()=>S.days,go:null}),
   boss0:()=>({ic:'xsword',t:'Vaincre le boss du Labo',g:1,cur:()=>S.wo.w>=1||S.wo.beat?1:0,go:grMap}),
-  dfw:w=>({ic:'trophy',t:'Défis de '+(['du Labo','de la Forêt','du Volcan','des Abysses','du Cosmos','du Palais','du Néant'][w])+' réussis en Difficile',g:2,cur:()=>CHL.filter((c,i)=>c.w===w&&S.dfi[i]>=2).length,go:()=>goTo('renais',3)}),
+  dfw:w=>({ic:'trophy',t:'Défis '+(['du Labo','de la Forêt','du Volcan','des Abysses','du Cosmos','du Palais','du Néant'][w])+' réussis en Difficile',g:2,cur:()=>CHL.filter((c,i)=>c.w===w&&S.dfi[i]>=2).length,go:()=>goTo('renais',3)}),
   dfi:g=>({ic:'trophy',t:'Réussir '+g+' paliers de défis',cur:()=>sumA(S.dfi),go:()=>goTo('renais',3)}),
   cn:g=>({ic:'constel',t:'Allumer '+g+' étoiles de la Constellation',cur:nCn,go:()=>goTo('renais',0)}),
   en:g=>({ic:'spark',t:'Poser '+g+' enchantements',cur:()=>sumA(S.en),go:()=>goTo('spells',1)}),
@@ -3325,6 +3327,11 @@ function renderGr(full){
       h+='<div class="grr'+(ok?' ok':'')+'"><span class="gri">'+ICN(ok?'check':t.ic)+'</span><span class="grtt"><b>'+t.t+'</b>'+(t.g>1?'<i><u style="width:'+Math.round(c/t.g*100)+'%"></u></i><small>'+fmt(c)+' / '+fmt(t.g)+'</small>':'')+'</span>'+(!ok&&t.go?'<button class="grgo" data-j="'+j+'" aria-label="Y aller">›</button>':'')+'</div>';});
     h+='</div><button class="pb'+(dn===n.T.length?' gold':'')+'" id="grup"'+(dn===n.T.length?'':' disabled')+'>'+(dn===n.T.length?'Devenir '+n.nm:'Encore '+(n.T.length-dn)+' épreuve'+(n.T.length-dn>1?'s':''))+'</button></div>';}
   else h+='<div class="grn" style="text-align:center"><b>Tu as atteint le grade suprême.</b><small class="mute">Le Néant lui-même s’incline devant ton chaudron.</small></div>';
+  {const tw=(S.wo.w|0)+1,gi=tw<=6?WGR[tw]:-1;
+    if(gi>S.gr+1&&GR[gi]&&GR[gi].T){const G2=GR[gi];
+      h+='<div class="grn grlt"><small class="stl">Plus tard · pour ouvrir '+WORLDS[tw].nm+'</small><div class="grnn">'+emb(G2)+'<div><b>'+G2.nm+'</b><small class="mute">Grade '+(gi+1)+' : voici déjà ce qu’il demandera</small></div></div><div class="grt">';
+      G2.T.forEach(t=>{const c=Math.min(t.g,t.cur()),ok=c>=t.g;h+='<div class="grr'+(ok?' ok':'')+'"><span class="gri">'+ICN(ok?'check':t.ic)+'</span><span class="grtt"><b>'+t.t+'</b>'+(t.g>1?'<i><u style="width:'+Math.round(c/t.g*100)+'%"></u></i><small>'+fmt(c)+' / '+fmt(t.g)+'</small>':'')+'</span></div>';});
+      h+='</div></div>';}}
   h+='<details class="grl"><summary>Tous les grades</summary>'+GR.map((x,i)=>'<div class="grli'+(i<S.gr?' pa':i===S.gr?' cu':'')+'">'+emb(x)+'<b>'+x.nm+'</b><small>niv '+x.cap+(WGR.indexOf(i)>0?' · '+WORLDS[WGR.indexOf(i)].nm:'')+'</small></div>').join('')+'</details>';
   const box=$('#grb2'),op=box.querySelector('details')?.open;box.innerHTML=h;if(op)box.querySelector('details').open=true;
   const b=$('#grup');if(b)b.addEventListener('click',grUp);
