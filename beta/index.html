@@ -511,6 +511,8 @@ body:not(.inlab) .fire *,body:not(.inlab) .bub,body:not(.inlab) .stm,body:not(.i
 .xc .xr button.xt em{font-style:normal;font-weight:800;font-size:10.5px;color:var(--rc);text-shadow:0 1px 2px #000}.xc .xr button.xt .prl .ic{width:22px;height:22px}
 .xc .xr button.xt.lk{opacity:.5;font-size:9.5px}.xc .xr button.xt.lk .ic{width:16px;height:16px}
 .xc .xh{font-size:11px!important;text-align:center}
+.xc .pb.sm.sk,.xc .pb.sm[data-incs],.fui .pb.sm[data-fsk]{display:inline-flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:4px;width:auto;align-self:center;white-space:nowrap;padding:6px 14px;font-size:12.5px;min-height:0}
+.mk .mkr{margin-top:6px}.mk .mkr .atx .ic{width:22px;height:22px}.mk .mkr small{flex:1}
 #pln{white-space:nowrap}@media (max-width:380px){.pls{gap:4px;font-size:11px}.pls .prl .ic{width:13px;height:13px}}
 .modes#pmodes{gap:4px}.modes#pmodes button{padding:6px 8px;min-width:0;font-size:13.5px}
 .duo{display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:14px;background:linear-gradient(135deg,#3a2470,#2c1a58);box-shadow:inset 0 0 0 1px rgba(255,194,77,.35)}.duo small{color:var(--mute);font-size:12px}.duo em{font-style:normal;color:var(--gold);font-weight:800}
@@ -2179,13 +2181,14 @@ const exReady=()=>S.ex.some(x=>x&&Date.now()>=x.e);
 const exSlots=()=>Math.min(5,2+(S.st.reb>=10?1:0)+(S.st.reb>=30?1:0)+ash('exs')),exNext=()=>S.st.reb<10?10:S.st.reb<30?30:0;
 const exR=[0,1,2,3,4].map(sl=>{
   const d=document.createElement('div');d.className='xc';
-  d.innerHTML='<b>Apprenti n°'+(sl+1)+'</b><small class="st"></small><i><b></b></i><div class="xr go">'+EXD.map((e,k)=>'<button class="pb sm xt" style="--rc:'+PRAR[k].c+'" data-s="'+sl+'" data-d="'+k+'"></button>').join('')+'</div><small class="xh"></small><button class="pb sm gold col" data-s="'+sl+'" data-c="1">Récupérer</button>';
+  d.innerHTML='<b>Apprenti n°'+(sl+1)+'</b><small class="st"></small><i><b></b></i><div class="xr go">'+EXD.map((e,k)=>'<button class="pb sm xt" style="--rc:'+PRAR[k].c+'" data-s="'+sl+'" data-d="'+k+'"></button>').join('')+'</div><small class="xh"></small><button class="pb sm gold col" data-s="'+sl+'" data-c="1">Récupérer</button><button class="pb sm sk" data-s="'+sl+'" data-k="1"></button>';
   exlist.appendChild(d);
-  return{el:d,st:d.querySelector('.st'),xh:d.querySelector('.xh'),bar:d.querySelector('i'),bb:d.querySelector('i b'),go:d.querySelector('.go'),btns:[...d.querySelectorAll('.go button')],col:d.querySelector('.col')};
+  return{sk:d.querySelector('.sk'),el:d,st:d.querySelector('.st'),xh:d.querySelector('.xh'),bar:d.querySelector('i'),bb:d.querySelector('i b'),go:d.querySelector('.go'),btns:[...d.querySelectorAll('.go button')],col:d.querySelector('.col')};
 });
 exlist.addEventListener('click',e=>{
   const b=e.target.closest('button[data-s]');if(!b||b.disabled)return;
   const sl=+b.dataset.s,now=Date.now();
+  if(b.dataset.k){const x=S.ex[sl];if(!x||now>=x.e)return;const c=skipCost(x.e-now);if(S.dia<c)return;S.dia-=c;x.e=now;x.s=Math.min(x.s,now-1);say('L’apprenti revient au pas de course !');save();render();return;}
   if(b.dataset.c){
     const x=S.ex[sl];if(!x||now<x.e)return;
     const d=exD(x.d),r=exRew(d);addN(r.el);S.pl[d]+=r.pl;S.dia+=r.dia;S.st.exp=(S.st.exp||0)+1;S.ex[sl]=null;
@@ -2201,6 +2204,7 @@ function renderEx(){
   exR.forEach((R,sl)=>{
     const ns=exSlots(),nx=exNext(),lk=sl>=ns;
     R.el.style.display=sl<ns||(sl===ns&&nx)?'':'none';R.el.classList.toggle('xlk',lk);if(sl>ns||(lk&&!nx))return;
+    {const x0=S.ex[sl],run=!lk&&x0&&now<x0.e;R.sk.style.display=run?'':'none';if(run){const c=skipCost(x0.e-now);setHT(R.sk,'Terminer · '+fmt(c)+' '+DIA);R.sk.disabled=S.dia<c;}}
     if(lk){R.go.style.display='none';R.xh.style.display='none';R.bar.style.display='none';R.col.style.display='none';setHT(R.st,ICN('lock')+' Se débloque à la '+nx+'e ascension ('+S.st.reb+' / '+nx+')');return;}
     const x=S.ex[sl];
     R.go.style.display=x?'none':'';R.xh.style.display=x?'none':'';R.bar.style.display=x?'':'none';R.col.style.display=x&&now>=x.e?'':'none';
@@ -2265,7 +2269,7 @@ function renderFusion(){
     let h='<div class="xc"><b>Autel de fusion</b><small>Choisis deux familiers. Certaines paires fusionnent en une créature inédite : devine lesquelles grâce aux énigmes. Plus ils sont rares, plus la fusion est longue. Deux chromatiques donnent une version arc-en-ciel.</small></div>';
     if(f){const res=P[f.res];
       h+='<div class="fua on">'+fuPetBtn(f.a,' dis')+'<span class="fux">+</span>'+fuPetBtn(f.b,' dis')+'<span class="fux">→</span><span class="fur'+(f.rb?' rbw':'')+'" style="--pc:'+res.col+'">'+(S.fud[f.k]&&S.pt[f.res]?ICN(res.ic):'<b>?</b>')+'</span></div>'+
-        '<div class="fui"><b>Fusion en cours…</b><small>Chance de réussite : '+Math.round(f.p*100)+' %'+(f.rb?' · arc-en-ciel':'')+'</small><i class="fpb"><b></b></i><small class="fpt"></small></div>';
+        '<div class="fui"><b>Fusion en cours…</b><small>Chance de réussite : '+Math.round(f.p*100)+' %'+(f.rb?' · arc-en-ciel':'')+'</small><i class="fpb"><b></b></i><small class="fpt"></small><button class="pb sm" data-fsk="1"></button></div>';
     }else{
       const [a,b]=fuSel,full=a>=0&&b>=0,k=full?fuRec(a,b):-1;
       const slot=x=>x>=0?fuPetBtn(x,' sel'):'<button class="fup emp" data-fs="1"><b>?</b><small>Choisis</small></button>';
@@ -2284,11 +2288,13 @@ function renderFusion(){
     h+=FUS.map((r,k)=>{const d=S.fud[k],res=P[r.res];return '<div class="pc fbk'+(d?'':' lock')+(S.rb[r.res]?' rbw':'')+'"><span class="pci" style="--pc:'+(d?res.col:'#555')+'">'+(d?ICN(res.ic):'<b>?</b>')+'</span><div class="pcb"><b>'+(d?res.nm:'Créature mystère')+'</b><small class="d">'+(d?P[r.a].nm+' + '+P[r.b].nm+' · '+res.dt(res.ce).replace(' par niveau',' par niveau'):'« '+r.hint+' »')+'</small>'+(d?'<small class="l">'+(S.pt[r.res]?'Niv '+S.pt[r.res]+'/10'+(S.rb[r.res]?' · arc-en-ciel':''):'Pas encore obtenue')+'</small>':'')+'</div></div>';}).join('');
     fulist.innerHTML=h;
   }
+  if(f){const sk=fulist.querySelector('[data-fsk]');if(sk){const c=skipCost(f.e-Date.now());setHT(sk,'Terminer · '+fmt(c)+' '+DIA);sk.disabled=S.dia<c;}}
   if(f){const el=fulist.querySelector('.fpb b'),t=fulist.querySelector('.fpt');if(el){const q=Math.min(1,(Date.now()-f.s)/(f.e-f.s));el.style.width=(q*100).toFixed(1)+'%';setTx(t,'Encore '+fmtTime(Math.max(0,(f.e-Date.now())/1000)));}}
 }
 fulist.addEventListener('click',e=>{
   const fp=e.target.closest('[data-fp]'),fb=e.target.closest('[data-fb]'),go=e.target.closest('[data-fgo]');
   if(go&&!go.disabled){fuStart();return;}
+  const sk=e.target.closest('[data-fsk]');if(sk&&!sk.disabled&&S.fu){const c=skipCost(S.fu.e-Date.now());if(S.dia<c)return;S.dia-=c;S.fu.e=Date.now();fuKey='';render();return;}
   if(fb){fuBoost=+fb.dataset.fb;fuKey='';render();return;}
   if(fp&&!S.fu){const i=+fp.dataset.fp;if(fuBusy(i))return;const k=fuSel.indexOf(i);
     if(k>=0)fuSel[k]=-1;else if(fuSel[0]<0)fuSel[0]=i;else if(fuSel[1]<0)fuSel[1]=i;else fuSel[1]=i;
@@ -2320,11 +2326,29 @@ const atR=[0,1,2,3,4].map(r=>{
 const atHead=document.createElement('div');atHead.className='xc';atHead.innerHTML='<b>Atelier de perles</b><small>Échange 5 perles contre 1 perle de la rareté au-dessus.</small>';atlist.appendChild(atHead);
 atR.forEach(R=>atHead.appendChild(R.el));
 const incEl=document.createElement('div');incEl.className='xc inc';
-incEl.innerHTML='<div class="incr"><span class="egg">'+ICN('egg')+'</span><div><b>Couveuse</b><small class="ist"></small><i><b></b></i></div></div><button class="pb sm gold" data-inc="1"></button><small class="ih">Les œufs se trouvent en expédition (plus elle est rare, plus c’est fréquent) ou dans les mini-jeux. Un œuf peut donner un familier chromatique : nouvelles couleurs et +10 % sur son effet.</small>';
+incEl.innerHTML='<div class="incr"><span class="egg">'+ICN('egg')+'</span><div><b>Couveuse</b><small class="ist"></small><i><b></b></i></div></div><button class="pb sm gold" data-inc="1"></button><button class="pb sm" data-incs="1"></button><small class="ih">Les œufs se trouvent en expédition (plus elle est rare, plus c’est fréquent) ou dans les mini-jeux. Un œuf peut donner un familier chromatique : nouvelles couleurs et +10 % sur son effet.</small>';
 atlist.appendChild(incEl);
-const incB=incEl.querySelector('button'),incSt=incEl.querySelector('.ist'),incBar=incEl.querySelector('i'),incBb=incEl.querySelector('i b');
+/* Comptoir du marchand : un débouché pour les diamants */
+const MKP=[300,1000,3000,12000,50000,200000],MKE=1e5;
+const mkDay=()=>{if(!S.mk||S.mk.d!==todayK())S.mk={d:todayK(),n:[0,0,0,0,0,0],e:0};return S.mk;};
+const mkCost=r=>Math.ceil(MKP[r]*DWF()*Math.pow(1.35,mkDay().n[r]));
+const mkEl=document.createElement('div');mkEl.className='xc mk';
+mkEl.innerHTML='<b>Comptoir du marchand</b><small>Le marchand échange tes diamants contre des perles. Ses prix montent à chaque achat et redescendent chaque jour. Pense à dépenser tes diamants avant une Ultra Ascension !</small>'+
+  [0,1,2,3,4,5].map(r=>'<div class="atr mkr" data-r="'+r+'"><span class="atx">3 '+PRL(r)+'</span><small></small><button class="pb sm gold" data-mk="'+r+'"></button></div>').join('')+
+  '<div class="atr mkr"><span class="atx">'+ICN('egg')+'</span><small>Œuf enchanté · 1 par jour</small><button class="pb sm gold" data-mke="1"></button></div>';
+atlist.appendChild(mkEl);
+const mkR=[...mkEl.querySelectorAll('[data-mk]')],mkEg=mkEl.querySelector('[data-mke]'),mkRows=[...mkEl.querySelectorAll('.mkr[data-r]')];
+mkEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;e.stopPropagation();
+  if(b.dataset.mk!==undefined){const r=+b.dataset.mk,c=mkCost(r);if(S.dia<c)return;S.dia-=c;S.pl[r]+=3;mkDay().n[r]++;say('+3 perles '+PRAR[r].pn+'s');blip(700,.1,'triangle',.07);}
+  else if(b.dataset.mke){const c=MKE*DWF();if(S.dia<c||mkDay().e||S.eggs>=5)return;S.dia-=c;S.eggs++;mkDay().e=1;say('Un œuf enchanté rejoint la couveuse');jingle(3);}
+  save();render();});
+function renderMk(){const six=S.pl[5]>0||S.pt[11]>0;
+  mkR.forEach((b,r)=>{const c=mkCost(r);mkRows[r].style.display=r<5||six?'':'none';setHT(b,fmt(c)+' '+DIA);b.disabled=S.dia<c;});
+  const ce=MKE*DWF(),d=mkDay();setHT(mkEg,d.e?'Revenu demain':S.eggs>=5?'Couveuse pleine':fmt(ce)+' '+DIA);mkEg.disabled=!!d.e||S.eggs>=5||S.dia<ce;}
+const incSk=incEl.querySelector('[data-incs]'),incB=incEl.querySelector('button'),incSt=incEl.querySelector('.ist'),incBar=incEl.querySelector('i'),incBb=incEl.querySelector('i b');
 atlist.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.incs){const n=Date.now();if(!S.inc||n>=S.inc.e)return;const c=skipCost(S.inc.e-n);if(S.dia<c)return;S.dia-=c;S.inc.e=n;save();render();return;}
   if(b.dataset.x!==undefined){const r=+b.dataset.x,n=b.dataset.m==='1'?1:Math.floor(S.pl[r]/5);if(n<1||S.pl[r]<5*n)return;S.pl[r]-=5*n;S.pl[r+1]+=n;blip(620,.1,'triangle',.07);say('+'+n+' perle'+(n>1?'s ':' ')+PRAR[r+1].pn+(n>1?'s':''));}
   else if(b.dataset.inc){const now=Date.now();
     if(S.inc&&now>=S.inc.e){S.inc=null;hatchEgg();}
@@ -2345,6 +2369,8 @@ function renderAtelier(){
     setTx(incB,done?'Faire éclore':'En couvaison…');incB.disabled=!done;}
   else{incBar.style.display='none';setTx(incSt,S.eggs?S.eggs+' œuf'+(S.eggs>1?'s':'')+' en attente · 2 h de couvaison':'Aucun œuf pour l’instant.');setTx(incB,'Couver un œuf');incB.disabled=!S.eggs;}
   incEl.classList.toggle('rdy',!!(S.inc&&now>=S.inc.e));
+  {const n=Date.now(),run=!!(S.inc&&n<S.inc.e);incSk.style.display=run?'':'none';if(run){const c=skipCost(S.inc.e-n);setHT(incSk,'Terminer · '+fmt(c)+' '+DIA);incSk.disabled=S.dia<c;}}
+  renderMk();
 }
 /* mini-jeux */
 const MGS=[
@@ -2857,7 +2883,7 @@ function renderEnch(){
 /* ---------- Notes de version ---------- */
 const VER=83,VERS='1.4';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
- [83,'1.4','Les défis sont réorganisés monde par monde, avec plusieurs niveaux de difficulté.','Les renaissances deviennent des « ascensions », et les ascensions des « Ultra Ascensions » (5 par jour au maximum).','Les sortilèges sont rééquilibrés… et peuvent aller plus loin.','Les mini-jeux des familiers sont plus difficiles, plus beaux, et un peu moins généreux en perles.','Il se murmure que certains familiers s’entendent… vraiment très bien.','Les étoiles ne s’accumulent plus quand tu quittes le labo.'],
+ [83,'1.4','Les défis sont réorganisés monde par monde, avec plusieurs niveaux de difficulté.','Les renaissances deviennent des « ascensions », et les ascensions des « Ultra Ascensions » (5 par jour au maximum).','Les sortilèges sont rééquilibrés… et peuvent aller plus loin.','Les mini-jeux des familiers sont plus difficiles, plus beaux, et un peu moins généreux en perles.','Il se murmure que certains familiers s’entendent… vraiment très bien.','Nouveau : le comptoir du marchand échange tes diamants contre des perles, et tu peux terminer tout de suite une expédition, une couvaison ou une fusion en payant des diamants.','Les étoiles ne s’accumulent plus quand tu quittes le labo.'],
  [82,'1.3','Ta progression est désormais envoyée chaque jour pour aider à repérer les bugs et à ajuster l’équilibrage.'],
  [81,'1.2','Affichage corrigé sur les écrans moins hauts (certains Android) : les icônes ne se chevauchent plus.','Le bouton pour replier Quêtes, Roue et Sac est de nouveau bien visible, sous le Sac.'],
  [80,'1.1','Le rythme du jeu a été revu : les débuts vont plus vite, les mondes suivants demandent davantage d’efforts.','Les boss des mondes sont plus coriaces : leurs sièges durent plus longtemps.','Le bouton « Auto » des achats réapparaît dans le labo dès qu’il est débloqué.'],
@@ -3136,6 +3162,9 @@ delete S.up;delete S.ash;
 cfRe();
 const cnWorldOk=n=>(S.wo?S.wo.w:0)>=n.w;
 const cnAvail=n=>cnL(n.id)>0||CADJ[n.id].some(p=>cnL(p)>0);
+/* échelle des prix en diamants selon le monde (les revenus en diamants explosent d’un monde à l’autre) */
+const DWF=()=>[1,1e4,3e5,1e7,1e8,3e9,3e10][Math.min(6,(S.wo&&S.wo.w)|0)];
+const skipCost=ms=>Math.max(10,Math.ceil(Math.max(0,ms)/60000*20*DWF()));
 const cnCost=n=>n.c(cnL(n.id));
 const cnCur=n=>n.cu==='s'?S.sh:S.dia;
 const cnCan=n=>n.id!=='cor'&&cnL(n.id)<n.max&&cnWorldOk(n)&&cnAvail(n)&&cnCur(n)>=cnCost(n);

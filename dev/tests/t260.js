@@ -1,0 +1,14 @@
+const {chromium,devices}=require('playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch();const sv=JSON.parse(fs.readFileSync(require('path').resolve('/home/claude/chaudron/dev/beta_seed.json'),'utf8'));
+const p=await (await b.newContext({...devices['Galaxy S9+'],viewport:{width:360,height:697},deviceScaleFactor:2})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file:///tmp/test.html');await p.evaluate(s=>{window.__ns=1;localStorage['chaudron-v2']=s;},JSON.stringify({...sv,t:Date.now(),pnv:999,v1:1}));
+await p.reload();await p.waitForTimeout(1200);const E=c=>p.evaluate(c=>window.__E(c),c);
+await E("document.getElementById('splash')?.remove();document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));S.dia=5e6;S.eggs=2;S.inc={s:Date.now(),e:Date.now()+3600e3};S.ex[0]={d:2,s:Date.now(),e:Date.now()+7200e3};render()");
+await E("goTo('plus',3)");await p.waitForTimeout(400);await E("document.querySelectorAll('#disc').forEach(d=>d.classList.remove('on'))");
+const pl0=await E("S.pl.join(',')+' dia '+S.dia");
+await E("$('#atlist').scrollTop=9999");await p.waitForTimeout(200);await p.screenshot({path:'/tmp/k1.png'});
+await E("document.querySelector('[data-mk=\"1\"]').click();document.querySelector('[data-mke]').click();document.querySelector('[data-incs]').click()");
+console.log(pl0,'->',await E("S.pl.join(',')+' dia '+S.dia+' eggs '+S.eggs+' inc '+(S.inc&&S.inc.e<=Date.now())+' prix rare '+fmt(mkCost(1))"));
+await E("goTo('plus',1)");await p.waitForTimeout(300);await p.screenshot({path:'/tmp/k2.png'});
+await E("document.querySelector('#exlist [data-k]').click()");console.log('exp fini',await E("S.ex[0].e<=Date.now()"));
+console.log(errs);await b.close();})();

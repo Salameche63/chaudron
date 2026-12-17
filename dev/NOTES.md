@@ -25,6 +25,7 @@
 - **Fusion de familiers** (`FUS`, familiers 13–16 avec deux effets `k`/`k2`) : recettes secrètes devinées grâce aux énigmes, durée 30 min × (1 + raretés), réussite 70 % − 8 %/rareté (+10 % par palier de diamants, 3 max), coût en perles. Deux chromatiques → version arc-en-ciel (`S.rb`, +25 %). État `S.fu`, recettes connues `S.fud`.
 - **Sortilèges** : niveaux 1–10 en élixir (coût ×3), 11–15 en éclats (`SPU`), effets réétalés pour que le niv 15 = l’ancien niv 10 ; cadre arc-en-ciel au-delà de 10.
 - **Mini-jeux** : perles réduites (`mgRew`), trèfles/bulles/mémoire plus durs (8 paires) et nouveaux décors SVG.
+- **Débouchés pour les diamants** (après l’analyse de la partie de l’ami, 17/12) : comptoir du marchand dans l’onglet Perles (3 perles par achat, prix `MKP`×`DWF()` ×1,35 par achat du jour, 1 œuf/jour), et boutons « Terminer » payants pour expéditions, couveuse et fusion (`skipCost` = 20 💎/min × `DWF()`). `DWF` = échelle des prix par monde. Essai abandonné : multiplier le prix des étoiles bleues par `DWF` → Forêt à 25 jours (effet boule de neige), ne pas refaire.
 - Les étoiles dorées n’apparaissent que si on est sur le labo (`goldLoop`).
 
 ## Rythme visé (simulation « joueur normal » 1h30/jour, 1.1)
