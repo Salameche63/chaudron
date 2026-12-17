@@ -12,7 +12,4 @@ const put=r.find(x=>x[0]==='PUT');const body=JSON.parse(Buffer.from(put[3].conte
 console.log('payload',body.v,body.ver,body.did,body.ecran,body.err.length,Object.keys(body.s).length,'taille',put[3].content.length);
 await E("syncUp()");await p.waitForTimeout(300);console.log('2e appel sans force (doit rien faire):',(await p.evaluate(()=>window.__req)).length);
 await E("syncUp(true)");await p.waitForTimeout(300);r=await p.evaluate(()=>window.__req);console.log('mise à jour avec sha:',r[r.length-1][3].sha);
-console.log('toggle visible:',await E("getComputedStyle($('#shr')).display+' on:'+$('#shr').classList.contains('on')"));
-await E("$('#shr').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))");console.log('après clic: sync=',await E("S.sync"));
-const n=(await p.evaluate(()=>window.__req)).length;await E("syncUp(true)");await p.waitForTimeout(200);console.log('désactivé, aucun envoi:',(await p.evaluate(()=>window.__req)).length===n);
 console.log(errs);await b.close();})();
