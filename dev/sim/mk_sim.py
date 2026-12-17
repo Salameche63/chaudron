@@ -5,7 +5,7 @@ s=open(src).read()
 a="setInterval(()=>{\n  const now=performance.now(),dt=Math.min((now-last)/1000,1);last=now;"
 assert s.count(a)==1
 s=s.replace(a,"setInterval(()=>{if(window.__sim)return;\n  const now=performance.now(),dt=Math.min((now-last)/1000,1);last=now;")
-s=s.replace("if(!document.hidden)spawnGold();","if(!document.hidden&&!window.__sim)spawnGold();")
+s=s.replace("if(!document.hidden&&view==='labo')spawnGold();","if(!document.hidden&&view==='labo'&&!window.__sim)spawnGold();")
 k="/* ---------- Démarrage ---------- */"
 assert s.count(k)==1
 s=s.replace(k,open(os.path.join(os.path.dirname(__file__),'inject.js')).read()+"\nwindow.__E=(c)=>eval(c);window.__S=()=>S;\n"+k)

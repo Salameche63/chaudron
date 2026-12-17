@@ -15,7 +15,7 @@ window.__simRun=function(cfg){
     if(active){
       combo=200;lastTap=performance.now();if(S.st.combo<200)S.st.combo=200;
       const c=chance(),E=(1-c)+c*critM(),n=tps*dt;
-      addN(perTap()*E*mult()*cm()*ragM()*n*(S.chl===0?0:1));S.st.taps+=Math.round(n);S.st.crits+=Math.round(n*c);
+      addN(perTap()*E*mult()*cm()*ragM()*n*(chX('t')?0:1));S.st.taps+=Math.round(n);S.st.crits+=Math.round(n*c);
       if(act[0]>0)addN((6+spl(0))*dt*perTap()*mult()*ragM());
     }
     for(let k=0;k<5;k++)if(act[k]>0)act[k]=Math.max(0,act[k]-dt);
@@ -29,7 +29,7 @@ window.__simRun=function(cfg){
       if(S.boost<=0&&S.bcd<=0&&ulOn('fz'))ignite();
       SP.forEach((s,i)=>{if(spl(i)>0&&S.cd[i]<=now)cast(i);});
       if(simT-lastGold>(cfg.goldEvery||45)&&ulOn('fz')){lastGold=simT;spawnGold();const g=[...document.querySelectorAll('.gstar')].pop();if(g){g.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:150,clientY:200}));}document.querySelectorAll('.gstar').forEach(x=>x.remove());}
-      SP.forEach((s,i)=>{if(spl(i)>0&&spl(i)<SPMAX&&spCost(i)<S.n*.25)buySp(i);});
+      SP.forEach((s,i)=>{if(spl(i)>0&&spl(i)<SPMAX&&(spEcl(i)?spCost(i)<S.sh*.3:spCost(i)<S.n*.25))buySp(i);});
     }
     buyAll();
     // expéditions
@@ -45,9 +45,9 @@ window.__simRun=function(cfg){
     // enchantements
     if(ulOn('en'))G.forEach((g,i)=>{if(g.dead)return;const l=en(i);if(l<3&&S.lv[i]>=ENR[l]&&S.dia>=enCost(i)*2){S.dia-=enCost(i);S.en[i]=l+1;}});
     // défis
-    if(S.chl<0&&S.st.asc>=1&&active&&sessEnd-simT>(cfg.chlLead||600)){let best=-1;for(let c=0;c<6;c++)if(S.dfi[c]<3&&chGoal(c)*(cfg.chlK||20)<=peakRun&&(best<0||chGoal(c)<chGoal(best)))best=c;if(best>=0){chStart(best);chT=simT;}}
+    if(S.chl<0&&S.st.asc>=1&&active&&sessEnd-simT>(cfg.chlLead||600)){let best=-1;for(let c=0;c<CHL.length;c++)if(S.dfi[c]<3&&chOpen(c,S.dfi[c])&&chGoal(c)*(cfg.chlK||20)<=peakRun&&(best<0||chGoal(c)<chGoal(best)))best=c;if(best>=0){chStart(best);chT=simT;if(cfg.chlog)log('DÉFI lancé '+best+' niv '+S.dfi[best]+' but '+fmt(S.chG)+' pic '+fmt(peakRun));}}
     chCheck();
-    if(S.chl>=0&&simT-chT>(cfg.chlMax||2400)){S.chl=-1;}
+    if(S.chl>=0&&simT-chT>(cfg.chlMax||2400)){if(cfg.chlog)log('DÉFI abandonné '+S.chl+' run '+fmt(S.run)+' / '+fmt(S.chG));S.chl=-1;}
     // grades, objectifs, déblocages
     checkQuests();checkUnlocks();plusTick();{const b=Object.keys(S.ul).length;ulCheck(true);const k=Object.keys(S.ul);if(k.length!==b)log('DÉBLOQUÉ '+k.slice(b).join(','));}
     document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));
@@ -75,6 +75,13 @@ window.__simRun=function(cfg){
     if(S.wo.beat&&!beat0){beat0=true;log('BOSS vaincu monde '+(S.wo.w+1));}if(!S.wo.beat)beat0=false;
     if(simT-lastSample>=(cfg.sample||3600)){lastSample=simT;if(cfg.diag)log('DIAG '+JSON.stringify(Object.assign(gmParts(),{prod:fmt(auto()*gm()),boost:fmt(boostM()),stars:S.stars,lv:Math.max(...S.lv)})));log('· prod '+fmt(auto()*gm())+'/s tap '+fmt(perTap()*gm())+' lv '+Math.max(...S.lv)+' dia '+fmt(S.dia)+' sh '+fmt(S.sh)+' stars '+S.stars+' gr '+S.gr+' w '+S.wo.w+' reb '+S.st.reb+' asc '+S.st.asc+' cn '+Object.keys(S.cn).length+' q '+S.q+' pets '+nPets()+' | gm '+fmt(gm())+' boost '+fmt(boostM())+' pg '+fmt(pg())+' ag '+fmt(ascGain())+' pow '+ash('pow')+' ess '+gmParts().ess+' starsF '+gmParts().stars+' obj: '+(QUESTS[S.q]?QUESTS[S.q].d||QUESTS[S.q].t:''));}
   }
+  if(cfg.measure){const res=[];for(const c of cfg.measure.cs){
+      const keep=JSON.stringify(S);
+      S.n=0;S.run=0;S.boost=0;evs.fill(0);S.lv=G.map(()=>0);startLv();S.chl=c;S.chG=1e300;peakRun=0;
+      const dt=cfg.dt||2;let t=cfg.measure.secs,k=0;sessEnd=simT+t+1e9;
+      while(t>0){step(dt,true);if(++k%(cfg.botEvery||5)===0)bot(true);t-=dt;}
+      res.push([c,S.run]);S=JSON.parse(keep);S.chl=-1;}
+    return res;}
   const days=cfg.days||1,sess=cfg.sessions||[[8,12],[18,22]];
   for(let d=0;d<days;d++){
     let h=0;

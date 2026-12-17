@@ -1,0 +1,12 @@
+const {chromium,devices}=require('playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch();const sv=JSON.parse(fs.readFileSync(require('path').resolve(__dirname,'../beta_seed.json'),'utf8'));
+const p=await (await b.newContext({...devices['iPhone 13'],viewport:{width:390,height:844}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file:///tmp/test.html');await p.evaluate(s=>{window.__ns=1;localStorage['chaudron-v2']=s;},JSON.stringify({...sv,t:Date.now(),pnv:999,v1:1}));
+await p.reload();await p.waitForTimeout(1200);const E=c=>p.evaluate(c=>window.__E(c),c);
+await E("document.getElementById('splash')?.remove();document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));S.wo.w=2;S.st.asc=Math.max(5,S.st.asc);S.dfi=CHL.map(()=>0);S.dfi[0]=3;S.dfi[1]=2;S.dfi[2]=1;goTo('renais',3);render()");await p.waitForTimeout(400);await E("document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'))");
+await p.waitForTimeout(600);await p.screenshot({path:'/tmp/d1.png',fullPage:false});
+await E("document.querySelector('#v-renais').scrollTop=400;window.scrollTo(0,400)");await p.waitForTimeout(300);await p.screenshot({path:'/tmp/d2.png'});
+console.log(await E("JSON.stringify(CHL.map((c,i)=>[c.nm,fmt(chGoalAt(i,Math.min(2,S.dfi[i]))),chOpen(i,S.dfi[i])]))"));
+await E("chStart(1)");await p.waitForTimeout(300);await E("goTo('labo')");await p.waitForTimeout(700);await p.screenshot({path:'/tmp/d3.png'});
+console.log(await E("S.chl+' '+fmt(S.chG)+' '+document.body.className"));
+console.log(errs);await b.close();})();

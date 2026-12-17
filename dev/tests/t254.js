@@ -1,0 +1,12 @@
+const {chromium,devices}=require('playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch();const sv=JSON.parse(fs.readFileSync(require('path').resolve(__dirname,'../beta_seed.json'),'utf8'));
+const p=await (await b.newContext({...devices['Galaxy S9+'],viewport:{width:360,height:700},deviceScaleFactor:2})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file:///tmp/test.html');await p.evaluate(s=>{window.__ns=1;localStorage['chaudron-v2']=s;},JSON.stringify({...sv,t:Date.now(),pnv:999,v1:1}));
+await p.reload();await p.waitForTimeout(1200);const E=c=>p.evaluate(c=>window.__E(c),c);
+const C=async()=>{await E("document.getElementById('splash')?.remove();document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));document.querySelectorAll('#disc').forEach(d=>d.classList.remove('on'))");};
+await C();await E("S.wo.w=Math.max(1,S.wo.w);for(let i=0;i<13;i++)if(!S.pt[i])S.pt[i]=2;S.sp[2]=12;S.sp[4]=11;S.sh=5000;S.ul.fus=1;ulApply&&ulApply();render()");await p.waitForTimeout(400);await C();
+await E("goTo('plus',0)");await p.waitForTimeout(300);await p.screenshot({path:'/tmp/h1.png'});
+await E("goTo('renais',1)");await p.waitForTimeout(300);await p.screenshot({path:'/tmp/h2.png'});
+await E("goTo('spells',0)");await p.waitForTimeout(300);await E("document.querySelector('#splist').scrollTop=400");await p.waitForTimeout(200);await p.screenshot({path:'/tmp/h3.png'});
+await E("goTo('labo')");await p.waitForTimeout(600);await p.screenshot({path:'/tmp/h4.png'});
+console.log(errs);await b.close();})();

@@ -14,7 +14,8 @@ def master():return open(M,encoding='utf8').read()
 def check(s=None):
     s=s or master();js=max(re.findall(r'<script>(.*?)</script>',s,re.S),key=len)
     open('/tmp/x.js','w').write(js);r=subprocess.run(['node','--check','/tmp/x.js']);
-    if r.returncode:sys.exit('ERREUR de syntaxe JS');print('syntaxe OK')
+    if r.returncode:sys.exit('ERREUR de syntaxe JS')
+    print('syntaxe OK')
 def test():
     s=master();i=s.find("/* ---------- Démarrage ---------- */");assert i>0
     s=s[:i]+"window.__S=()=>S;window.__E=(c)=>eval(c);\n"+s[i:]

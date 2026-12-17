@@ -13,10 +13,19 @@
 ## Économie (réglages actuels)
 - Rangs d'objets : ×1.15 de production par palier (`RANKM`). Coûts : `segR`, `CSEG=[[100,0],[300,1.05],[MAXL,1.03]]`. Renaissance dès 10 M (`PRES=1e7`).
 - Mondes : 7 (Labo, Forêt, Volcan, Abysses, Cosmos, Palais royal, Néant). Gains ×25 par monde atteint (+10 %/gardien). Particularités (`twk`) : Forêt objets ×3 / familiers ×2 ; Néant gains ×0,25…
-- Exigences gardiens : `wReq(w,i)` (labo [2e6,4e8], puis 1e18·2000^w·1000^i). PV des boss (siège, alimenté par tout l'élixir gagné, même hors ligne) : `SHP=[3e12,8e29,2.5e32,5e35,7e38,2.5e42,1.2e46]`.
+- Exigences gardiens : `wReq(w,i)` (labo [2e6,4e8], puis 1e18·2000^w·1000^i). PV des boss (siège, alimenté par tout l'élixir gagné, même hors ligne) : `SHP=[3e12,2.5e29,2.5e32,5e35,7e38,2.5e42,8e45]` (recalés en 1.4).
 - Grades : 12 (`GR`), plafonds de niveau [100…1000], `WGR=[0,4,5,6,7,8,9]` = grade requis pour voyager vers le monde k. Jours de jeu requis (compteur `S.days`, +1 par jour civil et ≥18 h d'écart) : G3 2, G5 8, G6 14, G7 21, G8 29, G9 38, G10 45, G11 60.
 - Tour (après le Néant) : `towReq(f)=wReq(6,1)·1.25^(f-1)`, petit bonus permanent tous les 10 étages, récompense unique tous les 50.
 - Hors ligne : plafonné (4 h de base) à 50 %+.
+
+## Systèmes ajoutés en 1.4
+- **Noms** : l’ancienne « renaissance » s’appelle **ascension** (code : `doRebirth`, `S.st.reb`, vue `renais`) ; l’ancienne « ascension » s’appelle **Ultra Ascension** (code : `ascGain`, `S.st.asc`, éclats `S.sh`). **5 Ultra Ascensions par jour max** (`UAMAX`, `S.uaK/S.uaN`).
+- **Défis** (`CHL`, 14 = 2 par monde, `S.dfi[i]` 0–3 = Normal, Difficile, Hardcore). Hardcore ouvert quand on atteint le monde suivant (`chOpen`), donne un œuf. Contraintes `x` (lettres, cumulables) testées par `chX(k)`. Bonus par palier `RV` (÷3 par rapport à l’ancien système), cumulés par `dfB(k)`.
+  Objectif = `S.wo.pk` (production de pointe du monde) × 3600 × 20 × `CDF[niveau]` × 10^(Σ `CXL[contrainte][monde]`). `CXL` a été **mesuré** avec `dev/sim/measure.js` (rapport run contraint / run normal en 40 min) : à refaire si l’économie change beaucoup.
+- **Fusion de familiers** (`FUS`, familiers 13–16 avec deux effets `k`/`k2`) : recettes secrètes devinées grâce aux énigmes, durée 30 min × (1 + raretés), réussite 70 % − 8 %/rareté (+10 % par palier de diamants, 3 max), coût en perles. Deux chromatiques → version arc-en-ciel (`S.rb`, +25 %). État `S.fu`, recettes connues `S.fud`.
+- **Sortilèges** : niveaux 1–10 en élixir (coût ×3), 11–15 en éclats (`SPU`), effets réétalés pour que le niv 15 = l’ancien niv 10 ; cadre arc-en-ciel au-delà de 10.
+- **Mini-jeux** : perles réduites (`mgRew`), trèfles/bulles/mémoire plus durs (8 paires) et nouveaux décors SVG.
+- Les étoiles dorées n’apparaissent que si on est sur le labo (`goldLoop`).
 
 ## Rythme visé (simulation « joueur normal » 1h30/jour, 1.1)
 | Monde | Durée | Jour d'arrivée |
@@ -28,7 +37,7 @@
 | Cosmos | ~7 j | ~21 |
 | Palais | ~10 j | ~28 |
 | Néant | ~11 j | ~38 (fini ~50) |
-Dernier grade vers le jour 60. Objectif de l'utilisateur : ~2 à 3 mois pour « finir », débuts rapides, mondes de plus en plus longs, pas d'attente passive.
+Simulation 1.4 (joueur normal) : Labo ~3,8 j, Forêt ~5,7, Volcan ~7, Abysses ~9, Cosmos ~8,5, Palais ~10,5, Néant ~10 (fini ~jour 55). Dernier grade vers le jour 60. Le try-hard est bloqué par les jours de grade (Forêt quittée au jour 7). Objectif de l'utilisateur : ~2 à 3 mois pour « finir », débuts rapides, mondes de plus en plus longs, pas d'attente passive.
 
 ## Simulateur (dev/sim)
 - `python3 dev/sim/mk_sim.py [master] [/tmp/sim.html] [variantes.json]` (variantes = liste de remplacements [ancien,nouveau]).
