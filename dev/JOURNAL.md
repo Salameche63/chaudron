@@ -28,3 +28,4 @@
 - Signalé par l’utilisateur (fin de Labo, défi normal) : objectif 5,1e15 alors que sans générateurs il produit ~5e6/s. Cause : la sévérité de la contrainte « g » (CXL, mesurée en début de Labo) est fixe alors que l’écart taps / générateurs se creuse énormément avec la progression (pic enregistré 2,25e14/s).
 - Correctif : pour le défi `x==='g'`, objectif plafonné à 10^(9+0,49·(log10 pic − 7,57)) × difficulté (≈ racine carrée du pic, calé sur sa partie : bot à 1,5 tap/s ≈ 1,6e12 en 20 min). En début de Labo l’ancien objectif reste (le plafond est au-dessus). Les défis en cours sont aussi abaissés (jamais remontés). Sa partie : 5,1e15 → 2,1e12.
 - Tests OK.
+- 2026-12-17 : 1.7 passée en officiel à la demande de l’utilisateur.
