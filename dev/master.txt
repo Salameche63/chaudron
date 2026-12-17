@@ -2738,26 +2738,27 @@ setInterval(()=>{if(!document.hidden&&view==='labo'&&performance.now()-lastTap>4
 const _vib=navigator.vibrate?navigator.vibrate.bind(navigator):null;
 try{navigator.vibrate=function(p){return S.vib===false?false:(_vib?_vib(p):false);};}catch(e){}
 /* ---------- Partage de partie : une copie par jour dans un dépôt GitHub privé, lue par Claude pour améliorer le jeu ---------- */
-const SYNC={r:'Salameche63/chaudron-saves',k:''};
+const SYNC={r:'Salameche63/chaudron-saves',k:'rd2TrhWOURUNDNlN1glMzsUMmZ1RqVFM1YjVO1kbuJ0V1F1Z6ZWS0NjValmUxxkeGJlR0R1bQRXSBN1XCN1c41mMMp0d2FzMwEUSRF1MPJUMx8FdhB3XiVHa0l2Z'},SYNCT=KEY!=='chaudron-v2'&&/[?&]synctest\b/.test(location.search);
 let syncBusy=false;
 async function syncUp(force){
-  if(syncBusy||S.sync===false||!SYNC.k||KEY!=='chaudron-v2'||location.protocol!=='https:'||navigator.onLine===false)return;
+  if(syncBusy||S.sync===false||!SYNC.k||(KEY!=='chaudron-v2'&&!SYNCT)||location.protocol!=='https:'||navigator.onLine===false)return;
   const now=Date.now();if(!force&&now-(+S.syncT||0)<2*3600e3)return;
   syncBusy=true;
   try{
     if(!S.did)S.did=Math.random().toString(36).slice(2,10);
     S.syncT=now;save();
     const tok=atob(SYNC.k.split('').reverse().join('')),d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-    const url='https://api.github.com/repos/'+SYNC.r+'/contents/parties/'+S.did+'/'+day+'.json',h={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'};
+    const url='https://api.github.com/repos/'+SYNC.r+'/contents/'+(SYNCT?'test/':'parties/')+S.did+'/'+day+'.json',h={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'};
     let err=[];try{err=JSON.parse(localStorage.getItem('chaudron-errs')||'[]');}catch(e){}
     const body={v:VERS,ver:VER,t:now,did:S.did,nm:S.nm||'',ua:navigator.userAgent.slice(0,160),ecran:innerWidth+'x'+innerHeight,err:err,s:S};
     let sha;const g=await fetch(url,{headers:h,cache:'no-store'});if(g.ok)sha=(await g.json()).sha;
     const r=await fetch(url,{method:'PUT',headers:h,body:JSON.stringify({message:'partie '+S.did+' '+day,content:btoa(unescape(encodeURIComponent(JSON.stringify(body)))),sha:sha})});
     if(!r.ok)S.syncT=now-100*60e3; // nouvel essai dans ~20 min
+    if(SYNCT)say(r.ok?'Test d’envoi réussi ✔':'Échec du test d’envoi (code '+r.status+')');
   }catch(e){S.syncT=now-100*60e3;}
   syncBusy=false;
 }
-setInterval(()=>syncUp(),5*60e3);setTimeout(()=>syncUp(),30e3);
+setInterval(()=>syncUp(),5*60e3);setTimeout(()=>syncUp(SYNCT),SYNCT?4e3:30e3);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)syncUp();});
 function applyOpt(){document.body.classList.toggle('lite',!!S.lite);$('#vib').classList.toggle('on',!!S.vib);$('#vib').style.display=_vib?'':'none';$('#lite').classList.toggle('on',!!S.lite);$('#shr').classList.toggle('on',S.sync!==false);$('#shr').style.display=SYNC.k&&KEY==='chaudron-v2'?'':'none';}
 $('#vib').addEventListener('pointerdown',e=>{e.preventDefault();S.vib=!S.vib;if(S.vib&&_vib)_vib(30);applyOpt();save();});
