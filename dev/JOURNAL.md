@@ -29,3 +29,9 @@
 - Correctif : pour le défi `x==='g'`, objectif plafonné à 10^(9+0,49·(log10 pic − 7,57)) × difficulté (≈ racine carrée du pic, calé sur sa partie : bot à 1,5 tap/s ≈ 1,6e12 en 20 min). En début de Labo l’ancien objectif reste (le plafond est au-dessus). Les défis en cours sont aussi abaissés (jamais remontés). Sa partie : 5,1e15 → 2,1e12.
 - Tests OK.
 - 2026-12-17 : 1.7 passée en officiel à la demande de l’utilisateur.
+
+## 2026-12-17 soir — analyse de la partie de l’utilisateur (Forêt)
+- 5 envois (13h45 → 23h16), aucune erreur JS. 3 h 50 de jeu actif au total, voyage vers la Forêt entre 21h15 et 23h16 (jour 2 ; la sim y arrive vers le jour 4,5).
+- Forêt après ~50 min : objets au plafond 400, 38/39 étoiles d’enchantement, sorts 13/14/12/12/9, constellation 66, 4 Ultra (3 aujourd’hui), défis Forêt : Chaudron froid fait en normal puis difficile (terminé pendant le hors-ligne), Solitude pas commencé.
+- Grade 5 : il manque Solitude en Difficile, 1 Ultra (demain) et surtout « Jouer 8 jours » (2/8) → longue étape Forêt prévue (cohérent avec la sim : grade 5 vers le jour 7).
+- À surveiller : 11,8 M de diamants sans emploi (comptoir jamais utilisé), couveuse pleine (5 œufs), familiers faibles (niv. 1–4). Rien corrigé.
