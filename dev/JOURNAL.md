@@ -9,3 +9,4 @@
 ## 2026-12-17 (après-midi) — version 1.4 (bêta)
 - Demandes de l'utilisateur : défis par monde (Normal/Difficile/Hardcore + œuf), récompenses ÷3, fonds rouge/RGB ; renommage Renaissance→Ascension et Ascension→Ultra Ascension (5/jour) ; fusion de familiers (4 créatures + arc-en-ciel) ; mini-jeux plus durs/plus beaux, moins de perles ; sortilèges plus chers, niveaux 11-15 en éclats, cadre arc-en-ciel ; étoiles qui ne s'accumulent plus hors du labo.
 - Le nerf des défis ralentissait fortement la Forêt (bot coincé sur des défis impossibles) : objectifs recalculés à partir de la production de pointe et d'une sévérité mesurée (`CXL`), SHP Forêt 8e29→2.5e29 et Néant 1.2e46→8e45. Rythme retrouvé (voir NOTES).
+- 15h20 : à la demande de l'utilisateur, les grades qui ouvrent chaque monde exigent les 2 défis du monde actuel en Difficile (épreuve `dfw`). Simulation : rythme inchangé (Labo ~4,5 j).

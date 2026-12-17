@@ -2776,7 +2776,7 @@ rchEl.addEventListener('click',e=>{const b=e.target.closest('button[data-ch]');i
   chConf=-1;chStart(c);});
 function renderChl(){
   const ok=S.st.asc>=1,w=S.wo?S.wo.w|0:0;
-  setHT(chHead,'<b>Défis</b><small>'+(ok?'Lancer un défi te fait faire une ascension, puis ajoute des contraintes jusqu’à l’objectif. Chaque monde a 2 défis en Normal puis Difficile ; le Hardcore s’ouvre une fois dans le monde suivant (et donne un œuf). Les bonus sont permanents.':'Les défis se débloquent après ta première Ultra Ascension.')+'</small>');
+  setHT(chHead,'<b>Défis</b><small>'+(ok?'Lancer un défi te fait faire une ascension, puis ajoute des contraintes jusqu’à l’objectif. Chaque monde a 2 défis en Normal puis Difficile : il faut les réussir tous les deux en Difficile pour obtenir le grade qui ouvre le monde suivant. Le Hardcore s’ouvre une fois dans le monde suivant (et donne un œuf). Les bonus sont permanents.':'Les défis se débloquent après ta première Ultra Ascension.')+'</small>');
   chGH.forEach((h,k)=>{const lk=w<k;h.classList.toggle('lock',lk);setHT(h,(lk?ICN('lock')+' ':'')+'<b>'+WORLDS[k].nm+'</b>'+(lk?'<small>Atteins ce monde pour ouvrir ses défis</small>':''));});
   CHL.forEach((c,i)=>{const R=chR[i],l=S.dfi[i],act=S.chl===i,op=l<3&&chOpen(i,l),wl=w<c.w;
     R.el.style.display=wl?'none':'';if(wl)return;
@@ -3219,6 +3219,7 @@ const GT={
   craft:g=>({ic:'xbag',t:g>1?'Fabriquer '+g+' objets':'Fabriquer un objet dans le sac',cur:()=>S.st.craft|0,go:()=>{$('#grd').classList.remove('on');$('#bgb').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));}}),
   days:g=>({ic:'moon',t:'Jouer '+g+' jours différents',cur:()=>S.days,go:null}),
   boss0:()=>({ic:'xsword',t:'Vaincre le boss du Labo',g:1,cur:()=>S.wo.w>=1||S.wo.beat?1:0,go:grMap}),
+  dfw:w=>({ic:'trophy',t:'Défis de '+(['du Labo','de la Forêt','du Volcan','des Abysses','du Cosmos','du Palais','du Néant'][w])+' réussis en Difficile',g:2,cur:()=>CHL.filter((c,i)=>c.w===w&&S.dfi[i]>=2).length,go:()=>goTo('renais',3)}),
   dfi:g=>({ic:'trophy',t:'Réussir '+g+' paliers de défis',cur:()=>sumA(S.dfi),go:()=>goTo('renais',3)}),
   cn:g=>({ic:'constel',t:'Allumer '+g+' étoiles de la Constellation',cur:nCn,go:()=>goTo('renais',0)}),
   en:g=>({ic:'spark',t:'Poser '+g+' enchantements',cur:()=>sumA(S.en),go:()=>goTo('spells',1)}),
@@ -3234,13 +3235,13 @@ const GR=[
  {nm:'Commis',ic:'flask',c:'#7fd06a',cap:150,tr:[['lv0',100],['q',5],['reb',1]]},
  {nm:'Préparateur',ic:'herb',c:'#4fc98f',cap:200,tr:[['reb',5],['exp',1],['gold',10]]},
  {nm:'Alchimiste',ic:'alembic',c:'#3fb5d8',cap:300,tr:[['asc',1],['pets',3],['craft',1],['days',2]]},
- {nm:'Distillateur',ic:'urn',c:'#4f8ef0',cap:400,tr:[['boss0',1],['dfi',1],['exp',5],['cn',15]]},
- {nm:'Enchanteur',ic:'spark',c:'#7a6cf0',cap:500,tr:[['w',1],['asc',5],['en',3],['hat',1],['days',8]]},
- {nm:'Maître alchimiste',ic:'book',c:'#a15cf0',cap:600,tr:[['w',2],['dfi',4],['pets',6],['exp',20],['days',14]]},
- {nm:'Sage',ic:'orb',c:'#d05ce0',cap:700,tr:[['w',3],['asc',15],['craft',10],['mg',10],['days',21]]},
- {nm:'Grand Sage',ic:'moon',c:'#e85ca8',cap:800,tr:[['w',4],['dfi',8],['ks',1],['exp',50],['days',29]]},
- {nm:'Archimage',ic:'crown',c:'#f0705a',cap:900,tr:[['w',5],['asc',40],['pets',10],['cn',80],['days',38]]},
- {nm:'Archimage étoilé',ic:'constel',c:'#f0a040',cap:1000,tr:[['w',6],['dfi',13],['ks',4],['days',45]]},
+ {nm:'Distillateur',ic:'urn',c:'#4f8ef0',cap:400,tr:[['boss0',1],['dfw',0],['exp',5],['cn',15]]},
+ {nm:'Enchanteur',ic:'spark',c:'#7a6cf0',cap:500,tr:[['w',1],['dfw',1],['asc',5],['en',3],['hat',1],['days',8]]},
+ {nm:'Maître alchimiste',ic:'book',c:'#a15cf0',cap:600,tr:[['w',2],['dfw',2],['pets',6],['exp',20],['days',14]]},
+ {nm:'Sage',ic:'orb',c:'#d05ce0',cap:700,tr:[['w',3],['dfw',3],['asc',15],['craft',10],['mg',10],['days',21]]},
+ {nm:'Grand Sage',ic:'moon',c:'#e85ca8',cap:800,tr:[['w',4],['dfw',4],['ks',1],['exp',50],['days',29]]},
+ {nm:'Archimage',ic:'crown',c:'#f0705a',cap:900,tr:[['w',5],['dfw',5],['asc',40],['pets',10],['cn',80],['days',38]]},
+ {nm:'Archimage étoilé',ic:'constel',c:'#f0a040',cap:1000,tr:[['w',6],['dfw',6],['ks',4],['days',45]]},
  {nm:'Archimage du Néant',ic:'hole',c:'#ffd76a',cap:1000,tr:[['done',1],['tow',20],['dfi',18],['exp',150],['days',60]]},
 ];
 GR.forEach(g=>{if(g.tr)g.T=g.tr.map(([k,v])=>Object.assign({g:v},GT[k](v)));});

@@ -20,7 +20,7 @@
 
 ## Systèmes ajoutés en 1.4
 - **Noms** : l’ancienne « renaissance » s’appelle **ascension** (code : `doRebirth`, `S.st.reb`, vue `renais`) ; l’ancienne « ascension » s’appelle **Ultra Ascension** (code : `ascGain`, `S.st.asc`, éclats `S.sh`). **5 Ultra Ascensions par jour max** (`UAMAX`, `S.uaK/S.uaN`).
-- **Défis** (`CHL`, 14 = 2 par monde, `S.dfi[i]` 0–3 = Normal, Difficile, Hardcore). Hardcore ouvert quand on atteint le monde suivant (`chOpen`), donne un œuf. Contraintes `x` (lettres, cumulables) testées par `chX(k)`. Bonus par palier `RV` (÷3 par rapport à l’ancien système), cumulés par `dfB(k)`.
+- **Défis** (`CHL`, 14 = 2 par monde, `S.dfi[i]` 0–3 = Normal, Difficile, Hardcore). Hardcore ouvert quand on atteint le monde suivant (`chOpen`), donne un œuf. **Pour voyager, le grade requis exige les 2 défis du monde actuel en Difficile** (épreuve `dfw` dans `GR`). Contraintes `x` (lettres, cumulables) testées par `chX(k)`. Bonus par palier `RV` (÷3 par rapport à l’ancien système), cumulés par `dfB(k)`.
   Objectif = `S.wo.pk` (production de pointe du monde) × 3600 × 20 × `CDF[niveau]` × 10^(Σ `CXL[contrainte][monde]`). `CXL` a été **mesuré** avec `dev/sim/measure.js` (rapport run contraint / run normal en 40 min) : à refaire si l’économie change beaucoup.
 - **Fusion de familiers** (`FUS`, familiers 13–16 avec deux effets `k`/`k2`) : recettes secrètes devinées grâce aux énigmes, durée 30 min × (1 + raretés), réussite 70 % − 8 %/rareté (+10 % par palier de diamants, 3 max), coût en perles. Deux chromatiques → version arc-en-ciel (`S.rb`, +25 %). État `S.fu`, recettes connues `S.fud`.
 - **Sortilèges** : niveaux 1–10 en élixir (coût ×3), 11–15 en éclats (`SPU`), effets réétalés pour que le niv 15 = l’ancien niv 10 ; cadre arc-en-ciel au-delà de 10.
