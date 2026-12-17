@@ -612,6 +612,11 @@ body.blood::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:
 .pnv ul{margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--mute);line-height:1.45}
 .badge .ench{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);z-index:3;padding:0 5px;border-radius:8px;font-size:10px;line-height:14px;letter-spacing:.5px;white-space:nowrap;background:#1d1233;box-shadow:0 0 0 1.5px currentColor,0 0 8px currentColor}
 .badge .ench.e1{color:#ffc24d}.badge .ench.e2{color:#ff7ad9}.badge .ench.e3{color:#7fe7ff;text-shadow:0 0 6px #fff}
+.ench.f{display:inline-flex;gap:1px;padding:1px 4px}
+.ench .efl{width:8px;height:11px;fill:currentColor;filter:drop-shadow(0 0 2px currentColor)}
+.ench.e4{color:#ff9a3d}.ench.e5{color:#ff4d6d}.ench.e6{color:#8fd8ff}
+.ench.inb{position:static;transform:none;box-shadow:none;background:none}
+.pc.enc.efl3{box-shadow:inset 0 0 0 1.5px rgba(143,216,255,.55),0 0 14px rgba(255,120,60,.25)}
 .pc.enc .badge{flex:none}.pc.enc .pca button .ic{width:15px;height:15px;vertical-align:-3px}
 .hr{justify-self:end;display:flex;gap:4px;align-items:center}
 #acb{position:relative;width:32px;height:32px;border:0;border-radius:50%;padding:0;background:rgba(255,255,255,.08);display:grid;place-items:center}#acb .ic{width:20px;height:20px}
@@ -1292,7 +1297,7 @@ S.stars=+S.stars||0;
 S.mode=+S.mode||0;if(!S.mv2){S.mode=[0,2,4][S.mode]??0;S.mv2=1;}if(!S.mv3){S.mode=[0,1,1,2,3][S.mode]??0;S.mv3=1;}S.mq=S.mode<3?S.mode:(+S.mq||0);S.mute=!!S.mute;S.pt=P.map((_,i)=>+(S.pt&&S.pt[i])||0);S.ash=S.ash&&typeof S.ash==='object'?S.ash:{};S.pe=(Array.isArray(S.pe)?S.pe:[]).filter(i=>S.pt[i]>0).slice(0,2+((S.ash.col|0)>0?1:0));S.ps=P.map((_,i)=>Math.min(3,+(S.ps&&S.ps[i])||0));S.ch=P.map((_,i)=>S.ch&&S.ch[i]?1:0);S.rb=P.map((_,i)=>S.rb&&S.rb[i]?1:0);S.fud=FUS.map((_,k)=>S.fud&&S.fud[k]?1:0);S.fu=S.fu&&typeof S.fu==='object'&&FUS[S.fu.k]&&S.fu.e>0?S.fu:null;S.du=Array.isArray(S.du)?S.du.filter(k=>k>=0&&k<DUO.length):[];S.mg=S.mg&&typeof S.mg==='object'?S.mg:{d:'',n:0};if(!S.mgfix){S.mg={d:'',n:0};S.mgfix=1;}S.mgb=[0,1,2,3].map(k=>+(S.mgb&&S.mgb[k])||0);S.eggs=Math.min(5,+S.eggs||0);S.inc=S.inc&&S.inc.e?S.inc:null;
 S.auto=S.auto&&typeof S.auto==='object'?S.auto:{};if((S.dfv|0)<2&&Array.isArray(S.dfi)){const o=S.dfi;S.dfi=[o[0],o[1],o[2],o[5],o[3],o[4]];if(S.chl>=0)S.chl=[0,1,2,4,5,3][S.chl]??-1;S.chG=0;}S.dfv=2;
 S.dfi=CHL.map((_,k)=>Math.min(3,+(Array.isArray(S.dfi)&&S.dfi[k])||0));S.chl=Number.isInteger(S.chl)&&S.chl>=0&&S.chl<CHL.length?S.chl:-1;S.chG=+S.chG||0;
-S.en=G.map((_,i)=>Math.min(3,+(Array.isArray(S.en)&&S.en[i])||0));S.pnv=+S.pnv||53;
+S.en=G.map((_,i)=>Math.min(6,+(Array.isArray(S.en)&&S.en[i])||0));S.pnv=+S.pnv||53;
 S.pl=[0,1,2,3,4,5].map(k=>+(Array.isArray(S.pl)&&S.pl[k])||0);if(+S.ing>0){S.pl[0]+=Math.floor(+S.ing);S.pl[1]+=Math.floor(+S.ing/3);}S.ing=0;S.ex=[0,1,2,3,4].map(k=>Array.isArray(S.ex)&&S.ex[k]&&S.ex[k].e?S.ex[k]:null);{const d={w:0,g:0,bh:null,cd:0,rel:[],gk:0,cu:0,pk:0,beat:false,done:false,tw:{f:1,best:0,cd:0}};S.wo=Object.assign(d,S.wo&&typeof S.wo==='object'?S.wo:{});S.wo.tw=Object.assign({f:1,best:0,cd:0},S.wo.tw||{});if(!Array.isArray(S.wo.rel))S.wo.rel=[];}S.bag=Array.isArray(S.bag)?S.bag.map(v=>Math.max(0,+v||0)):[];S.pot=S.pot&&typeof S.pot==='object'?S.pot:{};for(const k in S.pot)if(S.pot[k]>Date.now()+3600000)S.pot[k]=Date.now()+3600000;S.shc=Array.isArray(S.shc)?S.shc:[];if(!S.shc2){S.shc=S.shc.filter(k=>k!=='bg'&&k!=='snd');S.shc2=1;}S.vib=S.vib!==false;S.lite=!!S.lite;S.wbE=+S.wbE||0;S.wbM=+S.wbM||0;S.wd=S.wd||'';S.wt=+S.wt||0;S.mgx=Math.min(20,+S.mgx||0);S.wj=+S.wj||0;S.wr=S.wr||'';S.hq=!!S.hq;S.cbS=+S.cbS||0;S.cbG=+S.cbG||0;S.mysT=+S.mysT||0;S.dq=S.dq||null;S.wq=S.wq||null;S.boost=0;S.bcd=S.bcd===undefined?90:Math.max(0,+S.bcd||0);S.t=+S.t||Date.now();
 S.q=+S.q||0;if((S.qv|0)<2){if(S.q>27)S.q=27;S.qv=2;}
 const ST0=()=>({taps:0,crits:0,gold:0,combo:0,reb:0,buys:0,evo:0,time:0,best:0,off:0,casts:0,asc:0,mx:G.map(()=>0),start:Date.now()});
@@ -1326,7 +1331,7 @@ const loot=()=>1+.25*ash('loo');
 const rel=k=>!!(S.wo&&S.wo.rel.includes(k)),twk=k=>!!(S.wo&&S.wo.w===k&&!S.wo.done);
 const worldM=()=>Math.pow(25,S.wo.w)*(1+.1*S.wo.gk)*(rel(6)?10:1)*(twk(6)?.25:1)*(S.wo.cu>Date.now()?.5:1);
 var potOff=false;const potA=id=>!potOff&&!chX('o')&&S.pot&&(S.pot[id]||0)>Date.now();
-const en=i=>chX('e')?0:(S.en&&S.en[i])||0;
+const enL=i=>(S.en&&S.en[i])||0,en=i=>chX('e')?0:enL(i)/2;
 const tierItem=i=>MS.filter(m=>S.lv[i]>=m).length;
 const RANKM=1.15,ms=i=>Math.pow(RANKM,tierItem(i));
 const tierOf=t=>{let k=0;TH.forEach((v,i)=>{if(t>=v)k=i;});return k;};
@@ -1925,7 +1930,7 @@ function renderShop(){
     }
     R.el.style.display='';R.el.classList.remove('lock');
     const t=tierItem(i);
-    if(R.t!==t||R.lk||R.e!==en(i)){R.t=t;R.e=en(i);R.lk=false;R.badge.innerHTML=iconHTML(i,t)+enStars(en(i));styleBadge(R.badge,t);}
+    if(R.t!==t||R.lk||R.e!==enL(i)){R.t=t;R.e=enL(i);R.lk=false;R.badge.innerHTML=iconHTML(i,t)+enStars(enL(i));styleBadge(R.badge,t);}
     setTx(R.nm,g.names[t]);setTx(R.lv,detail(i));setTx(R.lvs,'Niv '+S.lv[i]);
     const maxed=S.lv[i]>=lvCap(i),capd=maxed&&S.lv[i]<(g.max||MAXL),[k,c]=bulk(i);
     setHT(R.co,capd?ICN('lock')+' Grade '+(grFor(S.lv[i]+1)+1):maxed?'max':(k>1?'×'+k+' · ':'')+fmt(c));R.el.classList.toggle('capd',capd);
@@ -2841,14 +2846,18 @@ function startBlood(){
 }
 
 /* ---------- Enchantements ---------- */
-const ENC={0:{f:l=>'Taps +'+15*l+' %'},1:{f:l=>'Production +'+5*l+' %'},2:{f:l=>'Coups critiques +'+l+' au multiplicateur'},4:{f:l=>'Gains hors ligne +'+10*l+' %'},5:{f:l=>'Prix du labo −'+2*l+' %'},6:{f:l=>'Chance de critique +'+l+' %'},13:{f:l=>'Mains fantômes +'+15*l+' % de vitesse'},7:{f:l=>'Turbo +'+l},8:{f:l=>'Durée des étoiles +'+8*l+' %'},9:{f:l=>'Étoiles plus fréquentes −'+5*l+' % d’attente'},10:{f:l=>'Recharge du turbo −'+3*l+' s'},11:{f:l=>'Diamants +'+4*l+' %'},12:{f:l=>'Tous les gains +'+5*l+' %'}};
-const ENO=[0,1,2,4,5,6,13,7,8,9,10,11,12],ENR=[10,50,150],ENM=[1,6,36];
-const enCost=i=>Math.ceil(3*Math.pow(2.2,ENO.indexOf(i))*ENM[Math.min(2,en(i))]);
-const ENCOL=['','#ffc24d','#ff7ad9','#7fe7ff'];
-const enStars=l=>l?'<span class="ench e'+l+'">'+'★'.repeat(l)+'</span>':'';
+/* Enchantements : 3 étoiles (diamants) puis 3 flammes (éclats d’Ultra Ascension, dès le Volcan). Effet = niveau/2 : le niveau 6 vaut l’ancien niveau 3. */
+const enN=x=>(Math.round(x*100)/100).toString().replace('.',',');
+const ENC0={0:{f:l=>'Taps +'+enN(15*l)+' %'},1:{f:l=>'Production +'+enN(5*l)+' %'},2:{f:l=>'Coups critiques +'+enN(l)+' au multiplicateur'},4:{f:l=>'Gains hors ligne +'+enN(10*l)+' %'},5:{f:l=>'Prix du labo −'+enN(2*l)+' %'},6:{f:l=>'Chance de critique +'+enN(l)+' %'},13:{f:l=>'Mains fantômes +'+enN(15*l)+' % de vitesse'},7:{f:l=>'Turbo +'+enN(l)},8:{f:l=>'Durée des étoiles +'+enN(8*l)+' %'},9:{f:l=>'Étoiles plus fréquentes −'+enN(5*l)+' % d’attente'},10:{f:l=>'Recharge du turbo −'+enN(3*l)+' s'},11:{f:l=>'Diamants +'+enN(4*l)+' %'},12:{f:l=>'Tous les gains +'+enN(5*l)+' %'}};
+const ENC={};for(const k in ENC0)ENC[k]={f:l=>ENC0[k].f(l/2)};
+const ENMAX=6,ENW=2,ENFL=[20,80,300],enFlOpen=()=>((S.wo&&S.wo.w)|0)>=ENW;
+const ENO=[0,1,2,4,5,6,13,7,8,9,10,11,12],ENR=[10,50,150,250,400,600],ENM=[1,6,36];
+const enEcl=i=>enL(i)>=3,enCost=i=>enEcl(i)?Math.ceil(ENFL[Math.min(2,enL(i)-3)]*(1+.25*ENO.indexOf(i))):Math.ceil(9*Math.pow(2.2,ENO.indexOf(i))*ENM[Math.min(2,enL(i))]);
+const ENCOL=['','#ffc24d','#ff7ad9','#7fe7ff','#ff9a3d','#ff4d6d','#8fd8ff'];
+const enStars=l=>!l?'':l<=3?'<span class="ench e'+l+'">'+'★'.repeat(l)+'</span>':'<span class="ench f e'+l+'">'+'<svg class=\"efl\" viewBox=\"0 0 10 14\"><path d=\"M5.4 0C5.9 2.8 9 4.6 9 8.7 9 11.7 7.1 13.6 5 13.6S1 11.7 1 9C1 6.8 2.3 5.5 3.1 4.6 3.2 6.3 3.9 7.2 4.7 7.4 4 4.7 4.6 2.2 5.4 0Z\"/><path fill=\"#fff8\" d=\"M5.2 7.6C5.6 9 7 9.8 7 11.4 7 12.6 6.1 13.3 5 13.3S3 12.6 3 11.5C3 10.4 3.7 9.9 4.1 9.4 4.3 10.3 4.7 10.7 5.1 10.8 4.8 9.6 4.9 8.6 5.2 7.6Z\"/></svg>'.repeat(l-3)+'</span>';
 const enlist=$('#enlist');
 const enHead=document.createElement('div');enHead.className='xc';
-enHead.innerHTML='<b>Enchantements</b><small>Enchante tes objets du labo avec des diamants pour leur ajouter un bonus. Chaque objet a 3 étoiles, et il faut l’avoir monté assez haut dans ta vie actuelle. Les enchantements sont permanents, même après une ascension ou une Ultra Ascension.</small>';
+enHead.innerHTML='<b>Enchantements</b><small>Enchante tes objets du labo avec des diamants pour leur ajouter un bonus. Chaque objet a 3 étoiles, puis 3 flammes qui s’achètent avec les éclats d’Ultra Ascension à partir du Volcan. Il faut avoir monté l’objet assez haut dans ta vie actuelle. Les enchantements sont permanents, même après une ascension ou une Ultra Ascension.</small>';
 enlist.appendChild(enHead);
 const enR={};
 ENO.forEach(i=>{
@@ -2857,33 +2866,36 @@ ENO.forEach(i=>{
   enlist.appendChild(d);enR[i]={el:d,bd:d.querySelector('.badge'),n:d.querySelector('.n'),d:d.querySelector('.d'),l:d.querySelector('.l'),b:d.querySelector('button'),k:''};
 });
 enlist.addEventListener('click',e=>{
-  const b=e.target.closest('button[data-en]');if(!b||b.disabled)return;const i=+b.dataset.en,l=en(i);
-  if(l>=3||S.lv[i]<ENR[l])return;const c=enCost(i);if(S.dia<c){blip(150,.12,'square',.04);return;}
-  S.dia-=c;S.en[i]=l+1;
-  say(G[i].names[0]+' enchanté '+'★'.repeat(l+1)+' : '+ENC[i].f(l+1));flash(ENCOL[l+1]);centerBurst(ENCOL[l+1]);jingle(4+l);
+  const b=e.target.closest('button[data-en]');if(!b||b.disabled)return;const i=+b.dataset.en,l=enL(i);
+  if(l>=ENMAX||S.lv[i]<ENR[l]||(l>=3&&!enFlOpen()))return;const c=enCost(i),ec=enEcl(i);if((ec?S.sh:S.dia)<c){blip(150,.12,'square',.04);return;}
+  if(ec)S.sh-=c;else S.dia-=c;S.en[i]=l+1;
+  say(G[i].names[0]+' enchanté '+(l+1<=3?'★'.repeat(l+1):'· flamme '+(l-2))+' : '+ENC[i].f(l+1));flash(ENCOL[l+1]);centerBurst(ENCOL[l+1]);jingle(4+l);
   if(navigator.vibrate)navigator.vibrate([10,40,10,40,20]);
   enR[i].el.animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:260});
   rows[i].t=-1;save();render();
 });
 function renderEnch(){
-  setTx($('#mq'),'Enchantements '+ENO.reduce((a,i)=>a+en(i),0)+'/'+ENO.length*3);setHT($('#mb'),ICN('dia')+' '+fmt(S.dia));
-  $('#v-spells .gsum i b').style.width=(ENO.reduce((a,i)=>a+en(i),0)/(ENO.length*3)*100)+'%';
+  setTx($('#mq'),'Enchantements '+ENO.reduce((a,i)=>a+enL(i),0)+'/'+ENO.length*ENMAX);setHT($('#mb'),ICN('dia')+' '+fmt(S.dia)+(enFlOpen()?' · '+SHD+' '+fmt(S.sh):''));
+  $('#v-spells .gsum i b').style.width=(ENO.reduce((a,i)=>a+enL(i),0)/(ENO.length*ENMAX)*100)+'%';
   ENO.forEach(i=>{
-    const R=enR[i],g=G[i],l=en(i),seen=S.lv[i]>0||i<2||S.total>=g.base*.5||l>0;
+    const R=enR[i],g=G[i],l=enL(i),seen=S.lv[i]>0||i<2||S.total>=g.base*.5||l>0;
     R.el.style.display=seen?'':'none';if(!seen)return;
     const t=tierItem(i),k=t+':'+l;
     if(R.k!==k){R.k=k;R.bd.innerHTML=iconHTML(i,t)+enStars(l);styleBadge(R.bd,t);}
     setTx(R.n,g.names[t]);
-    setTx(R.d,l?ENC[i].f(l)+(l<3?'  →  '+ENC[i].f(l+1).replace(/^[^+−]*/,''):' (max)'):'Bonus : '+ENC[i].f(1));
-    if(l>=3){setTx(R.l,'Enchantement complet');R.b.disabled=true;setTx(R.b,'★★★');return;}
-    const need=ENR[l],ok=S.lv[i]>=need,c=enCost(i);
-    setTx(R.l,ok?'Prêt pour l’étoile '+(l+1):'Monte-le au niveau '+need+' (actuel '+S.lv[i]+')');
-    R.b.disabled=!ok||S.dia<c;setHT(R.b,'✦ '+ICN('dia')+' '+fmt(c));
+    setTx(R.d,l?ENC[i].f(l)+(l<ENMAX?'  →  '+ENC[i].f(l+1).replace(/^[^+−]*/,''):' (max)'):'Bonus : '+ENC[i].f(1));
+    R.el.classList.toggle('efl3',l>=6);
+    if(l>=ENMAX){setTx(R.l,'Enchantement complet');R.b.disabled=true;setTx(R.b,'Complet');return;}
+    if(l>=3&&!enFlOpen()){setTx(R.l,'Étoiles complètes · les flammes s’allument au Volcan');R.b.disabled=true;setTx(R.b,'★★★');return;}
+    const need=ENR[l],ok=S.lv[i]>=need,c=enCost(i),ec=enEcl(i);
+    setTx(R.l,ok?(l<3?'Prêt pour l’étoile '+(l+1):'Prêt pour la flamme '+(l-2)):'Monte-le au niveau '+need+' (actuel '+S.lv[i]+')');
+    R.b.disabled=!ok||(ec?S.sh:S.dia)<c;setHT(R.b,(ec?'Flamme · '+SHD:'✦ '+ICN('dia'))+' '+fmt(c));
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=84,VERS='1.5';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
+const VER=85,VERS='1.6';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
+ [85,'1.6','Les enchantements vont plus loin : après les 3 étoiles, de nouvelles flammes s’allument plus tard dans l’aventure.','Leurs effets ont été rééquilibrés en conséquence, et les étoiles coûtent un peu plus cher.'],
  [84,'1.5','La fenêtre des grades montre à l’avance ce que demandera le grade qui ouvre le monde suivant (dont les défis à réussir).'],
  [83,'1.4','Les défis sont réorganisés monde par monde, avec plusieurs niveaux de difficulté.','Les renaissances deviennent des « ascensions », et les ascensions des « Ultra Ascensions » (5 par jour au maximum).','Les sortilèges sont rééquilibrés… et peuvent aller plus loin.','Les mini-jeux des familiers sont plus difficiles, plus beaux, et un peu moins généreux en perles.','Il se murmure que certains familiers s’entendent… vraiment très bien.','Nouveau : le comptoir du marchand échange tes diamants contre des perles, et tu peux terminer tout de suite une expédition, une couvaison ou une fusion en payant des diamants.','Les étoiles ne s’accumulent plus quand tu quittes le labo.'],
  [82,'1.3','Ta progression est désormais envoyée chaque jour pour aider à repérer les bugs et à ajuster l’équilibrage.'],
@@ -3255,7 +3267,7 @@ const GT={
   dfw:w=>({ic:'trophy',t:'Défis '+(['du Labo','de la Forêt','du Volcan','des Abysses','du Cosmos','du Palais','du Néant'][w])+' réussis en Difficile',g:2,cur:()=>CHL.filter((c,i)=>c.w===w&&S.dfi[i]>=2).length,go:()=>goTo('renais',3)}),
   dfi:g=>({ic:'trophy',t:'Réussir '+g+' paliers de défis',cur:()=>sumA(S.dfi),go:()=>goTo('renais',3)}),
   cn:g=>({ic:'constel',t:'Allumer '+g+' étoiles de la Constellation',cur:nCn,go:()=>goTo('renais',0)}),
-  en:g=>({ic:'spark',t:'Poser '+g+' enchantements',cur:()=>sumA(S.en),go:()=>goTo('spells',1)}),
+  en:g=>({ic:'spark',t:'Poser '+g+' enchantements',cur:()=>S.en.reduce((a,x)=>a+Math.min(3,x),0),go:()=>goTo('spells',1)}),
   hat:g=>({ic:'egg',t:g>1?'Faire éclore '+g+' œufs':'Faire éclore un œuf',cur:()=>S.st.hat|0,go:()=>goTo('plus',3)}),
   mg:g=>({ic:'target',t:'Jouer '+g+' parties de mini-jeux',cur:()=>S.st.mgp|0,go:()=>goTo('plus',2)}),
   ks:g=>({ic:'burst',t:g>1?'Allumer '+g+' étoiles majeures':'Allumer une étoile majeure',cur:nKs,go:()=>goTo('renais',0)}),

@@ -43,7 +43,7 @@ window.__simRun=function(cfg){
     // artisanat (le joueur assidu fabrique tout ce qu’il peut)
     if(cfg.craft!==0&&ulOn('bgb'))RC.forEach((r,k)=>{if(r.id==='bou'||r.id==='oeu'&&S.eggs>=5||r.id==='tik'&&(S.mgx||0)>=20)return;if(!r.inst&&(S.pot[r.id]||0)>now+600000)return;if(rcOk(r))craft(k);});
     // enchantements
-    if(ulOn('en'))G.forEach((g,i)=>{if(g.dead)return;const l=en(i);if(l<3&&S.lv[i]>=ENR[l]&&S.dia>=enCost(i)*2){S.dia-=enCost(i);S.en[i]=l+1;}});
+    if(ulOn('en'))G.forEach((g,i)=>{if(g.dead||ENO.indexOf(i)<0)return;const l=enL(i);if(l>=ENMAX||S.lv[i]<ENR[l]||(l>=3&&!enFlOpen()))return;const c=enCost(i);if(enEcl(i)){if(S.sh>=c*3){S.sh-=c;S.en[i]=l+1;}}else if(S.dia>=c*2){S.dia-=c;S.en[i]=l+1;}});
     // défis
     if(S.chl<0&&S.st.asc>=1&&active&&sessEnd-simT>(cfg.chlLead||600)){let best=-1;for(let c=0;c<CHL.length;c++)if(S.dfi[c]<3&&chOpen(c,S.dfi[c])&&chGoal(c)*(cfg.chlK||20)<=peakRun&&(best<0||chGoal(c)<chGoal(best)))best=c;if(best>=0){chStart(best);chT=simT;if(cfg.chlog)log('DÉFI lancé '+best+' niv '+S.dfi[best]+' but '+fmt(S.chG)+' pic '+fmt(peakRun));}}
     chCheck();

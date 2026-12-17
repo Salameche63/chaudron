@@ -52,3 +52,8 @@ Simulation 1.4 (joueur normal) : Labo ~3,8 j, Forêt ~5,7, Volcan ~7, Abysses ~9
 - Rangs à +15 % (pas ×2), artisanat nerfé, potions plafonnées à 1 h.
 - Notes de version sans spoiler. Bêta d'abord, officiel sur demande.
 - L'affichage doit marcher sur iPhone (440×956) ET Android plus petit (384×700, 360×640).
+
+
+## Enchantements (1.6)
+- `S.en[i]` = niveau brut 0–6 (`enL`), 1–3 étoiles (diamants), 4–6 flammes (éclats, dès `S.wo.w>=ENW`=2). Effet `en(i)=enL/2` : tous les coefficients historiques sont « par étoile de l’ancien système ». Textes `ENC0` en demi-niveaux via `ENC`.
+- Ne pas réintroduire `Math.min(3,…)` dans le nettoyage de `S.en` (plafond 6).
