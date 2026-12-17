@@ -1270,8 +1270,11 @@ const chX=k=>S.chl>=0&&CHL[S.chl]&&CHL[S.chl].x.includes(k);
 const dfB=k=>{let v=0;CHL.forEach((c,i)=>{if(c.rk===k)v+=RV[k]*((S.dfi&&S.dfi[i])||0);});return v;};
 const chOpen=(c,l)=>{const w=S.wo?S.wo.w|0:0;return l<2?w>=CHL[c].w:(w>CHL[c].w||(CHL[c].w>=6&&!!(S.wo&&S.wo.done)));};
 /* objectif = une bonne partie de ~40 min (≈ 20 h de production de pointe du monde actuel) × difficulté × sévérité de la contrainte */
-const chGoalAt=(c,l)=>{const w=S.wo?S.wo.w|0:0,pk=Math.max((S.wo&&S.wo.pk)||0,typeof auto==='function'&&S.chl<0?auto()*gm():0);return Math.max(1e8,pk*3600*20*CDF[Math.min(2,l)]*chSev(c,w));};
-const chGoal=c=>S.chl===c&&S.chG>0?S.chG:chGoalAt(c,Math.min(2,S.dfi[c]));
+const chGoalAt=(c,l)=>{const w=S.wo?S.wo.w|0:0,pk=Math.max((S.wo&&S.wo.pk)||0,typeof auto==='function'&&S.chl<0?auto()*gm():0);let g=pk*3600*20*CDF[Math.min(2,l)]*chSev(c,w);
+  /* Labo désert : sans générateurs, ce qu’on peut faire croît bien moins vite que la production de pointe (≈ racine carrée). Recalé sur une partie réelle fin de Labo (1.6). */
+  if(CHL[c].x==='g'&&pk>0)g=Math.min(g,Math.pow(10,9+.49*(Math.log10(pk)-7.57))*CDF[Math.min(2,l)]/CDF[0]);
+  return Math.max(1e8,g);};
+const chGoal=c=>S.chl===c&&S.chG>0?(CHL[c].x==='g'?Math.min(S.chG,chGoalAt(c,Math.min(2,S.dfi[c]))):S.chG):chGoalAt(c,Math.min(2,S.dfi[c]));
 
 /* ---------- État ---------- */
 let S={n:0,lv:[],boost:0,mute:false,t:Date.now()},WIPED=0;
@@ -2893,8 +2896,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=85,VERS='1.6';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
+const VER=86,VERS='1.7';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
+ [86,'1.7','Un défi du Labo avait un objectif bien trop haut : il a été recalculé, même s’il est déjà en cours.'],
  [85,'1.6','Les enchantements vont plus loin : après les 3 étoiles, de nouvelles flammes s’allument plus tard dans l’aventure.','Leurs effets ont été rééquilibrés en conséquence, et les étoiles coûtent un peu plus cher.'],
  [84,'1.5','La fenêtre des grades montre à l’avance ce que demandera le grade qui ouvre le monde suivant (dont les défis à réussir).'],
  [83,'1.4','Les défis sont réorganisés monde par monde, avec plusieurs niveaux de difficulté.','Les renaissances deviennent des « ascensions », et les ascensions des « Ultra Ascensions » (5 par jour au maximum).','Les sortilèges sont rééquilibrés… et peuvent aller plus loin.','Les mini-jeux des familiers sont plus difficiles, plus beaux, et un peu moins généreux en perles.','Il se murmure que certains familiers s’entendent… vraiment très bien.','Nouveau : le comptoir du marchand échange tes diamants contre des perles, et tu peux terminer tout de suite une expédition, une couvaison ou une fusion en payant des diamants.','Les étoiles ne s’accumulent plus quand tu quittes le labo.'],
