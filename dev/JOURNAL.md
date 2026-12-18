@@ -61,3 +61,4 @@
 - Retour utilisateur : boss de la Forêt (2,5 No) trop dur, 0,01 No en 2 h. Il propose un objet après la Singularité, dès le monde 2, plutôt que de baisser les PV.
 - Fait : « Graine d’univers » (index 14, base 3e13, prod 2,5e7, ×15 % par palier comme les autres), cachée avant la Forêt, carte « Nouveau ». Calibrage sim : boss de la Forêt ~2 j plus tôt pour un joueur normal (10,8 → 8,5) et pour un gros joueur (6,9 → 6,6, en même temps que le grade).
 - Tests OK (+t271).
+- 2.1 (suite, idée de l’utilisateur) : la Graine d’univers ne germe qu’après avoir réussi les 2 défis du monde précédent (Labo) en Hardcore (`G[14].hc=0`, `gHc/gOk`). Avant : ligne verrouillée « Pour la faire germer : défis du Labo en Hardcore (n/2) », un toucher ouvre les défis. Vérifié sur sa partie : il a déjà « Mains liées » en Hardcore ; « Labo désert » Hardcore (objectif ~1,2e17) est largement faisable avec sa puissance de la Forêt (bot à 2 taps/s : 4e20 en 20 min).

@@ -1029,9 +1029,13 @@ const G=[
  {ic:'hole',base:1e12,g:1.15,p:1e7,d:'Aspire l’univers entier dans ton chaudron.',names:['Trou de ver','Trou noir','Trou noir géant','Quasar','Singularité nue','Pulsar','Magnétar','Blazar','Singularité cosmique','Singularité ardente','Horizon lunaire','Horizon solaire','Big Bang','Singularité éternelle','Singularité divine']},
  {ic:'ghand',aux:1,base:4e5,g:1.15,d:'Des mains fantômes tapent sur le chaudron à ta place, sans arrêt.',names:['Main fantôme','Main spectrale','Main de brume','Main d’ombre','Main astrale','Main de rubis','Main de saphir','Main runique','Main d’étoile','Main ardente','Main lunaire','Main solaire','Main cosmique','Main éternelle','Main divine']},
  /* 2.1 : index 14, ajouté en fin de liste (les sauvegardes restent valides) ; affiché après la Singularité ; seulement à partir du monde 2 (w:1) */
- {ic:'yggd',w:1,base:3e13,g:1.15,p:2.5e7,d:'Ses racines boivent l’élixir de tous les mondes : énorme production passive. Pousse à partir de la Forêt.',names:['Graine d’univers','Pousse d’univers','Arbre-monde','Arbre-monde doré','Arbre de diamant','Arbre de rubis','Arbre de saphir','Arbre runique','Arbre astral','Arbre ardent','Arbre lunaire','Arbre solaire','Arbre cosmique','Arbre éternel','Arbre divin']},
+ {ic:'yggd',w:1,hc:0,base:3e13,g:1.15,p:2.5e7,d:'Ses racines boivent l’élixir de tous les mondes : énorme production passive.',names:['Graine d’univers','Pousse d’univers','Arbre-monde','Arbre-monde doré','Arbre de diamant','Arbre de rubis','Arbre de saphir','Arbre runique','Arbre astral','Arbre ardent','Arbre lunaire','Arbre solaire','Arbre cosmique','Arbre éternel','Arbre divin']},
 ];
-const gOk=i=>!G[i].w||((S.wo&&S.wo.w)|0)>=G[i].w;
+const WDU=['du Labo','de la Forêt','du Volcan','des Abysses','du Cosmos','du Palais','du Néant'];
+const gWo=i=>!G[i].w||((S.wo&&S.wo.w)|0)>=G[i].w;
+/* hc : monde dont tous les défis doivent être réussis en Hardcore pour débloquer l’objet */
+const gHc=i=>{const h=G[i].hc;if(h==null)return[0,0];let n=0,t=0;CHL.forEach((c,k)=>{if(c.w===h){t++;if((S.dfi[k]|0)>=3)n++;}});return[n,t];};
+const gOk=i=>{if(!gWo(i))return false;const [n,t]=gHc(i);return n>=t;};
 G.forEach(g=>{g.max=g.max||MAXL;});
 /* Arbre de compétences (dépensé en diamants). col = branche, row = profondeur. */
 const UP=[
@@ -1907,7 +1911,7 @@ G.forEach((g,i)=>{
   const b=document.createElement('button');
   b.className='up';
   b.innerHTML='<span class="badge"></span><span><b class="nm"></b><span class="ds">'+g.d+'</span><span class="lv"></span><span class="lvs"></span></span><span class="co"></span><i class="bar"></i>';
-  b.addEventListener('click',()=>buy(i));
+  b.addEventListener('click',()=>{if(gWo(i)&&!gOk(i)){goTo('renais',3);return;}buy(i);});
   shop.appendChild(b);
   rows.push({el:b,badge:b.querySelector('.badge'),nm:b.querySelector('.nm'),lv:b.querySelector('.lv'),lvs:b.querySelector('.lvs'),co:b.querySelector('.co'),bar:b.querySelector('.bar'),t:-1,lk:false});
 });
@@ -1942,7 +1946,11 @@ function renderShop(){
   let teaser=false;
   G.forEach((g,i)=>{
     if(i===3){rows[3].el.style.display='none';return;}
-    const R=rows[i];if(!gOk(i)){R.el.style.display='none';return;}const shown=S.lv[i]>0||i<2||S.total>=g.base*.5;
+    const R=rows[i];if(!gWo(i)){R.el.style.display='none';return;}
+    if(!gOk(i)){const [n,t]=gHc(i);R.el.style.display='';R.el.classList.add('lock');R.el.classList.remove('ok','ovc');
+      if(!R.lk){R.lk=true;R.t=-1;R.badge.innerHTML=ICN('lock');R.badge.removeAttribute('style');R.badge.removeAttribute('data-t');}
+      setTx(R.nm,g.names[0]);setTx(R.lv,'Pour la faire germer : défis '+WDU[g.hc]+' en Hardcore ('+n+'/'+t+')');setTx(R.lvs,'');setTx(R.co,'');R.bar.style.width=(t?n/t*100:0)+'%';return;}
+    const shown=S.lv[i]>0||i<2||S.total>=g.base*.5;
     if(!shown){
       if(g.aux){R.el.style.display='none';return;}
       if(teaser){R.el.style.display='none';return;}
@@ -2926,7 +2934,7 @@ function renderEnch(){
 /* ---------- Notes de version ---------- */
 const VER=88,VERS='2.1';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
- [88,'2.1','Un nouvel objet pousse dans le labo à partir du deuxième monde, pour donner un coup de pouce face aux grands adversaires.'],
+ [88,'2.1','Un nouvel objet attend dans le labo à partir du deuxième monde, pour donner un coup de pouce face aux grands adversaires… à condition de le mériter.'],
  [87,'2.0','Grosse mise à jour : il y a toujours quelque chose à faire, même quand tout semble au maximum.','Tes objets peuvent dépasser leur limite (mais ça coûte de plus en plus cher), et de nouvelles façons de progresser t’attendent entre les combats et dans les étoiles.','Le temps d’alchimie avance aussi quand tu ne joues pas, et plus vite quand tu joues.'],
  [86,'1.7','Un défi du Labo avait un objectif bien trop haut : il a été recalculé, même s’il est déjà en cours.'],
  [85,'1.6','Les enchantements vont plus loin : après les 3 étoiles, de nouvelles flammes s’allument plus tard dans l’aventure.','Leurs effets ont été rééquilibrés en conséquence, et les étoiles coûtent un peu plus cher.'],
@@ -3301,7 +3309,7 @@ const GT={
   craft:g=>({ic:'xbag',t:g>1?'Fabriquer '+g+' objets':'Fabriquer un objet dans le sac',cur:()=>S.st.craft|0,go:()=>{$('#grd').classList.remove('on');$('#bgb').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));}}),
   days:g=>({ic:'moon',t:'Cumuler '+g*SAGD+' h d’alchimie (le temps passe même hors du jeu, ×3 quand tu joues)',g:g*SAGD,cur:()=>Math.floor(S.sag||0),go:null}),
   boss0:()=>({ic:'xsword',t:'Vaincre le boss du Labo',g:1,cur:()=>S.wo.w>=1||S.wo.beat?1:0,go:grMap}),
-  dfw:w=>({ic:'trophy',t:'Défis '+(['du Labo','de la Forêt','du Volcan','des Abysses','du Cosmos','du Palais','du Néant'][w])+' réussis en Difficile',g:2,cur:()=>CHL.filter((c,i)=>c.w===w&&S.dfi[i]>=2).length,go:()=>goTo('renais',3)}),
+  dfw:w=>({ic:'trophy',t:'Défis '+WDU[w]+' réussis en Difficile',g:2,cur:()=>CHL.filter((c,i)=>c.w===w&&S.dfi[i]>=2).length,go:()=>goTo('renais',3)}),
   dfi:g=>({ic:'trophy',t:'Réussir '+g+' paliers de défis',cur:()=>sumA(S.dfi),go:()=>goTo('renais',3)}),
   cn:g=>({ic:'constel',t:'Allumer '+g+' étoiles de la Constellation',cur:nCn,go:()=>goTo('renais',0)}),
   en:g=>({ic:'spark',t:'Poser '+g+' enchantements',cur:()=>S.en.reduce((a,x)=>a+Math.min(3,x),0),go:()=>goTo('spells',1)}),
@@ -3408,7 +3416,7 @@ const UL=[
  {k:'ab',sel:'#mab',ic:'coin',t:'L’achat automatique',d:'Touche « Auto » à côté de Max : le labo achète tout seul l’objet le plus rentable. Touche-le à nouveau pour l’arrêter.',c:()=>S.st.reb>=3},
  {k:'bgb',sel:'#bgb',ic:'xbag',t:'Le sac',d:'Les objets que tu trouves arrivent ici. Combine-les dans l’atelier pour fabriquer des potions.',c:()=>sumA(S.bag)>0||(S.st.craft|0)>0},
  {k:'prl',sel:'#pmodes>:nth-child(4)',ic:'pearl',t:'Perles et couveuse',d:'Les perles font monter tes familiers, et la couveuse fait éclore tes œufs.',c:()=>sumA(S.pl)>0||S.eggs>0||!!S.inc,go:()=>goTo('plus',3)},
- {k:'ygg',ic:'yggd',t:'Un nouvel objet',d:'Une graine venue d’un autre monde a germé dans ton labo. Elle t’attend tout en bas de la boutique, après la Singularité.',c:()=>S.wo&&S.wo.w>=1,go:()=>goTo('labo')},
+ {k:'ygg',ic:'yggd',t:'Un nouvel objet',d:'Une graine venue d’un autre monde attend dans ton labo, tout en bas de la boutique. Pour la faire germer : réussis les défis du monde précédent en Hardcore.',c:()=>S.wo&&S.wo.w>=1,go:()=>goTo('labo')},
  {k:'fus',sel:'#pmodes>:nth-child(5)',ic:'alembic',t:'La fusion',d:'Certains familiers peuvent fusionner en une créature inédite… à toi de deviner lesquels ! Deux familiers chromatiques donnent une version arc-en-ciel.',c:()=>nPets()>=6&&S.wo&&S.wo.w>=1,go:()=>goTo('plus',4)},
  {k:'mg',sel:'#pmodes>:nth-child(3)',ic:'target',t:'Les mini-jeux',d:'Tes familiers t’invitent à jouer : quelques tickets par jour, des perles et des œufs à gagner.',c:()=>nPets()>=4&&S.st.reb>=3,go:()=>goTo('plus',2)},
  {k:'asc',sel:'#rmodes>:nth-child(2)',ic:'shard',t:'L’Ultra Ascension',d:'Une ascension encore plus grande : tu gagnes des éclats, +10 % de gains chacun et pour toujours.',c:()=>S.st.reb>=5||S.st.asc>=1,go:()=>goTo('renais',1)},
