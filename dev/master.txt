@@ -632,7 +632,7 @@ body.blood::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:
 .badge .ench{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);z-index:3;padding:0 5px;border-radius:8px;font-size:10px;line-height:14px;letter-spacing:.5px;white-space:nowrap;background:#1d1233;box-shadow:0 0 0 1.5px currentColor,0 0 8px currentColor}
 .badge .ench.e1{color:#ffc24d}.badge .ench.e2{color:#ff7ad9}.badge .ench.e3{color:#7fe7ff;text-shadow:0 0 6px #fff}
 .ench.f{display:inline-flex;gap:1px;padding:1px 4px}
-.ench .efl{width:8px;height:11px;fill:currentColor;filter:drop-shadow(0 0 2px currentColor)}
+.ench svg.efl{width:8px!important;height:11px!important;max-width:none;position:static!important;inset:auto!important;transform:none!important;margin:0!important;flex:none;fill:currentColor;filter:drop-shadow(0 0 2px currentColor)}
 .ench.e4{color:#ff9a3d}.ench.e5{color:#ff4d6d}.ench.e6{color:#8fd8ff}
 .ench.inb{position:static;transform:none;box-shadow:none;background:none}
 .pc.enc.efl3{box-shadow:inset 0 0 0 1.5px rgba(143,216,255,.55),0 0 14px rgba(255,120,60,.25)}
@@ -3000,8 +3000,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=96,VERS='2.9';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
+const VER=97,VERS='2.10';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
+ [97,'2.10','Correction : les petites flammes d’enchantement s’affichent à la bonne taille dans la boutique.'],
  [96,'2.9','Correction : les étoiles qui traversent le ciel ne disparaissent plus en plein vol.','Les flammes d’enchantement demandent beaucoup plus d’éclats.'],
  [95,'2.8','Le passage vers le troisième monde ne demande plus d’attendre.'],
  [94,'2.7','Le 3e familier se perche maintenant sur le bord du chaudron, bien visible sur tous les écrans.'],
