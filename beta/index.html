@@ -2246,7 +2246,7 @@ exlist.addEventListener('click',e=>{
     let bonus='';if(d<5&&Math.random()<.2){S.pl[d+1]++;bonus=' · trouvaille : 1 perle '+PRAR[d+1].pn+' !';}
     if(S.eggs<5&&Math.random()<[.04,.07,.11,.16,.25,.3][d]){S.eggs++;bonus+=' · un œuf !';}
     const it=bagGive([[d,0]].concat(d>=2?[[d,1]]:[],d>=4?[[4,3]]:[]),null,true);if(it)bonus+=' · '+it;
-    say('Retour : +'+r.pl+' perles '+PRAR[d].pn+'s'+(r.dia?', +'+r.dia+' diamants':'')+bonus);flash(PRAR[bonus?d+1:d].c);jingle(bonus?5:4);
+    say('Retour : +'+r.pl+' perles '+PRAR[d].pn+'s'+(r.dia?', +'+r.dia+' diamants':'')+bonus);flash(PRAR[Math.min(PRAR.length-1,bonus?d+1:d)].c);jingle(bonus?5:4);
   }else if(!S.ex[sl]){const d=+b.dataset.d;if(!exOk(d))return;S.ex[sl]={s:now,e:now+exDur(d),d};blip(500,.1,'triangle',.07);}
   save();render();
 });
@@ -2666,7 +2666,7 @@ const bsb=$('#bsb'),bsC=bsb.querySelector('.fzc');bsb.querySelector('.fi').inner
 function wStage(){const o=S.wo;if(o.done)return 'tower';if(o.beat)return 'travel';if(o.g>=2)return o.bh?'siege':'boss';return 'g';}
 /* 2.0 : marques de puissance entre les gardiens (et paliers du siège du boss) : une petite victoire régulière */
 const MKN=5,mkTh=(w,g,k)=>wReq(w,g)*Math.pow(10,-3+.5*(k+1)),SGM=[.25,.5,.75];
-function mkRew(){const o=S.wo,e=1+(o.w>=3?1:0),r=Math.min(5,o.w);S.sh+=e;S.pl[r]+=4;return SHD+' +'+e+' · '+PRL(r)+' ×4';}
+function mkRew(){const o=S.wo,e=S.st.asc>0?1+(o.w>=3?1:0):0,r=Math.min(5,o.w);S.sh+=e;S.pl[r]+=4;return (e?SHD+' +'+e+' · ':'')+PRL(r)+' ×4';}
 function mkCheck(st){const o=S.wo;o.mk=o.mk|0;
   if(st==='g'){const d=dpsNow();while(o.mk<MKN&&d>=mkTh(o.w,o.g,o.mk)){o.mk++;const t=mkRew();say('Marque de puissance '+o.mk+'/'+MKN+' : '+t);flash('#9fe8ff');blip(880,.12,'triangle',.07);}}
   else if(st==='siege'&&o.bh){const p=1-o.bh.hp/o.bh.max;while(o.mk<SGM.length&&p>=SGM[o.mk]){o.mk++;const t=mkRew();say('Le boss faiblit ('+Math.round(SGM[o.mk-1]*100)+' %) : '+t);flash('#ffb36b');}}}
@@ -2686,7 +2686,7 @@ setInterval(bsTick,1000);setTimeout(bsTick,100);
 /* --- carte des mondes --- */
 const wmo=$('#wmo');let wmT=0,trConf=0;
 function stepRow(e,i,html,btn){return '<div class="wst'+(e.boss?' bs':'')+'"><span class="wsp">'+bossArt(e)+'</span><div class="wsb"><b>'+(e.boss?'Boss · ':'Gardien '+(i+1)+' · ')+e.nm+'</b>'+html+'</div>'+(btn||'')+'</div>';}
-function mkRow(o){const n=o.mk|0;let h='<div class="mkr"><span class="mkp">';for(let k=0;k<MKN;k++)h+='<i class="'+(k<n?'on':'')+'"></i>';h+='</span><small>'+(n<MKN?'Marque '+(n+1)+' à <b>'+fmt(mkTh(o.w,o.g,n))+'/s</b> · '+SHD+' + perles':'Toutes les marques franchies')+'</small></div>';return h;}
+function mkRow(o){const n=o.mk|0;let h='<div class="mkr"><span class="mkp">';for(let k=0;k<MKN;k++)h+='<i class="'+(k<n?'on':'')+'"></i>';h+='</span><small>'+(n<MKN?'Marque '+(n+1)+' à <b>'+fmt(mkTh(o.w,o.g,n))+'/s</b> · '+(S.st.asc>0?SHD+' + perles':'perles'):'Toutes les marques franchies')+'</small></div>';return h;}
 function renderMap(){
   const o=S.wo,w=WORLDS[Math.min(o.w,6)],n=Date.now(),dps=dpsNow();let h='';
   h+='<div class="wcur"><small>Monde '+(Math.min(o.w,6)+1)+'/7</small><b>'+w.nm+'</b><small>Particularité : '+w.tw+'</small><small class="cy">Bonus des mondes : gains ×'+fmt(Math.pow(25,o.w)*(rel(6)?10:1))+' · gardiens vaincus +'+(o.gk*10)+' %</small></div>';
@@ -2949,7 +2949,7 @@ function renderEnch(){
 /* ---------- Notes de version ---------- */
 const VER=90,VERS='2.3';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
- [90,'2.3','Les défis les plus durs s’ouvrent plus tôt : de quoi s’occuper après une grande victoire.','Les grands adversaires résistent mieux aux alchimistes les plus puissants.','Terminer une tâche tout de suite coûte un peu plus cher à chaque fois dans la journée.'],
+ [90,'2.3','Les défis les plus durs s’ouvrent plus tôt : de quoi s’occuper après une grande victoire.','Les grands adversaires résistent mieux aux alchimistes les plus puissants.','Terminer une tâche tout de suite coûte un peu plus cher à chaque fois dans la journée.','Correction d’un petit bug au retour de certaines expéditions.'],
  [89,'2.2','Chaque nouveau monde cache désormais son propre objet… à mériter.'],
  [88,'2.1','Un nouvel objet attend dans le labo à partir du deuxième monde, pour donner un coup de pouce face aux grands adversaires… à condition de le mériter.'],
  [87,'2.0','Grosse mise à jour : il y a toujours quelque chose à faire, même quand tout semble au maximum.','Tes objets peuvent dépasser leur limite (mais ça coûte de plus en plus cher), et de nouvelles façons de progresser t’attendent entre les combats et dans les étoiles.','Le temps d’alchimie avance aussi quand tu ne joues pas, et plus vite quand tu joues.'],

@@ -74,3 +74,10 @@
 - Sims : normal aligné à ±2–4 j (variance), PV = SHP dans les sims (le plancher 6 h ne joue que pour les très gros joueurs). Tests OK (+t272).
 - 2.3 (suite) : écart de multiplicateur signalé (utilisateur 2,48e7, ami 1,32e9). Décomposition de `gm()` : tout identique sauf familiers (×1,9 vs ×30) et étoiles d’UA (×126 vs ×306). Cause : « Terminer » des expéditions trop bon marché pour un joueur riche en diamants. Correctif : prix ×1,5 à chaque « Terminer » de la journée. Familiers existants non touchés.
 - 2.3 (suite) : nettoyage des défis réussis « en avance » (ami : défis du Volcan en Hardcore remis à zéro, il les refera au Volcan) + rendement décroissant des familiers au-delà de +300 % sur gains/production (multiplicateur de l’ami 1,26 G → 382 M ; l’utilisateur inchangé à 24,8 M).
+
+## 2026-12-18 midi — check-up avant officiel (2.2 + 2.3), à la demande de l’utilisateur
+- Vraies parties (utilisateur et ami) chargées sur iPhone 440×956 et Android 360×697 : aucune erreur, aucune valeur aberrante, écrans Labo/Défis/Constellation/Familiers/Grade/Carte OK. Nouveau joueur : OK.
+- Bug trouvé dans les erreurs remontées par l’ami (30× « reading 'c' » à 10h50) : retour d’expédition divine avec bonus → `PRAR[6]` inexistant. Corrigé (`Math.min`). Les récompenses étaient bien données (pas d’abus possible).
+- Marques de puissance : pas d’éclats avant la première Ultra Ascension (perles seulement, pas de spoiler).
+- Sims : joueur normal → grade final j57,8 (durée totale conservée) ; selon la chance, boss à l’heure ou 2–4 j après le grade (on avance toujours). Gros joueur → boss 0–2,5 j avant le grade, Hardcore à faire pendant ce temps. Tests OK.
+- Mise en officiel directe (accord donné : « tu peux passer à l’officiel directement sans me demander »).
