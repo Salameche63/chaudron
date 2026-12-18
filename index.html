@@ -1355,6 +1355,7 @@ S.stars=+S.stars||0;
 S.mode=+S.mode||0;if(!S.mv2){S.mode=[0,2,4][S.mode]??0;S.mv2=1;}if(!S.mv3){S.mode=[0,1,1,2,3][S.mode]??0;S.mv3=1;}S.mq=S.mode<3?S.mode:(+S.mq||0);S.mute=!!S.mute;S.pt=P.map((_,i)=>+(S.pt&&S.pt[i])||0);S.ash=S.ash&&typeof S.ash==='object'?S.ash:{};S.pe=[...new Set((Array.isArray(S.pe)?S.pe:[]).filter(i=>S.pt[i]>0))].slice(0,3);S.ps=P.map((_,i)=>Math.min(3,+(S.ps&&S.ps[i])||0));S.ch=P.map((_,i)=>S.ch&&S.ch[i]?1:0);S.rb=P.map((_,i)=>S.rb&&S.rb[i]?1:0);S.fud=FUS.map((_,k)=>S.fud&&S.fud[k]?1:0);S.fu=S.fu&&typeof S.fu==='object'&&FUS[S.fu.k]&&S.fu.e>0?S.fu:null;S.du=Array.isArray(S.du)?S.du.filter(k=>k>=0&&k<DUO.length):[];S.mg=S.mg&&typeof S.mg==='object'?S.mg:{d:'',n:0};if(!S.mgfix){S.mg={d:'',n:0};S.mgfix=1;}S.mgb=[0,1,2,3].map(k=>+(S.mgb&&S.mgb[k])||0);S.eggs=Math.min(5,+S.eggs||0);S.inc=S.inc&&S.inc.e?S.inc:null;
 S.auto=S.auto&&typeof S.auto==='object'?S.auto:{};if((S.dfv|0)<2&&Array.isArray(S.dfi)){const o=S.dfi;S.dfi=[o[0],o[1],o[2],o[5],o[3],o[4]];if(S.chl>=0)S.chl=[0,1,2,4,5,3][S.chl]??-1;S.chG=0;}S.dfv=2;
 S.dfi=CHL.map((_,i)=>Math.max(0,Math.min(3,+(Array.isArray(S.dfi)&&S.dfi[i])||0)));
+if(S.wo&&!(S.wo.ppv>=1)){const o=S.wo;if(o.w>0&&!(o.pp>0))o.pp=Math.min(o.pk||0,1e18*Math.pow(2000,o.w));/* le pic actuel inclut déjà la progression dans ce monde : on reste prudent */if(o.bh&&o.bh.max>0&&o.w>0&&!o.done){const nm=Math.max(o.bh.max,(o.pp||0)*1.2e9);/* = PPB */if(nm>o.bh.max){const f=o.bh.hp/o.bh.max;o.bh.max=nm;o.bh.hp=nm*f;}}o.ppv=1;}
 /* 2.3 : aucun défi d’un monde pas encore atteint ne peut être réussi (anciennes parties d’avant les défis par monde) ; Hardcore du monde actuel seulement après son boss */
 {const w=(S.wo&&S.wo.w)|0,bt=!!(S.wo&&(S.wo.beat||S.wo.done));CHL.forEach((c,i)=>{if(c.w>w)S.dfi[i]=0;else if(c.w===w&&!bt)S.dfi[i]=Math.min(S.dfi[i],2);});if(S.chl>=0&&!chOpen(S.chl,S.dfi[S.chl]|0)){S.chl=-1;S.chG=0;}}
 S.dfi=CHL.map((_,k)=>Math.min(3,+(Array.isArray(S.dfi)&&S.dfi[k])||0));S.chl=Number.isInteger(S.chl)&&S.chl>=0&&S.chl<CHL.length?S.chl:-1;S.chG=+S.chG||0;
@@ -2680,7 +2681,10 @@ const WORLDS=[
  {nm:'Le Néant',bg:6,tw:'Tous les gains ÷4 : le défi final.',rel:'Chaudron originel',rd:'Tous les gains ×10',fl:'Le Néant se déchire. Derrière, grand-mère sourit près d’un chaudron d’or : « Je savais que tu viendrais. » Le chaudron originel est à toi… et une tour sans fin s’élève dans le ciel.',
   en:[{nm:'Ombre affamée',ic:'ghand',col:'#7a7aa0'},{nm:'Portail du néant',ic:'portal',col:'#7a3aff'},{nm:'Le Néant',ic:'hole',col:'#3a1a6a',boss:1}]}
 ];
-const wReq=(w,i)=>w===0?[2e6,4e8][i]:1e18*Math.pow(2000,w)*Math.pow(1000,i);
+const wReq0=(w,i)=>w===0?[2e6,4e8][i]:1e18*Math.pow(2000,w)*Math.pow(1000,i);
+/* 2.11 : les gardiens et le boss s’adaptent à ta puissance en arrivant dans le monde (pp = meilleure production du monde précédent) ; un joueur normal garde les valeurs fixes */
+const PPG=[3e4,3e6],PPB=1.2e9;
+const wReq=(w,i)=>{const b=wReq0(w,i),o=S.wo;return o&&w===o.w&&w>0&&o.pp>0?Math.max(b,o.pp*PPG[Math.min(1,i)]):b;};
 const dpsNow=()=>auto()*mult()*warpM();
 const FACE='<path d="M27 41l15 6M73 41l-15 6" stroke="#1a0010" stroke-width="5" stroke-linecap="round"/><ellipse cx="39" cy="53" rx="8" ry="7" fill="#fff" stroke="#1a0010" stroke-width="2.6"/><ellipse cx="61" cy="53" rx="8" ry="7" fill="#fff" stroke="#1a0010" stroke-width="2.6"/><circle cx="41" cy="54" r="3.6" fill="#e0103c"/><circle cx="59" cy="54" r="3.6" fill="#e0103c"/><path d="M38 69q12 8 24 0" stroke="#1a0010" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M42 70l2 5 2-4zM54 71l2 4 2-5z" fill="#fff"/>';
 const CROWN='<path d="M33 18l4-12 8 8 5-11 5 11 8-8 4 12z" fill="#ffd36a" stroke="#6a4a00" stroke-width="1.8" stroke-linejoin="round"/><circle cx="50" cy="7" r="2.4" fill="#e0243c"/>';
@@ -2813,7 +2817,7 @@ $('#bfq').addEventListener('pointerdown',e=>{e.preventDefault();if(BF&&!BF.done)
 /* PV des boss (dégâts totaux) : de ~1 jour au labo à ~10 jours dans le Néant pour un joueur régulier */
 const SHP=[3e12,2.5e30,2.5e33,2e37,6e40,6e44,8e46];
 function siegeStart(){const o=S.wo;if(o.g<2||o.bh||o.beat)return;/* 2.3 : au moins 6 h de ta production de pointe (au lieu d’1 h) : le boss résiste aussi aux joueurs très forts */
-  const mx=Math.max(SHP[Math.min(o.w,6)],Math.max(o.pk||0,auto()*gm())*3600*6);o.bh={hp:mx,max:mx};say('Siège lancé contre '+WORLDS[o.w].en[2].nm+' !');jingle(4);flash(WORLDS[o.w].en[2].col);save();bsTick();}
+  const mx=Math.max(SHP[Math.min(o.w,6)],Math.max(o.pk||0,auto()*gm())*3600*6,o.w>0?(o.pp||0)*PPB:0);o.bh={hp:mx,max:mx};say('Siège lancé contre '+WORLDS[o.w].en[2].nm+' !');jingle(4);flash(WORLDS[o.w].en[2].col);save();bsTick();}
 function siegeHit(v){const o=S.wo;if(!o.bh||o.beat)return;o.bh.hp-=v;if(o.bh.hp<=0)bossDown();}
 function bossDown(){const o=S.wo,w=WORLDS[o.w];o.bh=null;o.beat=true;if(!Array.isArray(o.bt))o.bt=[];if(o.bt[o.w]==null)o.bt[o.w]=S.days|0;if(!o.rel.includes(o.w))o.rel.push(o.w);S.st.wkill=(S.st.wkill||0)+1;
   const it=bagGive([[4,3],[4,2],[3,2]],[14],true);if(S.eggs<5)S.eggs++;
@@ -2831,7 +2835,7 @@ setInterval(()=>{const o=S.wo;if(!o.bh||up('kcu')||document.hidden||view!=='labo
 },1000);
 /* --- voyage vers le monde suivant --- */
 function travel(){const o=S.wo;if(!o.beat||o.w>=6||S.gr<WGR[o.w+1])return;
-  o.w++;o.g=0;o.mk=0;o.bh=null;o.beat=false;o.cd=0;o.pk=0;S.st.wtrav=(S.st.wtrav||0)+1;
+  o.pp=Math.max(o.pk||0,o.pp||0);o.w++;o.g=0;o.mk=0;o.bh=null;o.beat=false;o.cd=0;o.pk=0;S.st.wtrav=(S.st.wtrav||0)+1;
   S.chl=-1;S.n=0;S.run=0;S.ess=0;S.dia=0;S.essA=0;S.stars=0;S.sh=0;S.boost=0;evs.fill(0);combo=0;
   S.lv=G.map(()=>0);cnResetD();act.fill(0);startLv();
   bgSync();const b=WORLDS[o.w].bg;S.own.bg[b]=1;S.sel.bg=b;setBG(b);
@@ -3002,8 +3006,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=97,VERS='2.10';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
+const VER=98,VERS='2.11';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
+ [98,'2.11','Les gardiens et les boss s’adaptent désormais à la puissance avec laquelle tu arrives dans un monde : les alchimistes les plus forts y trouveront un vrai défi.'],
  [97,'2.10','Correction : les petites flammes d’enchantement s’affichent à la bonne taille dans la boutique.','Correction : les étoiles du ciel ne disparaissent plus avant la fin de leur traversée.'],
  [96,'2.9','Correction : les étoiles qui traversent le ciel ne disparaissent plus en plein vol.','Les flammes d’enchantement demandent beaucoup plus d’éclats.'],
  [95,'2.8','Le passage vers le troisième monde ne demande plus d’attendre.'],
