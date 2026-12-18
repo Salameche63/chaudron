@@ -85,3 +85,4 @@
 ## 2026-12-18 après-midi — 2.4 (bêta) : refonte des familiers
 - Idée de l’utilisateur : supprimer les communs, descendre les autres d’un rang en les baissant un peu, ajouter des divins. Fait (voir NOTES) avec remboursement en perles. Vérifié sur les vraies parties : l’ami récupère 332 perles communes + 28 rares, reçoit l’Ent millénaire (boss de la Forêt battu), multiplicateur 382 M → 339 M ; l’utilisateur 24,8 M → 21,2 M (8/19 familiers). Tests OK, sim 22 j sans erreur, rythme inchangé.
 - 2.4 (suite, idée de l’utilisateur) : 20 expéditions par jour max, récompense en diamants retirée. Tests OK.
+- 2026-12-18 : 2.4 passée en officiel à la demande de l’utilisateur.
