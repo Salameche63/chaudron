@@ -7,4 +7,5 @@ await p.reload();await p.waitForTimeout(1200);const E=c=>p.evaluate(c=>window.__
 console.log('Forêt, boss non vaincu : HC Forêt',await E("S.wo.w=1;S.wo.beat=false;chOpen(2,2)"),'| HC Labo',await E("chOpen(0,2)"));
 console.log('Forêt, boss vaincu : HC Forêt',await E("S.wo.beat=true;chOpen(2,2)"),'| HC Volcan',await E("chOpen(4,2)"));
 console.log('siège ≥ 6 h de pointe',await E("S.wo.beat=false;S.wo.g=2;S.wo.bh=null;S.wo.pk=1e40;siegeStart();S.wo.bh&&S.wo.bh.max===1e40*3600*6"));
+console.log('Terminer ×1,5/jour',await E("S.skd=null;const a=skipCost(600000);skUse();const b=skipCost(600000);skUse();const c=skipCost(600000);S.skd.d='x';const d=skipCost(600000);[a,b,c,d].join(' ')"));
 console.log(errs);await b.close();})();
