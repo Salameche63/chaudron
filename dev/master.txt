@@ -368,7 +368,8 @@ body.inlab #scfx{display:block}
 body:not(.inlab) #pot .ray,body:not(.inlab) #flt,body:not(.inlab) #pot .swl{animation-play-state:paused!important}
 .lite #pot .ray,.lite #flt,.lite #scfx{animation:none!important}
 /* 2.5 : économie de batterie : effets réduits = plus d’animations décoratives en boucle ; et après 1 min sans toucher, elles se mettent en pause */
-.lite *:not(.gstar):not(.gstar *):not(#mgo):not(#mgo *):not(.ov):not(.ov *):not(.tst){animation:none!important}
+/* les animations en boucle ne jouent qu’un tour (les effets ponctuels — textes flottants, éclaboussures — se terminent normalement) */
+.lite *:not(.gstar):not(.gstar *):not(#mgo):not(#mgo *):not(.ov):not(.ov *):not(.tst){animation-iteration-count:1!important}
 .lite #shop .up,.lite #shop button{transition:none!important}
 body.idle #pot *,body.idle #pets *,body.idle #scene *,body.idle .spb,body.idle .rbw .ic,body.idle #shop .ic,body.idle #shop .badge,body.idle .gp,body.idle .float,body.idle #spoon,body.idle .sf,body.idle .tg,body.idle #my,body.idle #fz,body.idle .badge{animation-play-state:paused!important}.lite #pot svg.body .swl{animation:none}
 #bsb{position:absolute;right:11px;top:148px;width:44px;height:44px;border:0;padding:0;border-radius:14px;background:rgba(40,8,24,.82);display:grid;place-items:center;z-index:6;box-shadow:0 3px 8px rgba(0,0,0,.35),inset 0 0 0 1.5px rgba(255,94,147,.55)}
@@ -1679,7 +1680,7 @@ function spawn(x,y,txt,cls){
   const el=document.createElement('div');
   el.className='float '+cls;el.textContent=txt;
   el.style.left=x+'px';el.style.top=y+'px';
-  el.addEventListener('animationend',()=>el.remove());
+  el.addEventListener('animationend',()=>el.remove());setTimeout(()=>el.remove(),3000);
   fx.appendChild(el);
 }
 function drops(x,y,crit,col){
@@ -1692,7 +1693,7 @@ function drops(x,y,crit,col){
     d.style.left=x+'px';d.style.top=y+'px';
     d.style.setProperty('--dx',Math.cos(a)*r+'px');
     d.style.setProperty('--dy',(Math.sin(a)*r-20)+'px');
-    d.addEventListener('animationend',()=>d.remove());
+    d.addEventListener('animationend',()=>d.remove());setTimeout(()=>d.remove(),3000);
     fx.appendChild(d);
   }
 }
@@ -1700,7 +1701,7 @@ function pulse(x,y,col){
   const p=document.createElement('div');p.className='pulse';
   p.style.left=x+'px';p.style.top=y+'px';p.style.width=p.style.height='240px';
   if(col)p.style.borderColor=col;
-  p.addEventListener('animationend',()=>p.remove());fx.appendChild(p);
+  p.addEventListener('animationend',()=>p.remove());setTimeout(()=>p.remove(),3000);fx.appendChild(p);
 }
 function centerBurst(col){const r=fx.getBoundingClientRect();pulse(r.width/2,r.height/2,col);drops(r.width/2,r.height/2,true);}
 function flash(c){
@@ -1837,7 +1838,7 @@ function spawnGold(fk){
   const r0=Math.random(),k=fk>=0?fk:r0<.5?0:r0<.8?1:r0<.93?2:r0<.98?3:4;
   const b=document.createElement('button');b.className='gstar gs'+k;b.dataset.k=k;if(k===4){speak('Une étoile astrale !!');if(fk<0){say('Une étoile astrale traverse le ciel : ×100 !');flash('#7fd7ff');}}else if(k===3)speak('Une étoile enflammée !');else if(k===2)speak('Un arc-en-ciel !');b.innerHTML=ICN('gstar');
   b.style.top=(10+Math.random()*30)+'%';
-  b.addEventListener('animationend',()=>b.remove());
+  b.addEventListener('animationend',()=>b.remove());setTimeout(()=>b.remove(),4000);
   b.addEventListener('pointerdown',e=>{
     e.preventDefault();e.stopPropagation();
     const r=fx.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
@@ -2999,8 +3000,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=92,VERS='2.5';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
+const VER=93,VERS='2.6';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
+ [93,'2.6','Correction : avec « Effets réduits », les chiffres qui jaillissent du chaudron ne restaient plus affichés.'],
  [92,'2.5','Le chaudron cache des trouvailles : à force de taper, tu pourrais avoir de belles surprises… et même un secret.','Nouvelle page d’Ascension, plus simple à parcourir.','Le jeu consomme moins de batterie, surtout avec « Effets réduits » ou quand tu le laisses tourner.','Corrections : 3e familier qui se retirait, cartes du Corbeau, 3e familier coupé sur grand écran, temps d’alchimie ×2 après le boss.'],
  [91,'2.4','Les familiers changent : deux d’entre eux prennent une retraite bien méritée (tes perles te sont rendues), les autres changent de rang.','De nouvelles créatures très rares attendent ceux qui vaincront les plus grands adversaires.','Les apprentis partent en expédition 20 fois par jour au maximum.'],
  [90,'2.3','Les défis les plus durs s’ouvrent plus tôt : de quoi s’occuper après une grande victoire.','Les grands adversaires résistent mieux aux alchimistes les plus puissants.','Terminer une tâche tout de suite coûte un peu plus cher à chaque fois dans la journée.','Correction d’un petit bug au retour de certaines expéditions.'],
