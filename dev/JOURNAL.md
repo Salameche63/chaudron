@@ -47,3 +47,12 @@
 - Tests : tous OK (aucune erreur JS). Build `check` OK.
 - Sim joueur normal 2.0 (25 j) : Labo quitté j3,5, Forêt j10,5, Volcan j17,5, grade 8 au j20,5 ; aucune valeur aberrante. Conforme au rythme 2.0.
 - Rien corrigé, bêta inchangée (= officiel 2.0).
+
+## 2026-12-18 (9h) — passage quotidien (avec les parties)
+- Dépôt `chaudron-saves` accessible cette fois : 4 joueurs, **aucune erreur JS remontée**, aucune valeur aberrante (seulement les valeurs « vides » normales).
+  - `2tu314g2` (Salameche, iPhone 440×894) : 2.0 depuis 01h16, Forêt, grade 5, 5 UA, siège du boss à 0 % (PV 2,5e30, pic 3,7e21/s), 54 h d’alchimie (migration correcte), 5 marques → 12 éclats. Défis Forêt faits (Difficile).
+  - `scx8xito` (Monsterchaps, Android 360×697) : dernier envoi le 17/12 en 1.7 (pas encore repassé en 2.0). Grade 5 au labo, boss battu, prêt pour la Forêt.
+  - `260c35m8` (Android 411×833, sans nom) : grade 2, Labo, ~2 h de jeu sur 2 jours ; bloqué au grade 3 par « 1re Ultra Ascension » + 3 familiers (2/3). 5 éclats via les marques de puissance (normal). Rythme normal pour un joueur occasionnel.
+  - `34rzb63b` (Android 443×783, sans nom) : nouveau joueur, 71 s de jeu, 1 achat. Heures d’alchimie 40,8 (migration jours×26 + temps écoulé, cohérent).
+- Tests : 23/23 OK (aucune erreur JS). Sim joueur normal 12 j : Labo quitté j3,85, grade 6 au j7,8, siège Forêt 73 % au j12 (boss vers j13,5, un peu plus tard que les sims précédentes ~10,5–10,8 ; variation du hasard probable, à resurveiller).
+- Rien corrigé, bêta inchangée (= officiel 2.0).
