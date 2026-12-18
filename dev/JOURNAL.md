@@ -106,3 +106,9 @@
 - 2026-12-18 : 2.11 passée en officiel à la demande de l’utilisateur.
 - 2026-12-18 soir — 2.12 (bêta) : boss en furie + heures gagnées en combattant (plafond 36 h/monde), suite à la discussion « une fois le boss battu on n’a plus rien à faire ». Tests OK.
 - 2026-12-18 : 2.12 passée en officiel à la demande de l’utilisateur.
+
+## 2026-12-18 soir — check complet + 2.13 (bêta), à la demande de l’utilisateur
+- Tests : 25/25 sans erreur JS (t253 était périmé depuis la refonte des familiers : paire de fusion [0,3] → [1,3]). Les tests t260+ lisent `/home/claude/chaudron` : faire un lien symbolique si le dépôt est ailleurs.
+- Vraies parties (utilisateur, ami, + 2 nouveaux joueurs 260c35m8 et 34rzb63b, Android) chargées en 440×956 / 360×697 / 411×833 : aucune erreur, aucune valeur aberrante. Seule erreur remontée : l’ancienne « reading 'c' » (déjà corrigée).
+- Sims 60 j : joueur normal Néant j34, dernier grade j52 ; gros joueur Néant j27,5. Aucune erreur.
+- Corrigé : « Recommencer de zéro » gardait la maîtrise (`S.mas`), les étoiles sans fin (`S.ci`), les tickets/tours bonus et les quêtes du jour/semaine ; barre de PV du boss en furie invisible (`.fyb` en align-items:flex-start) ; durée estimée des sièges/furies en jours au-delà de 48 h (`etaTxt`) ; vue compacte Android : « Niv 607 » coupé en « N. » quand on achète plusieurs niveaux (préfixe `.lvp` masqué si classe `mx`, ▲ masqué en compact).

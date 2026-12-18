@@ -11,7 +11,7 @@ await p.screenshot({path:'/tmp/f1.png'});
 await E("fuSel=[1,2];fuKey='';render()");await p.waitForTimeout(200);await E("fuStart()");
 console.log('mauvaise paire fu=',await E("JSON.stringify(S.fu)"));
 // bonne paire chromatique
-await E("fuSel=[0,3];fuBoost=2;fuKey='';render()");await p.waitForTimeout(300);await p.screenshot({path:'/tmp/f2.png'});
+await E("fuSel=[1,3];fuBoost=2;fuKey='';render()");await p.waitForTimeout(300);await p.screenshot({path:'/tmp/f2.png'});
 await E("fuStart()");await p.waitForTimeout(300);console.log('fu',await E("JSON.stringify(S.fu)+' pe:'+S.pe"));await p.screenshot({path:'/tmp/f3.png'});
 await E("S.fu.e=Date.now()-1;S.fu.p=1;document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));render()");await p.waitForTimeout(1600);
 console.log('après',await E("S.pt[13]+' rb '+S.rb[13]+' fud '+S.fud+' modal '+$('#qh').textContent"));await p.screenshot({path:'/tmp/f4.png'});

@@ -1,6 +1,6 @@
 # Mémo technique « Ça mijote ! »
 
-## ÉTAT ACTUEL (2.12) — à lire d’abord, le reste du fichier est l’historique
+## ÉTAT ACTUEL (2.12 officiel, 2.13 bêta = corrections) — à lire d’abord, le reste du fichier est l’historique
 - Progression : 7 mondes. Dans chaque monde : 2 gardiens (combat 45 s) → boss (siège alimenté par l’élixir produit, même hors ligne) → boss **en furie** à l’infini (`o.fy`, PV ×3/niveau, +4 % de gains permanents `S.mas`).
 - Gardiens/boss adaptés à la puissance d’arrivée (`o.pp`, `PPG`, `PPB`) ; valeurs fixes `wReq0` / `SHP=[3e12,2.5e30,2.5e33,2e37,6e40,6e44,8e46]` en minimum.
 - Grades (`GR`) : épreuves dont « Cumuler N h d’alchimie » (`S.sag`, 26 h par ancien « jour » ; ×3 en jouant, ×2 après le boss ; +heures gagnées en combattant, max 36 h/monde). **Le grade Enchanteur (ouvre le Volcan) n’a plus d’épreuve d’heures** (demande de l’utilisateur).
