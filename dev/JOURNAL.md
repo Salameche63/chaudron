@@ -67,3 +67,8 @@
 ## 2026-12-18 — 2.2 (bêta) : un objet par monde
 - Idée de l’utilisateur : même principe que la Graine pour chaque monde (défis Hardcore du monde précédent → nouvel objet). 5 objets ajoutés (Braise vivante/Forge, Conque/Trident, Étoile, Sceptre, Vide) avec icônes, cartes « Nouveau », ligne verrouillée avec progression.
 - Calibrage : production ×1,6 par monde (pas plus : ×3,5 faisait exploser le Néant), PV des boss des Abysses ×4, Cosmos ×8,6, Palais ×24 pour que le boss tombe à peu près quand le grade permet de partir. Tests OK (t271 étendu).
+
+## 2026-12-18 midi — 2.3 (bêta)
+- L’ami a battu le boss de la Forêt en ~1h30 (officiel 2.1 ; étoiles astrales cumulées) et n’a plus qu’à attendre les heures d’alchimie.
+- Fait : Hardcore ouvert dès le boss du monde vaincu ; PV du siège ≥ 6 h de production de pointe. Question de l’utilisateur sur un recalibrage selon les Ultra déjà faites : vérifié, inutile (l’ami 102 UA → 4 324 étoiles ×110 ; l’utilisateur 6 UA → 5 714 étoiles ×126 : les étoiles dépendent de l’essence, pas du nombre d’UA), et le point « 6 h » s’adapte de toute façon à la puissance réelle.
+- Sims : normal aligné à ±2–4 j (variance), PV = SHP dans les sims (le plancher 6 h ne joue que pour les très gros joueurs). Tests OK (+t272).

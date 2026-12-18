@@ -1290,7 +1290,8 @@ const chSev=(c,w)=>Math.pow(10,[...CHL[c].x].reduce((a,k)=>a+CXL[k][Math.min(6,w
 const CDN=['Normal','Difficile','Hardcore'],CDF=[.05,.3,.8];
 const chX=k=>S.chl>=0&&CHL[S.chl]&&CHL[S.chl].x.includes(k);
 const dfB=k=>{let v=0;CHL.forEach((c,i)=>{if(c.rk===k)v+=RV[k]*((S.dfi&&S.dfi[i])||0);});return v;};
-const chOpen=(c,l)=>{const w=S.wo?S.wo.w|0:0;return l<2?w>=CHL[c].w:(w>CHL[c].w||(CHL[c].w>=6&&!!(S.wo&&S.wo.done)));};
+/* 2.3 : le Hardcore s’ouvre dès que le boss du monde du défi est vaincu (avant : au monde suivant) */
+const chOpen=(c,l)=>{const w=S.wo?S.wo.w|0:0;return l<2?w>=CHL[c].w:(w>CHL[c].w||(w===CHL[c].w&&!!(S.wo&&(S.wo.beat||S.wo.done))));};
 /* objectif = une bonne partie de ~40 min (≈ 20 h de production de pointe du monde actuel) × difficulté × sévérité de la contrainte */
 const chGoalAt=(c,l)=>{const w=S.wo?S.wo.w|0:0,pk=Math.max((S.wo&&S.wo.pk)||0,typeof auto==='function'&&S.chl<0?auto()*gm():0);let g=pk*3600*20*CDF[Math.min(2,l)]*chSev(c,w);
   /* Labo désert : sans générateurs, ce qu’on peut faire croît bien moins vite que la production de pointe (≈ racine carrée). Recalé sur une partie réelle fin de Labo (1.6). */
@@ -2751,7 +2752,8 @@ $('#bfq').addEventListener('pointerdown',e=>{e.preventDefault();if(BF&&!BF.done)
 /* --- siège du boss --- */
 /* PV des boss (dégâts totaux) : de ~1 jour au labo à ~10 jours dans le Néant pour un joueur régulier */
 const SHP=[3e12,2.5e30,2.5e33,2e37,6e40,6e44,8e46];
-function siegeStart(){const o=S.wo;if(o.g<2||o.bh||o.beat)return;const mx=Math.max(SHP[Math.min(o.w,6)],Math.max(o.pk||0,auto()*gm())*3600);o.bh={hp:mx,max:mx};say('Siège lancé contre '+WORLDS[o.w].en[2].nm+' !');jingle(4);flash(WORLDS[o.w].en[2].col);save();bsTick();}
+function siegeStart(){const o=S.wo;if(o.g<2||o.bh||o.beat)return;/* 2.3 : au moins 6 h de ta production de pointe (au lieu d’1 h) : le boss résiste aussi aux joueurs très forts */
+  const mx=Math.max(SHP[Math.min(o.w,6)],Math.max(o.pk||0,auto()*gm())*3600*6);o.bh={hp:mx,max:mx};say('Siège lancé contre '+WORLDS[o.w].en[2].nm+' !');jingle(4);flash(WORLDS[o.w].en[2].col);save();bsTick();}
 function siegeHit(v){const o=S.wo;if(!o.bh||o.beat)return;o.bh.hp-=v;if(o.bh.hp<=0)bossDown();}
 function bossDown(){const o=S.wo,w=WORLDS[o.w];o.bh=null;o.beat=true;if(!Array.isArray(o.bt))o.bt=[];if(o.bt[o.w]==null)o.bt[o.w]=S.days|0;if(!o.rel.includes(o.w))o.rel.push(o.w);S.st.wkill=(S.st.wkill||0)+1;
   const it=bagGive([[4,3],[4,2],[3,2]],[14],true);if(S.eggs<5)S.eggs++;
@@ -2857,14 +2859,14 @@ rchEl.addEventListener('click',e=>{const b=e.target.closest('button[data-ch]');i
   chConf=-1;chStart(c);});
 function renderChl(){
   const ok=S.st.asc>=1,w=S.wo?S.wo.w|0:0;
-  setHT(chHead,'<b>Défis</b><small>'+(ok?'Lancer un défi te fait faire une ascension, puis ajoute des contraintes jusqu’à l’objectif. Chaque monde a 2 défis en Normal puis Difficile : il faut les réussir tous les deux en Difficile pour obtenir le grade qui ouvre le monde suivant. Le Hardcore s’ouvre une fois dans le monde suivant (et donne un œuf). Les bonus sont permanents.':'Les défis se débloquent après ta première Ultra Ascension.')+'</small>');
+  setHT(chHead,'<b>Défis</b><small>'+(ok?'Lancer un défi te fait faire une ascension, puis ajoute des contraintes jusqu’à l’objectif. Chaque monde a 2 défis en Normal puis Difficile : il faut les réussir tous les deux en Difficile pour obtenir le grade qui ouvre le monde suivant. Le Hardcore s’ouvre dès que le boss du monde est vaincu (et donne un œuf). Les bonus sont permanents.':'Les défis se débloquent après ta première Ultra Ascension.')+'</small>');
   chGH.forEach((h,k)=>{const lk=w<k;h.classList.toggle('lock',lk);setHT(h,(lk?ICN('lock')+' ':'')+'<b>'+WORLDS[k].nm+'</b>'+(lk?'<small>Atteins ce monde pour ouvrir ses défis</small>':''));});
   CHL.forEach((c,i)=>{const R=chR[i],l=S.dfi[i],act=S.chl===i,op=l<3&&chOpen(i,l),wl=w<c.w;
     R.el.style.display=wl?'none':'';if(wl)return;
     R.el.classList.toggle('lock',!ok);R.el.classList.toggle('eq',act);
     R.el.classList.remove('dN','dD','dH','dF');R.el.classList.add(l>=3?'dF':['dN','dD','dH'][l]);
     setHT(R.lv,CDN.map((n,k)=>'<em class="cdp k'+k+(l>k?' on':'')+'" title="'+n+'"></em>').join(''));
-    setTx(R.l,(l?'Bonus : '+c.r(l)+' · ':'')+(l>=3?'Hardcore réussi !':act?'En cours ('+CDN[l]+') : '+fmt(S.run)+' / '+fmt(chGoal(i)):!op?'Hardcore : s’ouvre quand tu atteins le monde suivant'+(c.w>=6?' (après avoir vaincu le Néant)':''):CDN[l]+' : '+fmt(chGoalAt(i,l))+' d’élixir · récompense : '+c.r(l+1)+(l===2?' et un œuf':'')));
+    setTx(R.l,(l?'Bonus : '+c.r(l)+' · ':'')+(l>=3?'Hardcore réussi !':act?'En cours ('+CDN[l]+') : '+fmt(S.run)+' / '+fmt(chGoal(i)):!op?'Hardcore : s’ouvre quand le boss '+WDU[c.w]+' est vaincu':CDN[l]+' : '+fmt(chGoalAt(i,l))+' d’élixir · récompense : '+c.r(l+1)+(l===2?' et un œuf':'')));
     R.b.disabled=!ok||l>=3||!op&&!act||(S.chl>=0&&!act);setTx(R.b,act?'Abandonner':chConf===i?'Confirmer ?':l>=3?'Terminé':!op?'Verrouillé':'Lancer');});
 }
 var chbVis=null;function renderChb(){const el=$('#chb'),v=S.chl>=0;{const dd=v?Math.min(2,S.dfi[S.chl]):-1;document.body.classList.toggle('chd1',dd===1);document.body.classList.toggle('chd2',dd===2);}if(v!==chbVis){chbVis=v;el.style.display=v?'':'none';setHdr();}if(!v)return;
@@ -2940,8 +2942,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=89,VERS='2.2';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
+const VER=90,VERS='2.3';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
+ [90,'2.3','Les défis les plus durs s’ouvrent plus tôt : de quoi s’occuper après une grande victoire.','Les grands adversaires résistent mieux aux alchimistes les plus puissants.'],
  [89,'2.2','Chaque nouveau monde cache désormais son propre objet… à mériter.'],
  [88,'2.1','Un nouvel objet attend dans le labo à partir du deuxième monde, pour donner un coup de pouce face aux grands adversaires… à condition de le mériter.'],
  [87,'2.0','Grosse mise à jour : il y a toujours quelque chose à faire, même quand tout semble au maximum.','Tes objets peuvent dépasser leur limite (mais ça coûte de plus en plus cher), et de nouvelles façons de progresser t’attendent entre les combats et dans les étoiles.','Le temps d’alchimie avance aussi quand tu ne joues pas, et plus vite quand tu joues.'],
