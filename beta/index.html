@@ -768,6 +768,7 @@ textarea#exa{width:100%;background:rgba(0,0,0,.35);color:var(--ink);border:1px s
 .grn .stl{margin:0 0 -2px 2px}
 .grnn{display:flex;gap:12px;align-items:center}.grnn>div{display:flex;flex-direction:column;gap:2px}.grnn b{font-size:17px}.grnn small{font-size:12.5px;line-height:1.3}
 .grt{display:flex;flex-direction:column}
+.fyb{margin-top:6px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.fyd{font-size:12.5px;line-height:1.35;opacity:.85;display:block}.fyt{color:#ff6b8a;font-size:14px}.bhp.fy b{background:linear-gradient(90deg,#ff2d55,#ff9a3d,#ff2d55)}
 .mkr{display:flex;align-items:center;gap:8px;margin-top:5px;flex-wrap:wrap}.mkp{display:inline-flex;gap:4px}.mkp i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25)}.mkp i.on{background:#9fe8ff;box-shadow:0 0 8px #9fe8ff}.mkr small{font-size:12px}
 .grr{display:flex;align-items:center;gap:11px;padding:8px 2px}
 .grr+.grr{border-top:1px solid rgba(255,255,255,.07)}
@@ -1410,7 +1411,7 @@ const sk=k=>{let s=0;SKINS.forEach((x,i)=>{if(S.sk[i]&&x.b[k])s+=x.b[k];});retur
 /* ---------- Formules ---------- */
 /* éclats : +10 % chacun jusqu’à 100, puis l’effet ralentit (racine carrée) pour éviter l’emballement */
 const starsE=(s=S.stars)=>s<=100?s:100*Math.sqrt(s/100),starsM=(s=S.stars)=>1+(.1+.005*up('aus'))*starsE(s),fmx=v=>v<100?v.toFixed(2).replace('.',','):fmt(v);
-const gm=()=>(1+(.05+.01*up('cha'))*Math.min(tier,8)+.02*Math.max(0,tier-8))*(1+.25*Math.log2(1+S.ess/50))*(1+.004*S.q*(1+.125*up('etu')))*starsM()*(1+.06*up('ult'))*(1+.15*up('ul2'))*(1+.02*(up('al1')+up('al2')+up('al3')+up('se1')+up('se2')))*(1+ACN*.003)*(1+petB('g'))*(1+.05*en(12))*(1+.04*ciL(0))*(1+.25*ash('pow'))*(potA('roy')?1.5:1)*worldM()*Math.pow(1.2,up('gmx'))*Math.pow(2,up('nx'))*grBon()*Math.pow(1.25,towP(0));
+const gm=()=>(1+(.05+.01*up('cha'))*Math.min(tier,8)+.02*Math.max(0,tier-8))*(1+.25*Math.log2(1+S.ess/50))*(1+.004*S.q*(1+.125*up('etu')))*starsM()*(1+.06*up('ult'))*(1+.15*up('ul2'))*(1+.02*(up('al1')+up('al2')+up('al3')+up('se1')+up('se2')))*(1+ACN*.003)*(1+petB('g'))*(1+.05*en(12))*(1+.04*ciL(0))*(1+.04*(S.mas|0))*(1+.25*ash('pow'))*(potA('roy')?1.5:1)*worldM()*Math.pow(1.2,up('gmx'))*Math.pow(2,up('nx'))*grBon()*Math.pow(1.25,towP(0));
 const perTap=()=>((1+S.lv[0])*ms(0)*(1+.2*up('fee'))+gens()*.005*up('pui'))*(1+.1*ciL(1))*(1+sk('t'))*(1+petB('t'))*(1+dfB('t'))*(1+.15*en(0))*(potA('vig')?1.5:1)*(rel(0)?3:1)*(twk(3)?.5:1)*Math.pow(1.5,up('tpx'))*Math.pow(1.5,towP(1));
 const gpm=()=>(1+.125*up('bou'))*(1+.075*up('ren'))*(1+sk('p'))*(1+petB('p'))*(1+dfB('p'))*(1+.05*en(1))*(potA('atl')?1.5:1)*(twk(4)?.5:1)*Math.pow(1.3,up('prx'))*Math.pow(1.4,towP(2));
 const gens=()=>{if(chX('g'))return 0;let s=0;G.forEach((g,i)=>{if(g.p)s+=S.lv[i]*g.p*ms(i);});return s*gpm();};
@@ -1827,7 +1828,7 @@ function cycleBrew(now){
 }
 setInterval(cycleBrew,250);
 function addN(v){
-  if(S.wo.bh)siegeHit(v);S.n+=v;S.total+=v;S.run+=v;
+  if(S.wo.bh)siegeHit(v);else if(S.wo.fy)fyHit(v);S.n+=v;S.total+=v;S.run+=v;
   const t=tierOf(S.total);
   if(t>tier){
     tier=t;applyTier();centerBurst(COL[tier]);flash(COL[tier]);tierCine(tier);
@@ -2727,7 +2728,7 @@ const bsb=$('#bsb'),bsC=bsb.querySelector('.fzc');bsb.querySelector('.fi').inner
 function wStage(){const o=S.wo;if(o.done)return 'tower';if(o.beat)return 'travel';if(o.g>=2)return o.bh?'siege':'boss';return 'g';}
 /* 2.0 : marques de puissance entre les gardiens (et paliers du siège du boss) : une petite victoire régulière */
 const MKN=5,mkTh=(w,g,k)=>wReq(w,g)*Math.pow(10,-3+.5*(k+1)),SGM=[.25,.5,.75];
-function mkRew(){const o=S.wo,e=S.st.asc>0?1+(o.w>=3?1:0):0,r=Math.min(5,o.w);S.sh+=e;S.pl[r]+=4;return (e?SHD+' +'+e+' · ':'')+PRL(r)+' ×4';}
+function mkRew(){const o=S.wo,e=S.st.asc>0?1+(o.w>=3?1:0):0,r=Math.min(5,o.w);S.sh+=e;S.pl[r]+=4;return (e?SHD+' +'+e+' · ':'')+PRL(r)+' ×4'+(o.w>0?sagBonus(1):'');}
 function mkCheck(st){const o=S.wo;o.mk=o.mk|0;
   if(st==='g'){const d=dpsNow();while(o.mk<MKN&&d>=mkTh(o.w,o.g,o.mk)){o.mk++;const t=mkRew();say('Marque de puissance '+o.mk+'/'+MKN+' : '+t);flash('#9fe8ff');blip(880,.12,'triangle',.07);}}
   else if(st==='siege'&&o.bh){const p=1-o.bh.hp/o.bh.max;while(o.mk<SGM.length&&p>=SGM[o.mk]){o.mk++;const t=mkRew();say('Le boss faiblit ('+Math.round(SGM[o.mk-1]*100)+' %) : '+t);flash('#ffb36b');}}}
@@ -2758,7 +2759,10 @@ function renderMap(){
           done?'':'<button class="pb sm gold" data-f="'+i+'"'+(!cur||cd?' disabled':'')+'>'+(cd&&cur?'Repos '+mmss((o.cd-n)/1000):'Combattre')+'</button>');}
       else{let body,btn='';
         if(o.g<2)body='<small>'+ICN('lock')+' Bats d’abord les deux gardiens.</small>';
-        else if(o.beat)body='<small class="ok">'+ICN('check')+' Vaincu ! Relique : '+w.rel+' ('+w.rd+')</small>';
+        else if(o.beat){body='<small class="ok">'+ICN('check')+' Vaincu ! Relique : '+w.rel+' ('+w.rd+')</small>';
+          if(o.fy){const p=1-o.fy.hp/o.fy.max,eta=o.fy.hp/Math.max(1,dps);body+='<div class="fyb"><b class="fyt">En furie · niveau '+(o.fy.lv+1)+'</b><div class="bhp fy"><b style="width:'+(100-p*100).toFixed(1)+'%"></b></div><small>'+fmt(o.fy.hp)+' / '+fmt(o.fy.max)+' PV · environ '+fmtTime(eta)+' à ton rythme</small></div>';}
+          else{body+='<div class="fyb"><span class="fyd">Il peut revenir en furie, plus fort à chaque fois. Chaque victoire : +4 % de gains pour toujours, éclats, perles et heures d’alchimie.</span><button class="pb sm gold" data-fy="1">Réveiller sa fureur (niveau '+((o.fyN|0)+2)+')</button></div>';}
+          body+='<small class="mute">Maîtrise : +'+(4*(S.mas|0))+' % · heures d’alchimie gagnées en combattant ici : '+Math.floor(o.sgb||0)+' / '+SGBMAX+'</small>';}
         else if(!o.bh){body='<small>Un siège long : chaque goutte d’élixir que tu produis lui inflige des dégâts, même hors ligne. Gare à ses malédictions !</small>';btn='<button class="pb sm gold" data-sg="1">Lancer le siège</button>';}
         else{const p=1-o.bh.hp/o.bh.max,eta=o.bh.hp/Math.max(1,dps);body='<div class="bhp"><b style="width:'+(100-p*100).toFixed(1)+'%"></b></div><small>'+fmt(o.bh.hp)+' / '+fmt(o.bh.max)+' PV · environ '+fmtTime(eta)+' à ton rythme</small>';}
         h+=stepRow(e,2,body,btn);}
@@ -2777,6 +2781,7 @@ wmo.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;
   if(b.dataset.f!==undefined){wmo.classList.remove('on');fightStart(WORLDS[S.wo.w].en[+b.dataset.f],wReq(S.wo.w,+b.dataset.f),'g');}
   else if(b.dataset.sg){siegeStart();renderMap();}
+  else if(b.dataset.fy){fyStart();renderMap();}
   else if(b.dataset.gr){wmo.classList.remove('on');grOpen();}
   else if(b.dataset.tv){if(!trConf){trConf=1;setTimeout(()=>{trConf=0;},4000);renderMap();return;}trConf=0;wmo.classList.remove('on');travel();}
   else if(b.dataset.tw){wmo.classList.remove('on');const f=S.wo.tw.f;fightStart(towEnemy(f),towReq(f),'t');}
@@ -2821,7 +2826,17 @@ const SHP=[3e12,2.5e30,2.5e33,2e37,6e40,6e44,8e46];
 function siegeStart(){const o=S.wo;if(o.g<2||o.bh||o.beat)return;/* 2.3 : au moins 6 h de ta production de pointe (au lieu d’1 h) : le boss résiste aussi aux joueurs très forts */
   const mx=Math.max(SHP[Math.min(o.w,6)],Math.max(o.pk||0,auto()*gm())*3600*6,o.w>0?(o.pp||0)*PPB:0);o.bh={hp:mx,max:mx};say('Siège lancé contre '+WORLDS[o.w].en[2].nm+' !');jingle(4);flash(WORLDS[o.w].en[2].col);save();bsTick();}
 function siegeHit(v){const o=S.wo;if(!o.bh||o.beat)return;o.bh.hp-=v;if(o.bh.hp<=0)bossDown();}
-function bossDown(){const o=S.wo,w=WORLDS[o.w];o.bh=null;o.beat=true;if(!Array.isArray(o.bt))o.bt=[];if(o.bt[o.w]==null)o.bt[o.w]=S.days|0;if(!o.rel.includes(o.w))o.rel.push(o.w);S.st.wkill=(S.st.wkill||0)+1;
+/* 2.12 : boss en furie (niveaux sans fin après la victoire) + heures d’alchimie gagnées en combattant (plafond par monde) */
+const FYM=3,SGBMAX=36;
+const fyBase=()=>{const o=S.wo;return o.bmx>0?o.bmx:Math.max(SHP[Math.min(o.w,6)],(o.pp||0)*PPB);};
+function sagBonus(h,why){const o=S.wo;o.sgb=+o.sgb||0;const g=Math.max(0,Math.min(h,SGBMAX-o.sgb));if(g<=0)return '';o.sgb+=g;S.sag=(+S.sag||0)+g;return ' · +'+(Math.round(g*10)/10).toString().replace('.',',')+' h d’alchimie';}
+function fyStart(){const o=S.wo;if(!o.beat||o.done||o.fy)return;const n=(o.fyN|0)+1,mx=fyBase()*Math.pow(FYM,n);o.fy={lv:n,hp:mx,max:mx};say((WORLDS[o.w].en[2].nm)+' entre en furie (niveau '+(n+1)+') !');jingle(4);flash('#ff4d6d');save();}
+function fyHit(v){const o=S.wo;if(!o.fy)return;o.fy.hp-=v;if(o.fy.hp<=0)fyDown();}
+function fyDown(){const o=S.wo,n=o.fy.lv;o.fy=null;o.fyN=n;S.mas=(S.mas|0)+1;S.st.fyk=(S.st.fyk|0)+1;
+  const e=2*(1+o.w),r=Math.min(5,o.w);S.sh+=e;S.pl[r]+=4+n;const hb=sagBonus(10*Math.pow(.8,n-1));
+  showStory('Boss en furie vaincu',WORLDS[o.w].en[2].nm+' · niveau '+(n+1),'Ta maîtrise grandit : +4 % de gains pour toujours (total +'+(4*S.mas)+' %).','<small style="font-size:13px;font-weight:600;color:var(--mute)">'+SHD+' +'+e+' éclats · '+(4+n)+' perles '+PRAR[r].pn+'s'+hb+'</small>');
+  centerBurst('#ff4d6d');flash('#ff4d6d');jingle(6);save();}
+function bossDown(){const o=S.wo,w=WORLDS[o.w];o.bmx=o.bh?o.bh.max:o.bmx;o.bh=null;o.beat=true;if(!Array.isArray(o.bt))o.bt=[];if(o.bt[o.w]==null)o.bt[o.w]=S.days|0;if(!o.rel.includes(o.w))o.rel.push(o.w);S.st.wkill=(S.st.wkill||0)+1;
   const it=bagGive([[4,3],[4,2],[3,2]],[14],true);if(S.eggs<5)S.eggs++;
   if(o.w>=6){o.done=true;o.beat=false;}
   save();showStory(o.done?'Fin du voyage':'Boss vaincu',w.en[2].nm+' est tombé !',w.fl,'<span style="font-size:20px">Relique : '+w.rel+'</span><br><small style="font-size:13px;font-weight:600;color:var(--mute)">'+w.rd+' · Sac : '+it+' · un œuf<br>'+(o.done?'La Tour infinie est ouverte !':'Ouvre la carte (les épées) pour voyager.')+'</small>');
@@ -2837,7 +2852,7 @@ setInterval(()=>{const o=S.wo;if(!o.bh||up('kcu')||document.hidden||view!=='labo
 },1000);
 /* --- voyage vers le monde suivant --- */
 function travel(){const o=S.wo;if(!o.beat||o.w>=6||S.gr<WGR[o.w+1])return;
-  o.pp=Math.max(o.pk||0,o.pp||0);o.w++;o.g=0;o.mk=0;o.bh=null;o.beat=false;o.cd=0;o.pk=0;S.st.wtrav=(S.st.wtrav||0)+1;
+  o.pp=Math.max(o.pk||0,o.pp||0);o.fy=null;o.fyN=0;o.sgb=0;o.bmx=0;o.w++;o.g=0;o.mk=0;o.bh=null;o.beat=false;o.cd=0;o.pk=0;S.st.wtrav=(S.st.wtrav||0)+1;
   S.chl=-1;S.n=0;S.run=0;S.ess=0;S.dia=0;S.essA=0;S.stars=0;S.sh=0;S.boost=0;evs.fill(0);combo=0;
   S.lv=G.map(()=>0);cnResetD();act.fill(0);startLv();
   bgSync();const b=WORLDS[o.w].bg;S.own.bg[b]=1;S.sel.bg=b;setBG(b);
@@ -2904,9 +2919,9 @@ function chStart(c){
 }
 function chCheck(){
   if(S.chl<0)return;const c=S.chl;if(S.run<chGoal(c))return;
-  S.dfi[c]++;S.chl=-1;S.chG=0;const L=S.dfi[c],itx=bagGive([[2,1],[2,1]].concat(L>=2?[[3,3]]:[]),L>=3?[14]:[],true);
+  S.dfi[c]++;S.chl=-1;S.chG=0;const L=S.dfi[c],hcB=L>=3?sagBonus(6):'',itx=bagGive([[2,1],[2,1]].concat(L>=2?[[3,3]]:[]),L>=3?[14]:[],true);
   let egg='';if(L>=3){if(S.eggs<5){S.eggs++;egg=' · un œuf rejoint la couveuse !';}else egg=' · (couveuse pleine : pas d’œuf)';}save();
-  showStory('Défi réussi',CHL[c].nm+' · '+CDN[L-1],'Tu as triomphé sous la contrainte. Cette victoire te suit pour toujours, même après une Ultra Ascension.','Bonus permanent : '+CHL[c].r(S.dfi[c])+'<br><small>Sac : '+itx+egg+'</small>');
+  showStory('Défi réussi',CHL[c].nm+' · '+CDN[L-1],'Tu as triomphé sous la contrainte. Cette victoire te suit pour toujours, même après une Ultra Ascension.','Bonus permanent : '+CHL[c].r(S.dfi[c])+'<br><small>Sac : '+itx+egg+hcB+'</small>');
   centerBurst('#ff5e93');jingle(6);
 }
 const rchEl=$('#rchl');
@@ -3008,8 +3023,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=98,VERS='2.11';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
+const VER=99,VERS='2.12';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
+ [99,'2.12','Un boss vaincu peut revenir… en furie, encore et encore. Chaque victoire te rend plus fort pour toujours.','Les heures d’alchimie se gagnent aussi en combattant.'],
  [98,'2.11','Les gardiens et les boss s’adaptent désormais à la puissance avec laquelle tu arrives dans un monde : les alchimistes les plus forts y trouveront un vrai défi.'],
  [97,'2.10','Correction : les petites flammes d’enchantement s’affichent à la bonne taille dans la boutique.','Correction : les étoiles du ciel ne disparaissent plus avant la fin de leur traversée.'],
  [96,'2.9','Correction : les étoiles qui traversent le ciel ne disparaissent plus en plein vol.','Les flammes d’enchantement demandent beaucoup plus d’éclats.'],
@@ -3396,7 +3412,7 @@ const GT={
   asc:g=>({ic:'shard',t:g>1?'Faire '+g+' Ultra Ascensions':'Faire une première Ultra Ascension',cur:()=>S.st.asc,go:()=>goTo('renais',1)}),
   pets:g=>({ic:'pcat',t:'Avoir '+g+' familiers',cur:nPets,go:()=>goTo('plus',0)}),
   craft:g=>({ic:'xbag',t:g>1?'Fabriquer '+g+' objets':'Fabriquer un objet dans le sac',cur:()=>S.st.craft|0,go:()=>{$('#grd').classList.remove('on');$('#bgb').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));}}),
-  days:g=>({ic:'moon',t:'Cumuler '+g*SAGD+' h d’alchimie (le temps passe même hors du jeu, ×3 quand tu joues, ×2 de plus une fois le boss du monde vaincu)',g:g*SAGD,cur:()=>Math.floor(S.sag||0),go:null}),
+  days:g=>({ic:'moon',t:'Cumuler '+g*SAGD+' h d’alchimie (le temps passe même hors du jeu, ×3 quand tu joues, ×2 après le boss ; les combats en rapportent aussi)',g:g*SAGD,cur:()=>Math.floor(S.sag||0),go:null}),
   boss0:()=>({ic:'xsword',t:'Vaincre le boss du Labo',g:1,cur:()=>S.wo.w>=1||S.wo.beat?1:0,go:grMap}),
   dfw:w=>({ic:'trophy',t:'Défis '+WDU[w]+' réussis en Difficile',g:2,cur:()=>CHL.filter((c,i)=>c.w===w&&S.dfi[i]>=2).length,go:()=>goTo('renais',3)}),
   dfi:g=>({ic:'trophy',t:'Réussir '+g+' paliers de défis',cur:()=>sumA(S.dfi),go:()=>goTo('renais',3)}),

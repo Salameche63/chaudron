@@ -70,6 +70,7 @@ window.__simRun=function(cfg){
         const dmg=dpsNow()*45+tps*45*(perTap()*mult()*cm()*ragM()*E*8+dpsNow()*.15);
         if(dmg>=req*45){fightStart(e,req,'g');BF.hp=0;fightEnd(true);BF=null;document.querySelectorAll('.ov.on').forEach(x=>x.classList.remove('on'));log('gardien '+(o.g)+' monde '+(o.w+1));}}
       else if(st==='boss'&&!o.bh){siegeStart();log('siège monde '+(o.w+1));}
+      else if(st==='travel'&&!o.fy&&!(S.gr>=WGR[o.w+1])&&typeof fyStart==='function'){fyStart();log('furie niveau '+((o.fyN|0)+2)+' monde '+(o.w+1));}
       else if(st==='travel'&&S.gr>=WGR[o.w+1]){log('AVANT '+JSON.stringify(Object.assign(gmParts(),{prod:fmt(auto()*gm()),boost:fmt(boostM()),stars:S.stars,lv:Math.max(...S.lv)})));travel();log('VOYAGE monde '+(S.wo.w+1));document.querySelectorAll('.ov.on').forEach(x=>x.classList.remove('on'));}}
     if(ulOn('bsb')&&active&&wStage()==='tower'&&!BF&&simT-lastTow>60){lastTow=simT;const o=S.wo;for(let k=0;k<5;k++){if((o.tw.cd||0)>Date.now())break;const f=o.tw.f,req=towReq(f);const c=chance(),E=(1-c)+c*critM();const dmg=dpsNow()*45+tps*45*(perTap()*mult()*cm()*ragM()*E*8+dpsNow()*.15);if(dmg<req*45)break;fightStart(towEnemy(f),req,'t');BF.hp=0;fightEnd(true);BF=null;document.querySelectorAll('.ov.on').forEach(x=>x.classList.remove('on'));if(f%10===0)log('TOUR étage '+f);}}
     if(S.wo.beat&&!beat0){beat0=true;log('BOSS vaincu monde '+(S.wo.w+1));}if(!S.wo.beat)beat0=false;
