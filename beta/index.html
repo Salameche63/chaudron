@@ -1840,7 +1840,9 @@ function spawnGold(fk){
   const r0=Math.random(),k=fk>=0?fk:r0<.5?0:r0<.8?1:r0<.93?2:r0<.98?3:4;
   const b=document.createElement('button');b.className='gstar gs'+k;b.dataset.k=k;if(k===4){speak('Une étoile astrale !!');if(fk<0){say('Une étoile astrale traverse le ciel : ×100 !');flash('#7fd7ff');}}else if(k===3)speak('Une étoile enflammée !');else if(k===2)speak('Un arc-en-ciel !');b.innerHTML=ICN('gstar');
   b.style.top=(10+Math.random()*30)+'%';
-  b.addEventListener('animationend',()=>b.remove());setTimeout(()=>b.remove(),12000);/* la traversée dure 7 s (bug 2.6 : retirée à 4 s) */
+  b.addEventListener('animationend',e=>{if(e.target===b)b.remove();});
+  /* filet de sécurité : on ne retire l’étoile que si sa traversée est vraiment finie (elle peut être ralentie ou relancée quand on change d’onglet) */
+  {const chk=()=>{if(!b.isConnected)return;const a=b.getAnimations?b.getAnimations():[];if(a.some(x=>x.playState!=='finished'))setTimeout(chk,3000);else b.remove();};setTimeout(chk,10000);}
   b.addEventListener('pointerdown',e=>{
     e.preventDefault();e.stopPropagation();
     const r=fx.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
@@ -3004,7 +3006,7 @@ function renderEnch(){
 /* ---------- Notes de version ---------- */
 const VER=97,VERS='2.10';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
- [97,'2.10','Correction : les petites flammes d’enchantement s’affichent à la bonne taille dans la boutique.'],
+ [97,'2.10','Correction : les petites flammes d’enchantement s’affichent à la bonne taille dans la boutique.','Correction : les étoiles du ciel ne disparaissent plus avant la fin de leur traversée.'],
  [96,'2.9','Correction : les étoiles qui traversent le ciel ne disparaissent plus en plein vol.','Les flammes d’enchantement demandent beaucoup plus d’éclats.'],
  [95,'2.8','Le passage vers le troisième monde ne demande plus d’attendre.'],
  [94,'2.7','Le 3e familier se perche maintenant sur le bord du chaudron, bien visible sur tous les écrans.'],

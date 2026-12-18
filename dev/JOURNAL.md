@@ -100,3 +100,4 @@
 - 2.9 (suite) : flammes d’enchantement plus chères à la demande de l’utilisateur : ENFL [20,80,300] → [200,1000,4000] éclats (×(1+0,25×rang)) ; total pour tout flammer ≈ 13 k → 169 k éclats. Flammes déjà posées conservées.
 - 2026-12-18 : 2.9 passée en officiel à la demande de l’utilisateur.
 - 2026-12-18 18h — 2.10 (bêta) : flammes d’enchantement géantes dans la boutique (règle .badge svg 42px) → .ench svg.efl forcé à 8×11.
+- 2.10 (suite) : étoiles encore retirées en plein vol : quand on change d’onglet, l’animation de traversée repart de zéro (élément caché) → la minuterie fixe de 12 s tombait au milieu. Remplacée par une vérification : retrait seulement quand l’animation est vraiment finie (getAnimations).
