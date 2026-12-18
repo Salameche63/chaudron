@@ -92,3 +92,4 @@
 - 2026-12-18 : 2.5 passée en officiel à la demande de l’utilisateur.
 - 2026-12-18 17h15 — 2.6 (bêta) : régression 2.5 en effets réduits (animation:none → animationend jamais déclenché → textes flottants empilés). Remplacé par animation-iteration-count:1 + suppression de secours par minuterie. CPU effets réduits au repos 18 % → 14 %.
 - 2026-12-18 : 2.6 passée en officiel à la demande de l’utilisateur.
+- 2026-12-18 17h25 — 2.7 (bêta) : 3e familier caché derrière les cercles de sortilèges sur l’iPhone → perché sur le bord gauche du chaudron (#pets .p2 left:-1%;bottom:56%).
