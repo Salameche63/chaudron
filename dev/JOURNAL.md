@@ -56,3 +56,8 @@
   - `34rzb63b` (Android 443×783, sans nom) : nouveau joueur, 71 s de jeu, 1 achat. Heures d’alchimie 40,8 (migration jours×26 + temps écoulé, cohérent).
 - Tests : 23/23 OK (aucune erreur JS). Sim joueur normal 12 j : Labo quitté j3,85, grade 6 au j7,8, siège Forêt 73 % au j12 (boss vers j13,5, un peu plus tard que les sims précédentes ~10,5–10,8 ; variation du hasard probable, à resurveiller).
 - Rien corrigé, bêta inchangée (= officiel 2.0).
+
+## 2026-12-18 matin — 2.1 (bêta) : nouvel objet à partir de la Forêt
+- Retour utilisateur : boss de la Forêt (2,5 No) trop dur, 0,01 No en 2 h. Il propose un objet après la Singularité, dès le monde 2, plutôt que de baisser les PV.
+- Fait : « Graine d’univers » (index 14, base 3e13, prod 2,5e7, ×15 % par palier comme les autres), cachée avant la Forêt, carte « Nouveau ». Calibrage sim : boss de la Forêt ~2 j plus tôt pour un joueur normal (10,8 → 8,5) et pour un gros joueur (6,9 → 6,6, en même temps que le grade).
+- Tests OK (+t271).
