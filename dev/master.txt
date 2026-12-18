@@ -2234,8 +2234,10 @@ function renderPets(){
 /* expéditions */
 const EXD=[{h:.5,pl:5,dia:0},{h:1,pl:5,dia:0},{h:3,pl:6,dia:1},{h:6,pl:6,dia:2},{h:10,pl:5,dia:4},{h:12,pl:5,dia:8}];
 const exD=d=>Math.max(0,Math.min(5,+d||0));
+/* 2.4 : 20 départs d’expédition par jour au maximum */
+const EXMAX=20,exDay=()=>(S.exd&&S.exd.d===todayK())?(S.exd.n|0):0,exLeft=()=>Math.max(0,EXMAX-exDay());
 const exDur=d=>EXD[exD(d)].h*3600000*(1-Math.min(.6,petB('x')))*(1-.08*ash('exr'))*(twk(3)?.5:1)*(rel(3)?.7:1);
-const exRew=d=>{d=exD(d);return{el:Math.max(auto(),perTap()*3)*gm()*EXD[d].h*3600*.3*(up('kex')?2:1),pl:Math.floor((EXD[d].pl+ash('prl'))*(rel(3)?1.5:1)*(up('kex')?2:1)),dia:EXD[d].dia};};
+const exRew=d=>{d=exD(d);return{el:Math.max(auto(),perTap()*3)*gm()*EXD[d].h*3600*.3*(up('kex')?2:1),pl:Math.floor((EXD[d].pl+ash('prl'))*(rel(3)?1.5:1)*(up('kex')?2:1)),dia:0};};
 const exF=ms=>{const t=Math.round(ms/60000),h=Math.floor(t/60),m=t%60;return h?h+' h'+(m?' '+String(m).padStart(2,'0'):''):m+' min';};
 const exOk=d=>d===0||P.some((p,i)=>p.r===d&&S.pt[i]>0);
 const exReady=()=>S.ex.some(x=>x&&Date.now()>=x.e);
@@ -2257,7 +2259,7 @@ exlist.addEventListener('click',e=>{
     if(S.eggs<5&&Math.random()<[.04,.07,.11,.16,.25,.3][d]){S.eggs++;bonus+=' · un œuf !';}
     const it=bagGive([[d,0]].concat(d>=2?[[d,1]]:[],d>=4?[[4,3]]:[]),null,true);if(it)bonus+=' · '+it;
     say('Retour : +'+r.pl+' perles '+PRAR[d].pn+'s'+(r.dia?', +'+r.dia+' diamants':'')+bonus);flash(PRAR[Math.min(PRAR.length-1,bonus?d+1:d)].c);jingle(bonus?5:4);
-  }else if(!S.ex[sl]){const d=+b.dataset.d;if(!exOk(d))return;S.ex[sl]={s:now,e:now+exDur(d),d};blip(500,.1,'triangle',.07);}
+  }else if(!S.ex[sl]){const d=+b.dataset.d;if(!exOk(d))return;if(exLeft()<1){blip(150,.12,'square',.04);say('Tes apprentis sont épuisés : 20 expéditions aujourd’hui, reviens demain !');return;}const k=todayK();if(!S.exd||S.exd.d!==k)S.exd={d:k,n:0};S.exd.n++;S.ex[sl]={s:now,e:now+exDur(d),d};blip(500,.1,'triangle',.07);}
   save();render();
 });
 function renderEx(){
@@ -2270,9 +2272,9 @@ function renderEx(){
     const x=S.ex[sl];
     R.go.style.display=x?'none':'';R.xh.style.display=x?'none':'';R.bar.style.display=x?'':'none';R.col.style.display=x&&now>=x.e?'':'none';
     if(!x){
-      setTx(R.st,'Choisis une expédition : plus elle est rare, plus elle est longue.');
+      const left=exLeft();setTx(R.st,left?'Choisis une expédition : plus elle est rare, plus elle est longue. ('+left+' départ'+(left>1?'s':'')+' restant'+(left>1?'s':'')+' aujourd’hui)':'Tes apprentis se reposent : 20 expéditions par jour, reviens demain !');
       setTx(R.xh,'20 % de chance de ramener en plus une perle de la rareté au-dessus.');
-      R.btns.forEach((b,k)=>{const ok=exOk(k),r=exRew(k);b.disabled=!ok;b.classList.toggle('lk',!ok);
+      R.btns.forEach((b,k)=>{const ok=exOk(k),r=exRew(k);b.disabled=!ok||!left;b.classList.toggle('lk',!ok);
         setHT(b,ok?PRL(k)+'<em>'+PRAR[k].n+'</em><span>'+exF(exDur(k))+'</span><span class="xg">×'+r.pl+(r.dia?' · '+ICN('dia')+r.dia:'')+'</span>':ICN('lock')+'<em>'+PRAR[k].n+'</em>Familier '+PRAR[k].n.toLowerCase()+' requis');});
     }else if(now>=x.e)setTx(R.st,'Terminée ! Ton apprenti revient de l’expédition '+PRAR[exD(x.d)].pn+'.');
     else{setTx(R.st,'Expédition '+PRAR[exD(x.d)].pn+' · retour dans '+fmtTime((x.e-now)/1000));R.bb.style.width=((now-x.s)/(x.e-x.s)*100)+'%';}
@@ -2959,7 +2961,7 @@ function renderEnch(){
 /* ---------- Notes de version ---------- */
 const VER=91,VERS='2.4';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
- [91,'2.4','Les familiers changent : deux d’entre eux prennent une retraite bien méritée (tes perles te sont rendues), les autres changent de rang.','De nouvelles créatures très rares attendent ceux qui vaincront les plus grands adversaires.'],
+ [91,'2.4','Les familiers changent : deux d’entre eux prennent une retraite bien méritée (tes perles te sont rendues), les autres changent de rang.','De nouvelles créatures très rares attendent ceux qui vaincront les plus grands adversaires.','Les apprentis partent en expédition 20 fois par jour au maximum.'],
  [90,'2.3','Les défis les plus durs s’ouvrent plus tôt : de quoi s’occuper après une grande victoire.','Les grands adversaires résistent mieux aux alchimistes les plus puissants.','Terminer une tâche tout de suite coûte un peu plus cher à chaque fois dans la journée.','Correction d’un petit bug au retour de certaines expéditions.'],
  [89,'2.2','Chaque nouveau monde cache désormais son propre objet… à mériter.'],
  [88,'2.1','Un nouvel objet attend dans le labo à partir du deuxième monde, pour donner un coup de pouce face aux grands adversaires… à condition de le mériter.'],

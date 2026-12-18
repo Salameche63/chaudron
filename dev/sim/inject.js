@@ -35,7 +35,7 @@ window.__simRun=function(cfg){
     // expéditions
     if(ulOn('exp'))for(let sl=0;sl<exSlots();sl++){const x=S.ex[sl];
       if(x&&now>=x.e){const d=exD(x.d),r=exRew(d);addN(r.el);S.pl[d]+=r.pl;S.dia+=r.dia;S.st.exp=(S.st.exp||0)+1;S.ex[sl]=null;if(S.eggs<5&&Math.random()<[.04,.07,.11,.16,.25,.3][d])S.eggs++;bagGive([[d,0]].concat(d>=2?[[d,1]]:[],d>=4?[[4,3]]:[]),null,true);}
-      if(!S.ex[sl]){let d=0;for(let k=5;k>=0;k--)if(exOk(k)){d=k;break;}if(active&&cfg.shortEx)d=Math.min(d,1);S.ex[sl]={s:now,e:now+exDur(d),d};}}
+      if(!S.ex[sl]){let d=0;for(let k=5;k>=0;k--)if(exOk(k)){d=k;break;}if(active&&cfg.shortEx)d=Math.min(d,1);if(typeof exLeft==='function'){if(exLeft()<1)continue;const k=todayK();if(!S.exd||S.exd.d!==k)S.exd={d:k,n:0};S.exd.n++;}S.ex[sl]={s:now,e:now+exDur(d),d};}}
     // familiers
     P.forEach((p,i)=>{let l=S.pt[i];while(l>0&&l<10&&S.pl[p.r]>=petCost(l,p.r)){S.pl[p.r]-=petCost(l,p.r);S.pt[i]=++l;}});
     if(S.eggs>0&&!S.inc){S.eggs--;S.inc={s:now,e:now+2*3600000};}
