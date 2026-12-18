@@ -113,3 +113,8 @@
 - Sims 60 j : joueur normal Néant j34, dernier grade j52 ; gros joueur Néant j27,5. Aucune erreur.
 - Corrigé : « Recommencer de zéro » gardait la maîtrise (`S.mas`), les étoiles sans fin (`S.ci`), les tickets/tours bonus et les quêtes du jour/semaine ; barre de PV du boss en furie invisible (`.fyb` en align-items:flex-start) ; durée estimée des sièges/furies en jours au-delà de 48 h (`etaTxt`) ; vue compacte Android : « Niv 607 » coupé en « N. » quand on achète plusieurs niveaux (préfixe `.lvp` masqué si classe `mx`, ▲ masqué en compact).
 - 2026-12-18 : 2.13 passée en officiel à la demande de l’utilisateur.
+
+## 2026-12-18 22h — 2.14 (directement en officiel, demande de l’utilisateur)
+- Retour : « les multiplicateurs ne correspondent pas à ce que ça rapporte, surtout sur le boss ». Cause : les boosts (turbo, étoiles, coffres, roue, lune de sang, potions, + « Boost total » plats) s’ADDITIONNENT dans `boostM` ; seuls les sortilèges (Distorsion `warpM`) multiplient. Ex. ami : turbo seul ×320, + étoile astrale « ×300 » = ×620 (×1,9 réel). Et le temps restant du boss utilisait la vitesse instantanée (`dpsNow`).
+- Option A choisie : barre d’étoile avec une 2e ligne « tes gains ×N (s’ajoute à tes autres boosts) » (`bmNoStar`, `xTxt`), texte de l’étoile attrapée, coffres et roue avec le vrai effet ; temps restant du boss/furie = moyenne glissante des gains réels sur ~5 min (`gAcc/gAvg` dans `addN`/`bsTick`, gains hors ligne exclus).
+- Option B (étoiles multiplicatives, rééquilibrage) proposée mais pas faite.
