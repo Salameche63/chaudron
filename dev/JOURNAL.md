@@ -81,3 +81,6 @@
 - Marques de puissance : pas d’éclats avant la première Ultra Ascension (perles seulement, pas de spoiler).
 - Sims : joueur normal → grade final j57,8 (durée totale conservée) ; selon la chance, boss à l’heure ou 2–4 j après le grade (on avance toujours). Gros joueur → boss 0–2,5 j avant le grade, Hardcore à faire pendant ce temps. Tests OK.
 - Mise en officiel directe (accord donné : « tu peux passer à l’officiel directement sans me demander »).
+
+## 2026-12-18 après-midi — 2.4 (bêta) : refonte des familiers
+- Idée de l’utilisateur : supprimer les communs, descendre les autres d’un rang en les baissant un peu, ajouter des divins. Fait (voir NOTES) avec remboursement en perles. Vérifié sur les vraies parties : l’ami récupère 332 perles communes + 28 rares, reçoit l’Ent millénaire (boss de la Forêt battu), multiplicateur 382 M → 339 M ; l’utilisateur 24,8 M → 21,2 M (8/19 familiers). Tests OK, sim 22 j sans erreur, rythme inchangé.
