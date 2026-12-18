@@ -95,3 +95,4 @@
 - 2026-12-18 17h25 — 2.7 (bêta) : 3e familier caché derrière les cercles de sortilèges sur l’iPhone → perché sur le bord gauche du chaudron (#pets .p2 left:-1%;bottom:56%).
 - 2026-12-18 : 2.7 passée en officiel à la demande de l’utilisateur.
 - 2026-12-18 17h30 — 2.8 (bêta) : à la demande de l’utilisateur, l’épreuve « heures d’alchimie » retirée du grade Enchanteur (ouvre le Volcan) ; les autres grades inchangés. Les deux joueurs remplissent alors toutes les épreuves.
+- 2026-12-18 : 2.8 passée en officiel à la demande de l’utilisateur.
