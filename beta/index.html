@@ -3002,8 +3002,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=94,VERS='2.7';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
+const VER=95,VERS='2.8';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
+ [95,'2.8','Le passage vers le troisième monde ne demande plus d’attendre.'],
  [94,'2.7','Le 3e familier se perche maintenant sur le bord du chaudron, bien visible sur tous les écrans.'],
  [93,'2.6','Correction : avec « Effets réduits », les chiffres qui jaillissent du chaudron ne restaient plus affichés.'],
  [92,'2.5','Le chaudron cache des trouvailles : à force de taper, tu pourrais avoir de belles surprises… et même un secret.','Nouvelle page d’Ascension, plus simple à parcourir.','Le jeu consomme moins de batterie, surtout avec « Effets réduits » ou quand tu le laisses tourner.','Corrections : 3e familier qui se retirait, cartes du Corbeau, 3e familier coupé sur grand écran, temps d’alchimie ×2 après le boss.'],
@@ -3405,7 +3406,7 @@ const GR=[
  {nm:'Préparateur',ic:'herb',c:'#4fc98f',cap:200,tr:[['reb',5],['exp',1],['gold',10]]},
  {nm:'Alchimiste',ic:'alembic',c:'#3fb5d8',cap:300,tr:[['asc',1],['pets',3],['craft',1],['days',2]]},
  {nm:'Distillateur',ic:'urn',c:'#4f8ef0',cap:400,tr:[['boss0',1],['dfw',0],['exp',5],['cn',15]]},
- {nm:'Enchanteur',ic:'spark',c:'#7a6cf0',cap:500,tr:[['w',1],['dfw',1],['asc',5],['en',3],['hat',1],['days',8]]},
+ {nm:'Enchanteur',ic:'spark',c:'#7a6cf0',cap:500,tr:[['w',1],['dfw',1],['asc',5],['en',3],['hat',1]]}, /* 2.8 : plus d’heures d’alchimie à attendre pour ouvrir le Volcan (demande de l’utilisateur) */
  {nm:'Maître alchimiste',ic:'book',c:'#a15cf0',cap:600,tr:[['w',2],['dfw',2],['pets',6],['exp',20],['days',14]]},
  {nm:'Sage',ic:'orb',c:'#d05ce0',cap:700,tr:[['w',3],['dfw',3],['asc',15],['craft',10],['mg',10],['days',21]]},
  {nm:'Grand Sage',ic:'moon',c:'#e85ca8',cap:800,tr:[['w',4],['dfw',4],['ks',1],['exp',50],['days',29]]},
