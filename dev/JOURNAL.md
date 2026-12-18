@@ -89,3 +89,4 @@
 
 ## 2026-12-18 fin d’après-midi — 2.5 (bêta)
 - 5 retours de l’utilisateur corrigés (voir NOTES 2.5) + trouvailles de taps (son barème) + skin secret + sommaires en grosses cartes (Ascension, Familiers). Tests OK, vraies parties OK sur les 2 écrans.
+- 2026-12-18 : 2.5 passée en officiel à la demande de l’utilisateur.
