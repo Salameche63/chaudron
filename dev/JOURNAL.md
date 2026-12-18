@@ -98,3 +98,4 @@
 - 2026-12-18 : 2.8 passée en officiel à la demande de l’utilisateur.
 - 2026-12-18 17h55 — 2.9 (bêta) : étoiles dorées qui disparaissaient en plein vol (signalé par l’ami) : la minuterie de secours ajoutée en 2.6 (4 s) visait aussi les étoiles, dont la traversée dure 7 s → 12 s.
 - 2.9 (suite) : flammes d’enchantement plus chères à la demande de l’utilisateur : ENFL [20,80,300] → [200,1000,4000] éclats (×(1+0,25×rang)) ; total pour tout flammer ≈ 13 k → 169 k éclats. Flammes déjà posées conservées.
+- 2026-12-18 : 2.9 passée en officiel à la demande de l’utilisateur.
