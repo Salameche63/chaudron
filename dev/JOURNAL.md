@@ -112,3 +112,4 @@
 - Vraies parties (utilisateur, ami, + 2 nouveaux joueurs 260c35m8 et 34rzb63b, Android) chargées en 440×956 / 360×697 / 411×833 : aucune erreur, aucune valeur aberrante. Seule erreur remontée : l’ancienne « reading 'c' » (déjà corrigée).
 - Sims 60 j : joueur normal Néant j34, dernier grade j52 ; gros joueur Néant j27,5. Aucune erreur.
 - Corrigé : « Recommencer de zéro » gardait la maîtrise (`S.mas`), les étoiles sans fin (`S.ci`), les tickets/tours bonus et les quêtes du jour/semaine ; barre de PV du boss en furie invisible (`.fyb` en align-items:flex-start) ; durée estimée des sièges/furies en jours au-delà de 48 h (`etaTxt`) ; vue compacte Android : « Niv 607 » coupé en « N. » quand on achète plusieurs niveaux (préfixe `.lvp` masqué si classe `mx`, ▲ masqué en compact).
+- 2026-12-18 : 2.13 passée en officiel à la demande de l’utilisateur.
