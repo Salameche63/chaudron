@@ -41,3 +41,9 @@
 - Fait : objets au-delà du plafond du grade (surcoût 10^(d²/700)), étoiles sans fin (3 boosts en diamants, sans maximum), marques de puissance avant chaque gardien + paliers du siège (éclats + perles), heures d’alchimie à la place de « jouer N jours » (×3 en jouant), PV des boss ×10 (mondes 2–7).
 - Sims : normal → Forêt quittée j10,8 (avant 12,9), Volcan j16,9, Abysses j25,5 ; gros joueur → boss et grade quasi simultanés (Forêt j6,9, Volcan j11,6). Tests OK (+t270). Notes 2.0 sans spoiler.
 - 2026-12-18 : 2.0 passée en officiel à la demande de l’utilisateur.
+
+## 2026-12-18 matin — passage quotidien
+- Dépôt des parties `chaudron-saves` **inaccessible** pour cette tâche planifiée (dépôt non ajouté à la tâche, impossible de l'ajouter depuis un passage automatique) : aucune analyse des joueurs aujourd'hui.
+- Tests : tous OK (aucune erreur JS). Build `check` OK.
+- Sim joueur normal 2.0 (25 j) : Labo quitté j3,5, Forêt j10,5, Volcan j17,5, grade 8 au j20,5 ; aucune valeur aberrante. Conforme au rythme 2.0.
+- Rien corrigé, bêta inchangée (= officiel 2.0).
