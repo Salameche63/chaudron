@@ -2957,7 +2957,7 @@ function startBlood(){
 const enN=x=>(Math.round(x*100)/100).toString().replace('.',',');
 const ENC0={0:{f:l=>'Taps +'+enN(15*l)+' %'},1:{f:l=>'Production +'+enN(5*l)+' %'},2:{f:l=>'Coups critiques +'+enN(l)+' au multiplicateur'},4:{f:l=>'Gains hors ligne +'+enN(10*l)+' %'},5:{f:l=>'Prix du labo −'+enN(2*l)+' %'},6:{f:l=>'Chance de critique +'+enN(l)+' %'},13:{f:l=>'Mains fantômes +'+enN(15*l)+' % de vitesse'},7:{f:l=>'Turbo +'+enN(l)},8:{f:l=>'Durée des étoiles +'+enN(8*l)+' %'},9:{f:l=>'Étoiles plus fréquentes −'+enN(5*l)+' % d’attente'},10:{f:l=>'Recharge du turbo −'+enN(3*l)+' s'},11:{f:l=>'Diamants +'+enN(4*l)+' %'},12:{f:l=>'Tous les gains +'+enN(5*l)+' %'}};
 const ENC={};for(const k in ENC0)ENC[k]={f:l=>ENC0[k].f(l/2)};
-const ENMAX=6,ENW=2,ENFL=[20,80,300],enFlOpen=()=>((S.wo&&S.wo.w)|0)>=ENW;
+const ENMAX=6,ENW=2,ENFL=[200,1000,4000],enFlOpen=()=>((S.wo&&S.wo.w)|0)>=ENW;
 const ENO=[0,1,2,4,5,6,13,7,8,9,10,11,12],ENR=[10,50,150,250,400,600],ENM=[1,6,36];
 const enEcl=i=>enL(i)>=3,enCost=i=>enEcl(i)?Math.ceil(ENFL[Math.min(2,enL(i)-3)]*(1+.25*ENO.indexOf(i))):Math.ceil(9*Math.pow(2.2,ENO.indexOf(i))*ENM[Math.min(2,enL(i))]);
 const ENCOL=['','#ffc24d','#ff7ad9','#7fe7ff','#ff9a3d','#ff4d6d','#8fd8ff'];
@@ -3002,7 +3002,7 @@ function renderEnch(){
 /* ---------- Notes de version ---------- */
 const VER=96,VERS='2.9';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
- [96,'2.9','Correction : les étoiles qui traversent le ciel ne disparaissent plus en plein vol.'],
+ [96,'2.9','Correction : les étoiles qui traversent le ciel ne disparaissent plus en plein vol.','Les flammes d’enchantement demandent beaucoup plus d’éclats.'],
  [95,'2.8','Le passage vers le troisième monde ne demande plus d’attendre.'],
  [94,'2.7','Le 3e familier se perche maintenant sur le bord du chaudron, bien visible sur tous les écrans.'],
  [93,'2.6','Correction : avec « Effets réduits », les chiffres qui jaillissent du chaudron ne restaient plus affichés.'],

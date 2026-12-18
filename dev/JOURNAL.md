@@ -18,7 +18,7 @@
 ## 2026-12-17 — 1.6 (bêta) : flammes d’enchantement
 - Demande utilisateur : comme pour les sortilèges, prolonger les enchantements. Après les 3 étoiles (diamants), 3 flammes payées en éclats d’Ultra Ascension, disponibles à partir du Volcan (monde 2, `ENW`).
 - Niveau brut `enL(i)` de 0 à 6 ; effet `en(i)=enL/2` : 6 niveaux valent l’ancien niveau 3 (même logique que les sorts 15 ↔ 10). Les sauvegardes gardent leurs étoiles (pas de migration : 3 étoiles = moitié de l’ancien effet, les flammes rendent le reste).
-- Coûts : étoiles ×3 en diamants (9×2,2^rang×[1,6,36]) ; flammes `ENFL=[20,80,300]` éclats ×(1+0,25×rang). Niveaux d’objet requis `ENR=[10,50,150,250,400,600]`.
+- Coûts : étoiles ×3 en diamants (9×2,2^rang×[1,6,36]) ; flammes `ENFL=[200,1000,4000]` (2.9 ; avant [20,80,300]) éclats ×(1+0,25×rang). Niveaux d’objet requis `ENR=[10,50,150,250,400,600]`.
 - Visuel : badge de flammes (orange, rouge, bleue), bouton « Flamme · éclats », carte encadrée quand complète, message « les flammes s’allument au Volcan » avant.
 - L’épreuve de grade « Poser N enchantements » ne compte que les étoiles (inchangée).
 - Sim joueur normal 60 j : rythme inchangé (grade 12 au jour 59). Tests OK + nouveau t262.
@@ -97,3 +97,4 @@
 - 2026-12-18 17h30 — 2.8 (bêta) : à la demande de l’utilisateur, l’épreuve « heures d’alchimie » retirée du grade Enchanteur (ouvre le Volcan) ; les autres grades inchangés. Les deux joueurs remplissent alors toutes les épreuves.
 - 2026-12-18 : 2.8 passée en officiel à la demande de l’utilisateur.
 - 2026-12-18 17h55 — 2.9 (bêta) : étoiles dorées qui disparaissaient en plein vol (signalé par l’ami) : la minuterie de secours ajoutée en 2.6 (4 s) visait aussi les étoiles, dont la traversée dure 7 s → 12 s.
+- 2.9 (suite) : flammes d’enchantement plus chères à la demande de l’utilisateur : ENFL [20,80,300] → [200,1000,4000] éclats (×(1+0,25×rang)) ; total pour tout flammer ≈ 13 k → 169 k éclats. Flammes déjà posées conservées.
