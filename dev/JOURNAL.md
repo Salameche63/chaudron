@@ -105,3 +105,4 @@
 - 2026-12-18 18h30 — 2.11 (bêta) : l’utilisateur a fini gardiens + défis du Volcan en 30 min → gardiens et boss adaptés à la puissance d’arrivée (voir NOTES). Boss du Volcan en cours : utilisateur et ami ×1,9 environ (PV restants proportionnels). Tests OK.
 - 2026-12-18 : 2.11 passée en officiel à la demande de l’utilisateur.
 - 2026-12-18 soir — 2.12 (bêta) : boss en furie + heures gagnées en combattant (plafond 36 h/monde), suite à la discussion « une fois le boss battu on n’a plus rien à faire ». Tests OK.
+- 2026-12-18 : 2.12 passée en officiel à la demande de l’utilisateur.
