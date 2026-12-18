@@ -63,3 +63,7 @@
 - Tests OK (+t271).
 - 2.1 (suite, idée de l’utilisateur) : la Graine d’univers ne germe qu’après avoir réussi les 2 défis du monde précédent (Labo) en Hardcore (`G[14].hc=0`, `gHc/gOk`). Avant : ligne verrouillée « Pour la faire germer : défis du Labo en Hardcore (n/2) », un toucher ouvre les défis. Vérifié sur sa partie : il a déjà « Mains liées » en Hardcore ; « Labo désert » Hardcore (objectif ~1,2e17) est largement faisable avec sa puissance de la Forêt (bot à 2 taps/s : 4e20 en 20 min).
 - 2026-12-18 : 2.1 passée en officiel à la demande de l’utilisateur.
+
+## 2026-12-18 — 2.2 (bêta) : un objet par monde
+- Idée de l’utilisateur : même principe que la Graine pour chaque monde (défis Hardcore du monde précédent → nouvel objet). 5 objets ajoutés (Braise vivante/Forge, Conque/Trident, Étoile, Sceptre, Vide) avec icônes, cartes « Nouveau », ligne verrouillée avec progression.
+- Calibrage : production ×1,6 par monde (pas plus : ×3,5 faisait exploser le Néant), PV des boss des Abysses ×4, Cosmos ×8,6, Palais ×24 pour que le boss tombe à peu près quand le grade permet de partir. Tests OK (t271 étendu).

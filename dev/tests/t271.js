@@ -13,4 +13,8 @@ await E(CL+"rows[14].el.scrollIntoView({block:'center'})");await p.waitForTimeou
 await E("S.dfi[1]=3;render()");
 console.log('monde 2 : visible',await E("rows[14].el.style.display!=='none'"),'après Singularité',await E("rows[14].el.previousElementSibling===rows[12].el"),'achat',await E("S.n=1e20;buy(14);S.lv[14]+' '+G[14].names[tierItem(14)]"));
 await E(CL+"rows[14].el.scrollIntoView({block:'center'})");await p.waitForTimeout(300);await p.screenshot({path:'/tmp/t271.png'});
+await E(CL+"S.wo.w=2;S.dfi[2]=3;S.dfi[3]=2;render();goTo('labo')");
+console.log('Volcan : objet 15 verrouillé',await E("rows[15].lv.textContent"),'| objet 16 caché',await E("rows[16].el.style.display==='none'"));
+await E("S.dfi[3]=3;render();S.n=1e30;buy(15)");console.log('débloqué',await E("S.lv[15]+' '+G[15].names[tierItem(15)]"),'ordre',await E("rows[15].el.previousElementSibling===rows[14].el"));
+await E(CL+"rows[15].el.scrollIntoView({block:'center'})");await p.waitForTimeout(300);await p.screenshot({path:'/tmp/t271b.png'});
 console.log(errs);await b.close();})();
