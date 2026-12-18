@@ -29,3 +29,11 @@ Propriétaire : Salameche63 (français, joue sur iPhone 17 Pro Max). Son ami jou
 5. Corriger ce qui est **clairement** un bug ou un déséquilibre net → bêta. Les idées plus grosses (nouvelles fonctions, gros rééquilibrage) : **les proposer** dans le rapport, ne pas les faire d'office.
 6. Ajouter une entrée datée à `dev/JOURNAL.md`, commit/push.
 7. Terminer par un rapport court en français pour l'utilisateur : ce qui a été vu, corrigé (sur la bêta), proposé. S'il n'y a rien de notable, le dire en 2 lignes.
+
+## À savoir avant de toucher au code (état au 18/12/2026, version 2.12)
+- Joueurs : l’utilisateur (« Salameche », id `2tu314g2`, iPhone 17 Pro Max ≈ 440×956) et son ami (« Monsterchaps », id `scx8xito`, Android ≈ 360×697). Toujours vérifier l’affichage sur ces deux tailles (captures Playwright).
+- Les listes indexées par position ne s’allongent **qu’à la fin** (sinon les sauvegardes se décalent) : `G` (objets, `S.lv`/`S.en`), `P` (familiers, `S.pt`…), `SKINS` + `ART` (même index), `CHL`, `FUS`, `DUO`, `UL`.
+- Un changement d’équilibrage se vérifie avec la simulation (`dev/sim`, voir NOTES) : un joueur normal (`sessions [[12,12.75],[20,20.75]]`) et un gros joueur (`[[13,15],[21,23]]`, `dt:4`). Les parties simulées varient beaucoup : en lancer 2 si un résultat surprend.
+- Pour analyser une vraie partie : `git log -- parties/<id>/` dans `chaudron-saves` donne un instantané toutes les 2 h ; charger la sauvegarde dans `/tmp/test.html` (`python3 dev/build.py test`) avec `window.__ns=1` posé AVANT d’écrire le localStorage.
+- Effets « réduits » / pause au repos : ne jamais faire dépendre la suppression d’un élément de `animationend` seul (minuterie de secours, ou vérifier `getAnimations()` comme pour les étoiles).
+- L’utilisateur aime : un rapport court en français, des tableaux simples, une mise en bêta puis « passe en officiel ». Il teste beaucoup et envoie des captures : partir de la capture pour reproduire.

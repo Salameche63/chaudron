@@ -1,5 +1,19 @@
 # Mémo technique « Ça mijote ! »
 
+## ÉTAT ACTUEL (2.12) — à lire d’abord, le reste du fichier est l’historique
+- Progression : 7 mondes. Dans chaque monde : 2 gardiens (combat 45 s) → boss (siège alimenté par l’élixir produit, même hors ligne) → boss **en furie** à l’infini (`o.fy`, PV ×3/niveau, +4 % de gains permanents `S.mas`).
+- Gardiens/boss adaptés à la puissance d’arrivée (`o.pp`, `PPG`, `PPB`) ; valeurs fixes `wReq0` / `SHP=[3e12,2.5e30,2.5e33,2e37,6e40,6e44,8e46]` en minimum.
+- Grades (`GR`) : épreuves dont « Cumuler N h d’alchimie » (`S.sag`, 26 h par ancien « jour » ; ×3 en jouant, ×2 après le boss ; +heures gagnées en combattant, max 36 h/monde). **Le grade Enchanteur (ouvre le Volcan) n’a plus d’épreuve d’heures** (demande de l’utilisateur).
+- Objets : 14 de base + 1 objet par monde (index 14–19) débloqué par les défis Hardcore du monde précédent. Au-delà du plafond du grade, les niveaux restent achetables avec un surcoût 10^(d²/700).
+- Défis : 2 par monde, Normal / Difficile / Hardcore ; Hardcore ouvert dès le boss du monde battu.
+- Familiers : Minou et Salamandre retraités ; les autres descendus d’un rang ; 4 divins débloqués par les boss (Forêt, Volcan, Abysses, Palais) ; bonus gains/production en racine carrée au-delà de +300 %.
+- Limites quotidiennes : 5 Ultra Ascensions, 20 expéditions, « Terminer » ×1,5 par utilisation.
+- Trouvailles au tap (`tapLuck`), skin secret « Chaudron d’opale ».
+- Pages Ascension et Familiers : sommaire en grosses cartes (`HUBS`).
+- Batterie : effets réduits = animations en boucle limitées à 1 tour ; pause des décorations après 1 min sans toucher.
+- Rythme simulé : joueur normal ≈ 52 j pour finir ; gros joueur ≈ 2× plus vite.
+
+
 ## Structure du code (dev/master.txt)
 - Un seul `<script>` principal (le plus long), état global `S` sauvegardé dans localStorage (`KEY`). `save()`, `render()` (appelé en boucle), `ulCheck()` (déblocages progressifs).
 - Aides : `$` (querySelector), `setTx/setHT`, `fmt` (grands nombres), `say` (toast), `showStory(titre,entête,texte,récompense)` (fenêtre #qmodal, texte brut), `goTo(vue,sousOnglet)`, `setView`.
