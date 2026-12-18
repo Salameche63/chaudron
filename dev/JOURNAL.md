@@ -91,3 +91,4 @@
 - 5 retours de l’utilisateur corrigés (voir NOTES 2.5) + trouvailles de taps (son barème) + skin secret + sommaires en grosses cartes (Ascension, Familiers). Tests OK, vraies parties OK sur les 2 écrans.
 - 2026-12-18 : 2.5 passée en officiel à la demande de l’utilisateur.
 - 2026-12-18 17h15 — 2.6 (bêta) : régression 2.5 en effets réduits (animation:none → animationend jamais déclenché → textes flottants empilés). Remplacé par animation-iteration-count:1 + suppression de secours par minuterie. CPU effets réduits au repos 18 % → 14 %.
+- 2026-12-18 : 2.6 passée en officiel à la demande de l’utilisateur.
