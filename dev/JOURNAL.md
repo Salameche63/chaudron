@@ -102,3 +102,4 @@
 - 2026-12-18 18h — 2.10 (bêta) : flammes d’enchantement géantes dans la boutique (règle .badge svg 42px) → .ench svg.efl forcé à 8×11.
 - 2.10 (suite) : étoiles encore retirées en plein vol : quand on change d’onglet, l’animation de traversée repart de zéro (élément caché) → la minuterie fixe de 12 s tombait au milieu. Remplacée par une vérification : retrait seulement quand l’animation est vraiment finie (getAnimations).
 - 2026-12-18 : 2.10 passée en officiel à la demande de l’utilisateur.
+- 2026-12-18 18h30 — 2.11 (bêta) : l’utilisateur a fini gardiens + défis du Volcan en 30 min → gardiens et boss adaptés à la puissance d’arrivée (voir NOTES). Boss du Volcan en cours : utilisateur et ami ×1,9 environ (PV restants proportionnels). Tests OK.
