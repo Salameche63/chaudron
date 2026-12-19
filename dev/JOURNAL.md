@@ -136,3 +136,4 @@
 - Interface : HUD par pastilles (cumul des étoiles visible), appui long 0,7 s sur un sort = auto pour ce sort, colonnes latérales propres, boutique plus contrastée, fiche familier, éveil visible, quêtes avec raccourcis, sac plus guidé.
 - Tests : tous sans erreur JS + nouveaux t300 (lot 1) et t301 (lot 2). Sims : normal grade 7 vers j10‑11 (avant j11,8), gros joueur proche de 2.14. Détails : NOTES « État actuel 3.0 ».
 - Branche `claude/project-thread-h62n8p`, PR vers main en attente de l’accord de l’utilisateur. Officiel toujours 2.14.
+- 19/12 19h42 : PR 4 fusionnée (bêta 3.0), puis **3.0 publiée en officiel** à la demande de l’utilisateur (cache chaudron-v50).
