@@ -118,3 +118,12 @@
 - Retour : « les multiplicateurs ne correspondent pas à ce que ça rapporte, surtout sur le boss ». Cause : les boosts (turbo, étoiles, coffres, roue, lune de sang, potions, + « Boost total » plats) s’ADDITIONNENT dans `boostM` ; seuls les sortilèges (Distorsion `warpM`) multiplient. Ex. ami : turbo seul ×320, + étoile astrale « ×300 » = ×620 (×1,9 réel). Et le temps restant du boss utilisait la vitesse instantanée (`dpsNow`).
 - Option A choisie : barre d’étoile avec une 2e ligne « tes gains ×N (s’ajoute à tes autres boosts) » (`bmNoStar`, `xTxt`), texte de l’étoile attrapée, coffres et roue avec le vrai effet ; temps restant du boss/furie = moyenne glissante des gains réels sur ~5 min (`gAcc/gAvg` dans `addN`/`bsTick`, gains hors ligne exclus).
 - Option B (étoiles multiplicatives, rééquilibrage) proposée mais pas faite.
+
+## 2026-12-19 matin — passage quotidien
+- Parties (`chaudron-saves`, dernier envoi 19/12 00h18) : aucune nouvelle erreur JS (seule l’ancienne « reading 'c' » du 18/12 10h50 chez l’ami, déjà corrigée en 2.3), aucune valeur aberrante (seulement les -1 « vides » de `chl`/`skin`).
+  - `2tu314g2` (Salameche, iPhone 440×894, 2.14) : grade 6, Volcan, boss vaincu, boss en furie niv 1 à 29 %, 10 UA, 3 h gagnées en combattant.
+  - `scx8xito` (Monsterchaps, Android 360×697, 2.14) : grade 6, Volcan, boss vaincu + 1 furie gagnée (maîtrise 1), furie niv 2 à 43 %, 107 UA, 22 h gagnées en combattant.
+  - `260c35m8` (Android 411×833) : grade 3, Labo, ~3 jours de jeu, rythme normal d’un joueur occasionnel. `34rzb63b` : pas revenu depuis le 18/12 (71 s de jeu).
+- Les deux joueurs principaux ont battu le boss du Volcan au jour 3 (rythme visé : arrivée au Volcan ~j9) ; ils sont maintenant freinés par les heures d’alchimie du grade 7 (attendu, la furie sert à ça).
+- Tests : 26/26 sans erreur JS. Build `check` OK. Sim joueur normal 15 j : Labo quitté j3,8, Forêt j7,8, Volcan j12,5, grade 7 j11,8, aucune valeur aberrante (cohérent avec les sims 2.12).
+- Rien corrigé, bêta inchangée (= officiel 2.14).
