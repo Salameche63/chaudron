@@ -137,3 +137,12 @@
 - Tests : tous sans erreur JS + nouveaux t300 (lot 1) et t301 (lot 2). Sims : normal grade 7 vers j10‑11 (avant j11,8), gros joueur proche de 2.14. Détails : NOTES « État actuel 3.0 ».
 - Branche `claude/project-thread-h62n8p`, PR vers main en attente de l’accord de l’utilisateur. Officiel toujours 2.14.
 - 19/12 19h42 : PR 4 fusionnée (bêta 3.0), puis **3.0 publiée en officiel** à la demande de l’utilisateur (cache chaudron-v50).
+
+## 2026-12-19 21h30 — 3.1 (bêta) : reprise de la refonte 3.0 après retour de l’utilisateur
+- Retour : « la roue ne me plaît pas, l’éveil des familiers n’est qu’un halo au milieu du familier, désencombrement mieux mais pas optimal ».
+- Audit du prompt 3.0 point par point (captures iPhone 440×956 et Android 360×697 avec les vraies parties) : hors ligne OK (offPay ajoute bien), trios/équipement OK, recharges OK, appui long OK. Manquaient : vraie évolution des familiers, vraie refonte de la roue, HUD/messages qui cachaient encore le chaudron (Android surtout).
+- Familiers : `petSVG(i,st)` dessine le familier selon l’éveil (★ foulard + médaillon + cercle runique au sol ; ★★ ailes d’esprit, contour lumineux, reflet, orbes ; ★★★ couronne, ailes dorées, teinte dorée, peau constellée, étincelles). Repères par familier `PAN` (tête/cou, repère 64×64), masques `#pvm<i>` créés par `pvInit()` dans `#pvdefs`. Utilisé au labo, dans la liste et la fiche (frise des 4 formes). Ancien anneau `.awx` neutralisé.
+- Roue : écran plein (`#wm` / `#wc`), cadre doré à 24 lumières, segments en icônes (+ ×10/×25/×50), aiguille-cristal, moyeu « TOURNER » (`#wgo`) qui affiche le compte à rebours, légende des 10 gains avec leurs chances, révélation du gain (`wPop`, bouton `#wok`). Diamants gagnés affichés avec `fmt`.
+- Labo : HUD sur une ligne (plusieurs étoiles = une pastille « N étoiles · gains ×… »), messages du labo un par un posés sur la barre d’objectif (`#tlab`), bouton ^ sous le Sac décalé, libellés fixes masqués en `tight2`, 8 chiffres flottants max.
+- Tests : tous sans erreur JS ; t301 adapté (gain lu dans la fenêtre de gain) ; nouveau t310. Simulation courte sans erreur (aucun changement d’équilibrage).
+

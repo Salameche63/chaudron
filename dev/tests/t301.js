@@ -14,6 +14,6 @@ console.log('étoile astrale : base',await E("astP()"),'| élixir',await E("S.po
 console.log('craft élixir astral',await E("S.bag[11]=2;S.bag[14]=1;S.bag[5]=3;craft(RC.findIndex(r=>r.id==='ast'));[potA('ast'),S.bag[11],S.bag[14],S.bag[5]].join(' ')"));
 await E("S.wt=Date.now();S.wx=0;S.sh=1000;S.st.asc=Math.max(1,S.st.asc);S.wbd=null;renderW();wm.classList.add('on')");await p.waitForTimeout(600);
 await p.$eval('#wbuy',b=>b.click());console.log('roue : tour acheté',await E("[S.wx,S.sh,wBuyN(),wBuyC()].join(' ')"));
-await p.waitForTimeout(500);await p.$eval('#wgo',b=>b.click());await p.waitForTimeout(5300);console.log('roue :',await E("$('#wres').textContent"));
+await p.waitForTimeout(500);await p.$eval('#wgo',b=>b.click());await p.waitForTimeout(5300);console.log('roue : gain affiché',await E("$('#wpop').classList.contains('on')+' | '+$('#wpop .wpt').textContent"));
 await p.screenshot({path:'w1.png'});
 console.log(errs);await b.close();})();

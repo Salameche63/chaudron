@@ -35,5 +35,6 @@ Propriétaire : Salameche63 (français, joue sur iPhone 17 Pro Max). Son ami jou
 - Les listes indexées par position ne s’allongent **qu’à la fin** (sinon les sauvegardes se décalent) : `G` (objets, `S.lv`/`S.en`), `P` (familiers, `S.pt`…), `SKINS` + `ART` (même index), `CHL`, `FUS`, `DUO`, `UL`.
 - Un changement d’équilibrage se vérifie avec la simulation (`dev/sim`, voir NOTES) : un joueur normal (`sessions [[12,12.75],[20,20.75]]`) et un gros joueur (`[[13,15],[21,23]]`, `dt:4`). Les parties simulées varient beaucoup : en lancer 2 si un résultat surprend.
 - Pour analyser une vraie partie : `git log -- parties/<id>/` dans `chaudron-saves` donne un instantané toutes les 2 h ; charger la sauvegarde dans `/tmp/test.html` (`python3 dev/build.py test`) avec `window.__ns=1` posé AVANT d’écrire le localStorage.
+- Familiers : un nouveau familier doit aussi avoir sa ligne dans `PAN` (repères tête/cou pour couronne, foulard, ailes) — sinon valeurs par défaut.
 - Effets « réduits » / pause au repos : ne jamais faire dépendre la suppression d’un élément de `animationend` seul (minuterie de secours, ou vérifier `getAnimations()` comme pour les étoiles).
 - L’utilisateur aime : un rapport court en français, des tableaux simples, une mise en bêta puis « passe en officiel ». Il teste beaucoup et envoie des captures : partir de la capture pour reproduire.

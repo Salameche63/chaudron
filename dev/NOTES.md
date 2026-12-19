@@ -1,6 +1,7 @@
 # Mémo technique « Ça mijote ! »
 
 ## ÉTAT ACTUEL (3.0 bêta : grande refonte du 19/12) — à lire d’abord, le reste du fichier est l’historique
+- **3.1** : familiers dessinés selon l’éveil par `petSVG(i,st)` (repères `PAN` tête/cou par familier, à compléter en fin de liste si on ajoute un familier ; masques `pvInit`) ; roue en écran plein (`renderW`, `wheelSVG` 300×300, `WNM`/`WIC`, `wPop`) ; messages du labo dans `#tlab` posé sur `#goal` (un seul à la fois), HUD sur une ligne.
 - Base 2.14 (section suivante) + refonte 3.0 en 3 lots (demande de l’utilisateur du 19/12, branche `claude/project-thread-h62n8p`).
 - **Hors ligne** : `offline(from)` met le gain de côté dans `S.offP` (sauvegardé) ; versé par `offPay()` au clic sur « Encaisser » (compteur qui défile `scRoll/scoreTx`). Heure de départ = `S.hid` (posé quand la page passe cachée) ou `T_LOAD` (lu AVANT toute sauvegarde du démarrage : `checkQuests()` sauvegardait et remettait `S.t` à maintenant → gains perdus). Retour d’arrière-plan sans rechargement → même calcul. La boucle ne verse plus rien quand la page est cachée. Le simulateur appelle `offPay()` après `offline()`.
 - **Ascension automatique supprimée** (`AUTO` sans `reb`, `autoReb` retiré, `S.auto.reb/rebM` effacés) : elle remettait l’élixir à zéro 45 s après un retour.
