@@ -1,6 +1,23 @@
 # Mémo technique « Ça mijote ! »
 
-## ÉTAT ACTUEL (2.14 : 2.12 + corrections + vrai effet des boosts affiché) — à lire d’abord, le reste du fichier est l’historique
+## ÉTAT ACTUEL (3.0 bêta : grande refonte du 19/12) — à lire d’abord, le reste du fichier est l’historique
+- Base 2.14 (section suivante) + refonte 3.0 en 3 lots (demande de l’utilisateur du 19/12, branche `claude/project-thread-h62n8p`).
+- **Hors ligne** : `offline(from)` met le gain de côté dans `S.offP` (sauvegardé) ; versé par `offPay()` au clic sur « Encaisser » (compteur qui défile `scRoll/scoreTx`). Heure de départ = `S.hid` (posé quand la page passe cachée) ou `T_LOAD` (lu AVANT toute sauvegarde du démarrage : `checkQuests()` sauvegardait et remettait `S.t` à maintenant → gains perdus). Retour d’arrière-plan sans rechargement → même calcul. La boucle ne verse plus rien quand la page est cachée. Le simulateur appelle `offPay()` après `offline()`.
+- **Ascension automatique supprimée** (`AUTO` sans `reb`, `autoReb` retiré, `S.auto.reb/rebM` effacés) : elle remettait l’élixir à zéro 45 s après un retour.
+- **Étoiles** : toujours additives entre elles et avec les autres boosts (`evM` ; option B toujours écartée). HUD `#hud` : un badge par étoile active + « cumulées : gains ×N » + combo (toucher = détail). Toasts : 2 max, 2 lignes max ; plus de toast au lancement d’un sort.
+- **Combo** : `cm()=min(cmCap(),1+floor(combo/5)/10)`, `cmCap()=2+0,2×ash('cmb')` (« Maître du rythme », boutique d’éclats, max ×3).
+- **Sortilèges** : appui court = lancer (au relâcher), appui long 0,7 s (`LPMS`, anneau `.slp`) = auto pour CE sort (`S.spa[5]`, exige le Grimoire animé `AUTO[1]`). Le Grimoire active/coupe les 5 d’un coup. Recharge : voile + camembert noir, chiffre en pastille (m:ss au-delà de 60 s).
+- **Labo** : boutons latéraux en 2 colonnes flex `.scol.sl/.sr` (`sideFit` ne pose plus que `tight/tight2`), libellés en pastille, turbo = durée seule ; noms d’objets sans l’adjectif de rang (`TADJ`) + liseré de rang `--rk` ; cartes non achetables à 58 % ; fondu haut/bas de `#shop` ; vignettage `#stage::after` ; sélecteur ×10/Max orange, Auto/compact violet. Contours d’icônes `#1d1233` → `#33204e`, traits ≥2,2 affinés ×0,85.
+- **Niveaux** : `MAXL=20000` ; palier +15 % tous les 100 niveaux au-delà de 1000 (`msN`, `msNext`), même pente de coût (×1,03/niveau). Grade suprême : plafond 1000 + 10 × meilleur étage de la Tour.
+- **Par monde** (à partir des Abysses, w≥3), `EWF(w)=√DWF` (les éclats suivent la racine des diamants) : enchantements +3 marques/monde (`enMax`, max 18 ; effet `enE` = niv/2 jusqu’à 6 puis +1/4 par marque ; coût `25×EWF(monde du rang)×1,6^k`) ; sortilèges +3 niveaux/monde (`spMax`, max 27 ; effet `spEff` = moitié au-delà de 15 ; coût `100×EWF×1,6^k`) ; familiers niveau max `pMax()=10+2×monde` (effet à moitié au-delà de 10, `pLv` ; coût `47×1,25^(l−9)` ; éveil d’abord).
+- **Histoire** : `qRew(q)` = diamants `r×DWF()`, éclats `r×(monde+1)` après la 1re UA, perles du monde `r/2` dès la Forêt.
+- **Étoile astrale** : `astP()=min(50 %, 2 % + petB('a') + 20 % sous Élixir astral)`. Familier divin n°21 « Comète du Berger » (boss du Cosmos, `k:'a'`, +0,3 point/niveau). Recette « Élixir astral » (`RC` id `ast`, 1 min fixe `fix:1`, lâche 6 étoiles).
+- **Trios** (`TRIO`, remplacent `DUO` dans `petB0` ; `DUO` gardé pour mémoire) : 3 équipés = effet complet, 2 sur 3 = moitié (chaque ancien duo est inclus dans un trio). `trV` ×1,25 avec le Collier d’amitié (`col` n’ouvre plus le 3e emplacement : `maxPe()=3` pour tous). Carte du familier `petCard(i)` (#pcm, légendes `PLORE`). Éveil visible `.aw1/.aw2/.aw3` + `.awx` (aura, anneau, auréole) sur le labo, la liste et la carte.
+- **Roue** : cases `WS/WW` (+ perles, éclats, étoile astrale), tours achetés en éclats `wBuyC()=max(3,2×EWF(monde))×1,4^n`, 10/jour (`S.wbd`).
+- **Quêtes** : icône (`QIC`) + bouton « Aller » (`qGo`). **Sac** : recettes prêtes en premier, « Il manque… », objet → recette (`data-rk`), ingrédient → fiche (`data-ii`), compteur sur l’onglet.
+- Tests ajoutés : `t300` (lot 1), `t301` (lot 2).
+
+## ÉTAT 2.14 (avant la refonte 3.0)
 - Progression : 7 mondes. Dans chaque monde : 2 gardiens (combat 45 s) → boss (siège alimenté par l’élixir produit, même hors ligne) → boss **en furie** à l’infini (`o.fy`, PV ×3/niveau, +4 % de gains permanents `S.mas`).
 - Gardiens/boss adaptés à la puissance d’arrivée (`o.pp`, `PPG`, `PPB`) ; valeurs fixes `wReq0` / `SHP=[3e12,2.5e30,2.5e33,2e37,6e40,6e44,8e46]` en minimum.
 - Grades (`GR`) : épreuves dont « Cumuler N h d’alchimie » (`S.sag`, 26 h par ancien « jour » ; ×3 en jouant, ×2 après le boss ; +heures gagnées en combattant, max 36 h/monde). **Le grade Enchanteur (ouvre le Volcan) n’a plus d’épreuve d’heures** (demande de l’utilisateur).

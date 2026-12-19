@@ -127,3 +127,12 @@
 - Les deux joueurs principaux ont battu le boss du Volcan au jour 3 (rythme visé : arrivée au Volcan ~j9) ; ils sont maintenant freinés par les heures d’alchimie du grade 7 (attendu, la furie sert à ça).
 - Tests : 26/26 sans erreur JS. Build `check` OK. Sim joueur normal 15 j : Labo quitté j3,8, Forêt j7,8, Volcan j12,5, grade 7 j11,8, aucune valeur aberrante (cohérent avec les sims 2.12).
 - Rien corrigé, bêta inchangée (= officiel 2.14).
+
+## 2026-12-19 soir — 3.0 (bêta) : grande refonte demandée par l’utilisateur
+- Hors ligne : les gains affichés n’étaient pas ajoutés (une sauvegarde au démarrage écrasait l’heure de départ, et le retour d’arrière-plan sans recharger n’était pas compté). Corrigé : `T_LOAD`, `offline(from)`, bouton « Encaisser » (`offPay`), retour d’onglet via `visibilitychange`.
+- Retirés : ascension automatique, duos (remplacés par 12 trios, `TRIO`), combo par paliers (combo décimal ×1,1… plafond ×2, +0,2 par niveau de « Maître du rythme »).
+- Progression par monde : objets jusqu’à 20 000 niveaux, enchantements `enMax=6+3·(monde−2)`, sorts `spMax=15+3·(monde−2)`, familiers `pMax=10+2·monde`, coûts en éclats indexés sur `EWF` (√ de l’échelle des diamants). Récompenses d’histoire selon le monde (`qRew`).
+- Étoile astrale : chance `astP` (base 2 %, +familier « Comète du Berger », +20 % pendant 1 min avec l’Élixir astral). Roue : décor neuf, nouvelles récompenses, tours achetables en éclats (10/jour, prix croissant).
+- Interface : HUD par pastilles (cumul des étoiles visible), appui long 0,7 s sur un sort = auto pour ce sort, colonnes latérales propres, boutique plus contrastée, fiche familier, éveil visible, quêtes avec raccourcis, sac plus guidé.
+- Tests : tous sans erreur JS + nouveaux t300 (lot 1) et t301 (lot 2). Sims : normal grade 7 vers j10‑11 (avant j11,8), gros joueur proche de 2.14. Détails : NOTES « État actuel 3.0 ».
+- Branche `claude/project-thread-h62n8p`, PR vers main en attente de l’accord de l’utilisateur. Officiel toujours 2.14.
