@@ -145,4 +145,4 @@
 - Roue : écran plein (`#wm` / `#wc`), cadre doré à 24 lumières, segments en icônes (+ ×10/×25/×50), aiguille-cristal, moyeu « TOURNER » (`#wgo`) qui affiche le compte à rebours, légende des 10 gains avec leurs chances, révélation du gain (`wPop`, bouton `#wok`). Diamants gagnés affichés avec `fmt`.
 - Labo : HUD sur une ligne (plusieurs étoiles = une pastille « N étoiles · gains ×… »), messages du labo un par un posés sur la barre d’objectif (`#tlab`), bouton ^ sous le Sac décalé, libellés fixes masqués en `tight2`, 8 chiffres flottants max.
 - Tests : tous sans erreur JS ; t301 adapté (gain lu dans la fenêtre de gain) ; nouveau t310. Simulation courte sans erreur (aucun changement d’équilibrage).
-
+- 19/12 22h17 : **3.1 publiée en officiel** à la demande de l’utilisateur (cache chaudron-v51).
