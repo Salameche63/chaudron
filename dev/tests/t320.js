@@ -8,7 +8,7 @@ await E("$('#splash')?.remove();document.querySelectorAll('.ov.on').forEach(o=>o
 console.log('combo (taps → ×)',await E("const c0=combo,u=S.ul&&S.ul.cmb;const r=[5,50,100,183,465,897,898,5000].map(c=>{combo=c;return c+'→'+cm().toFixed(1)}).join(' ');combo=c0;r"));
 console.log('Maître du rythme : ×5 à',await E("[0,5].map(l=>'niv '+l+' : '+Math.ceil(CMS(40)*(1-.08*l))+' taps').join(' | ')"));
 console.log('taps réels : combo après 60 taps rapides',await E("combo=0;lastTap=0;let r;for(let i=0;i<60;i++){lastTap=performance.now();combo++;}r=cmTx();combo=0;r"));
-console.log('super étoile :',await E("evs.fill(0);sst=0;sstCd=0;const b1=evM();evs[0]=20;evs[1]=20;const b2=evM();evs[2]=20;return_=0;''"),await E("new Promise(r=>setTimeout(()=>r(JSON.stringify({sst:Math.round(sst),evM:evM(),hud:!!document.querySelector('#hud .hss'),anim:!!document.querySelector('.sstar')})),1500))"));
+console.log('super étoile :',await E("evs.fill(0);sst=0;sstCd=0;evs[0]=20;evs[1]=20;evs[2]=20;evs[3]=20;const b4=evM();evs[4]=20;'4 étoiles : pas de super '+(b4===90)+' | 5 étoiles :'"),await E("new Promise(r=>setTimeout(()=>r(JSON.stringify({sst:Math.round(sst),evM:evM(),hud:!!document.querySelector('#hud .hss'),anim:!!document.querySelector('.sstar')})),1500))"));
 console.log('super étoile : pas deux fois de suite',await E("sst=0;new Promise(r=>setTimeout(()=>r(Math.round(sst)+' (attente '+Math.round((sstCd-performance.now())/1000)+' s)'),1200))"));
 await E("evs.fill(0);sst=0");
 console.log('furie : PV des 10 niveaux (× boss)',await E("const o=S.wo;o.beat=true;o.done=false;o.bmx=1e30;o.fyN=0;o.fy=null;[1,2,5,10].map(n=>n+':'+(fyBase()*Math.pow(FYM,n)/1e30).toFixed(1)).join(' ')"));

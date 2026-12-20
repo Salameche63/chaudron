@@ -1610,7 +1610,7 @@ function initShop(r){
 initShop();
 
 const evs=[0,0,0,0,0],evc=[0,0,0,0,0],STARM=[5,10,25,50,100];
-/* 3.2 : super étoile : 3 étoiles différentes actives en même temps → le bonus des étoiles est doublé 30 s (une fois toutes les 3 min) */
+/* 3.2 : super étoile : les 5 étoiles (argent, or, arc-en-ciel, enflammée, astrale) actives en même temps → le bonus des étoiles est doublé 30 s (une fois toutes les 3 min) */
 let sst=0,sstCd=0;const SSTD=30,SSTCD=180000;
 const evM=()=>{let m=0;evs.forEach((t,k)=>{if(t>0)m+=STARM[k]*Math.max(1,evc[k]);});if(m&&sst>0)m*=2;return m||1;},evT=()=>Math.max(...evs);
 const chestM=()=>{const n=Date.now();return (S.cbS>n?5:0)+(S.cbG>n?15:0)+(S.wbE>n?S.wbM:0)||1;};
@@ -1901,7 +1901,7 @@ const fx=$('#fx'),pot=$('#pot'),score=$('#score'),toast=$('#toast'),spoon=$('#sp
 const noteEl=document.getElementById('note'),hdrEl=document.querySelector('header');
 document.getElementById('hud').addEventListener('pointerdown',e=>{const c=e.target.closest('.hc');if(!c)return;e.preventDefault();e.stopPropagation();const k=c.dataset.s;
   if(k==='c')say('Combo '+cmTx()+' sur tes taps : il monte de 0,1 tant que tu tapes sans longue pause, de plus en plus lentement, jusqu’à ×5.');
-  else if(k==='S')say('Super étoile : 3 étoiles différentes actives en même temps ! Le bonus de tes étoiles est doublé pendant '+Math.ceil(sst)+' s.');
+  else if(k==='S')say('Super étoile : tes 5 étoiles brillent en même temps ! Le bonus de tes étoiles est doublé pendant '+Math.ceil(sst)+' s.');
   else{const n=evs.filter(t=>t>0).length;say((k==='t'?'Tes étoiles actives':'Étoile '+SNM[+k]+' ×'+STARM[+k]*Math.max(1,evc[+k]))+(n>1?' · tes '+n+' étoiles se cumulent':'')+' : elles s’ajoutent à tes autres boosts, tes gains sont ×'+xTxt(boostM()/Math.max(1,bmNoStar())).slice(1)+' grâce à elles.');}});
 var hdrLast=-1;function setHdr(){const v=Math.round(hdrEl.getBoundingClientRect().bottom+6);if(v!==hdrLast){hdrLast=v;document.documentElement.style.setProperty('--hdr',v+'px');}}
 setHdr();addEventListener('resize',setHdr);setTimeout(setHdr,500);
@@ -2080,7 +2080,7 @@ const astP=()=>Math.min(.5,.02+petB('a')+(potA('ast')?.2:0));
 const STAR=[{m:5,d:15},{m:10,d:15},{m:25,d:15},{m:50,d:18},{m:100,d:30}];
 const SNM=['argent','d’or','arc-en-ciel','enflammée','astrale'],SCOL=['#dfe5f2','#ffc24d','#d49bff','#ff7a2f','#7fd7ff'],evD=[1,1,1,1,1];
 function superStar(now){sst=SSTD;sstCd=now+SSTCD;S.st.sst=(S.st.sst||0)+1;
-  say('SUPER ÉTOILE ! Tes étoiles s’unissent : leur bonus est doublé pendant '+SSTD+' s');speak('Super étoile !!');flash('#ffe9a8');jingle(8);if(navigator.vibrate)navigator.vibrate([20,40,20,40,60]);
+  say('SUPER ÉTOILE ! Les 5 étoiles s’unissent : leur bonus est doublé pendant '+SSTD+' s');speak('Super étoile !!');flash('#ffe9a8');jingle(8);if(navigator.vibrate)navigator.vibrate([20,40,20,40,60]);
   if(view==='labo'&&!document.hidden){const e=document.createElement('div');e.className='sstar';e.innerHTML='<svg viewBox="0 0 100 100"><defs><linearGradient id="sstg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffe08a"/><stop offset=".55" stop-color="#d49bff"/><stop offset=".8" stop-color="#7fd7ff"/><stop offset="1" stop-color="#ff7a2f"/></linearGradient></defs><path d="M50 4 61 37 96 38 68 59 78 93 50 73 22 93 32 59 4 38 39 37Z" fill="url(#sstg)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><b>Super étoile !</b>';
     {const r=pot.getBoundingClientRect();e.style.left=(r.left+r.width/2)+'px';e.style.top=(r.top+r.height*.35)+'px';e.style.width=Math.min(220,r.width*.75)+'px';}document.body.appendChild(e);setTimeout(()=>e.remove(),2300);try{centerBurst('#ffe08a');}catch(_){}}
 }
@@ -4403,7 +4403,7 @@ setInterval(()=>{
   for(let k=0;k<5;k++)if(act[k]>0)act[k]=Math.max(0,act[k]-dt);
   for(let k=0;k<5;k++)if(evs[k]>0)evs[k]=Math.max(0,evs[k]-dt);
   if(sst>0)sst=Math.max(0,sst-dt);
-  if(sst<=0&&now>=sstCd&&!chX('b')&&evs.filter(t=>t>0).length>=3)superStar(now);
+  if(sst<=0&&now>=sstCd&&!chX('b')&&evs.every(t=>t>0))superStar(now);
   if(combo&&now-lastTap>700+30*up('com'))combo=0;
   if(S.boost>0){S.boost=Math.max(0,S.boost-dt);if(S.boost===0)S.bcd=cd();}else if(S.bcd>0)S.bcd=Math.max(0,S.bcd-dt*(potA('trb')?1.5:1));
   if(bloodT>0)bloodT=Math.max(0,bloodT-dt);chCheck();
