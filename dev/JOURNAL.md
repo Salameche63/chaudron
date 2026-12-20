@@ -177,3 +177,10 @@
 - Signalé : « problème de scroll sur cette page » (menu des grades, devenu long avec les points d’alchimie).
 - Cause : `render()` appelait `renderGr()` à chaque passage tant que le menu était ouvert → contenu reconstruit ~3 fois/s (mesuré : 10 fois en 3 s), ce qui casse le défilement au doigt sur iPhone. Corrigé : on ne reconstruit que si le contenu change (`grLastH`), position de défilement gardée ; carte `max-height:100%` (ne déborde plus sous les zones sûres).
 - 20/12 20h53 : **3.4 publiée en officiel** à la demande de l’utilisateur.
+
+## 2026-12-20 21h05 — 3.5 (bêta) : le vrai blocage du défilement
+- L’utilisateur : toujours impossible de défiler dans les grades après la 3.4.
+- Vraie cause : un `touchmove` global (anti-zoom/anti-rebond) annulait tout glissement du doigt hors de `.scroll` et `#qdc`. Le menu des grades (`.grc`), la roue plein écran (`#wc`, 40 px à défiler sur Android) et d’autres fenêtres ne défilaient donc qu’au programme, pas au doigt. Mon test 3.4 réglait `scrollTop` par programme : il ne pouvait pas le voir.
+- Correction : au `touchstart`, on cherche la zone qui défile vraiment sous le doigt (overflow auto/scroll + contenu plus grand) ; le glissement n’est bloqué que s’il n’y en a pas.
+- Vérifié avec de vrais gestes tactiles (CDP `Input.dispatchTouchEvent`, script /tmp/swipe.js) : grades 0 → 225 px par glissé (iPhone et Android), roue Android 0 → 40, boutique inchangée.
+
