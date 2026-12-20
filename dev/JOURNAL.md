@@ -146,3 +146,11 @@
 - Labo : HUD sur une ligne (plusieurs étoiles = une pastille « N étoiles · gains ×… »), messages du labo un par un posés sur la barre d’objectif (`#tlab`), bouton ^ sous le Sac décalé, libellés fixes masqués en `tight2`, 8 chiffres flottants max.
 - Tests : tous sans erreur JS ; t301 adapté (gain lu dans la fenêtre de gain) ; nouveau t310. Simulation courte sans erreur (aucun changement d’équilibrage).
 - 19/12 22h17 : **3.1 publiée en officiel** à la demande de l’utilisateur (cache chaudron-v51).
+
+## 2026-12-20 matin — passage quotidien
+- Parties (dernier envoi 20/12) : aucune nouvelle erreur JS (seule l’ancienne « reading 'c' » du 18/12, corrigée en 2.3), rien d’aberrant.
+  - `2tu314g2` (Salameche, iPhone, 3.1) : grade 6, Volcan, presque pas joué depuis la 3.1 (total 1,43e34 → 1,46e34).
+  - `scx8xito` (Monsterchaps, Android 360×697, 3.1) : grade 6, Volcan, pas de progression depuis le 19/12 (a juste ouvert la 3.1).
+  - `260c35m8` (Android 411×833, 3.1) : grade 4, Labo, 1re ascension, rythme occasionnel normal. `34rzb63b` : pas revenu.
+- Tests : tous sans erreur JS (t94 affiche `[]` sur deux lignes). Build `check` OK. Sim joueur normal 15 j : grade 7 + Abysses vers j14, aucune erreur ni valeur aberrante.
+- Rien corrigé, bêta inchangée (= officiel 3.1).
