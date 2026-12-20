@@ -21,10 +21,10 @@ window.__simRun=function(cfg){
     for(let k=0;k<5;k++)if(act[k]>0)act[k]=Math.max(0,act[k]-dt);
     for(let k=0;k<5;k++)if(evs[k]>0)evs[k]=Math.max(0,evs[k]-dt);
     if(S.boost>0){S.boost=Math.max(0,S.boost-dt);if(S.boost===0)S.bcd=cd();}else if(S.bcd>0)S.bcd=Math.max(0,S.bcd-dt*(potA('trb')?2:1));
-    {const pr=auto()*gm();if(pr>pk)pk=pr;if(window.__pkD){const b=dpsNow();if(b>(S.wo.pk||0))S.wo.pk=b;}}S.st.time+=dt;adv(dt);S.sag=(S.sag||0)+dt/3600*(active?3:1)*(S.wo.beat&&!S.wo.done?2:1);S.sagT=Date.now();
+    {const pr=auto()*gm();if(pr>pk)pk=pr;if(window.__pkD){const b=dpsNow();if(b>(S.wo.pk||0))S.wo.pk=b;}}S.st.time+=dt;adv(dt);paGain('t',dt/3600*(active?2:1));S.sagT=Date.now();
   }
   function bot(active){
-    const now=Date.now();try{mkCheck(wStage());}catch(e){}
+    const now=Date.now();try{mkCheck(wStage());}catch(e){}paPlace();
     if(active){
       if(S.boost<=0&&S.bcd<=0&&ulOn('fz'))ignite();
       SP.forEach((s,i)=>{if(spl(i)>0&&S.cd[i]<=now)cast(i);});
@@ -34,7 +34,7 @@ window.__simRun=function(cfg){
     buyAll();
     // expéditions
     if(ulOn('exp'))for(let sl=0;sl<exSlots();sl++){const x=S.ex[sl];
-      if(x&&now>=x.e){const d=exD(x.d),r=exRew(d);addN(r.el);S.pl[d]+=r.pl;S.dia+=r.dia;S.st.exp=(S.st.exp||0)+1;S.ex[sl]=null;if(S.eggs<5&&Math.random()<[.04,.07,.11,.16,.25,.3][d])S.eggs++;bagGive([[d,0]].concat(d>=2?[[d,1]]:[],d>=4?[[4,3]]:[]),null,true);}
+      if(x&&now>=x.e){const d=exD(x.d),r=exRew(d);addN(r.el);S.pl[d]+=r.pl;S.dia+=r.dia;S.st.exp=(S.st.exp||0)+1;paGain('ex',1);S.ex[sl]=null;if(S.eggs<5&&Math.random()<[.04,.07,.11,.16,.25,.3][d])S.eggs++;bagGive([[d,0]].concat(d>=2?[[d,1]]:[],d>=4?[[4,3]]:[]),null,true);}
       if(!S.ex[sl]){let d=0;for(let k=5;k>=0;k--)if(exOk(k)){d=k;break;}if(active&&cfg.shortEx)d=Math.min(d,1);if(typeof exLeft==='function'){if(exLeft()<1)continue;const k=todayK();if(!S.exd||S.exd.d!==k)S.exd={d:k,n:0};S.exd.n++;}S.ex[sl]={s:now,e:now+exDur(d),d};}}
     // familiers
     P.forEach((p,i)=>{let l=S.pt[i];while(l>0&&l<10&&S.pl[p.r]>=petCost(l,p.r)){S.pl[p.r]-=petCost(l,p.r);S.pt[i]=++l;}});
@@ -87,12 +87,12 @@ window.__simRun=function(cfg){
   for(let d=0;d<days;d++){
     let h=0;
     for(const [a,b] of sess){
-      if(a>h){S.t=Date.now();adv((a-h)*3600);S.sag=(S.sag||0)+(a-h)*(S.wo.beat&&!S.wo.done?2:1);S.sagT=Date.now();offline();offPay();document.querySelectorAll('.ov.on').forEach(x=>x.classList.remove('on'));h=a;bot(false);}
+      if(a>h){S.t=Date.now();adv((a-h)*3600);S.sagT=Date.now()-(a-h)*3600000;sagTick(false);offline();offPay();document.querySelectorAll('.ov.on').forEach(x=>x.classList.remove('on'));h=a;bot(false);}
       const dt=cfg.dt||2;let t=(b-a)*3600,k=0;sessEnd=simT+t;
       while(t>0){step(dt,true);if(++k%(cfg.botEvery||5)===0)bot(true);t-=dt;}
-      h=b;grDay();if(ulOn('mg')){S.st.mgp=(S.st.mgp|0)+1;}
+      h=b;grDay();if(ulOn('mg')){S.st.mgp=(S.st.mgp|0)+1;paGain('jx',2);}
     }
-    if(h<24){S.t=Date.now();adv((24-h)*3600);S.sag=(S.sag||0)+(24-h)*(S.wo.beat&&!S.wo.done?2:1);S.sagT=Date.now();offline();offPay();document.querySelectorAll('.ov.on').forEach(x=>x.classList.remove('on'));bot(false);}
+    if(h<24){S.t=Date.now();adv((24-h)*3600);S.sagT=Date.now()-(24-h)*3600000;sagTick(false);offline();offPay();document.querySelectorAll('.ov.on').forEach(x=>x.classList.remove('on'));bot(false);}
     grDay();
     {const n=grNext();log('== fin jour : gr '+(S.gr+1)+' '+GR[S.gr].nm+' monde '+(S.wo.w+1)+' jours '+S.days+' pic '+fmt(pk)+' TOT '+S.total.toExponential(2)+(S.wo.bh?' SIEGE '+Math.round((1-S.wo.bh.hp/S.wo.bh.max)*100)+'% hp '+fmt(S.wo.bh.max):'')+' exp '+(S.st.exp|0)+(n?' | '+n.T.map(t=>t.t.slice(0,18)+' '+fmt(Math.min(t.g,t.cur()))+'/'+fmt(t.g)).join(' ; '):''));}
   }

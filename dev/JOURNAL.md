@@ -163,3 +163,12 @@
 - Rythme réel de l’ami (sauvegardes) : 3,5 à 20 « PV de boss »/h → les 10 furies (≈170× le boss) en 1 à 3 jours, du même ordre que l’attente des heures (≈55 h pour lui) : une vraie alternative pour qui joue activement.
 - Tests : tous sans erreur ; nouveau t320. Simulations : normal G11 jour 43,5 (comme avant), gros joueur Abysses jour 8,9. Le bot de simulation est bien plus faible que les vrais joueurs sur les boss (siège du Volcan 71 h contre 2 h pour l’ami) : il ne sert pas à juger le rythme des furies.
 - 20/12 19h53 : **3.2 publiée en officiel** à la demande de l’utilisateur.
+
+## 2026-12-20 20h30 — 3.3 (bêta) : les heures d’alchimie deviennent des POINTS d’alchimie
+- Demande : « long et un peu chiant, mais pas que des heures » ; des points gagnés partout dans le jeu, à placer, achetables très cher, impossibles à tout prendre en une journée. Proposition validée en entier (y compris « placer ou garder » pour des savoirs).
+- `S.pa` réserve, `S.sag` = points placés (anciennes heures gardées 1 h = 1 point), `S.pad` compteurs du jour. Quotas/jour : temps 30 (1/h, 2/h en jeu), expéditions 20, objectifs/quêtes 10 (2/objectif, 6/coffre du jour), étoiles 10 (1 pour 10), ascensions 10 (1, Ultra 5), artisanat 5, roue/mini-jeux 6. Sans quota : gardien 25, boss 60, défi 15/palier, furie 5→30 (+150 au 10e), coffre de la semaine 10, marques/Hardcore (36/monde). Achat : 5 points pour 300×DWF diamants, ×2 par achat, 3/jour.
+- Épreuves de grade `pa` (`PAR=[60,600,1300,2100,3000,4000,5500]`, cumulés). Savoirs (`SAV`, 20 niv., coût 10+5×niv) : feu +3 % gains, main +5 % taps, astres +4 % durée des étoiles.
+- Écran : panneau « Points d’alchimie » dans le menu des grades (réserve, Placer tout, carnet du jour avec quotas, sources sans limite, achat, savoirs) ; pastille ✦N sur l’insigne de grade.
+- Simulations : normal G11 jour 39,5 (43,5 avant), ≈100 points/jour pour le bot qui fait tout ; gros joueur Abysses jour 6,9 (8,9 avant) puis freiné par les points (Grand Sage 2 100) : on ne peut plus foncer.
+- Tests : nouveau t330, t320 adapté (furies → points).
+

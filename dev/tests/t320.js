@@ -12,6 +12,6 @@ console.log('super étoile :',await E("evs.fill(0);sst=0;sstCd=0;evs[0]=20;evs[1
 console.log('super étoile : pas deux fois de suite',await E("sst=0;new Promise(r=>setTimeout(()=>r(Math.round(sst)+' (attente '+Math.round((sstCd-performance.now())/1000)+' s)'),1200))"));
 await E("evs.fill(0);sst=0");
 console.log('furie : PV des 10 niveaux (× boss)',await E("const o=S.wo;o.beat=true;o.done=false;o.bmx=1e30;o.fyN=0;o.fy=null;[1,2,5,10].map(n=>n+':'+(fyBase()*Math.pow(FYM,n)/1e30).toFixed(1)).join(' ')"));
-console.log('furie : 10 victoires',await E("const o=S.wo;S.gr=5;S.sag=100;o.sgb=0;let k=0;for(let i=0;i<12;i++){fyStart();if(o.fy){o.fy.hp=0;fyDown();k++;}}const g=GR[S.gr+1];k+' vaincus, fyN '+o.fyN+' | heures '+Math.round(S.sag)+' / demandé '+(g.tr.find(t=>t[0]==='days')||[0,0])[1]*SAGD+' | 11e refusé '+!o.fy"));
+console.log('furie : 10 victoires',await E("const o=S.wo;S.pa=0;S.pad=null;o.sgb=0;let k=0;for(let i=0;i<12;i++){fyStart();if(o.fy){o.fy.hp=0;fyDown();k++;}}k+' vaincus, fyN '+o.fyN+' | points gagnés '+Math.floor(S.pa)+' (175 + 150 attendus) | 11e refusé '+!o.fy"));
 await E("document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));goTo('plus',0)");
 console.log(errs);await b.close();})();
