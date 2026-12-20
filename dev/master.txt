@@ -843,6 +843,13 @@ body:not(.inlab) #hud{display:none}
 #hud .hc em{font-style:normal;font-weight:700;opacity:.8;font-size:11px}
 #hud .ht{--sc:#ffe9a8;color:#ffe9a8;font-weight:700}
 #hud .hcb{--sc:#ffb347;color:#ffd98a}
+#hud .hss{--sc:#ffe08a;color:#fff6d0;background:linear-gradient(90deg,rgba(255,200,80,.35),rgba(212,155,255,.35),rgba(127,215,255,.35)),rgba(18,10,36,.9);animation:hssp 1.2s ease-in-out infinite}
+@keyframes hssp{50%{box-shadow:inset 0 0 0 1.2px #ffe08a,0 0 12px rgba(255,224,138,.8)}}
+.sstar{position:fixed;left:50%;top:34%;width:46%;max-width:220px;transform:translate(-50%,-50%);pointer-events:none;z-index:60;display:flex;flex-direction:column;align-items:center;animation:sstin 2.2s ease-out forwards}
+.sstar svg{width:100%;filter:drop-shadow(0 0 18px #ffe08a) drop-shadow(0 0 40px rgba(212,155,255,.8));animation:sstr 2.2s linear}
+.sstar b{margin-top:-6px;font-size:22px;font-weight:900;color:#fff6d0;text-shadow:0 2px 0 #7a3c00,0 0 14px #ffb820;white-space:nowrap}
+@keyframes sstin{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}30%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-80%) scale(.9)}}
+@keyframes sstr{to{transform:rotate(144deg)}}
 /* 3.1 : HUD sur une seule ligne, messages du labo posés sur la barre d’objectif */
 #hud{flex-wrap:nowrap;overflow:hidden;max-width:calc(100% - 8px)}
 #hud .hc{flex:none;height:21px;font-size:11.5px;padding:0 8px}
@@ -1601,7 +1608,9 @@ function initShop(r){
 initShop();
 
 const evs=[0,0,0,0,0],evc=[0,0,0,0,0],STARM=[5,10,25,50,100];
-const evM=()=>{let m=0;evs.forEach((t,k)=>{if(t>0)m+=STARM[k]*Math.max(1,evc[k]);});return m||1;},evT=()=>Math.max(...evs);
+/* 3.2 : super étoile : 3 étoiles différentes actives en même temps → le bonus des étoiles est doublé 30 s (une fois toutes les 3 min) */
+let sst=0,sstCd=0;const SSTD=30,SSTCD=180000;
+const evM=()=>{let m=0;evs.forEach((t,k)=>{if(t>0)m+=STARM[k]*Math.max(1,evc[k]);});if(m&&sst>0)m*=2;return m||1;},evT=()=>Math.max(...evs);
 const chestM=()=>{const n=Date.now();return (S.cbS>n?5:0)+(S.cbG>n?15:0)+(S.wbE>n?S.wbM:0)||1;};
 let brewSet=false;
 let combo=0,lastTap=0,tier=0,view='labo',qnew=false,spNew=false,skNew=false,gsub=0,rsub=0,selN=0,torAcc=0;
@@ -1889,7 +1898,8 @@ const MUS=(function(){
 const fx=$('#fx'),pot=$('#pot'),score=$('#score'),toast=$('#toast'),spoon=$('#spoon');
 const noteEl=document.getElementById('note'),hdrEl=document.querySelector('header');
 document.getElementById('hud').addEventListener('pointerdown',e=>{const c=e.target.closest('.hc');if(!c)return;e.preventDefault();e.stopPropagation();const k=c.dataset.s;
-  if(k==='c')say('Combo '+cmTx()+' sur tes taps : il monte tant que tu tapes sans longue pause (max ×'+cmCap().toFixed(1).replace('.',',')+').');
+  if(k==='c')say('Combo '+cmTx()+' sur tes taps : il monte de 0,1 tant que tu tapes sans longue pause, de plus en plus lentement, jusqu’à ×5.');
+  else if(k==='S')say('Super étoile : 3 étoiles différentes actives en même temps ! Le bonus de tes étoiles est doublé pendant '+Math.ceil(sst)+' s.');
   else{const n=evs.filter(t=>t>0).length;say((k==='t'?'Tes étoiles actives':'Étoile '+SNM[+k]+' ×'+STARM[+k]*Math.max(1,evc[+k]))+(n>1?' · tes '+n+' étoiles se cumulent':'')+' : elles s’ajoutent à tes autres boosts, tes gains sont ×'+xTxt(boostM()/Math.max(1,bmNoStar())).slice(1)+' grâce à elles.');}});
 var hdrLast=-1;function setHdr(){const v=Math.round(hdrEl.getBoundingClientRect().bottom+6);if(v!==hdrLast){hdrLast=v;document.documentElement.style.setProperty('--hdr',v+'px');}}
 setHdr();addEventListener('resize',setHdr);setTimeout(setHdr,500);
@@ -2067,6 +2077,11 @@ function addN(v){
 const astP=()=>Math.min(.5,.02+petB('a')+(potA('ast')?.2:0));
 const STAR=[{m:5,d:15},{m:10,d:15},{m:25,d:15},{m:50,d:18},{m:100,d:30}];
 const SNM=['argent','d’or','arc-en-ciel','enflammée','astrale'],SCOL=['#dfe5f2','#ffc24d','#d49bff','#ff7a2f','#7fd7ff'],evD=[1,1,1,1,1];
+function superStar(now){sst=SSTD;sstCd=now+SSTCD;S.st.sst=(S.st.sst||0)+1;
+  say('SUPER ÉTOILE ! Tes étoiles s’unissent : leur bonus est doublé pendant '+SSTD+' s');speak('Super étoile !!');flash('#ffe9a8');jingle(8);if(navigator.vibrate)navigator.vibrate([20,40,20,40,60]);
+  if(view==='labo'&&!document.hidden){const e=document.createElement('div');e.className='sstar';e.innerHTML='<svg viewBox="0 0 100 100"><defs><linearGradient id="sstg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffe08a"/><stop offset=".55" stop-color="#d49bff"/><stop offset=".8" stop-color="#7fd7ff"/><stop offset="1" stop-color="#ff7a2f"/></linearGradient></defs><path d="M50 4 61 37 96 38 68 59 78 93 50 73 22 93 32 59 4 38 39 37Z" fill="url(#sstg)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><b>Super étoile !</b>';
+    {const r=pot.getBoundingClientRect();e.style.left=(r.left+r.width/2)+'px';e.style.top=(r.top+r.height*.35)+'px';e.style.width=Math.min(220,r.width*.75)+'px';}document.body.appendChild(e);setTimeout(()=>e.remove(),2300);try{centerBurst('#ffe08a');}catch(_){}}
+}
 function spawnGold(fk){
   const r0=Math.random(),k=fk>=0?fk:Math.random()<astP()?4:r0<.51?0:r0<.816?1:r0<.949?2:3;
   const b=document.createElement('button');b.className='gstar gs'+k;b.dataset.k=k;if(k===4){speak('Une étoile astrale !!');if(fk<0){say('Une étoile astrale traverse le ciel : ×100 !');flash('#7fd7ff');}}else if(k===3)speak('Une étoile enflammée !');else if(k===2)speak('Un arc-en-ciel !');b.innerHTML=ICN('gstar');
@@ -2093,8 +2108,12 @@ function spawnGold(fk){
 function goldLoop(d){setTimeout(()=>{if(!document.hidden&&view==='labo')spawnGold();goldLoop((25000+Math.random()*35000)*Math.max(.3,1-.06*up('con')-sk('g')-.05*en(9)-.08*ash('sta'))*(potA('enc')?.67:1)*(twk(2)?2:1)*(twk(4)?.5:1));},d);}
 
 /* ---------- Tap ---------- */
-/* 3.0 : combo décimal : +0,1 tous les 5 taps sans longue pause (×2 à 50 taps), plafond ×2 relevé par « Maître du rythme » (éclats, +0,2/niveau, max ×3) */
-const cmCap=()=>2+.2*ash('cmb'),cm=()=>Math.min(cmCap(),1+Math.floor(combo/5)/10),cmTx=()=>'×'+cm().toFixed(1).replace('.',',');
+/* 3.2 : combo décimal jusqu’à ×5, de 0,1 en 0,1 : 5 taps par palier jusqu’à ×2 (50 taps), puis chaque palier demande 1,5 tap de plus
+   (×3 ≈ 183 taps, ×4 ≈ 465, ×5 ≈ 898). « Maître du rythme » (éclats) : il faut 8 % de taps en moins par niveau (max −40 %). */
+const CMS=k=>k<=10?5*k:50+5*(k-10)+.75*(k-10)*(k-9),cmF=()=>1-.08*Math.min(5,ash('cmb'));
+const cmK=()=>{const t=combo/cmF();let k=0;while(k<40&&CMS(k+1)<=t)k++;return k;};
+const cmCap=()=>5,cm=()=>1+cmK()/10,cmTx=()=>'×'+cm().toFixed(1).replace('.',',');
+const cmP=()=>{const k=cmK();if(k>=40)return 1;const a=CMS(k)*cmF(),b=CMS(k+1)*cmF();return Math.max(0,Math.min(1,(combo-a)/(b-a)));};
 /* 2.5 : trouvailles au hasard à chaque tap du pouce (pas les mains fantômes) :
    1/2500 diamants · 1/5000 tour de roue offert · 1/7500 éclats · 1/10000 œuf · 1/50000 skin secret */
 const TLK=[[1/50000,'skin'],[1/10000,'egg'],[1/7500,'ecl'],[1/5000,'spin'],[1/2500,'dia']];
@@ -2140,8 +2159,8 @@ pot.addEventListener('pointerdown',e=>{
    if(!S.lite&&now2-petHopT>520){petHopT=now2;const pe=$('#pets');pe.classList.remove('hp');void pe.offsetWidth;pe.classList.add('hp');setTimeout(()=>pe.classList.remove('hp'),430);}}
   e.preventDefault();
   const nowT=performance.now();if(nowT-lastTap<45)return;
-  combo=(nowT-lastTap<700+30*up('com'))?combo+1:1;lastTap=nowT;
-  if(combo===30)speak('Ça chauffe !');else if(combo===100)speak('Je bous de joie !');if(combo>5&&combo%5===0&&cm()<cmCap()){const ce=document.querySelector('#hud .hcb');if(ce)ce.animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:180});}
+  const ck0=cmK();combo=(nowT-lastTap<700+30*up('com'))?combo+1:1;lastTap=nowT;
+  if(combo===30)speak('Ça chauffe !');else if(combo===100)speak('Je bous de joie !');if(cmK()>ck0){if(cmK()===40)say('Combo maximum : ×5 sur tes taps !');const ce=document.querySelector('#hud .hcb');if(ce)ce.animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:180});}
   const crit=Math.random()<chance()||(up('kcr')>0&&S.st.taps%10===9);
   const val=perTap()*(crit?critM():1)*mult()*cm()*ragM()*(chX('t')?0:1);
   addN(val);
@@ -3115,8 +3134,9 @@ function renderMap(){
       else{let body,btn='';
         if(o.g<2)body='<small>'+ICN('lock')+' Bats d’abord les deux gardiens.</small>';
         else if(o.beat){body='<small class="ok">'+ICN('check')+' Vaincu ! Relique : '+w.rel+' ('+w.rd+')</small>';
-          if(o.fy){const p=1-o.fy.hp/o.fy.max,eta=o.fy.hp/Math.max(1,avg);body+='<div class="fyb"><b class="fyt">En furie · niveau '+(o.fy.lv+1)+'</b><div class="bhp fy"><b style="width:'+(100-p*100).toFixed(1)+'%"></b></div><small>'+fmt(o.fy.hp)+' / '+fmt(o.fy.max)+' PV · environ '+etaTxt(eta)+' à ton rythme</small></div>';}
-          else{body+='<div class="fyb"><span class="fyd">Il peut revenir en furie, plus fort à chaque fois. Chaque victoire : +4 % de gains pour toujours, éclats, perles et heures d’alchimie.</span><button class="pb sm gold" data-fy="1">Réveiller sa fureur (niveau '+((o.fyN|0)+2)+')</button></div>';}
+          if(o.fy){const p=1-o.fy.hp/o.fy.max,eta=o.fy.hp/Math.max(1,avg);body+='<div class="fyb"><b class="fyt">En furie · '+o.fy.lv+'/'+FYMAX+'</b><div class="bhp fy"><b style="width:'+(100-p*100).toFixed(1)+'%"></b></div><small>'+fmt(o.fy.hp)+' / '+fmt(o.fy.max)+' PV · environ '+etaTxt(eta)+' à ton rythme</small></div>';}
+          else if((o.fyN|0)>=FYMAX){body+='<div class="fyb"><span class="fyd ok">'+ICN('check')+' Les '+FYMAX+' boss en furie de ce monde sont vaincus.</span></div>';}
+          else{body+='<div class="fyb"><span class="fyd">Il peut revenir en furie '+FYMAX+' fois, plus fort à chaque fois. Chaque victoire : +4 % de gains pour toujours, éclats, perles et heures d’alchimie. Le '+FYMAX+'<sup>e</sup> termine d’un coup les heures d’alchimie demandées pour ton prochain grade.</span><button class="pb sm gold" data-fy="1">Réveiller sa fureur ('+((o.fyN|0)+1)+'/'+FYMAX+')</button></div>';}
           body+='<small class="mute">Maîtrise : +'+(4*(S.mas|0))+' % · heures d’alchimie gagnées en combattant ici : '+Math.floor(o.sgb||0)+' / '+SGBMAX+'</small>';}
         else if(!o.bh){body='<small>Un siège long : chaque goutte d’élixir que tu produis lui inflige des dégâts, même hors ligne. Gare à ses malédictions !</small>';btn='<button class="pb sm gold" data-sg="1">Lancer le siège</button>';}
         else{const p=1-o.bh.hp/o.bh.max,eta=o.bh.hp/Math.max(1,avg);body='<div class="bhp"><b style="width:'+(100-p*100).toFixed(1)+'%"></b></div><small>'+fmt(o.bh.hp)+' / '+fmt(o.bh.max)+' PV · environ '+etaTxt(eta)+' à ton rythme</small>';}
@@ -3182,14 +3202,16 @@ function siegeStart(){const o=S.wo;if(o.g<2||o.bh||o.beat)return;/* 2.3 : au moi
   const mx=Math.max(SHP[Math.min(o.w,6)],Math.max(o.pk||0,auto()*gm())*3600*6,o.w>0?(o.pp||0)*PPB:0);o.bh={hp:mx,max:mx};say('Siège lancé contre '+WORLDS[o.w].en[2].nm+' !');jingle(4);flash(WORLDS[o.w].en[2].col);save();bsTick();}
 function siegeHit(v){const o=S.wo;if(!o.bh||o.beat)return;o.bh.hp-=v;if(o.bh.hp<=0)bossDown();}
 /* 2.12 : boss en furie (niveaux sans fin après la victoire) + heures d’alchimie gagnées en combattant (plafond par monde) */
-const FYM=3,SGBMAX=36;
+const FYM=1.5,FYMAX=10,SGBMAX=36;/* 3.2 : 10 boss en furie par monde (PV ×1,5 à chaque fois) ; le 10e termine les heures d’alchimie demandées */
 const fyBase=()=>{const o=S.wo;return o.bmx>0?o.bmx:Math.max(SHP[Math.min(o.w,6)],(o.pp||0)*PPB);};
 function sagBonus(h,why){const o=S.wo;o.sgb=+o.sgb||0;const g=Math.max(0,Math.min(h,SGBMAX-o.sgb));if(g<=0)return '';o.sgb+=g;S.sag=(+S.sag||0)+g;return ' · +'+(Math.round(g*10)/10).toString().replace('.',',')+' h d’alchimie';}
-function fyStart(){const o=S.wo;if(!o.beat||o.done||o.fy)return;const n=(o.fyN|0)+1,mx=fyBase()*Math.pow(FYM,n);o.fy={lv:n,hp:mx,max:mx};say((WORLDS[o.w].en[2].nm)+' entre en furie (niveau '+(n+1)+') !');jingle(4);flash('#ff4d6d');save();}
+function fyStart(){const o=S.wo;if(!o.beat||o.done||o.fy||(o.fyN|0)>=FYMAX)return;const n=(o.fyN|0)+1,mx=fyBase()*Math.pow(FYM,n);o.fy={lv:n,hp:mx,max:mx};say((WORLDS[o.w].en[2].nm)+' entre en furie ('+n+'/'+FYMAX+') !');jingle(4);flash('#ff4d6d');save();}
+if((S.fyv|0)<2){const o=S.wo;S.fyv=2;try{if(o&&o.fy&&o.fy.max>0){const f=Math.max(0,Math.min(1,o.fy.hp/o.fy.max)),mx=fyBase()*Math.pow(FYM,o.fy.lv);o.fy.max=mx;o.fy.hp=mx*f;}}catch(e){}}
 function fyHit(v){const o=S.wo;if(!o.fy)return;o.fy.hp-=v;if(o.fy.hp<=0)fyDown();}
 function fyDown(){const o=S.wo,n=o.fy.lv;o.fy=null;o.fyN=n;S.mas=(S.mas|0)+1;S.st.fyk=(S.st.fyk|0)+1;
-  const e=2*(1+o.w),r=Math.min(5,o.w);S.sh+=e;S.pl[r]+=4+n;const hb=sagBonus(10*Math.pow(.8,n-1));
-  showStory('Boss en furie vaincu',WORLDS[o.w].en[2].nm+' · niveau '+(n+1),'Ta maîtrise grandit : +4 % de gains pour toujours (total +'+(4*S.mas)+' %).','<small style="font-size:13px;font-weight:600;color:var(--mute)">'+SHD+' +'+e+' éclats · '+(4+n)+' perles '+PRAR[r].pn+'s'+hb+'</small>');
+  const e=2*(1+o.w),r=Math.min(5,o.w);S.sh+=e;S.pl[r]+=4+n;const hb=sagBonus(10*Math.pow(.8,n-1));let fin='';
+  if(n>=FYMAX){const g=GR.slice(S.gr+1).find(x=>x.tr.some(t=>t[0]==='days'));if(g){const need=g.tr.find(t=>t[0]==='days')[1]*SAGD;if((+S.sag||0)<need){S.sag=need;fin='<br><b style="color:var(--gold)">Les '+FYMAX+' boss en furie sont vaincus : tes heures d’alchimie pour le grade '+g.nm+' sont terminées !</b>';}else fin='<br><b style="color:var(--gold)">Les '+FYMAX+' boss en furie sont vaincus ! Tu avais déjà toutes tes heures d’alchimie.</b>';}else fin='<br><b style="color:var(--gold)">Les '+FYMAX+' boss en furie sont vaincus !</b>';}
+  showStory('Boss en furie vaincu',WORLDS[o.w].en[2].nm+' · furie '+n+'/'+FYMAX,'Ta maîtrise grandit : +4 % de gains pour toujours (total +'+(4*S.mas)+' %).'+fin,'<small style="font-size:13px;font-weight:600;color:var(--mute)">'+SHD+' +'+e+' éclats · '+(4+n)+' perles '+PRAR[r].pn+'s'+hb+'</small>');
   centerBurst('#ff4d6d');flash('#ff4d6d');jingle(6);save();}
 function bossDown(){const o=S.wo,w=WORLDS[o.w];o.bmx=o.bh?o.bh.max:o.bmx;o.bh=null;o.beat=true;if(!Array.isArray(o.bt))o.bt=[];if(o.bt[o.w]==null)o.bt[o.w]=S.days|0;if(!o.rel.includes(o.w))o.rel.push(o.w);S.st.wkill=(S.st.wkill||0)+1;
   const it=bagGive([[4,3],[4,2],[3,2]],[14],true);if(S.eggs<5)S.eggs++;
@@ -3374,8 +3396,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=103,VERS='3.1';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
+const VER=104,VERS='3.2';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
+ [104,'3.2','Le combo de taps peut maintenant monter bien plus haut… si tu tiens le rythme.','Une surprise quand plusieurs étoiles brillent en même temps.','Les boss en furie ont une fin, et elle vaut le coup.'],
  [103,'3.1','La roue magique fait peau neuve.','Tes familiers changent vraiment d’apparence en s’éveillant.','Le laboratoire encore plus dégagé : les messages ne cachent plus le chaudron.'],
  [102,'3.0','Grand ménage du laboratoire : le chaudron respire, tout est plus lisible.','Les gains pendant ton absence arrivent bien dans ta réserve.','Le combo de taps monte en continu.','Appui long sur un sortilège : lancement automatique.','Familiers, roue, sac et quêtes : plein de petites nouveautés à découvrir.'],
  [101,'2.14','Les bonus affichent maintenant leur vrai effet sur tes gains.','Le temps restant du boss est plus fiable.'],
@@ -3631,7 +3654,7 @@ const ASH=[
   {id:'boo',nm:'Amplificateur',ic:'burst',d:'Quand un boost est actif, le boost total monte encore.',max:5,c:l=>4+4*l,e:l=>'boost total +'+4*l},
   {id:'sta',nm:'Pluie d’étoiles',ic:'gstar',d:'Les étoiles apparaissent plus souvent.',max:5,c:l=>3+3*l,e:l=>'−'+8*l+' % d’attente'},
   {id:'off',nm:'Rêves dorés',ic:'moon',d:'Tu gagnes plus quand le jeu est fermé.',max:4,c:l=>2+2*l,e:l=>'hors ligne +'+25*l+' %'},
-  {id:'cmb',nm:'Maître du rythme',ic:'note',d:'Ton combo de taps peut monter plus haut.',max:5,c:l=>4+3*l,e:l=>'combo jusqu’à ×'+(2+.2*l).toFixed(1).replace('.',',')}]},
+  {id:'cmb',nm:'Maître du rythme',ic:'note',d:'Ton combo de taps monte plus vite vers ×5.',max:5,c:l=>4+3*l,e:l=>'il faut '+(8*l)+' % de taps en moins'}]},
  {k:'pro',t:'Progression',ic:'hourglass',a:[
   {id:'hed',nm:'Mémoire du labo',ic:'alembic',d:'Après chaque ascension ou Ultra Ascension, tes 4 premiers objets repartent déjà montés.',max:5,c:l=>Math.ceil(3*Math.pow(1.5,l)),e:l=>'niveau '+10*l+' au départ'},
   {id:'dst',nm:'Trésor de départ',ic:'dia',d:'Chaque Ultra Ascension commence avec des diamants pour racheter tes étoiles bleues.',max:5,c:l=>Math.ceil(2*Math.pow(1.6,l)),e:l=>8*l*l+' diamants au départ'},
@@ -4223,10 +4246,10 @@ function render(){
   document.body.classList.toggle('frenzy',S.boost>0||evT()>0);
   document.body.classList.toggle('rage',act[2]>0);
   spoon.classList.toggle('fast',act[0]>0||act[2]>0);
-  {const h=[];if(!chX('b')){const on=[4,3,2,1,0].filter(q=>evs[q]>0);
+  {const h=[];if(!chX('b')){const on=[4,3,2,1,0].filter(q=>evs[q]>0);if(sst>0)h.push('<span class="hc hss" data-s="S" style="--p:'+(sst/SSTD).toFixed(2)+'">✦ Super ×2<em>'+Math.ceil(sst)+' s</em></span>');
     if(on.length===1){const q=on[0];h.push('<span class="hc" data-s="'+q+'" style="--sc:'+SCOL[q]+';--p:'+Math.min(1,evs[q]/evD[q]).toFixed(2)+'">★ ×'+STARM[q]*Math.max(1,evc[q])+'<em>'+Math.ceil(evs[q])+' s</em></span>');}
     else if(on.length>1){const q0=on.reduce((a,q)=>evs[q]<evs[a]?q:a,on[0]);h.push('<span class="hc hst" data-s="t" style="--sc:'+SCOL[on[0]]+';--p:'+Math.min(1,evs[q0]/evD[q0]).toFixed(2)+'"><i class="hsd">'+on.map(q=>'<i style="background:'+SCOL[q]+'"></i>').join('')+'</i>'+on.length+' étoiles · gains '+xTxt(boostM()/Math.max(1,bmNoStar()))+'<em>'+Math.ceil(evs[q0])+' s</em></span>');}}
-   if(cm()>1)h.push('<span class="hc hcb" data-s="c">Combo '+cmTx()+'</span>');
+   if(cm()>1)h.push('<span class="hc hcb" data-s="c" style="--p:'+cmP().toFixed(2)+'">Combo '+cmTx()+'</span>');
    setHT($('#hud'),h.join(''));}
   const nxT=TH[tier+1];$('#tbar b').style.width=(nxT?Math.min(100,(S.total-TH[tier])/(nxT-TH[tier])*100):100)+'%';
   $('#chip').classList.toggle('on',S.ess>0||S.dia>0);setTx($('#chipn'),fmt(S.dia));
@@ -4377,6 +4400,8 @@ setInterval(()=>{
   if(view==='labo'&&!document.hidden&&autoT()>0){ghAcc+=Math.min(autoT(),S.lite?2:5)*dt;if(ghAcc>=1){ghAcc=ghAcc>3?0:ghAcc-1;ghostTap();}}else ghAcc=0;
   for(let k=0;k<5;k++)if(act[k]>0)act[k]=Math.max(0,act[k]-dt);
   for(let k=0;k<5;k++)if(evs[k]>0)evs[k]=Math.max(0,evs[k]-dt);
+  if(sst>0)sst=Math.max(0,sst-dt);
+  if(sst<=0&&now>=sstCd&&!chX('b')&&evs.filter(t=>t>0).length>=3)superStar(now);
   if(combo&&now-lastTap>700+30*up('com'))combo=0;
   if(S.boost>0){S.boost=Math.max(0,S.boost-dt);if(S.boost===0)S.bcd=cd();}else if(S.bcd>0)S.bcd=Math.max(0,S.bcd-dt*(potA('trb')?1.5:1));
   if(bloodT>0)bloodT=Math.max(0,bloodT-dt);chCheck();
