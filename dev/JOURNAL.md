@@ -162,4 +162,4 @@
 - Furie : `FYMAX=10` par monde, PV ×1,5 par furie au lieu de ×3 (`FYM`) sinon le 10e était inatteignable (10e = 58× le boss au lieu de 59 000×). Au 10e : `S.sag` monte jusqu’aux heures demandées par le prochain grade qui en exige. Migration `S.fyv=2` : furie en cours recalculée, même part restante (ami : furie 5 à 57 %, 36,4 Dc PV au lieu de 1,17 Ud).
 - Rythme réel de l’ami (sauvegardes) : 3,5 à 20 « PV de boss »/h → les 10 furies (≈170× le boss) en 1 à 3 jours, du même ordre que l’attente des heures (≈55 h pour lui) : une vraie alternative pour qui joue activement.
 - Tests : tous sans erreur ; nouveau t320. Simulations : normal G11 jour 43,5 (comme avant), gros joueur Abysses jour 8,9. Le bot de simulation est bien plus faible que les vrais joueurs sur les boss (siège du Volcan 71 h contre 2 h pour l’ami) : il ne sert pas à juger le rythme des furies.
-
+- 20/12 19h53 : **3.2 publiée en officiel** à la demande de l’utilisateur.
