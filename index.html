@@ -758,7 +758,7 @@ textarea#exa{width:100%;background:rgba(0,0,0,.35);color:var(--ink);border:1px s
 #grb.rdy{box-shadow:inset 0 0 0 2px var(--gold),0 0 16px rgba(255,215,106,.65);animation:grp 1.4s ease-in-out infinite}
 #grb.rdy b{color:var(--gold)}
 @keyframes grp{50%{transform:scale(1.06)}}
-.grc{gap:14px;max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain}
+.grc{gap:14px;max-height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #grb2{display:flex;flex-direction:column;gap:14px}
 /* 3.3 : points d’alchimie */
 .pah{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -3418,8 +3418,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=105,VERS='3.3';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
+const VER=106,VERS='3.4';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
+ [106,'3.4','Le menu des grades défile de nouveau sans accroc.'],
  [105,'3.3','Les heures d’alchimie deviennent des points d’alchimie : tout ce que tu fais dans le jeu en rapporte.','Place-les pour monter de grade… ou investis-les dans de nouveaux savoirs.','Tes heures déjà gagnées sont gardées.'],
  [104,'3.2','Le combo de taps peut maintenant monter bien plus haut… si tu tiens le rythme.','Une surprise quand plusieurs étoiles brillent en même temps.','Les boss en furie ont une fin, et elle vaut le coup.'],
  [103,'3.1','La roue magique fait peau neuve.','Tes familiers changent vraiment d’apparence en s’éveillant.','Le laboratoire encore plus dégagé : les messages ne cachent plus le chaudron.'],
@@ -3930,6 +3931,7 @@ function paPanel(){
    +SAV.map((x,k)=>{const l=savL(k),c=savC(l),mx=l>=SAVMAX;return '<div class="psvc"><span class="gri">'+ICN(x.ic)+'</span><span class="grtt"><b>'+x.nm+' <em>'+l+'/'+SAVMAX+'</em></b><small>'+x.d(l)+(mx?'':' → '+x.d(l+1).replace(/^\+/,'+'))+'</small></span><button class="pb sm" data-sv="'+k+'"'+(!mx&&a>=c?'':' disabled')+'>'+(mx?'Max':c+' pts')+'</button></div>';}).join('')
    +'</div><small class="mute">Placer fait avancer tes grades ; un savoir te rend plus fort mais garde ces points hors de tes grades. À toi de choisir !</small></div>';
   return h;}
+var grLastH='';
 function renderGr(full){
   const g=GR[S.gr],n=grNext();
   let h='<div class="grh">'+emb(g,1)+'<div><small class="mute">Grade '+(S.gr+1)+' sur '+GR.length+'</small><b>'+g.nm+'</b><small class="mute">Objets à prix normal jusqu’au niveau '+g.cap+' · gains ×'+grBon().toFixed(2).replace('.',',')+'</small></div></div>';
@@ -3946,7 +3948,8 @@ function renderGr(full){
       G2.T.forEach(t=>{const c=Math.min(t.g,t.cur()),ok=c>=t.g;h+='<div class="grr'+(ok?' ok':'')+'"><span class="gri">'+ICN(ok?'check':t.ic)+'</span><span class="grtt"><b>'+t.t+'</b>'+(t.g>1?'<i><u style="width:'+Math.round(c/t.g*100)+'%"></u></i><small>'+fmt(c)+' / '+fmt(t.g)+'</small>':'')+'</span></div>';});
       h+='</div></div>';}}
   h+='<details class="grl"><summary>Tous les grades</summary>'+GR.map((x,i)=>'<div class="grli'+(i<S.gr?' pa':i===S.gr?' cu':'')+'">'+emb(x)+'<b>'+x.nm+'</b><small>niv '+x.cap+(WGR.indexOf(i)>0?' · '+WORLDS[WGR.indexOf(i)].nm:'')+'</small></div>').join('')+'</details>';
-  const box=$('#grb2'),op=box.querySelector('details')?.open;box.innerHTML=h;if(op)box.querySelector('details').open=true;
+  const box=$('#grb2');if(!full&&h===grLastH)return;grLastH=h;/* 3.3.1 : le menu était reconstruit à chaque image → le défilement se bloquait sur iPhone */
+  const op=box.querySelector('details')?.open;const st=box.closest('.grc')?box.closest('.grc').scrollTop:0;box.innerHTML=h;if(op)box.querySelector('details').open=true;if(!full&&box.closest('.grc'))box.closest('.grc').scrollTop=st;
   const b=$('#grup');if(b)b.addEventListener('click',grUp);
   {const p=$('#paP');if(p)p.addEventListener('click',()=>{const n=paPlace();if(n){say(n+' point'+(n>1?'s':'')+' d’alchimie placé'+(n>1?'s':''));jingle(3);save();grKey='';renderGr();}});
    const q=$('#paB');if(q)q.addEventListener('click',()=>{if(paBuy()){say('+'+PABN0+' points d’alchimie achetés');blip(700,.08);save();renderGr();}});

@@ -176,4 +176,4 @@
 ## 2026-12-20 21h — 3.4 (bêta) : défilement du menu des grades
 - Signalé : « problème de scroll sur cette page » (menu des grades, devenu long avec les points d’alchimie).
 - Cause : `render()` appelait `renderGr()` à chaque passage tant que le menu était ouvert → contenu reconstruit ~3 fois/s (mesuré : 10 fois en 3 s), ce qui casse le défilement au doigt sur iPhone. Corrigé : on ne reconstruit que si le contenu change (`grLastH`), position de défilement gardée ; carte `max-height:100%` (ne déborde plus sous les zones sûres).
-
+- 20/12 20h53 : **3.4 publiée en officiel** à la demande de l’utilisateur.
