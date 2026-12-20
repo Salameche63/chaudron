@@ -171,4 +171,4 @@
 - Écran : panneau « Points d’alchimie » dans le menu des grades (réserve, Placer tout, carnet du jour avec quotas, sources sans limite, achat, savoirs) ; pastille ✦N sur l’insigne de grade.
 - Simulations : normal G11 jour 39,5 (43,5 avant), ≈100 points/jour pour le bot qui fait tout ; gros joueur Abysses jour 6,9 (8,9 avant) puis freiné par les points (Grand Sage 2 100) : on ne peut plus foncer.
 - Tests : nouveau t330, t320 adapté (furies → points).
-
+- 20/12 20h48 : **3.3 publiée en officiel** à la demande de l’utilisateur.
