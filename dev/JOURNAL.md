@@ -239,3 +239,4 @@
 - Signalé par l’utilisateur : après un passage en paysage puis retour en portrait, les touchers ne répondent plus bien ; seul fermer/rouvrir répare. NON reproductible sous Chromium (mise en page identique avant/après) → hypothèse : décalage de Safari entre l’image et les touchers.
 - Fait : sur iPhone, au retour en portrait, sauvegarde + redémarrage automatique sans écran d’accueil ; étoiles, sorts, combo, turbo et onglet repris (`ROTK`, sessionStorage). Android : pas de redémarrage. Perdus : combat de gardien ou mini-jeu en cours.
 - À CONFIRMER par l’utilisateur sur son iPhone (un rechargement pourrait ne pas suffire là où fermer/rouvrir suffit). La page de test affiche les mesures de la dernière rotation. Test t440.
+- 2026-12-21 : 4.2 passée en officiel à la demande de l’utilisateur (cache chaudron-v60).
