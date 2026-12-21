@@ -228,3 +228,6 @@
 - 4.0 (suite, demande de l’utilisateur : trop bon marché, pas avant le monde 3) : Merveilles fermées avant le Volcan ; prix 25 k / 50 k / 100 k / 200 k (Volcan) et 1,5 M (Mémoire du ciel, Abysses). Calés sur les éclats gagnés par Ultra Ascension : Volcan ≈ 50 k (utilisateur), 30–110 k (sim normale), ≈ 200 k (ami) ; Abysses ≈ 400–600 k (sim), > 1 M (ami). Sim 34 j : rythme inchangé (Cosmos j18,5, Palais j25,5, Néant j31,8).
 - 4.0 (suite) : page de test réservée au propriétaire (bloc « Page développeur » en fin de `dev/master.txt`, test t410). Ne PAS la mentionner dans les notes de version ni à l’ami. Une partie modifiée porte `S.dev` : `analyse.py` affiche « MODE DÉVELOPPEUR », ne pas en tirer de conclusions sur le rythme. Copies locales sous les clés `chaudron-dev-*` (jamais envoyées).
 - 2026-12-21 : 4.0 passée en officiel à la demande de l’utilisateur (avec 3.8 et 3.9 ; cache chaudron-v58).
+
+## 2026-12-21 soir — 4.1 (bêta) : mode portrait
+- Demande : bloquer en portrait. Android installé : déjà fait par le manifeste. iPhone/navigateur : verrouillage impossible → écran « Redresse ton téléphone » (`#rot`) quand l’appareil est couché (orientation de l’appareil, pas de la fenêtre, à cause du clavier Android). Le jeu continue de tourner dessous. Tablettes et ordinateurs non concernés. Test t420.
