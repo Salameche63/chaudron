@@ -859,6 +859,8 @@ body:not(.u-exp) #pmodes>:nth-child(2),body:not(.u-mg) #pmodes>:nth-child(3),bod
 #note{gap:4px}
 #hud{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:100%}
 body:not(.inlab) #hud{display:none}body:has(.ov.on) #hud{visibility:hidden}
+.xau{background:rgba(92,240,200,.18)!important;color:#5cf0c8!important;box-shadow:inset 0 0 0 1.5px rgba(92,240,200,.6)!important}.xau.off{opacity:.6}
+.cirr{font-style:normal;font-weight:700;font-size:11px;color:var(--gold);opacity:.85}.qrw .ic{width:14px;height:14px;vertical-align:-2px}#gmlist .gc .l span{display:inline!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;border:0!important}#gmlist .gc .l .gsp{display:block!important;text-align:left;color:var(--gold)!important;font-weight:700}#gmlist .gc .l .ic{width:14px;height:14px;vertical-align:-2px}.gsp .ic{width:14px;height:14px;vertical-align:-2px}
 #rate.r2{flex-direction:column;gap:0;line-height:14px;font-size:12px}#rate.r2 b{font-size:15px!important;line-height:16px}#rate.r2 b i{display:none}#rate b i{font-style:normal}
 #hud .hc{pointer-events:auto;position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 9px;border-radius:11px;background:rgba(18,10,36,.84);color:var(--sc,var(--gold));font-weight:800;font-size:12px;box-shadow:inset 0 0 0 1.2px var(--sc,rgba(255,194,77,.6));font-variant-numeric:tabular-nums;white-space:nowrap}
 #hud .hc::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:calc(var(--p,0)*100%);background:var(--sc)}
@@ -1155,7 +1157,7 @@ svg.pv{overflow:visible}
         <div id="cmap"><div id="cw"></div>
           <div class="cmui ctop" id="cres"></div>
           <div class="cmui czm"><button id="czi" aria-label="Zoomer">+</button><button id="czo" aria-label="Dézoomer">−</button><button id="czc" aria-label="Recentrer"><svg class="ic"><use href="#i-target"/></svg></button></div>
-          <div class="cmui" id="chint"></div><button class="cmui pb sm" id="cba">Tout acheter</button><button class="cmui pb sm" id="cinb" hidden>∞ Étoiles sans fin</button><div class="cmui" id="cinf"><div class="row"><b>Étoiles sans fin</b><button class="pb sm" id="cinx">Fermer</button></div><small class="mute">Elles n’ont pas de maximum : chaque niveau coûte un peu plus cher. Comme l’arbre en diamants, elles repartent de zéro à chaque Ultra Ascension.</small><div id="cinl"></div></div>
+          <div class="cmui" id="chint"></div><button class="cmui pb sm" id="cba">Tout acheter</button><button class="cmui pb sm" id="cinb" hidden>∞ Étoiles sans fin</button><div class="cmui" id="cinf"><div class="row"><b>Étoiles sans fin</b><button class="pb sm" id="cinx">Fermer</button></div><small class="mute">Elles n’ont pas de maximum : chaque niveau coûte un peu plus cher. Comme l’arbre en diamants, elles repartent de zéro à chaque Ultra Ascension<span id="cimm"></span>. Leur prix augmente dans chaque nouveau monde : c’est normal d’y monter moins haut au début.</small><div id="cinl"></div></div>
         </div>
       </div>
       <div class="rsub scroll" id="rasc" style="display:none">
@@ -1574,6 +1576,7 @@ const chOpen=(c,l)=>{const w=S.wo?S.wo.w|0:0;return l<2?w>=CHL[c].w:(w>CHL[c].w|
 const chGoalAt=(c,l)=>{const w=S.wo?S.wo.w|0:0,pk=Math.max((S.wo&&S.wo.pk)||0,typeof auto==='function'&&S.chl<0?auto()*gm():0);let g=pk*3600*20*CDF[Math.min(2,l)]*chSev(c,w);
   /* Labo désert : sans générateurs, ce qu’on peut faire croît bien moins vite que la production de pointe (≈ racine carrée). Recalé sur une partie réelle fin de Labo (1.6). */
   if(CHL[c].x==='g'&&pk>0)g=Math.min(g,Math.pow(10,9+.49*(Math.log10(pk)-7.57))*CDF[Math.min(2,l)]/CDF[0]);
+  if(!CHL[c].x.includes('b'))g*=bF();
   return Math.max(1e8,g);};
 const chGoal=c=>S.chl===c&&S.chG>0?(CHL[c].x==='g'?Math.min(S.chG,chGoalAt(c,Math.min(2,S.dfi[c]))):S.chG):chGoalAt(c,Math.min(2,S.dfi[c]));
 
@@ -1633,7 +1636,6 @@ const evs=[0,0,0,0,0],evc=[0,0,0,0,0],STARM=[5,10,25,50,100];
 /* 3.2 : super étoile : les 5 étoiles (argent, or, arc-en-ciel, enflammée, astrale) actives en même temps → le bonus des étoiles est doublé 30 s (une fois toutes les 3 min) */
 let sst=0,sstCd=0;const SSTD=30,SSTCD=180000;
 const evM=()=>{let m=0;evs.forEach((t,k)=>{if(t>0)m+=STARM[k]*Math.max(1,evc[k]);});if(m&&sst>0)m*=2;return m||1;},evT=()=>Math.max(...evs);
-const chestM=()=>{const n=Date.now();return (S.cbS>n?5:0)+(S.cbG>n?15:0)+(S.wbE>n?S.wbM:0)||1;};
 let brewSet=false;
 let combo=0,lastTap=0,tier=0,view='labo',qnew=false,spNew=false,skNew=false,gsub=0,rsub=0,selN=0,torAcc=0;
 const act=[0,0,0,0,0];
@@ -1648,7 +1650,7 @@ const enL=i=>(S.en&&S.en[i])||0,en=i=>chX('e')?0:(enL(i)<=6?enL(i)/2:3+(enL(i)-6
 /* 2.0 : étoiles sans fin (diamants, prix ×1,45 par niveau, remises à zéro comme l’arbre en diamants) */
 const CI=[{nm:'Étoile d’abondance',ic:'coin',b:50,e:l=>'Tous les gains +'+4*l+' %'},{nm:'Étoile de frappe',ic:'wand',b:30,e:l=>'Taps +'+10*l+' %'},{nm:'Étoile du dormeur',ic:'moon',b:25,e:l=>'Gains hors ligne +'+8*l+' %'}];
 const ciL=k=>(S.ci&&S.ci[k])|0,ciCost=k=>Math.ceil(CI[k].b*DWF()*Math.pow(1.45,ciL(k))),ciOn=()=>ulOn('asc')||S.st.asc>0;
-function ciBuy(k,quiet){if(!ciOn()||S.dia<ciCost(k)){if(!quiet)blip(150,.12,'square',.04);return false;}S.dia-=ciCost(k);S.ci[k]=ciL(k)+1;S.st.buys++;if(!quiet){blip(700,.12,'triangle',.08);setTimeout(()=>blip(1050,.14,'triangle',.07),80);}return true;}
+function ciBuy(k,quiet){if(!ciOn()||S.dia<ciCost(k)){if(!quiet)blip(150,.12,'square',.04);return false;}S.dia-=ciCost(k);S.ci[k]=ciL(k)+1;S.cir=[0,1,2].map(j=>Math.max(+(S.cir&&S.cir[j])||0,ciL(j)));S.st.buys++;if(!quiet){blip(700,.12,'triangle',.08);setTimeout(()=>blip(1050,.14,'triangle',.07),80);}return true;}
 const tierItem=i=>MS.filter(m=>S.lv[i]>=m).length;
 const msN=i=>tierItem(i)+Math.max(0,Math.floor((S.lv[i]-1000)/100));
 const RANKM=1.15,ms=i=>Math.pow(RANKM,msN(i));
@@ -1660,7 +1662,7 @@ const sk=k=>{let s=0;SKINS.forEach((x,i)=>{if(S.sk[i]&&x.b[k])s+=x.b[k];});retur
 /* éclats : +10 % chacun jusqu’à 100, puis l’effet ralentit (racine carrée) pour éviter l’emballement */
 const starsE=(s=S.stars)=>s<=100?s:100*Math.sqrt(s/100),starsM=(s=S.stars)=>1+(.1+.005*up('aus'))*starsE(s),fmx=v=>v<100?v.toFixed(2).replace('.',','):fmt(v);
 const savL=k=>(Array.isArray(S.sav)?(S.sav[k]|0):0);
-const gm=()=>(1+(.05+.01*up('cha'))*Math.min(tier,8)+.02*Math.max(0,tier-8))*(1+.25*Math.log2(1+S.ess/50))*(1+.004*S.q*(1+.125*up('etu')))*starsM()*(1+.06*up('ult'))*(1+.15*up('ul2'))*(1+.02*(up('al1')+up('al2')+up('al3')+up('se1')+up('se2')))*(1+ACN*.003)*(1+petB('g'))*(1+.05*en(12))*(1+.04*ciL(0))*(1+.04*(S.mas|0))*(1+.03*savL(0))*(1+.25*ash('pow'))*(potA('roy')?1.5:1)*worldM()*Math.pow(1.2,up('gmx'))*Math.pow(2,up('nx'))*grBon()*Math.pow(1.25,towP(0));
+const gm=()=>(1+(.05+.01*up('cha'))*Math.min(tier,8)+.02*Math.max(0,tier-8))*(1+.25*Math.log2(1+S.ess/50))*(1+.004*S.q*(1+.125*up('etu')))*starsM()*(1+.06*up('ult'))*(1+.15*up('ul2'))*(1+.02*(up('al1')+up('al2')+up('al3')+up('se1')+up('se2')))*(1+ACN*.003)*(1+petB('g'))*(1+.05*en(12))*(1+.05*en(19))*(1+.04*ciL(0))*(1+.04*(S.mas|0))*(1+.03*savL(0))*(1+.25*ash('pow'))*(potA('roy')?1.5:1)*worldM()*Math.pow(1.2,up('gmx'))*Math.pow(2,up('nx'))*grBon()*Math.pow(1.25,towP(0));
 const perTap=()=>((1+S.lv[0])*ms(0)*(1+.2*up('fee'))+gens()*.005*up('pui'))*(1+.1*ciL(1))*(1+sk('t'))*(1+petB('t'))*(1+dfB('t'))*(1+.15*en(0))*(potA('vig')?1.5:1)*(rel(0)?3:1)*(twk(3)?.5:1)*Math.pow(1.5,up('tpx'))*Math.pow(1.5,towP(1))*(1+.05*savL(1));
 const gpm=()=>(1+.125*up('bou'))*(1+.075*up('ren'))*(1+sk('p'))*(1+petB('p'))*(1+dfB('p'))*(1+.05*en(1))*(potA('atl')?1.5:1)*(twk(4)?.5:1)*Math.pow(1.3,up('prx'))*Math.pow(1.4,towP(2));
 const gens=()=>{if(chX('g'))return 0;let s=0;G.forEach((g,i)=>{if(g.p)s+=S.lv[i]*g.p*ms(i);});return s*gpm();};
@@ -1678,8 +1680,15 @@ const disc=()=>Math.max(.4,1-.015*up('mar')-sk('k')-dfB('k')-.02*en(5))*(up('kbl
 const spR=i=>S.sp[i]|0,spEff=r=>r<=15?r:15+(r-15)/2,spl=i=>spEff(spR(i)),spMax=()=>SPMAX+3*Math.max(0,((S.wo&&S.wo.w)|0)-2);
 const ragM=()=>act[2]>0?(2.5+spl(2)*4/15)*(1+.04*up('arc')):1;
 const warpM=()=>act[4]>0?(3+spl(4)*4/15)*(1+.04*up('arc')):1;
-const boostM=()=>{if(chX('b'))return 1;let m=0;const n=Date.now();if(S.boost>0)m+=fz();if(evT()>0)m+=evM();if(S.cbS>n)m+=5;if(S.cbG>n)m+=15;if(S.wbE>n)m+=S.wbM;if(bloodT>0)m+=30;if(potA('bom'))m+=25;if(potA('div'))m+=50;if(m>0)m+=dfB('b')+4*ash('boo')+petB('b');return m||1;};
-const mult=()=>boostM()*gm();
+const boostM=()=>{if(chX('b'))return 1;let m=0;const n=Date.now();if(S.boost>0)m+=fz();if(evT()>0)m+=evM();if(S.wbE>n)m+=S.wbM;if(bloodT>0)m+=30;if(potA('bom'))m+=25;if(potA('div'))m+=50;if(m>0)m+=dfB('b')+4*ash('boo')+petB('b');return m||1;};
+/* 3.9 : les coffres de quêtes MULTIPLIENT tous les gains (×1,5 argent, ×2 or) au lieu de s’ajouter aux étoiles */
+const chMul=()=>{if(chX('b'))return 1;const n=Date.now();return (S.cbS>n?1.5:1)*(S.cbG>n?2:1);};
+const mult=()=>boostM()*chMul()*gm();
+/* 3.9 : boost moyen du joueur (étoiles, turbo, Distorsion, coffres) sur ~1 h de jeu : `o.pk` ne compte pas les boosts, donc défis et boss étaient bien trop faciles pour qui les cumule.
+   BREF calé sur de vraies parties : défi Hardcore ≈ 30 min pour un gros joueur (boost moyen ~3 000), 10 à 40 min pour les autres ; rythme normal inchangé (sim). */
+const BREF=100,BTAU=3600;
+function bTrack(dt){if(chX('b')||!(dt>0)||dt>60)return;const x=boostM()*warpM()*chMul();S.bAt=Math.min(BTAU,(+S.bAt||0)+dt);S.bA=(+S.bA||0)+(x-(+S.bA||0))*Math.min(1,dt/S.bAt);}
+const bAvg=()=>(+S.bAt||0)>=60?Math.max(1,+S.bA||1):1,bF=()=>Math.max(1,bAvg()/BREF);
 /* 2.14 : les boosts s’additionnent entre eux : on affiche leur vrai effet sur les gains */
 const bmNoStar=()=>{const a=evs.slice();evs.fill(0);const m=boostM();for(let i=0;i<5;i++)evs[i]=a[i];return m;};
 const xTxt=v=>'×'+(v<10?(Math.round(v*10)/10).toString().replace('.',','):fmt(Math.round(v)));
@@ -1688,7 +1697,7 @@ const pg=()=>Math.floor(diaRaw(S.run)*(1+.075*up('ala')+sk('d')+dfB('d')+.04*en(
 const ascGain=()=>Math.floor(Math.sqrt(S.essA/ASC)*Math.pow(1.15,up('ecx')));
 const upCost=i=>Math.ceil(UP[i].b*2*Math.pow(1+(UP[i].g-1)*.7,S.up[i]));
 const reqOk=u=>!u.req||u.req.every(id=>up(id)>=1);
-const cdSec=i=>SP[i].cd(spl(i)||1)*Math.max(.4,1-.015*up('rag')-sk('s'));
+const cdSec=i=>SP[i].cd(spl(i)||1)*Math.max(.4,1-.015*up('rag')-sk('s')-.02*en(16));
 const spEcl=i=>spR(i)>=SPE,spCost=i=>spEcl(i)?Math.ceil((spR(i)<15?SPU[spR(i)-SPE]:100*EWF(3+Math.floor((spR(i)-15)/3))*Math.pow(1.6,(spR(i)-15)%3))*(1+.5*i)):SP[i].cb*Math.pow(12,spR(i)-1)*Math.max(.5,1-.025*up('mag'));
 
 const CSEG=[[100,0],[300,1.05],[MAXL,1.03]],QTY=[1,10,50,0];
@@ -1921,7 +1930,7 @@ const MUS=(function(){
 const fx=$('#fx'),pot=$('#pot'),score=$('#score'),toast=$('#toast'),spoon=$('#spoon');
 const noteEl=document.getElementById('note'),hdrEl=document.querySelector('header');
 document.getElementById('hud').addEventListener('pointerdown',e=>{const c=e.target.closest('.hc');if(!c)return;e.preventDefault();e.stopPropagation();const k=c.dataset.s;
-  if(k==='c')say('Combo '+cmTx()+' sur tes taps : il monte de 0,1 tant que tu tapes sans longue pause, de plus en plus lentement, jusqu’à ×5.');
+  if(k==='c')say('Combo '+cmTx()+' sur tes taps : il monte de 0,1 tant que tu tapes sans longue pause, de plus en plus lentement, jusqu’à ×5. Pendant la Rage, il compte pour moitié.');
   else if(k==='S')say('Super étoile : tes 5 étoiles brillent en même temps ! Le bonus de tes étoiles est doublé pendant '+Math.ceil(sst)+' s.');
   else{const n=evs.filter(t=>t>0).length;say((k==='t'?'Tes étoiles actives':'Étoile '+SNM[+k]+' ×'+STARM[+k]*Math.max(1,evc[+k]))+(n>1?' · tes '+n+' étoiles se cumulent':'')+' : elles s’ajoutent à tes autres boosts, tes gains sont ×'+xTxt(boostM()/Math.max(1,bmNoStar())).slice(1)+' grâce à elles.');}});
 var hdrLast=-1;function setHdr(){const v=Math.round(hdrEl.getBoundingClientRect().bottom+6);if(v!==hdrLast){hdrLast=v;document.documentElement.style.setProperty('--hdr',v+'px');}}
@@ -2097,7 +2106,7 @@ function addN(v){
 }
 
 /* ---------- Étoile dorée ---------- */
-const astP=()=>Math.min(.5,.02+petB('a')+(potA('ast')?.2:0));
+const astP=()=>Math.min(.5,.02+petB('a')+.003*en(17)+(potA('ast')?.2:0));
 const STAR=[{m:5,d:15},{m:10,d:15},{m:25,d:15},{m:50,d:18},{m:100,d:30}];
 const SNM=['argent','d’or','arc-en-ciel','enflammée','astrale'],SCOL=['#dfe5f2','#ffc24d','#d49bff','#ff7a2f','#7fd7ff'],evD=[1,1,1,1,1];
 function superStar(now){sst=SSTD;sstCd=now+SSTCD;S.st.sst=(S.st.sst||0)+1;
@@ -2122,6 +2131,7 @@ function spawnGold(fk){
     drops(x,y,true);pulse(x,y,'#ffc24d');
     blip(880,.25,'triangle',.1);setTimeout(()=>blip(1180,.25,'triangle',.08),110);
     if(navigator.vibrate)navigator.vibrate([10,40,10]);
+    if(up('kse')&&!chX('s')&&Date.now()>=kseT){const nw=Date.now(),L=SP.map((_,i)=>i).filter(i=>i!==3&&spl(i)>0&&S.cd[i]>nw+1000);if(L.length){const i=L[Math.floor(Math.random()*L.length)];S.cd[i]=nw;kseT=nw+60000;say(SP[i].nm+' est rechargé !');}}/* 4.0 Étincelle céleste */
     if(k===4)bagGive([],[11]);else if(Math.random()<.03*loot())bagGive([],[5]);
     b.remove();render();
   });
@@ -2136,12 +2146,14 @@ function goldLoop(d){setTimeout(()=>{if(!document.hidden&&view==='labo')spawnGol
 const CMS=k=>k<=10?5*k:50+5*(k-10)+.75*(k-10)*(k-9),cmF=()=>1-.08*Math.min(5,ash('cmb'));
 const cmK=()=>{const t=combo/cmF();let k=0;while(k<40&&CMS(k+1)<=t)k++;return k;};
 const cmCap=()=>5,cm=()=>1+cmK()/10,cmTx=()=>'×'+cm().toFixed(1).replace('.',',');
+/* 3.9 : pendant la Rage, le combo ne compte que pour moitié (×5 → ×3) */
+const cmR=()=>act[2]>0?(1+(cm()-1)/2)*ragM():cm();
 const cmP=()=>{const k=cmK();if(k>=40)return 1;const a=CMS(k)*cmF(),b=CMS(k+1)*cmF();return Math.max(0,Math.min(1,(combo-a)/(b-a)));};
 /* 2.5 : trouvailles au hasard à chaque tap du pouce (pas les mains fantômes) :
    1/2500 diamants · 1/5000 tour de roue offert · 1/7500 éclats · 1/10000 œuf · 1/50000 skin secret */
 const TLK=[[1/50000,'skin'],[1/10000,'egg'],[1/7500,'ecl'],[1/5000,'spin'],[1/2500,'dia']];
 const tlDia=()=>Math.ceil(Math.max(50*DWF(),pg()*.25,5));
-function tapLuck(x,y){let r=Math.random(),k=null;for(const [p,t] of TLK){if(r<p){k=t;break;}r-=p;}if(!k)return;
+function tapLuck(x,y){let r=Math.random()/(1+.1*en(18)),k=null;for(const [p,t] of TLK){if(r<p){k=t;break;}r-=p;}if(!k)return;
   const w=(S.wo&&S.wo.w)|0,si=SKINS.findIndex(z=>z.tap);
   if(k==='skin'&&(si<0||S.sk[si]))k='bigdia';
   if(k==='ecl'&&!(S.st.asc>0))k='dia';
@@ -2185,7 +2197,7 @@ pot.addEventListener('pointerdown',e=>{
   const ck0=cmK();combo=(nowT-lastTap<700+30*up('com'))?combo+1:1;lastTap=nowT;
   if(combo===30)speak('Ça chauffe !');else if(combo===100)speak('Je bous de joie !');if(cmK()>ck0){if(cmK()===40)say('Combo maximum : ×5 sur tes taps !');const ce=document.querySelector('#hud .hcb');if(ce)ce.animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:180});}
   const crit=Math.random()<chance()||(up('kcr')>0&&S.st.taps%10===9);
-  const val=perTap()*(crit?critM():1)*mult()*cm()*ragM()*(chX('t')?0:1);
+  const val=perTap()*(crit?critM():1)*mult()*cmR()*(chX('t')?0:1);
   addN(val);
   const T_=S.st;T_.taps++;if(crit)T_.crits++;if(combo>T_.combo)T_.combo=combo;if(val>T_.best)T_.best=val;
   const r=fx.getBoundingClientRect();
@@ -2225,6 +2237,7 @@ const spb=$('#spellbar'),spbtn=SP.map((s,i)=>{
   b.addEventListener('pointercancel',()=>stop(false));b.addEventListener('pointerleave',()=>stop(false));b.addEventListener('lostpointercapture',()=>stop(false));
   spb.appendChild(b);return R;
 });
+var kseT=0;
 function cast(i){
   const l=spl(i);if(l<1)return;
   if(chX('s')){say('Tes sortilèges sont scellés pendant ce défi');blip(150,.1,'square',.04);return;}
@@ -2371,7 +2384,7 @@ const QP=[
  {id:'gold',t:g=>'Attrape '+g+' étoiles',s:()=>S.st.gold,d:4,w:30},
  {id:'buys',t:g=>'Fais '+g+' achats',s:()=>S.st.buys,d:15,w:150},
  {id:'fl',t:g=>'Lance le turbo '+g+' fois',s:()=>S.st.fl||0,d:2,w:14},
- {id:'time',t:g=>'Joue '+(g>=3600?Math.round(g/3600)+' h':Math.round(g/60)+' min'),s:()=>S.st.time,d:900,w:10800},
+ {id:'time',t:g=>'Joue '+(g>=3600?String(Math.round(g/360)/10).replace('.',',')+' h':Math.round(g/60)+' min'),s:()=>S.st.time,d:900,w:10800},
  {id:'prod',t:g=>'Produis '+fmt(g)+' d’élixir',s:()=>S.total,d:null,w:null},
  {id:'crit',t:g=>'Réussis '+g+' coups critiques',s:()=>S.st.crits,d:20,w:200,ok:()=>S.lv[2]>=3},
  {id:'cast',t:g=>'Lance '+g+' sortilèges',s:()=>S.st.casts,d:3,w:20,ok:()=>S.sp.some(x=>x)},
@@ -2392,8 +2405,10 @@ const weekKey=()=>{const d=weekStart();return d.getFullYear()+'-'+pad2(d.getMont
 function genQ(kind,n){
   const pool=QP.filter(q=>(kind==='d'?q.d!==0:q.w!==0)&&(!q.ok||q.ok()));
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  /* 3.9 : objectifs plus longs quand on monte en grade (×1 au premier grade, ×4 au 7e pour le jour ; ×2,5 pour la semaine) */
+  const D=kind==='d',f=Math.min(D?4:2.5,1+(D?.5:.25)*(S.gr|0)),mx=D?{taps:1000,time:2700}:{taps:8000,time:21600};
   return pool.slice(0,n).map(q=>{
-    let g=q[kind];if(q.id==='prod')g=Math.max(1000,Math.ceil(auto()*gm()*(kind==='d'?1800:3600*10)));
+    let g=q[kind];if(q.id==='prod')g=Math.max(1000,Math.ceil(auto()*gm()*(D?1800*Math.min(2,f):3600*10)*bAvg()));else if(q.id!=='mys')g=Math.min(mx[q.id]||1e9,Math.round(g*f));
     return{id:q.id,g,b:q.s()};
   });
 }
@@ -2414,12 +2429,15 @@ function qdBlock(B,title,sub,col1,col2,boost,reset){
   h+='<div class="chest">'+chestSVG(col1,col2)+'<div><b>'+boost+'</b><br><small>'+(B.o?'Déjà ouvert':done?'Terminé !':B.q.filter(q=>qProg(q)>=q.g).length+' / '+B.q.length+' quêtes')+'</small></div><button class="pb sm gold" data-k="'+(B===S.dq?'d':'w')+'"'+(done&&!B.o?'':' disabled')+'>'+(B.o?'Ouvert':'Ouvrir')+'</button></div>';
   return h;
 }
+/* 3.9 : contenu des coffres. Éclats = part d’une Ultra Ascension (10 % jour, 50 % semaine) */
+const qMin=k=>(k==='d'?30:60)+5*ash('chs'),qEc=k=>S.st.asc>0?Math.max((k==='d'?2:8)*(1+S.wo.w),Math.floor(uaRef()*(k==='d'?.1:.5))):0,qPl=k=>k==='d'?10:40,qPr=()=>Math.min(5,S.wo.w);
+const qCh=k=>(k==='d'?'Tous les gains ×1,5':'Tous les gains ×2')+' pendant '+qMin(k)+' min</b><br><small class="qrw">'+PRL(qPr())+' ×'+qPl(k)+(qEc(k)?' · '+SHD+' '+fmt(qEc(k)):'')+' · '+(k==='d'?3:4)+' objets</small><b>';
 function renderQD(){
   qdCheck();
   const nd=new Date();nd.setHours(24,0,0,0);const nw=weekStart();nw.setDate(nw.getDate()+7);
   qdc.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:19px">Quêtes</b><button class="pb sm" id="qdx">Fermer</button></div>'
-   +qdBlock(S.dq,'Quotidiennes','3 quêtes','#e6ecf7','#7b879e','Coffre d’argent · ×5 pendant '+(10+5*ash('chs'))+' min + 3 objets',nd.getTime())
-   +qdBlock(S.wq,'Hebdomadaires','7 quêtes','#ffd76a','#a86a00','Coffre d’or · ×15 pendant '+(10+5*ash('chs'))+' min + 4 objets',nw.getTime());
+   +qdBlock(S.dq,'Quotidiennes','3 quêtes','#e6ecf7','#7b879e',qCh('d'),nd.getTime())
+   +qdBlock(S.wq,'Hebdomadaires','7 quêtes','#ffd76a','#a86a00',qCh('w'),nw.getTime());
 }
 function qdDot(){qdCheck();qb.classList.toggle('n',(qDone(S.dq)&&!S.dq.o)||(qDone(S.wq)&&!S.wq.o));}
 qb.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();renderQD();qdOpenT=Date.now();qdm.classList.add('on');});
@@ -2430,9 +2448,9 @@ qdm.addEventListener('click',e=>{
   {const g=e.target.closest('button[data-go]');if(g){qGo(g.dataset.go);return;}}
   const b=e.target.closest('button[data-k]');if(!b||b.disabled)return;
   const B=b.dataset.k==='d'?S.dq:S.wq;if(B.o||!qDone(B))return;
-  B.o=1;S.st.chests=(S.st.chests||0)+1;const b0=boostM(),gx=()=>boostM()/b0>1.05?' (gains '+xTxt(boostM()/b0)+' en ce moment)':'',n=Date.now(),add=600000+300000*ash('chs'),mn=add/60000;
-  if(b.dataset.k==='d'){S.cbS=Math.max(S.cbS,n)+add;const it=bagGive([[1,0],[1,0],[1,1]],null,true);const pq=paGain('q',6);say('Coffre d’argent : ×5 pendant '+mn+' min'+gx()+' ! Sac : '+it+paTx(pq));flash('#cfd6e6');}
-  else{S.cbG=Math.max(S.cbG,n)+add;const it=bagGive([[2,0],[2,0],[2,0],[3,2]],null,true);const pq=paGain('wk',10);say('Coffre d’or : ×15 pendant '+mn+' min'+gx()+' ! Sac : '+it+paTx(pq));flash('#ffc24d');}
+  B.o=1;S.st.chests=(S.st.chests||0)+1;const K=b.dataset.k,mn=qMin(K),n=Date.now(),add=mn*60000,ec=qEc(K),pl=qPl(K);S.sh+=ec;S.pl[qPr()]+=pl;const gl=' · '+pl+' perles '+PRAR[qPr()].pn+'s'+(ec?' · +'+fmt(ec)+' éclats':'');
+  if(K==='d'){S.cbS=Math.max(S.cbS,n)+add;const it=bagGive([[1,0],[1,0],[1,1]],null,true);const pq=paGain('q',6);say('Coffre d’argent : tous tes gains ×1,5 pendant '+mn+' min !'+gl+' · Sac : '+it+paTx(pq));flash('#cfd6e6');}
+  else{S.cbG=Math.max(S.cbG,n)+add;const it=bagGive([[2,0],[2,0],[2,0],[3,2]],null,true);const pq=paGain('wk',10);say('Coffre d’or : tous tes gains ×2 pendant '+mn+' min !'+gl+' · Sac : '+it+paTx(pq));flash('#ffc24d');}
   jingle(5);if(navigator.vibrate)navigator.vibrate([20,40,20]);
   renderQD();qdDot();save();
 });
@@ -2644,7 +2662,7 @@ const EXD=[{h:.5,pl:5,dia:0},{h:1,pl:5,dia:0},{h:3,pl:6,dia:1},{h:6,pl:6,dia:2},
 const exD=d=>Math.max(0,Math.min(5,+d||0));
 /* 2.4 : 20 départs d’expédition par jour au maximum */
 const EXMAX=20,exDay=()=>(S.exd&&S.exd.d===todayK())?(S.exd.n|0):0,exLeft=()=>Math.max(0,EXMAX-exDay());
-const exDur=d=>EXD[exD(d)].h*3600000*(1-Math.min(.6,petB('x')))*(1-.08*ash('exr'))*(twk(3)?.5:1)*(rel(3)?.7:1);
+const exDur=d=>EXD[exD(d)].h*3600000*(1-Math.min(.6,petB('x')))*(1-.03*en(14))*(1-.08*ash('exr'))*(twk(3)?.5:1)*(rel(3)?.7:1);
 const exRew=d=>{d=exD(d);return{el:Math.max(auto(),perTap()*3)*gm()*EXD[d].h*3600*.3*(up('kex')?2:1),pl:Math.floor((EXD[d].pl+ash('prl'))*(rel(3)?1.5:1)*(up('kex')?2:1)),dia:0};};
 const exF=ms=>{const t=Math.round(ms/60000),h=Math.floor(t/60),m=t%60;return h?h+' h'+(m?' '+String(m).padStart(2,'0'):''):m+' min';};
 const exOk=d=>d===0||P.some((p,i)=>p.r===d&&S.pt[i]>0);
@@ -2652,7 +2670,7 @@ const exReady=()=>S.ex.some(x=>x&&Date.now()>=x.e);
 const exSlots=()=>Math.min(5,2+(S.st.reb>=10?1:0)+(S.st.reb>=30?1:0)+ash('exs')),exNext=()=>S.st.reb<10?10:S.st.reb<30?30:0;
 const exR=[0,1,2,3,4].map(sl=>{
   const d=document.createElement('div');d.className='xc';
-  d.innerHTML='<b>Apprenti n°'+(sl+1)+'</b><small class="st"></small><i><b></b></i><div class="xr go">'+EXD.map((e,k)=>'<button class="pb sm xt" style="--rc:'+PRAR[k].c+'" data-s="'+sl+'" data-d="'+k+'"></button>').join('')+'</div><small class="xh"></small><button class="pb sm gold col" data-s="'+sl+'" data-c="1">Récupérer</button><button class="pb sm sk" data-s="'+sl+'" data-k="1"></button>';
+  d.innerHTML='<b>Apprenti n°'+(sl+1)+'</b><small class="st"></small><i><b></b></i><div class="xr go">'+EXD.map((e,k)=>'<button class="pb sm xt" style="--rc:'+PRAR[k].c+'" data-s="'+sl+'" data-d="'+k+'"></button>').join('')+'</div><small class="xh"></small><button class="pb sm gold col" data-s="'+sl+'" data-c="1">Récupérer</button><button class="pb sm sk" data-s="'+sl+'" data-k="1"></button><button class="pb sm xau" data-s="'+sl+'" data-a="1" style="display:none"></button>';
   exlist.appendChild(d);
   return{sk:d.querySelector('.sk'),el:d,st:d.querySelector('.st'),xh:d.querySelector('.xh'),bar:d.querySelector('i'),bb:d.querySelector('i b'),go:d.querySelector('.go'),btns:[...d.querySelectorAll('.go button')],col:d.querySelector('.col')};
 });
@@ -2661,20 +2679,34 @@ exlist.addEventListener('click',e=>{
   const sl=+b.dataset.s,now=Date.now();
   if(b.dataset.k){const x=S.ex[sl];if(!x||now>=x.e)return;const c=skipCost(x.e-now);if(S.dia<c)return;S.dia-=c;skUse();x.e=now;x.s=Math.min(x.s,now-1);say('L’apprenti revient au pas de course !');save();render();return;}
   if(b.dataset.c){
-    const x=S.ex[sl];if(!x||now<x.e)return;
+    if(!exColl(sl))return;
+  }else if(b.dataset.a){S.exa=[0,1,2,3,4].map(k=>S.exa&&S.exa[k]===0?0:1);S.exa[sl]=S.exa[sl]?0:1;if(!S.exa[sl]&&S.exl)S.exl[sl]=null;blip(440,.05);
+  }else if(!S.ex[sl]){const d=+b.dataset.d;if(!exOk(d))return;if(exLeft()<1){blip(150,.12,'square',.04);say('Tes apprentis sont épuisés : 20 expéditions aujourd’hui, reviens demain !');return;}const k=todayK();if(!S.exd||S.exd.d!==k)S.exd={d:k,n:0};S.exd.n++;S.ex[sl]={s:now,e:now+exDur(d),d};exLast(sl,d);blip(500,.1,'triangle',.07);}
+  save();render();
+});
+/* récupère l’expédition terminée de l’apprenti sl */
+function exLast(sl,d){S.exl=[0,1,2,3,4].map(k=>S.exl&&S.exl[k]!=null?S.exl[k]:null);S.exl[sl]=d;}
+function exColl(sl){const x=S.ex[sl],now=Date.now();if(!x||now<x.e)return false;
     const d=exD(x.d),r=exRew(d);addN(r.el);S.pl[d]+=r.pl;S.dia+=r.dia;S.st.exp=(S.st.exp||0)+1;paGain('ex',1);S.ex[sl]=null;
     let bonus='';if(d<5&&Math.random()<.2){S.pl[d+1]++;bonus=' · trouvaille : 1 perle '+PRAR[d+1].pn+' !';}
     if(S.eggs<5&&Math.random()<[.04,.07,.11,.16,.25,.3][d]){S.eggs++;bonus+=' · un œuf !';}
     const it=bagGive([[d,0]].concat(d>=2?[[d,1]]:[],d>=4?[[4,3]]:[]),null,true);if(it)bonus+=' · '+it;
     say('Retour : +'+r.pl+' perles '+PRAR[d].pn+'s'+(r.dia?', +'+r.dia+' diamants':'')+bonus);flash(PRAR[Math.min(PRAR.length-1,bonus?d+1:d)].c);jingle(bonus?5:4);
-  }else if(!S.ex[sl]){const d=+b.dataset.d;if(!exOk(d))return;if(exLeft()<1){blip(150,.12,'square',.04);say('Tes apprentis sont épuisés : 20 expéditions aujourd’hui, reviens demain !');return;}const k=todayK();if(!S.exd||S.exd.d!==k)S.exd={d:k,n:0};S.exd.n++;S.ex[sl]={s:now,e:now+exDur(d),d};blip(500,.1,'triangle',.07);}
-  save();render();
-});
+  return true;}
+/* 4.0 Merveilles : couveuse et expéditions automatiques, rattrapées aussi après une absence (chaque suite démarre à l’heure de fin de la précédente) */
+const exAu=sl=>!(S.exa&&S.exa[sl]===0);
+function mvTick(){const now=Date.now();let ch=false;
+  if(up('kegg'))for(let g=0;g<8;g++){let t=now;if(S.inc){if(now<S.inc.e)break;t=S.inc.e;S.inc=null;hatchEgg();ch=true;}if(!(S.eggs>0))break;S.eggs--;S.inc={s:t,e:t+2*3600000};ch=true;}
+  if(up('kxp'))for(let g=0;g<20;g++)for(let sl=0;sl<exSlots();sl++){/* à tour de rôle : un apprenti ne prend pas tous les départs du jour */let t=now,d=S.exl?S.exl[sl]:null;const x=S.ex[sl];if(x){if(now<x.e)continue;t=x.e;d=x.d;if(!exColl(sl))continue;if(exAu(sl))exLast(sl,d);ch=true;}
+    if(d==null||!exAu(sl)||!exOk(d)||exLeft()<1)continue;const k=todayK();if(!S.exd||S.exd.d!==k)S.exd={d:k,n:0};S.exd.n++;S.ex[sl]={s:t,e:t+exDur(d),d};ch=true;}
+  if(ch){save();}}
+
 function renderEx(){
   const now=Date.now();
   exR.forEach((R,sl)=>{
     const ns=exSlots(),nx=exNext(),lk=sl>=ns;
     R.el.style.display=sl<ns||(sl===ns&&nx)?'':'none';R.el.classList.toggle('xlk',lk);if(sl>ns||(lk&&!nx))return;
+    {const ab=R.el.querySelector('.xau'),on=!lk&&up('kxp')>0;ab.style.display=on?'':'none';if(on){setTx(ab,'Relance auto : '+(exAu(sl)?'oui':'non'));ab.classList.toggle('off',!exAu(sl));}}
     {const x0=S.ex[sl],run=!lk&&x0&&now<x0.e;R.sk.style.display=run?'':'none';if(run){const c=skipCost(x0.e-now);setHT(R.sk,'Terminer · '+fmt(c)+' '+DIA);R.sk.disabled=S.dia<c;}}
     if(lk){R.go.style.display='none';R.xh.style.display='none';R.bar.style.display='none';R.col.style.display='none';setHT(R.st,ICN('lock')+' Se débloque à la '+nx+'e ascension ('+S.st.reb+' / '+nx+')');return;}
     const x=S.ex[sl];
@@ -2886,12 +2918,19 @@ const gmR=MGS.map((g,k)=>{
 });
 gmlist.addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b||b.disabled)return;mgStart(+b.dataset.g);});
 function renderGames(){
-  const t=tickets(),wait=untilTxt(midnight());setHT(gmHead,'<b>Tickets de jeu : '+tickD()+'/'+tkM()+(S.mgx?' + '+S.mgx+' bonus':'')+'</b>'+(t<1?'<em class="gmt">'+ICN('hourglass')+'Prochaine partie dans '+wait+'</em>':tickD()<tkM()?'<em class="gmt dim">'+ICN('hourglass')+'Recharge complète dans '+wait+'</em>':'')+'<small>'+tkM()+' parties par jour, rechargées à minuit, plus les tickets bonus (roue, artisanat). Plus ton score est haut, plus tu gagnes de perles et d’objets pour ton sac (et parfois un œuf).</small>');
+  const t=tickets(),wait=untilTxt(midnight());setHT(gmHead,'<b>Tickets de jeu : '+tickD()+'/'+tkM()+(S.mgx?' + '+S.mgx+' bonus':'')+'</b>'+(t<1?'<em class="gmt">'+ICN('hourglass')+'Prochaine partie dans '+wait+'</em>':tickD()<tkM()?'<em class="gmt dim">'+ICN('hourglass')+'Recharge complète dans '+wait+'</em>':'')+'<small>'+tkM()+' parties par jour, rechargées à minuit, plus les tickets bonus (roue, artisanat). Chaque jeu a sa spécialité : plus ton score est haut, plus tu en gagnes, avec en plus des perles et des objets.</small>');
   MGS.forEach((g,k)=>{const R=gmR[k],own=S.pt[g.pet]>0;R.el.classList.toggle('lock',!own);
-    {const q=P[g.pet],c=Math.min(q.cur(),q.g),F=q.f||fmt;setTx(R.l,own?'Record : '+(S.mgb[k]||0):'Il faut le familier '+q.nm+' (pas l’objet du labo) · '+q.u+' : '+F(c)+' / '+F(q.g));}R.b.disabled=!own||t<1;R.b.style.display=own?'':'none';setTx(R.b,t<1?'Dans '+wait:'Jouer');});
+    {const q=P[g.pet],c=Math.min(q.cur(),q.g),F=q.f||fmt;setHT(R.l,own?'<span class="gsp">Spécialité : '+MGSN[k]+'</span>'+(s0=>'Avec '+s0+' points'+(S.mgb[k]>=20?' (ton record)':'')+' : '+mgSpT(s0,k)+', '+mgPl(s0,k)+' et des objets')(S.mgb[k]>=20?S.mgb[k]:40):'Il faut le familier '+q.nm+' (pas l’objet du labo) · '+q.u+' : '+F(c)+' / '+F(q.g));}R.b.disabled=!own||t<1;R.b.style.display=own?'':'none';setTx(R.b,t<1?'Dans '+wait:'Jouer');});
 }
 const mgO=$('#mgo'),mgA=$('#mga'),mgI=$('#mgi'),mgRs=$('#mgr');let MG=null;
-const mgRew=(s,k)=>{const h=MGS[k].hard,m=(h?1.15:1)*(1+.2*ash('prl'));return{p0:Math.floor(s/7*m),p1:Math.floor(s/20*m),p2:(s>=(h?38:48)?1:0)+(h&&s>=55?1:0),p3:h&&s>=65?1:0,egg:s>=30&&Math.random()<(h?.18:.12),it:[].concat(s>=15?[[0,0]]:[],s>=(h?28:35)?[[1,1]]:[],h&&s>=40?[[2,1]]:[])};};
+/* 3.9 : spécialité de chaque jeu, en plus des perles et objets : trèfles → perles du monde, mémoire → points d’alchimie, bulles → éclats, Dragonneau → œuf */
+const mgSp=(s,k)=>{const w=Math.min(5,S.wo.w);if(k===0)return{pw:Math.floor(s/8)};if(k===1)return{pa:Math.min(6,Math.floor(s/7))};
+  if(k===2){const f=Math.min(1,s/50);return{ec:S.st.asc>0?Math.floor(Math.max(6*(1+w),uaRef()*.15)*f):0,pw:S.st.asc>0?0:Math.floor(s/12)};}
+  return{eg:s>=20?Math.min(.75,.25+(s-20)*.0125):0};};
+const mgSpT=(s,k)=>{const r=mgSp(s,k),a=[];if(r.pw)a.push(PRL(Math.min(5,S.wo.w))+' ×'+r.pw);if(r.pa)a.push(ICN('spark')+' '+r.pa+' point'+(r.pa>1?'s':'')+' d’alchimie');if(r.ec)a.push(SHD+' '+fmt(r.ec)+' éclats');if(r.eg)a.push(ICN('egg')+' un œuf ('+Math.round(r.eg*100)+' % de chance)');return a.join(' · ');};
+const mgPl=(s,k)=>{const r=mgRew(s,k),a=[r.p0,r.p1,r.p2,r.p3].map((v,q)=>v?PRL(q)+' ×'+v:'').filter(Boolean);return a.join(' ');};
+const MGSN=['perles de ton monde','points d’alchimie','éclats','œufs de familier'];
+const mgRew=(s,k)=>{const h=MGS[k].hard,m=(h?1.15:1)*(1+.2*ash('prl'));return{p0:Math.floor(s/7*m),p1:Math.floor(s/20*m),p2:(s>=(h?38:48)?1:0)+(h&&s>=55?1:0),p3:h&&s>=65?1:0,egg:Math.random()<(k===3?mgSp(s,3).eg:s>=30?.12:0),it:[].concat(s>=15?[[0,0]]:[],s>=(h?28:35)?[[1,1]]:[],h&&s>=40?[[2,1]]:[])};};
 function mgHud(){setTx(mgI,Math.ceil(MG.t)+' s · score '+MG.s);}
 function mgAdd(v,x,y){MG.s=Math.max(0,MG.s+v);mgHud();const f=document.createElement('div');f.className='mgf'+(v<0?' neg':'');f.textContent=(v>0?'+':'')+v;f.style.left=x+'px';f.style.top=y+'px';mgA.appendChild(f);f.addEventListener('animationend',()=>f.remove());}
 function mgStart(k){
@@ -2905,11 +2944,12 @@ function mgStart(k){
 }
 function mgEnd(){
   if(!MG||MG.done)return;MG.done=true;S.st.mgp=(S.st.mgp|0)+1;paGain('jx',2);MG.iv.forEach(clearInterval);
-  const k=MG.k,s=MG.s,r=mgRew(s,k),best=s>(S.mgb[k]||0);if(best)S.mgb[k]=s;
+  const k=MG.k,s=MG.s,r=mgRew(s,k),best=s>(S.mgb[k]||0),sp=mgSp(s,k);if(best)S.mgb[k]=s;
+  if(sp.pw)S.pl[Math.min(5,S.wo.w)]+=sp.pw;if(sp.ec)S.sh+=sp.ec;if(sp.pa)sp.pa=Math.round(paGain('jm',sp.pa));if(r.egg&&S.eggs>=5){r.egg=0;sp.pw=5;S.pl[Math.min(5,S.wo.w)]+=5;}/* couveuse pleine → perles */
   S.pl[0]+=r.p0;S.pl[1]+=r.p1;S.pl[2]+=r.p2;S.pl[3]+=r.p3;if(r.egg&&S.eggs<5)S.eggs++;const itx=r.it.length?bagGive(r.it,null,true):'';
   save();jingle(best?5:3);
   mgA.style.display='none';mgRs.style.display='';
-  mgRs.innerHTML='<b class="sc">'+s+'</b><small>'+(best?'Nouveau record !':'Record : '+S.mgb[k])+'</small><div class="rw">'+(r.p0?'<span>'+PRL(0)+' ×'+r.p0+'</span>':'')+(r.p1?'<span>'+PRL(1)+' ×'+r.p1+'</span>':'')+(r.p2?'<span>'+PRL(2)+' ×'+r.p2+'</span>':'')+(r.p3?'<span>'+PRL(3)+' ×'+r.p3+'</span>':'')+(itx?'<span class="mgit">'+ICN('xbag')+itx+'</span>':'')+(r.egg?'<span>'+ICN('egg')+' un œuf !</span>':'')+(!r.p0&&!r.p1?'<span>Rien cette fois…</span>':'')+'</div><button class="pb gold" id="mgok">Continuer</button>';
+  mgRs.innerHTML='<b class="sc">'+s+'</b><small>'+(best?'Nouveau record !':'Record : '+S.mgb[k])+'</small><div class="rw">'+(sp.pw?'<span>'+PRL(Math.min(5,S.wo.w))+' ×'+sp.pw+'</span>':'')+(sp.pa?'<span>'+ICN('spark')+' +'+sp.pa+' points d’alchimie</span>':'')+(sp.ec?'<span>'+SHD+' +'+fmt(sp.ec)+' éclats</span>':'')+(r.p0?'<span>'+PRL(0)+' ×'+r.p0+'</span>':'')+(r.p1?'<span>'+PRL(1)+' ×'+r.p1+'</span>':'')+(r.p2?'<span>'+PRL(2)+' ×'+r.p2+'</span>':'')+(r.p3?'<span>'+PRL(3)+' ×'+r.p3+'</span>':'')+(itx?'<span class="mgit">'+ICN('xbag')+itx+'</span>':'')+(r.egg?'<span>'+ICN('egg')+' un œuf !</span>':'')+(!r.p0&&!r.p1&&!sp.pw&&!sp.pa&&!sp.ec&&!r.egg?'<span>Rien cette fois…</span>':'')+'</div><button class="pb gold" id="mgok">Continuer</button>';
   $('#mgok').addEventListener('pointerdown',ev=>{ev.preventDefault();mgO.classList.remove('on');MG=null;render();});
 }
 function mgMoles(){
@@ -3147,7 +3187,7 @@ function stepRow(e,i,html,btn){return '<div class="wst'+(e.boss?' bs':'')+'"><sp
 function mkRow(o){const n=o.mk|0;let h='<div class="mkr"><span class="mkp">';for(let k=0;k<MKN;k++)h+='<i class="'+(k<n?'on':'')+'"></i>';h+='</span><small>'+(n<MKN?'Marque '+(n+1)+' à <b>'+fmt(mkTh(o.w,o.g,n))+'/s</b> · '+(S.st.asc>0?SHD+' + perles':'perles'):'Toutes les marques franchies')+'</small></div>';return h;}
 const etaTxt=s=>s>=1e9?'très longtemps':s>=172800?Math.round(s/86400)+' jours':fmtTime(s);
 function renderMap(){
-  const o=S.wo,w=WORLDS[Math.min(o.w,6)],n=Date.now(),dps=dpsNow(),avg=gAvg>0?gAvg:dps;let h='';
+  const o=S.wo,w=WORLDS[Math.min(o.w,6)],n=Date.now(),dps=dpsNow(),avg=(gAvg>0?gAvg:dps)*bsDm();let h='';
   h+='<div class="wcur"><small>Monde '+(Math.min(o.w,6)+1)+'/7</small><b>'+w.nm+'</b><small>Particularité : '+w.tw+'</small><small class="cy">Bonus des mondes : gains ×'+fmt(Math.pow(25,o.w)*(rel(6)?10:1))+' · gardiens vaincus +'+(o.gk*10)+' %</small></div>';
   if(!o.done){
     w.en.forEach((e,i)=>{
@@ -3199,7 +3239,7 @@ function fightStart(e,req,kind){
 function bfUpd(){if(!BF)return;$('#bfs').classList.toggle('low',BF.hp/BF.max<.3);$('#bfh b').style.width=Math.max(0,BF.hp/BF.max*100)+'%';setTx($('#bfh span'),fmt(Math.max(0,BF.hp))+' PV');setTx($('#bft'),Math.ceil(BF.t)+' s');setTx($('#bfd'),'Dégâts : '+fmt(dpsNow())+'/s + tes coups');}
 bfa.addEventListener('pointerdown',ev=>{
   ev.preventDefault();if(!BF||BF.done)return;const tn=performance.now();if(tn-(BF.lt||0)<45)return;BF.lt=tn;
-  const crit=Math.random()<chance(),d=perTap()*mult()*cm()*ragM()*(crit?critM():1)*8+dpsNow()*.15;BF.hp-=d;S.st.bhits=(S.st.bhits||0)+1;
+  const crit=Math.random()<chance(),d=perTap()*mult()*cmR()*(crit?critM():1)*8+dpsNow()*.15;BF.hp-=d;S.st.bhits=(S.st.bhits||0)+1;
   const r=bfa.getBoundingClientRect(),f=document.createElement('div');f.className='mgf'+(crit?' crit':'');f.textContent='-'+fmt(d);f.style.left=(ev.clientX-r.left)+'px';f.style.top=(ev.clientY-r.top-20)+'px';bfa.appendChild(f);f.addEventListener('animationend',()=>f.remove());
   const s=$('#bfs');s.classList.remove('hit');void s.offsetWidth;s.classList.add('hit');tapSnd(crit);if(crit&&S.vib&&navigator.vibrate)navigator.vibrate(10);
   bfUpd();if(BF.hp<=0)fightEnd(true);
@@ -3212,7 +3252,7 @@ function fightEnd(win){
     else{const f=o.tw.f,nb=f>o.tw.best;o.tw.best=Math.max(o.tw.best,f);o.tw.f++;const pr=Math.min(5,2+Math.floor(f/10));S.pl[pr]+=3+Math.floor(f/5);const it=bagGive([[3,1]].concat(f%10===0?[[4,3],[4,3]]:[]),null,true);if(f%10===0&&S.eggs<5)S.eggs++;
       h='<b class="sc">Étage '+f+' conquis !</b><div class="rw"><span>'+PRL(pr)+' ×'+(3+Math.floor(f/5))+'</span><span>'+ICN('xbag')+' '+it+'</span>'+(f%10===0?'<span>'+ICN('egg')+' un œuf !</span>':'')+(nb&&f%10===0?'<span class="gd">Palier : '+TOWB[(f/10-1)%5].t+' pour toujours</span>':'')+(nb&&TOWU[f]?'<span class="gd">'+ICN('crown')+' '+TOWU[f]+'</span>':'')+'</div><small>Record : étage '+o.tw.best+'</small>';if(nb&&f%10===0)jingle(7);}
   }else{blip(160,.3,'square',.06);const lack=BF.hp/BF.max;
-    if(k==='g')o.cd=Date.now()+90000;else o.tw.cd=Date.now()+180000;
+    if(k==='g')o.cd=up('kgr')?0:Date.now()+90000;else o.tw.cd=Date.now()+180000;
     h='<b class="sc lo">Défaite…</b><small>Il lui restait '+Math.round(lack*100)+' % de vie. Reviens plus fort : objets, Turbo, étoiles, sorts et potions comptent tous pendant le combat.</small>';}
   save();bfa.style.display='none';const rs=$('#bfr');rs.style.display='';rs.innerHTML=h+'<button class="pb gold" id="bfok">Continuer</button>';
   $('#bfok').addEventListener('pointerdown',ev=>{ev.preventDefault();bfo.classList.remove('on');BF=null;render();bsTick();});
@@ -3222,15 +3262,16 @@ $('#bfq').addEventListener('pointerdown',e=>{e.preventDefault();if(BF&&!BF.done)
 /* PV des boss (dégâts totaux) : de ~1 jour au labo à ~10 jours dans le Néant pour un joueur régulier */
 const SHP=[3e12,2.5e30,2.5e33,6e37,1.5e41,6e44,8e46];
 function siegeStart(){const o=S.wo;if(o.g<2||o.bh||o.beat)return;/* 2.3 : au moins 6 h de ta production de pointe (au lieu d’1 h) : le boss résiste aussi aux joueurs très forts */
-  const mx=Math.max(SHP[Math.min(o.w,6)],Math.max(o.pk||0,auto()*gm())*3600*6,o.w>0?(o.pp||0)*PPB*PPBW[Math.min(o.w,6)]:0);o.bh={hp:mx,max:mx};say('Siège lancé contre '+WORLDS[o.w].en[2].nm+' !');jingle(4);flash(WORLDS[o.w].en[2].col);save();bsTick();}
-function siegeHit(v){const o=S.wo;if(!o.bh||o.beat)return;o.bh.hp-=v;if(o.bh.hp<=0)bossDown();}
+  const m0=Math.max(SHP[Math.min(o.w,6)],Math.max(o.pk||0,auto()*gm())*3600*6,o.w>0?(o.pp||0)*PPB*PPBW[Math.min(o.w,6)]:0),mx=Math.max(m0,Math.max(o.pk||0,auto()*gm())*3600*6*bAvg());o.fb=m0;/* 3.9 : au moins 6 h de jeu AVEC tes boosts ; les furies partent de m0 */o.bh={hp:mx,max:mx};say('Siège lancé contre '+WORLDS[o.w].en[2].nm+' !');jingle(4);flash(WORLDS[o.w].en[2].col);save();bsTick();}
+const bsDm=()=>1+.05*en(15);/* 3.8 : enchantement de la Forge */
+function siegeHit(v){v*=bsDm();const o=S.wo;if(!o.bh||o.beat)return;o.bh.hp-=v;if(o.bh.hp<=0)bossDown();}
 /* 2.12 : boss en furie (niveaux sans fin après la victoire) + heures d’alchimie gagnées en combattant (plafond par monde) */
 const FYM=1.5,FYMAX=10,SGBMAX=36;/* 3.2 : 10 boss en furie par monde (PV ×1,5 à chaque fois) ; 3.3 : chaque furie rapporte 5 à 30 points d’alchimie, +150 au 10e */
-const fyBase=()=>{const o=S.wo;return o.bmx>0?o.bmx:Math.max(SHP[Math.min(o.w,6)],(o.pp||0)*PPB*PPBW[Math.min(o.w,6)]);};
+const fyBase=()=>{const o=S.wo;return o.fb>0?o.fb:o.bmx>0?o.bmx:Math.max(SHP[Math.min(o.w,6)],(o.pp||0)*PPB*PPBW[Math.min(o.w,6)]);};
 function sagBonus(h,why){const o=S.wo;o.sgb=+o.sgb||0;const g=Math.max(0,Math.min(h,SGBMAX-o.sgb));if(g<=0)return '';o.sgb+=g;return paTx(paGain('mk',g));}
 function fyStart(){const o=S.wo;if(!o.beat||o.done||o.fy||(o.fyN|0)>=FYMAX)return;const n=(o.fyN|0)+1,mx=fyBase()*Math.pow(FYM,n);o.fy={lv:n,hp:mx,max:mx};say((WORLDS[o.w].en[2].nm)+' entre en furie ('+n+'/'+FYMAX+') !');jingle(4);flash('#ff4d6d');save();}
 if((S.fyv|0)<2){const o=S.wo;S.fyv=2;try{if(o&&o.fy&&o.fy.max>0){const f=Math.max(0,Math.min(1,o.fy.hp/o.fy.max)),mx=fyBase()*Math.pow(FYM,o.fy.lv);o.fy.max=mx;o.fy.hp=mx*f;}}catch(e){}}
-function fyHit(v){const o=S.wo;if(!o.fy)return;o.fy.hp-=v;if(o.fy.hp<=0)fyDown();}
+function fyHit(v){v*=bsDm();const o=S.wo;if(!o.fy)return;o.fy.hp-=v;if(o.fy.hp<=0)fyDown();}
 function fyDown(){const o=S.wo,n=o.fy.lv;o.fy=null;o.fyN=n;S.mas=(S.mas|0)+1;S.st.fyk=(S.st.fyk|0)+1;
   const e=2*(1+o.w),r=Math.min(5,o.w);S.sh+=e;S.pl[r]+=4+n;const hb=paTx(paGain('fy',5+Math.round((n-1)*25/9)));let fin='';
   if(n>=FYMAX){const g=paGain('fy',150);fin='<br><b style="color:var(--gold)">Les '+FYMAX+' boss en furie sont vaincus : +'+g+' points d’alchimie en bonus !</b>';}
@@ -3252,7 +3293,7 @@ setInterval(()=>{const o=S.wo;if(!o.bh||up('kcu')||document.hidden||view!=='labo
 },1000);
 /* --- voyage vers le monde suivant --- */
 function travel(){const o=S.wo;if(!o.beat||o.w>=6||S.gr<WGR[o.w+1])return;
-  o.pp=Math.max(o.pk||0,o.pp||0);o.fy=null;o.fyN=0;o.sgb=0;o.bmx=0;o.w++;o.g=0;o.mk=0;o.bh=null;o.beat=false;o.cd=0;o.pk=0;S.st.wtrav=(S.st.wtrav||0)+1;
+  o.pp=Math.max(o.pk||0,o.pp||0);o.fy=null;o.fyN=0;o.sgb=0;o.bmx=0;o.fb=0;S.ugl=0;o.w++;o.g=0;o.mk=0;o.bh=null;o.beat=false;o.cd=0;o.pk=0;S.st.wtrav=(S.st.wtrav||0)+1;
   S.chl=-1;S.n=0;S.run=0;S.ess=0;S.dia=0;S.essA=0;S.stars=0;S.sh=0;S.boost=0;evs.fill(0);combo=0;
   S.lv=G.map(()=>0);cnResetD();act.fill(0);startLv();
   bgSync();const b=WORLDS[o.w].bg;S.own.bg[b]=1;S.sel.bg=b;setBG(b);
@@ -3370,17 +3411,20 @@ function startBlood(){
 /* ---------- Enchantements ---------- */
 /* Enchantements : 3 étoiles (diamants) puis 3 flammes (éclats d’Ultra Ascension, dès le Volcan). Effet = niveau/2 : le niveau 6 vaut l’ancien niveau 3. */
 const enN=x=>(Math.round(x*100)/100).toString().replace('.',',');
-const ENC0={0:{f:l=>'Taps +'+enN(15*l)+' %'},1:{f:l=>'Production +'+enN(5*l)+' %'},2:{f:l=>'Coups critiques +'+enN(l)+' au multiplicateur'},4:{f:l=>'Gains hors ligne +'+enN(10*l)+' %'},5:{f:l=>'Prix du labo −'+enN(2*l)+' %'},6:{f:l=>'Chance de critique +'+enN(l)+' %'},13:{f:l=>'Mains fantômes +'+enN(15*l)+' % de vitesse'},7:{f:l=>'Turbo +'+enN(l)},8:{f:l=>'Durée des étoiles +'+enN(8*l)+' %'},9:{f:l=>'Étoiles plus fréquentes −'+enN(5*l)+' % d’attente'},10:{f:l=>'Recharge du turbo −'+enN(3*l)+' s'},11:{f:l=>'Diamants +'+enN(4*l)+' %'},12:{f:l=>'Tous les gains +'+enN(5*l)+' %'}};
+const ENC0={0:{f:l=>'Taps +'+enN(15*l)+' %'},1:{f:l=>'Production +'+enN(5*l)+' %'},2:{f:l=>'Coups critiques +'+enN(l)+' au multiplicateur'},4:{f:l=>'Gains hors ligne +'+enN(10*l)+' %'},5:{f:l=>'Prix du labo −'+enN(2*l)+' %'},6:{f:l=>'Chance de critique +'+enN(l)+' %'},13:{f:l=>'Mains fantômes +'+enN(15*l)+' % de vitesse'},7:{f:l=>'Turbo +'+enN(l)},8:{f:l=>'Durée des étoiles +'+enN(8*l)+' %'},9:{f:l=>'Étoiles plus fréquentes −'+enN(5*l)+' % d’attente'},10:{f:l=>'Recharge du turbo −'+enN(3*l)+' s'},11:{f:l=>'Diamants +'+enN(4*l)+' %'},12:{f:l=>'Tous les gains +'+enN(5*l)+' %'},
+  /* 3.8 : objets de monde (index 14 à 19) */
+  14:{f:l=>'Durée des expéditions −'+enN(3*l)+' %'},15:{f:l=>'Dégâts aux boss +'+enN(5*l)+' %'},16:{f:l=>'Recharge des sortilèges −'+enN(2*l)+' %'},17:{f:l=>'Chance d’étoile astrale +'+enN(.3*l)+' %'},18:{f:l=>'Trouvailles en tapant +'+enN(10*l)+' %'},19:{f:l=>'Tous les gains +'+enN(5*l)+' %'}};
 const ENC={};for(const k in ENC0)ENC[k]={f:l=>ENC0[k].f(enE(l))};
 const ENMAX=6,ENW=2,ENFL=[200,1000,4000],enFlOpen=()=>((S.wo&&S.wo.w)|0)>=ENW;
 /* 3.0 : comme le passage étoiles → flammes, chaque monde à partir des Abysses ouvre 3 marques de plus (perles, comètes, couronnes, éclipses).
    Effet : niv/2 jusqu’à 6 (inchangé), puis +1/4 par marque (rendement décroissant). Coût en éclats : 25 × EWF(monde du rang) × 1,6^(marque dans le rang). */
 const ENT=[{n:'perle',c:'#5fd8f0'},{n:'comète',c:'#c58cff'},{n:'couronne',c:'#ffd36a'},{n:'éclipse',c:'#9a7cff'}];
 const enMax=()=>ENMAX+3*Math.max(0,((S.wo&&S.wo.w)|0)-2),enE=l=>l<=6?l/2:3+(l-6)/4,enReq=l=>l<6?ENR[l]:600+25*(l-5);
-const ENO=[0,1,2,4,5,6,13,7,8,9,10,11,12],ENR=[10,50,150,250,400,600],ENM=[1,6,36];
+const ENO=[0,1,2,4,5,6,13,7,8,9,10,11,12,14,15,16,17,18,19],enVis=()=>ENO.filter(i=>gOk(i)||enL(i)>0),ENR=[10,50,150,250,400,600],ENM=[1,6,36];
 const enEcl=i=>enL(i)>=3,enCost=i=>enEcl(i)?Math.ceil((enL(i)<6?ENFL[enL(i)-3]:25*EWF(3+Math.floor((enL(i)-6)/3))*Math.pow(1.6,(enL(i)-6)%3))*(1+.25*ENO.indexOf(i))):Math.ceil(9*Math.pow(2.2,ENO.indexOf(i))*ENM[Math.min(2,enL(i))]);
 const ENCOL=['','#ffc24d','#ff7ad9','#7fe7ff','#ff9a3d','#ff4d6d','#8fd8ff'];
 const enStars=l=>!l?'':l>6?'<span class="ench w" style="color:'+ENT[Math.min(3,Math.floor((l-7)/3))].c+'">◆<b>'+(l-6)+'</b></span>':l<=3?'<span class="ench e'+l+'">'+'★'.repeat(l)+'</span>':'<span class="ench f e'+l+'">'+'<svg class=\"efl\" viewBox=\"0 0 10 14\"><path d=\"M5.4 0C5.9 2.8 9 4.6 9 8.7 9 11.7 7.1 13.6 5 13.6S1 11.7 1 9C1 6.8 2.3 5.5 3.1 4.6 3.2 6.3 3.9 7.2 4.7 7.4 4 4.7 4.6 2.2 5.4 0Z\"/><path fill=\"#fff8\" d=\"M5.2 7.6C5.6 9 7 9.8 7 11.4 7 12.6 6.1 13.3 5 13.3S3 12.6 3 11.5C3 10.4 3.7 9.9 4.1 9.4 4.3 10.3 4.7 10.7 5.1 10.8 4.8 9.6 4.9 8.6 5.2 7.6Z\"/></svg>'+(l>4?'<b>'+(l-3)+'</b>':'')+'</span>';
+const uaRef=()=>Math.max(+S.ugl||0,ascGain()),uaTx=c=>{const u=uaRef();if(!(u>0))return '';const x=c/u;return ' · ≈ '+(x<.1?'moins de 0,1':x<10?enN(Math.round(x*10)/10):fmt(Math.round(x)))+' Ultra Ascension'+(x>=2?'s':'');};/* 3.9 */
 const enlist=$('#enlist');
 const enHead=document.createElement('div');enHead.className='xc';
 enHead.innerHTML='<b>Enchantements</b><small>Enchante tes objets du labo avec des diamants pour leur ajouter un bonus. Chaque objet a 3 étoiles, puis 3 flammes qui s’achètent avec les éclats d’Ultra Ascension à partir du Volcan. Chaque monde suivant ajoute 3 marques de plus. Il faut avoir monté l’objet assez haut dans ta vie actuelle. Les enchantements sont permanents, même après une ascension ou une Ultra Ascension.</small>';
@@ -3401,10 +3445,11 @@ enlist.addEventListener('click',e=>{
   rows[i].t=-1;save();render();
 });
 function renderEnch(){
-  setTx($('#mq'),'Enchantements '+ENO.reduce((a,i)=>a+enL(i),0)+'/'+ENO.length*enMax());setHT($('#mb'),ICN('dia')+' '+fmt(S.dia)+(enFlOpen()?' · '+SHD+' '+fmt(S.sh):''));
-  $('#v-spells .gsum i b').style.width=Math.min(100,ENO.reduce((a,i)=>a+enL(i),0)/(ENO.length*enMax())*100)+'%';
+  const vs=enVis();/* objets de monde comptés seulement une fois débloqués */
+  setTx($('#mq'),'Enchantements '+vs.reduce((a,i)=>a+enL(i),0)+'/'+vs.length*enMax());setHT($('#mb'),ICN('dia')+' '+fmt(S.dia)+(enFlOpen()?' · '+SHD+' '+fmt(S.sh):''));
+  $('#v-spells .gsum i b').style.width=Math.min(100,vs.reduce((a,i)=>a+enL(i),0)/(vs.length*enMax())*100)+'%';
   ENO.forEach(i=>{
-    const R=enR[i],g=G[i],l=enL(i),seen=S.lv[i]>0||i<2||S.total>=g.base*.5||l>0;
+    const R=enR[i],g=G[i],l=enL(i),seen=l>0||gOk(i)&&(S.lv[i]>0||i<2||S.total>=g.base*.5);
     R.el.style.display=seen?'':'none';if(!seen)return;
     const t=tierItem(i),k=t+':'+l;
     if(R.k!==k){R.k=k;R.bd.innerHTML=iconHTML(i,t)+enStars(l);styleBadge(R.bd,t);}
@@ -3414,13 +3459,16 @@ function renderEnch(){
     if(l>=enMax()){setTx(R.l,l>=18?'Enchantement complet':'Complet pour ce monde · le prochain monde ouvre 3 marques de plus');R.b.disabled=true;setTx(R.b,'Complet');return;}
     if(l>=3&&!enFlOpen()){setTx(R.l,'Étoiles complètes · les flammes s’allument au Volcan');R.b.disabled=true;setTx(R.b,'★★★');return;}
     const need=enReq(l),ok=S.lv[i]>=need,c=enCost(i),ec=enEcl(i);
-    setTx(R.l,ok?(l<3?'Prêt pour l’étoile '+(l+1):l<6?'Prêt pour la flamme '+(l-2):'Prêt pour la '+ENT[Math.min(3,(l-6)/3|0)].n+' '+((l-6)%3+1)):'Monte-le au niveau '+need+' (actuel '+S.lv[i]+')');
+    setTx(R.l,ok?(l<3?'Prêt pour l’étoile '+(l+1):l<6?'Prêt pour la flamme '+(l-2):'Prêt pour la '+ENT[Math.min(3,(l-6)/3|0)].n+' '+((l-6)%3+1))+(ec?uaTx(c):''):'Monte-le au niveau '+need+' (actuel '+S.lv[i]+')');
     R.b.disabled=!ok||(ec?S.sh:S.dia)<c;setHT(R.b,(ec?(l<6?'Flamme':'Marque')+' · '+SHD:'✦ '+ICN('dia'))+' '+fmt(c));
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=109,VERS='3.7';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
+const VER=112,VERS='4.0';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
+ [112,'4.0','Une nouvelle branche est apparue dans la Constellation. Ses étoiles ne donnent pas de bonus : elles changent ta façon de jouer.'],
+ [111,'3.9','Les défis et les boss se mettent enfin à ta hauteur.','Coffres de quêtes bien plus généreux, avec des quêtes qui grandissent avec toi.','Chaque mini-jeu a sa spécialité, affichée avant de jouer.','Petites explications ajoutées dans les enchantements et les étoiles sans fin.'],
+ [110,'3.8','Tous les objets du laboratoire peuvent maintenant être enchantés, même ceux découverts au fil des mondes.'],
  [109,'3.7','Le milieu de l’aventure prend un peu plus son temps : certains boss sont plus coriaces.'],
  [108,'3.6','Petites retouches d’affichage au laboratoire, surtout sur les écrans étroits.'],
  [107,'3.5','Le menu des grades (et quelques autres fenêtres) défile enfin au doigt.'],
@@ -3504,6 +3552,7 @@ function plusTick(){
   const now=performance.now();if(now<acNextCheck)return;acNextCheck=now+1200;
   if(S.fu&&Date.now()>=S.fu.e&&!document.querySelector('.ov.on'))fuResolve();
   P.forEach((p,i)=>{if(!S.pt[i]&&!p.ret&&p.cur()>=p.g){S.pt[i]=1;plNew=true;if(S.pe.length<maxPe())S.pe.push(i);say('Nouveau familier : '+p.nm);flash('#7ef0ff');jingle(3);save();}});
+  mvTick();
   let n=0;
   ACH.forEach((f,i)=>{const c=f.t.filter(g=>f.s()>=g).length;n+=c;if(c>acT[i]&&acInit){acNew=true;say('Succès : '+f.nm+' — '+f.f(f.t[c-1]));jingle(2);}acT[i]=c;});
   ACN=n;acInit=true;renderPets();duoTick();
@@ -3700,9 +3749,9 @@ const ASH=[
   {id:'loo',nm:'Besace du glaneur',ic:'xbag',d:'Plus de chances de trouver des objets en plus.',max:3,c:l=>4+4*l,e:l=>'objets bonus +'+25*l+' %'}]}
 ];
 const ASHI={};ASH.forEach(g=>g.a.forEach(it=>ASHI[it.id]=it));
-const CNL=[{"id":"cor","b":-1,"r":0,"x":0.0,"y":0.0,"w":0,"l":[],"df":{"ic":"xpot","nm":"Cœur du chaudron","fx":{},"e":"Le point de départ de ta constellation.","d":"Toutes les étoiles partent d’ici.","cu":"d"}},{"id":"fee","b":0,"r":1,"x":0.0,"y":-110.0,"w":0,"l":["cor"]},{"id":"cri","b":0,"r":2,"x":-54.9,"y":-213.0,"w":0,"l":["fee"]},{"id":"gol","b":0,"r":2,"x":54.9,"y":-213.0,"w":0,"l":["fee"]},{"id":"mul","b":0,"r":3,"x":-77.0,"y":-320.9,"w":0,"l":["cri"]},{"id":"com","b":0,"r":3,"x":0.0,"y":-330.0,"w":0,"l":["cri","gol"]},{"id":"m1","b":0,"r":3,"x":77.0,"y":-320.9,"w":0,"l":["gol"],"df":{"ic":"wand","nm":"Phalanges agiles","fx":{"fee":3},"e":"+60 % /tap","d":"","cu":"d","k":640}},{"id":"pui","b":0,"r":4,"x":-40.6,"y":-438.1,"w":0,"l":["mul","com"]},{"id":"m2","b":0,"r":4,"x":48.0,"y":-437.4,"w":0,"l":["com","m1"],"df":{"ic":"target","nm":"Œil perçant","fx":{"cri":2},"e":"+2 % crit","d":"","cu":"d","k":2560}},{"id":"m4","b":0,"r":5,"x":-66.4,"y":-546.0,"w":0,"l":["pui"],"df":{"ic":"burst","nm":"Frappe précise","fx":{"mul":1},"e":"crit +0,5","d":"","cu":"d","k":10240}},{"id":"m5","b":0,"r":5,"x":33.3,"y":-549.0,"w":0,"l":["pui","m2"],"df":{"ic":"wand","nm":"Paume ardente","fx":{"fee":4},"e":"+80 % /tap","d":"","cu":"d","k":10240}},{"id":"mo1","b":0,"r":6,"x":14.8,"y":-659.8,"w":1,"l":["m5"],"df":{"ic":"rage","nm":"Poing astral","fx":{"tpx":1},"e":"taps ×1,5","d":"","cu":"s","ks":0,"k":40}},{"id":"mo2","b":0,"r":6,"x":-95.9,"y":-653.0,"w":1,"l":["m4"],"df":{"ic":"target","nm":"Regard d’aigle","fx":{"cri":3},"e":"+3 % crit","d":"","cu":"s","ks":0,"k":40}},{"id":"mo3","b":0,"r":7,"x":-51.8,"y":-768.3,"w":2,"l":["mo1","mo2"],"df":{"ic":"rage","nm":"Poing des braises","fx":{"tpx":1},"e":"taps ×1,5","d":"","cu":"s","ks":0,"k":150}},{"id":"mo4","b":0,"r":7,"x":59.1,"y":-767.7,"w":2,"l":["mo1"],"df":{"ic":"burst","nm":"Impact","fx":{"mul":2},"e":"crit +1","d":"","cu":"s","ks":0,"k":150}},{"id":"mo5","b":0,"r":8,"x":7.4,"y":-880.0,"w":3,"l":["mo3","mo4"],"df":{"ic":"rage","nm":"Poing abyssal","fx":{"tpx":1},"e":"taps ×1,5","d":"","cu":"s","ks":0,"k":600}},{"id":"kcr","b":0,"r":8,"x":-103.4,"y":-873.9,"w":3,"l":["mo3"],"df":{"ic":"burst","nm":"Main du destin","fx":{"kcr":1},"e":"1 tap sur 10 est un critique garanti · critiques ×1,5","d":"Étoile majeure : tes doigts ne ratent plus jamais.","cu":"s","ks":1,"k":1200}},{"id":"mo6","b":0,"r":9,"x":-37.0,"y":-989.3,"w":4,"l":["mo5","kcr"],"df":{"ic":"rage","nm":"Poing stellaire","fx":{"tpx":2},"e":"taps ×2,25","d":"","cu":"s","ks":0,"k":2500}},{"id":"kgd","b":0,"r":9,"x":66.5,"y":-987.8,"w":4,"l":["mo5"],"df":{"ic":"xsword","nm":"Champion des mondes","fx":{"kgd":1},"e":"+15 s pour chaque combat de gardien","d":"Étoile majeure : plus de temps pour abattre les gardiens.","cu":"s","ks":1,"k":5000}},{"id":"bou","b":1,"r":1,"x":95.3,"y":-55.0,"w":0,"l":["cor"]},{"id":"ren","b":1,"r":2,"x":159.6,"y":-151.4,"w":0,"l":["bou"]},{"id":"mar","b":1,"r":2,"x":210.9,"y":-62.5,"w":0,"l":["bou"]},{"id":"her","b":1,"r":3,"x":285.8,"y":-165.0,"w":0,"l":["ren","mar"]},{"id":"a1","b":1,"r":3,"x":234.3,"y":-232.4,"w":0,"l":["ren"],"df":{"ic":"flask","nm":"Distillat pur","fx":{"bou":3},"e":"+37,5 % /s","d":"","cu":"d","k":640}},{"id":"hed","b":1,"r":3,"x":318.4,"y":-86.7,"w":0,"l":["mar"]},{"id":"a2","b":1,"r":4,"x":354.8,"y":-260.3,"w":0,"l":["a1","her"],"df":{"ic":"herb","nm":"Récolte double","fx":{"ren":3},"e":"+22,5 % /s","d":"","cu":"d","k":2560}},{"id":"a3","b":1,"r":4,"x":404.3,"y":-173.7,"w":0,"l":["her","hed"],"df":{"ic":"coin","nm":"Troc habile","fx":{"mar":2},"e":"−3 % de coûts","d":"","cu":"d","k":2560}},{"id":"a4","b":1,"r":5,"x":476.3,"y":-275.0,"w":0,"l":["a2","a3"],"df":{"ic":"alembic","nm":"Grand alambic","fx":{"bou":4},"e":"+50 % /s","d":"","cu":"d","k":10240}},{"id":"ao1","b":1,"r":6,"x":550.2,"y":-364.6,"w":1,"l":["a4"],"df":{"ic":"alembic","nm":"Sève de la forêt","fx":{"prx":1},"e":"production ×1,3","d":"","cu":"s","ks":0,"k":40}},{"id":"ao2","b":1,"r":6,"x":601.9,"y":-270.7,"w":1,"l":["a4"],"df":{"ic":"urn","nm":"Mémoire racine","fx":{"her":4},"e":"+10 niv. de départ","d":"","cu":"s","ks":0,"k":40}},{"id":"ao3","b":1,"r":7,"x":666.8,"y":-385.0,"w":2,"l":["ao1","ao2"],"df":{"ic":"alembic","nm":"Fournaise","fx":{"prx":1},"e":"production ×1,3","d":"","cu":"s","ks":0,"k":150}},{"id":"ao4","b":1,"r":7,"x":611.4,"y":-468.0,"w":2,"l":["ao1"],"df":{"ic":"coin","nm":"Marché noir","fx":{"mar":3},"e":"−4,5 % de coûts","d":"","cu":"s","ks":0,"k":150}},{"id":"kbl","b":1,"r":8,"x":776.5,"y":-414.1,"w":3,"l":["ao3"],"df":{"ic":"xcrys","nm":"Pierre philosophale","fx":{"kbl":1},"e":"tous les objets du labo coûtent 25 % de moins","d":"Étoile majeure : l’or se fabrique presque tout seul.","cu":"s","ks":1,"k":1200}},{"id":"ao5","b":1,"r":8,"x":722.5,"y":-502.5,"w":3,"l":["ao3","ao4"],"df":{"ic":"alembic","nm":"Courant des abysses","fx":{"prx":2},"e":"production ×1,69","d":"","cu":"s","ks":0,"k":600}},{"id":"ao6","b":1,"r":9,"x":849.9,"y":-507.8,"w":4,"l":["ao5","kbl"],"df":{"ic":"alembic","nm":"Alchimie céleste","fx":{"prx":2},"e":"production ×1,69","d":"","cu":"s","ks":0,"k":2500}},{"id":"ala","b":2,"r":1,"x":95.3,"y":55.0,"w":0,"l":["cor"]},{"id":"con","b":2,"r":2,"x":210.9,"y":62.5,"w":0,"l":["ala"]},{"id":"fre","b":2,"r":2,"x":159.6,"y":151.4,"w":0,"l":["ala"]},{"id":"mid","b":2,"r":3,"x":313.1,"y":104.4,"w":0,"l":["con"]},{"id":"fdu","b":2,"r":3,"x":263.3,"y":198.9,"w":0,"l":["fre"]},{"id":"dia","b":2,"r":3,"x":203.9,"y":259.5,"w":0,"l":["fre"]},{"id":"tur","b":2,"r":4,"x":393.3,"y":197.2,"w":0,"l":["mid","fdu"]},{"id":"fcd","b":2,"r":4,"x":350.3,"y":266.2,"w":0,"l":["fdu"]},{"id":"sta","b":2,"r":4,"x":423.9,"y":117.9,"w":0,"l":["mid"]},{"id":"boo","b":2,"r":5,"x":454.7,"y":309.5,"w":0,"l":["fcd","tur"]},{"id":"dst","b":2,"r":5,"x":504.6,"y":218.8,"w":0,"l":["tur","sta"]},{"id":"fo1","b":2,"r":6,"x":575.2,"y":323.6,"w":1,"l":["boo","dst"],"df":{"ic":"dia","nm":"Filon d’émeraude","fx":{"dix":1},"e":"diamants ×1,25","d":"","cu":"s","ks":0,"k":40}},{"id":"fo2","b":2,"r":6,"x":618.8,"y":229.7,"w":1,"l":["dst"],"df":{"ic":"rocket","nm":"Réacteur","fx":{"tur":3},"e":"Turbo +6","d":"","cu":"s","ks":0,"k":40}},{"id":"fo3","b":2,"r":7,"x":637.4,"y":432.0,"w":2,"l":["fo1"],"df":{"ic":"dia","nm":"Filon de magma","fx":{"dix":1},"e":"diamants ×1,25","d":"","cu":"s","ks":0,"k":150}},{"id":"fo4","b":2,"r":7,"x":696.0,"y":329.3,"w":2,"l":["fo1","fo2"],"df":{"ic":"gstar","nm":"Étoiles filantes","fx":{"con":1,"mid":2},"e":"étoiles : −6 % d’attente · +20 % de durée","d":"","cu":"s","ks":0,"k":150}},{"id":"kst","b":2,"r":8,"x":762.1,"y":440.0,"w":3,"l":["fo3","fo4"],"df":{"ic":"gstar","nm":"Aimant céleste","fx":{"kst":1},"e":"les étoiles dorées se ramassent toutes seules","d":"Étoile majeure : plus besoin de guetter le ciel.","cu":"s","ks":1,"k":1200}},{"id":"fo5","b":2,"r":8,"x":705.1,"y":526.5,"w":3,"l":["fo3"],"df":{"ic":"dia","nm":"Filon de perles","fx":{"dix":2},"e":"diamants ×1,56","d":"","cu":"s","ks":0,"k":600}},{"id":"fo6","b":2,"r":9,"x":838.3,"y":526.7,"w":4,"l":["kst","fo5"],"df":{"ic":"constel","nm":"Fortune astrale","fx":{"gmx":1},"e":"gains ×1,2","d":"","cu":"s","ks":0,"k":2500}},{"id":"mag","b":3,"r":1,"x":0.0,"y":110.0,"w":0,"l":["cor"]},{"id":"inc","b":3,"r":2,"x":51.3,"y":213.9,"w":0,"l":["mag"]},{"id":"rag","b":3,"r":2,"x":-51.3,"y":213.9,"w":0,"l":["mag"]},{"id":"arc","b":3,"r":3,"x":0.0,"y":330.0,"w":0,"l":["inc","rag"]},{"id":"g1","b":3,"r":3,"x":87.7,"y":318.1,"w":0,"l":["inc"],"df":{"ic":"book","nm":"Parchemins","fx":{"mag":3},"e":"−7,5 % coût des sorts","d":"","cu":"d","k":640}},{"id":"g2","b":3,"r":3,"x":-87.7,"y":318.1,"w":0,"l":["rag"],"df":{"ic":"watch","nm":"Sablier rapide","fx":{"rag":3},"e":"−4,5 % recharge","d":"","cu":"d","k":640}},{"id":"g3","b":3,"r":4,"x":48.0,"y":437.4,"w":0,"l":["arc","g1"],"df":{"ic":"orb","nm":"Runes de pouvoir","fx":{"arc":3},"e":"+12 % effets des sorts","d":"","cu":"d","k":2560}},{"id":"g4","b":3,"r":4,"x":-51.7,"y":437.0,"w":0,"l":["arc","g2"],"df":{"ic":"spark","nm":"Longue incantation","fx":{"inc":3},"e":"+15 % durée des sorts","d":"","cu":"d","k":2560}},{"id":"g5","b":3,"r":5,"x":0.0,"y":550.0,"w":0,"l":["g3","g4"],"df":{"ic":"orb","nm":"Cœur arcanique","fx":{"arc":4},"e":"+16 % effets des sorts","d":"","cu":"d","k":10240}},{"id":"go1","b":3,"r":6,"x":59.1,"y":657.3,"w":1,"l":["g5"],"df":{"ic":"orb","nm":"Sceau sylvestre","fx":{"arc":4},"e":"+16 % effets des sorts","d":"","cu":"s","ks":0,"k":40}},{"id":"go2","b":3,"r":6,"x":-59.1,"y":657.3,"w":1,"l":["g5"],"df":{"ic":"constel","nm":"Bénédiction lunaire","fx":{"gmx":1},"e":"gains ×1,2","d":"","cu":"s","ks":0,"k":40}},{"id":"go3","b":3,"r":7,"x":0.0,"y":770.0,"w":2,"l":["go1","go2"],"df":{"ic":"spark","nm":"Incantation de lave","fx":{"inc":4},"e":"+20 % durée des sorts","d":"","cu":"s","ks":0,"k":150}},{"id":"go4","b":3,"r":7,"x":-107.0,"y":762.5,"w":2,"l":["go2"],"df":{"ic":"watch","nm":"Temps suspendu","fx":{"rag":3},"e":"−4,5 % recharge","d":"","cu":"s","ks":0,"k":150}},{"id":"ksp","b":3,"r":8,"x":44.4,"y":878.9,"w":3,"l":["go3"],"df":{"ic":"book","nm":"Écho des sorts","fx":{"ksp":1},"e":"lancer un sort recharge les autres de 20 %","d":"Étoile majeure : un sort en appelle un autre.","cu":"s","ks":1,"k":1200}},{"id":"kcu","b":3,"r":8,"x":-73.9,"y":876.9,"w":3,"l":["go3","go4"],"df":{"ic":"moon","nm":"Contre-sort","fx":{"kcu":1},"e":"les boss ne lancent plus de malédictions","d":"Étoile majeure : leurs sorts ne t’atteignent plus.","cu":"s","ks":1,"k":1200}},{"id":"go5","b":3,"r":9,"x":-14.8,"y":989.9,"w":4,"l":["ksp","kcu"],"df":{"ic":"constel","nm":"Bénédiction cosmique","fx":{"gmx":1},"e":"gains ×1,2","d":"","cu":"s","ks":0,"k":2500}},{"id":"f1","b":4,"r":1,"x":-95.3,"y":55.0,"w":0,"l":["cor"],"df":{"ic":"pcat","nm":"Croquettes","fx":{"pex":1},"e":"familiers +10 %","d":"","cu":"d","k":40}},{"id":"exr","b":4,"r":2,"x":-159.6,"y":151.4,"w":0,"l":["f1"]},{"id":"prl","b":4,"r":2,"x":-210.9,"y":62.5,"w":0,"l":["f1"]},{"id":"col","b":4,"r":3,"x":-285.8,"y":165.0,"w":0,"l":["exr","prl"]},{"id":"tkt","b":4,"r":3,"x":-231.6,"y":235.0,"w":0,"l":["exr"]},{"id":"f2","b":4,"r":3,"x":-319.4,"y":83.1,"w":0,"l":["prl"],"df":{"ic":"pcat","nm":"Pelage brillant","fx":{"pex":2},"e":"familiers +20 %","d":"","cu":"d","k":640}},{"id":"exs","b":4,"r":4,"x":-354.8,"y":260.3,"w":0,"l":["col","tkt"]},{"id":"crf","b":4,"r":4,"x":-404.3,"y":173.7,"w":0,"l":["col","f2"]},{"id":"loo","b":4,"r":5,"x":-480.0,"y":268.6,"w":0,"l":["exs","crf"]},{"id":"f3","b":4,"r":5,"x":-421.2,"y":353.7,"w":0,"l":["exs"],"df":{"ic":"pcat","nm":"Lien profond","fx":{"pex":3},"e":"familiers +30 %","d":"","cu":"d","k":10240}},{"id":"po1","b":4,"r":6,"x":-584.1,"y":307.3,"w":1,"l":["loo"],"df":{"ic":"pgrif","nm":"Nid de griffon","fx":{"pex":3},"e":"familiers +30 %","d":"","cu":"s","ks":0,"k":40}},{"id":"po2","b":4,"r":6,"x":-522.1,"y":403.7,"w":1,"l":["f3"],"df":{"ic":"watch","nm":"Raccourci","fx":{"exr":1},"e":"expéditions −8 % de durée","d":"","cu":"s","ks":0,"k":40}},{"id":"po3","b":4,"r":7,"x":-649.6,"y":413.5,"w":2,"l":["po1","po2"],"df":{"ic":"pdrake","nm":"Souffle de dragon","fx":{"pex":3},"e":"familiers +30 %","d":"","cu":"s","ks":0,"k":150}},{"id":"po4","b":4,"r":7,"x":-703.7,"y":312.5,"w":2,"l":["po1"],"df":{"ic":"pearl","nm":"Huîtres géantes","fx":{"prl":2},"e":"+2 perles par expédition","d":"","cu":"s","ks":0,"k":150}},{"id":"kex","b":4,"r":8,"x":-769.4,"y":427.1,"w":3,"l":["po3","po4"],"df":{"ic":"portal","nm":"Grande expédition","fx":{"kex":1},"e":"les expéditions rapportent le double","d":"Étoile majeure : tes apprentis reviennent les poches pleines.","cu":"s","ks":1,"k":1200}},{"id":"po5","b":4,"r":8,"x":-709.5,"y":520.5,"w":3,"l":["po3"],"df":{"ic":"xbag","nm":"Sacoche sans fond","fx":{"loo":1},"e":"objets bonus +25 %","d":"","cu":"s","ks":0,"k":600}},{"id":"po6","b":4,"r":9,"x":-842.2,"y":520.4,"w":4,"l":["kex","po5"],"df":{"ic":"constel","nm":"Meute céleste","fx":{"gmx":1},"e":"gains ×1,2","d":"","cu":"s","ks":0,"k":2500}},{"id":"etu","b":5,"r":1,"x":-95.3,"y":-55.0,"w":0,"l":["cor"]},{"id":"cha","b":5,"r":2,"x":-210.9,"y":-62.5,"w":0,"l":["etu"]},{"id":"pow","b":5,"r":2,"x":-159.6,"y":-151.4,"w":0,"l":["etu"]},{"id":"aus","b":5,"r":3,"x":-297.8,"y":-142.1,"w":0,"l":["cha","pow"]},{"id":"ten","b":5,"r":3,"x":-324.2,"y":-61.4,"w":0,"l":["cha"]},{"id":"off","b":5,"r":3,"x":-239.4,"y":-227.1,"w":0,"l":["pow"]},{"id":"som","b":5,"r":4,"x":-363.3,"y":-248.2,"w":0,"l":["aus","off"]},{"id":"chs","b":5,"r":4,"x":-407.1,"y":-166.9,"w":0,"l":["aus","ten"]},{"id":"ecl","b":5,"r":4,"x":-306.2,"y":-316.0,"w":0,"l":["off"]},{"id":"s1","b":5,"r":5,"x":-492.1,"y":-245.7,"w":0,"l":["chs","som"],"df":{"ic":"scroll","nm":"Bibliothèque","fx":{"etu":3,"cha":2},"e":"+37,5 % bonus histoire · +2 % /palier","d":"","cu":"d","k":10240}},{"id":"s2","b":5,"r":5,"x":-435.1,"y":-336.4,"w":0,"l":["som","ecl"],"df":{"ic":"tree","nm":"Lignée","fx":{"aus":3},"e":"+1,5 % /éclat","d":"","cu":"d","k":10240}},{"id":"so1","b":5,"r":6,"x":-564.0,"y":-342.7,"w":1,"l":["s1","s2"],"df":{"ic":"shard","nm":"Prisme sylvestre","fx":{"ecx":1},"e":"éclats ×1,15","d":"","cu":"s","ks":0,"k":40}},{"id":"so2","b":5,"r":6,"x":-614.8,"y":-240.0,"w":1,"l":["s1"],"df":{"ic":"palette","nm":"Garde-robe","fx":{"ten":2},"e":"+10 % bonus skins","d":"","cu":"s","ks":0,"k":40}},{"id":"so3","b":5,"r":7,"x":-639.5,"y":-429.0,"w":2,"l":["so1"],"df":{"ic":"shard","nm":"Prisme de feu","fx":{"ecx":1},"e":"éclats ×1,15","d":"","cu":"s","ks":0,"k":150}},{"id":"so4","b":5,"r":7,"x":-692.8,"y":-336.0,"w":2,"l":["so1","so2"],"df":{"ic":"tree","nm":"Arbre généalogique","fx":{"aus":4},"e":"+2 % /éclat","d":"","cu":"s","ks":0,"k":150}},{"id":"kof","b":5,"r":8,"x":-773.0,"y":-420.6,"w":3,"l":["so3","so4"],"df":{"ic":"moon","nm":"Rêve éternel","fx":{"kof":1},"e":"hors ligne : 100 % des gains, jusqu’à 24 h","d":"Étoile majeure : le chaudron bout même quand tu dors.","cu":"s","ks":1,"k":1200}},{"id":"so5","b":5,"r":8,"x":-713.9,"y":-514.5,"w":3,"l":["so3"],"df":{"ic":"shard","nm":"Prisme des abysses","fx":{"ecx":2},"e":"éclats ×1,32","d":"","cu":"s","ks":0,"k":600}},{"id":"so6","b":5,"r":9,"x":-842.2,"y":-520.4,"w":4,"l":["kof","so5"],"df":{"ic":"constel","nm":"Sagesse cosmique","fx":{"gmx":1},"e":"gains ×1,2","d":"","cu":"s","ks":0,"k":2500}},{"id":"al1","b":-1,"r":4.6,"x":253.0,"y":-438.2,"w":0,"l":["m5","a2","m2","a1"]},{"id":"ul2","b":-1,"r":5.75,"x":316.3,"y":-547.8,"w":0,"l":["al1"]},{"id":"se1","b":-1,"r":5.5,"x":605.0,"y":0.0,"w":0,"l":["a4","boo"]},{"id":"al2","b":-1,"r":4.6,"x":253.0,"y":438.2,"w":0,"l":["fcd","g4","boo"]},{"id":"ult","b":-1,"r":5.5,"x":-302.5,"y":523.9,"w":0,"l":["g5","f3"]},{"id":"al3","b":-1,"r":4.6,"x":-506.0,"y":0.0,"w":0,"l":["crf","s2","loo"]},{"id":"se2","b":-1,"r":5.5,"x":-302.5,"y":-523.9,"w":0,"l":["s1","m4"]},{"id":"p0","b":-1,"r":7.6,"x":418.0,"y":-724.0,"w":3,"l":["mo4","ao4"],"df":{"ic":"constel","nm":"Pont des poings","fx":{"gmx":1},"e":"gains ×1,2","d":"","cu":"s","ks":0,"k":600}},{"id":"p1","b":-1,"r":7.6,"x":836.0,"y":0.0,"w":3,"l":["ao2","fo2"],"df":{"ic":"constel","nm":"Pont des alambics","fx":{"gmx":1},"e":"gains ×1,2","d":"","cu":"s","ks":0,"k":600}},{"id":"p2","b":-1,"r":7.6,"x":418.0,"y":724.0,"w":3,"l":["fo3","go1"],"df":{"ic":"constel","nm":"Pont du trésor","fx":{"gmx":1},"e":"gains ×1,2","d":"","cu":"s","ks":0,"k":600}},{"id":"p3","b":-1,"r":7.6,"x":-418.0,"y":724.0,"w":3,"l":["go4","po4"],"df":{"ic":"constel","nm":"Pont des arcanes","fx":{"gmx":1},"e":"gains ×1,2","d":"","cu":"s","ks":0,"k":600}},{"id":"p4","b":-1,"r":7.6,"x":-836.0,"y":0.0,"w":3,"l":["po2","so3"],"df":{"ic":"constel","nm":"Pont de la meute","fx":{"gmx":1},"e":"gains ×1,2","d":"","cu":"s","ks":0,"k":600}},{"id":"p5","b":-1,"r":7.6,"x":-418.0,"y":-724.0,"w":3,"l":["so2","mo2"],"df":{"ic":"constel","nm":"Pont du savoir","fx":{"gmx":1},"e":"gains ×1,2","d":"","cu":"s","ks":0,"k":600}},{"id":"h0","b":0,"r":10,"x":0.0,"y":-1100.0,"w":5,"l":["mo6"],"df":{"ic":"crown","nm":"Couronne du poing","fx":{"gmx":2},"e":"gains ×1,44","d":"","cu":"s","ks":0,"k":10000}},{"id":"h1","b":1,"r":10,"x":952.6,"y":-550.0,"w":5,"l":["ao6"],"df":{"ic":"crown","nm":"Couronne de l’alambic","fx":{"gmx":2},"e":"gains ×1,44","d":"","cu":"s","ks":0,"k":10000}},{"id":"h2","b":2,"r":10,"x":952.6,"y":550.0,"w":5,"l":["fo6"],"df":{"ic":"crown","nm":"Couronne du trésor","fx":{"gmx":2},"e":"gains ×1,44","d":"","cu":"s","ks":0,"k":10000}},{"id":"h3","b":3,"r":10,"x":0.0,"y":1100.0,"w":5,"l":["go5"],"df":{"ic":"crown","nm":"Couronne des arcanes","fx":{"gmx":2},"e":"gains ×1,44","d":"","cu":"s","ks":0,"k":10000}},{"id":"h4","b":4,"r":10,"x":-952.6,"y":550.0,"w":5,"l":["po6"],"df":{"ic":"crown","nm":"Couronne de la meute","fx":{"gmx":2},"e":"gains ×1,44","d":"","cu":"s","ks":0,"k":10000}},{"id":"h5","b":5,"r":10,"x":-952.6,"y":-550.0,"w":5,"l":["so6"],"df":{"ic":"crown","nm":"Couronne du savoir","fx":{"gmx":2},"e":"gains ×1,44","d":"","cu":"s","ks":0,"k":10000}},{"id":"v0","b":-1,"r":10.9,"x":599.5,"y":-1038.4,"w":6,"l":["h0","h1"],"df":{"ic":"hole","nm":"Fissure du Néant","fx":{"nx":1},"e":"tous les gains ×2","d":"Une déchirure dans le vide, pleine de puissance brute.","cu":"s","ks":1,"k":40000}},{"id":"v1","b":-1,"r":10.9,"x":1199.0,"y":0.0,"w":6,"l":["h1","h2"],"df":{"ic":"hole","nm":"Fissure du Néant","fx":{"nx":1},"e":"tous les gains ×2","d":"Une déchirure dans le vide, pleine de puissance brute.","cu":"s","ks":1,"k":40000}},{"id":"v2","b":-1,"r":10.9,"x":599.5,"y":1038.4,"w":6,"l":["h2","h3"],"df":{"ic":"hole","nm":"Fissure du Néant","fx":{"nx":1},"e":"tous les gains ×2","d":"Une déchirure dans le vide, pleine de puissance brute.","cu":"s","ks":1,"k":40000}},{"id":"v3","b":-1,"r":10.9,"x":-599.5,"y":1038.4,"w":6,"l":["h3","h4"],"df":{"ic":"hole","nm":"Fissure du Néant","fx":{"nx":1},"e":"tous les gains ×2","d":"Une déchirure dans le vide, pleine de puissance brute.","cu":"s","ks":1,"k":40000}},{"id":"v4","b":-1,"r":10.9,"x":-1199.0,"y":0.0,"w":6,"l":["h4","h5"],"df":{"ic":"hole","nm":"Fissure du Néant","fx":{"nx":1},"e":"tous les gains ×2","d":"Une déchirure dans le vide, pleine de puissance brute.","cu":"s","ks":1,"k":40000}},{"id":"v5","b":-1,"r":10.9,"x":-599.5,"y":-1038.4,"w":6,"l":["h5","h0"],"df":{"ic":"hole","nm":"Fissure du Néant","fx":{"nx":1},"e":"tous les gains ×2","d":"Une déchirure dans le vide, pleine de puissance brute.","cu":"s","ks":1,"k":40000}}];
+const CNL=[{"id":"cor","b":-1,"r":0,"x":0.0,"y":0.0,"w":0,"l":[],"df":{"ic":"xpot","nm":"Cœur du chaudron","fx":{},"e":"Le point de départ de ta constellation.","d":"Toutes les étoiles partent d’ici.","cu":"d"}},{"id":"fee","b":0,"r":1,"x":0.0,"y":-110.0,"w":0,"l":["cor"]},{"id":"cri","b":0,"r":2,"x":-54.9,"y":-213.0,"w":0,"l":["fee"]},{"id":"gol","b":0,"r":2,"x":54.9,"y":-213.0,"w":0,"l":["fee"]},{"id":"mul","b":0,"r":3,"x":-77.0,"y":-320.9,"w":0,"l":["cri"]},{"id":"com","b":0,"r":3,"x":0.0,"y":-330.0,"w":0,"l":["cri","gol"]},{"id":"m1","b":0,"r":3,"x":77.0,"y":-320.9,"w":0,"l":["gol"],"df":{"ic":"wand","nm":"Phalanges agiles","fx":{"fee":3},"e":"+60 % /tap","d":"","cu":"d","k":640}},{"id":"pui","b":0,"r":4,"x":-40.6,"y":-438.1,"w":0,"l":["mul","com"]},{"id":"m2","b":0,"r":4,"x":48.0,"y":-437.4,"w":0,"l":["com","m1"],"df":{"ic":"target","nm":"Œil perçant","fx":{"cri":2},"e":"+2 % crit","d":"","cu":"d","k":2560}},{"id":"m4","b":0,"r":5,"x":-66.4,"y":-546.0,"w":0,"l":["pui"],"df":{"ic":"burst","nm":"Frappe précise","fx":{"mul":1},"e":"crit +0,5","d":"","cu":"d","k":10240}},{"id":"m5","b":0,"r":5,"x":33.3,"y":-549.0,"w":0,"l":["pui","m2"],"df":{"ic":"wand","nm":"Paume ardente","fx":{"fee":4},"e":"+80 % /tap","d":"","cu":"d","k":10240}},{"id":"mo1","b":0,"r":6,"x":14.8,"y":-659.8,"w":1,"l":["m5"],"df":{"ic":"rage","nm":"Poing astral","fx":{"tpx":1},"e":"taps ×1,5","d":"","cu":"s","ks":0,"k":40}},{"id":"mo2","b":0,"r":6,"x":-95.9,"y":-653.0,"w":1,"l":["m4"],"df":{"ic":"target","nm":"Regard d’aigle","fx":{"cri":3},"e":"+3 % crit","d":"","cu":"s","ks":0,"k":40}},{"id":"mo3","b":0,"r":7,"x":-51.8,"y":-768.3,"w":2,"l":["mo1","mo2"],"df":{"ic":"rage","nm":"Poing des braises","fx":{"tpx":1},"e":"taps ×1,5","d":"","cu":"s","ks":0,"k":150}},{"id":"mo4","b":0,"r":7,"x":59.1,"y":-767.7,"w":2,"l":["mo1"],"df":{"ic":"burst","nm":"Impact","fx":{"mul":2},"e":"crit +1","d":"","cu":"s","ks":0,"k":150}},{"id":"mo5","b":0,"r":8,"x":7.4,"y":-880.0,"w":3,"l":["mo3","mo4"],"df":{"ic":"rage","nm":"Poing abyssal","fx":{"tpx":1},"e":"taps ×1,5","d":"","cu":"s","ks":0,"k":600}},{"id":"kcr","b":0,"r":8,"x":-103.4,"y":-873.9,"w":3,"l":["mo3"],"df":{"ic":"burst","nm":"Main du destin","fx":{"kcr":1},"e":"1 tap sur 10 est un critique garanti · critiques ×1,5","d":"Étoile majeure : tes doigts ne ratent plus jamais.","cu":"s","ks":1,"k":1200}},{"id":"mo6","b":0,"r":9,"x":-37.0,"y":-989.3,"w":4,"l":["mo5","kcr"],"df":{"ic":"rage","nm":"Poing stellaire","fx":{"tpx":2},"e":"taps ×2,25","d":"","cu":"s","ks":0,"k":2500}},{"id":"kgd","b":0,"r":9,"x":66.5,"y":-987.8,"w":4,"l":["mo5"],"df":{"ic":"xsword","nm":"Champion des mondes","fx":{"kgd":1},"e":"+15 s pour chaque combat de gardien","d":"Étoile majeure : plus de temps pour abattre les gardiens.","cu":"s","ks":1,"k":5000}},{"id":"bou","b":1,"r":1,"x":95.3,"y":-55.0,"w":0,"l":["cor"]},{"id":"ren","b":1,"r":2,"x":159.6,"y":-151.4,"w":0,"l":["bou"]},{"id":"mar","b":1,"r":2,"x":210.9,"y":-62.5,"w":0,"l":["bou"]},{"id":"her","b":1,"r":3,"x":285.8,"y":-165.0,"w":0,"l":["ren","mar"]},{"id":"a1","b":1,"r":3,"x":234.3,"y":-232.4,"w":0,"l":["ren"],"df":{"ic":"flask","nm":"Distillat pur","fx":{"bou":3},"e":"+37,5 % /s","d":"","cu":"d","k":640}},{"id":"hed","b":1,"r":3,"x":318.4,"y":-86.7,"w":0,"l":["mar"]},{"id":"a2","b":1,"r":4,"x":354.8,"y":-260.3,"w":0,"l":["a1","her"],"df":{"ic":"herb","nm":"Récolte double","fx":{"ren":3},"e":"+22,5 % /s","d":"","cu":"d","k":2560}},{"id":"a3","b":1,"r":4,"x":404.3,"y":-173.7,"w":0,"l":["her","hed"],"df":{"ic":"coin","nm":"Troc habile","fx":{"mar":2},"e":"−3 % de coûts","d":"","cu":"d","k":2560}},{"id":"a4","b":1,"r":5,"x":476.3,"y":-275.0,"w":0,"l":["a2","a3"],"df":{"ic":"alembic","nm":"Grand alambic","fx":{"bou":4},"e":"+50 % /s","d":"","cu":"d","k":10240}},{"id":"ao1","b":1,"r":6,"x":550.2,"y":-364.6,"w":1,"l":["a4"],"df":{"ic":"alembic","nm":"Sève de la forêt","fx":{"prx":1},"e":"production ×1,3","d":"","cu":"s","ks":0,"k":40}},{"id":"ao2","b":1,"r":6,"x":601.9,"y":-270.7,"w":1,"l":["a4"],"df":{"ic":"urn","nm":"Mémoire racine","fx":{"her":4},"e":"+10 niv. de départ","d":"","cu":"s","ks":0,"k":40}},{"id":"ao3","b":1,"r":7,"x":666.8,"y":-385.0,"w":2,"l":["ao1","ao2"],"df":{"ic":"alembic","nm":"Fournaise","fx":{"prx":1},"e":"production ×1,3","d":"","cu":"s","ks":0,"k":150}},{"id":"ao4","b":1,"r":7,"x":611.4,"y":-468.0,"w":2,"l":["ao1"],"df":{"ic":"coin","nm":"Marché noir","fx":{"mar":3},"e":"−4,5 % de coûts","d":"","cu":"s","ks":0,"k":150}},{"id":"kbl","b":1,"r":8,"x":776.5,"y":-414.1,"w":3,"l":["ao3"],"df":{"ic":"xcrys","nm":"Pierre philosophale","fx":{"kbl":1},"e":"tous les objets du labo coûtent 25 % de moins","d":"Étoile majeure : l’or se fabrique presque tout seul.","cu":"s","ks":1,"k":1200}},{"id":"ao5","b":1,"r":8,"x":722.5,"y":-502.5,"w":3,"l":["ao3","ao4"],"df":{"ic":"alembic","nm":"Courant des abysses","fx":{"prx":2},"e":"production ×1,69","d":"","cu":"s","ks":0,"k":600}},{"id":"ao6","b":1,"r":9,"x":849.9,"y":-507.8,"w":4,"l":["ao5","kbl"],"df":{"ic":"alembic","nm":"Alchimie céleste","fx":{"prx":2},"e":"production ×1,69","d":"","cu":"s","ks":0,"k":2500}},{"id":"ala","b":2,"r":1,"x":95.3,"y":55.0,"w":0,"l":["cor"]},{"id":"con","b":2,"r":2,"x":210.9,"y":62.5,"w":0,"l":["ala"]},{"id":"fre","b":2,"r":2,"x":159.6,"y":151.4,"w":0,"l":["ala"]},{"id":"mid","b":2,"r":3,"x":313.1,"y":104.4,"w":0,"l":["con"]},{"id":"fdu","b":2,"r":3,"x":263.3,"y":198.9,"w":0,"l":["fre"]},{"id":"dia","b":2,"r":3,"x":203.9,"y":259.5,"w":0,"l":["fre"]},{"id":"tur","b":2,"r":4,"x":393.3,"y":197.2,"w":0,"l":["mid","fdu"]},{"id":"fcd","b":2,"r":4,"x":350.3,"y":266.2,"w":0,"l":["fdu"]},{"id":"sta","b":2,"r":4,"x":423.9,"y":117.9,"w":0,"l":["mid"]},{"id":"boo","b":2,"r":5,"x":454.7,"y":309.5,"w":0,"l":["fcd","tur"]},{"id":"dst","b":2,"r":5,"x":504.6,"y":218.8,"w":0,"l":["tur","sta"]},{"id":"fo1","b":2,"r":6,"x":575.2,"y":323.6,"w":1,"l":["boo","dst"],"df":{"ic":"dia","nm":"Filon d’émeraude","fx":{"dix":1},"e":"diamants ×1,25","d":"","cu":"s","ks":0,"k":40}},{"id":"fo2","b":2,"r":6,"x":618.8,"y":229.7,"w":1,"l":["dst"],"df":{"ic":"rocket","nm":"Réacteur","fx":{"tur":3},"e":"Turbo +6","d":"","cu":"s","ks":0,"k":40}},{"id":"fo3","b":2,"r":7,"x":637.4,"y":432.0,"w":2,"l":["fo1"],"df":{"ic":"dia","nm":"Filon de magma","fx":{"dix":1},"e":"diamants ×1,25","d":"","cu":"s","ks":0,"k":150}},{"id":"fo4","b":2,"r":7,"x":696.0,"y":329.3,"w":2,"l":["fo1","fo2"],"df":{"ic":"gstar","nm":"Étoiles filantes","fx":{"con":1,"mid":2},"e":"étoiles : −6 % d’attente · +20 % de durée","d":"","cu":"s","ks":0,"k":150}},{"id":"kst","b":2,"r":8,"x":762.1,"y":440.0,"w":3,"l":["fo3","fo4"],"df":{"ic":"gstar","nm":"Aimant céleste","fx":{"kst":1},"e":"les étoiles dorées se ramassent toutes seules","d":"Étoile majeure : plus besoin de guetter le ciel.","cu":"s","ks":1,"k":1200}},{"id":"fo5","b":2,"r":8,"x":705.1,"y":526.5,"w":3,"l":["fo3"],"df":{"ic":"dia","nm":"Filon de perles","fx":{"dix":2},"e":"diamants ×1,56","d":"","cu":"s","ks":0,"k":600}},{"id":"fo6","b":2,"r":9,"x":838.3,"y":526.7,"w":4,"l":["kst","fo5"],"df":{"ic":"constel","nm":"Fortune astrale","fx":{"gmx":1},"e":"gains ×1,2","d":"","cu":"s","ks":0,"k":2500}},{"id":"mag","b":3,"r":1,"x":0.0,"y":110.0,"w":0,"l":["cor"]},{"id":"inc","b":3,"r":2,"x":51.3,"y":213.9,"w":0,"l":["mag"]},{"id":"rag","b":3,"r":2,"x":-51.3,"y":213.9,"w":0,"l":["mag"]},{"id":"arc","b":3,"r":3,"x":0.0,"y":330.0,"w":0,"l":["inc","rag"]},{"id":"g1","b":3,"r":3,"x":87.7,"y":318.1,"w":0,"l":["inc"],"df":{"ic":"book","nm":"Parchemins","fx":{"mag":3},"e":"−7,5 % coût des sorts","d":"","cu":"d","k":640}},{"id":"g2","b":3,"r":3,"x":-87.7,"y":318.1,"w":0,"l":["rag"],"df":{"ic":"watch","nm":"Sablier rapide","fx":{"rag":3},"e":"−4,5 % recharge","d":"","cu":"d","k":640}},{"id":"g3","b":3,"r":4,"x":48.0,"y":437.4,"w":0,"l":["arc","g1"],"df":{"ic":"orb","nm":"Runes de pouvoir","fx":{"arc":3},"e":"+12 % effets des sorts","d":"","cu":"d","k":2560}},{"id":"g4","b":3,"r":4,"x":-51.7,"y":437.0,"w":0,"l":["arc","g2"],"df":{"ic":"spark","nm":"Longue incantation","fx":{"inc":3},"e":"+15 % durée des sorts","d":"","cu":"d","k":2560}},{"id":"g5","b":3,"r":5,"x":0.0,"y":550.0,"w":0,"l":["g3","g4"],"df":{"ic":"orb","nm":"Cœur arcanique","fx":{"arc":4},"e":"+16 % effets des sorts","d":"","cu":"d","k":10240}},{"id":"go1","b":3,"r":6,"x":59.1,"y":657.3,"w":1,"l":["g5"],"df":{"ic":"orb","nm":"Sceau sylvestre","fx":{"arc":4},"e":"+16 % effets des sorts","d":"","cu":"s","ks":0,"k":40}},{"id":"go2","b":3,"r":6,"x":-59.1,"y":657.3,"w":1,"l":["g5"],"df":{"ic":"constel","nm":"Bénédiction lunaire","fx":{"gmx":1},"e":"gains ×1,2","d":"","cu":"s","ks":0,"k":40}},{"id":"go3","b":3,"r":7,"x":0.0,"y":770.0,"w":2,"l":["go1","go2"],"df":{"ic":"spark","nm":"Incantation de lave","fx":{"inc":4},"e":"+20 % durée des sorts","d":"","cu":"s","ks":0,"k":150}},{"id":"go4","b":3,"r":7,"x":-107.0,"y":762.5,"w":2,"l":["go2"],"df":{"ic":"watch","nm":"Temps suspendu","fx":{"rag":3},"e":"−4,5 % recharge","d":"","cu":"s","ks":0,"k":150}},{"id":"ksp","b":3,"r":8,"x":44.4,"y":878.9,"w":3,"l":["go3"],"df":{"ic":"book","nm":"Écho des sorts","fx":{"ksp":1},"e":"lancer un sort recharge les autres de 20 %","d":"Étoile majeure : un sort en appelle un autre.","cu":"s","ks":1,"k":1200}},{"id":"kcu","b":3,"r":8,"x":-73.9,"y":876.9,"w":3,"l":["go3","go4"],"df":{"ic":"moon","nm":"Contre-sort","fx":{"kcu":1},"e":"les boss ne lancent plus de malédictions","d":"Étoile majeure : leurs sorts ne t’atteignent plus.","cu":"s","ks":1,"k":1200}},{"id":"go5","b":3,"r":9,"x":-14.8,"y":989.9,"w":4,"l":["ksp","kcu"],"df":{"ic":"constel","nm":"Bénédiction cosmique","fx":{"gmx":1},"e":"gains ×1,2","d":"","cu":"s","ks":0,"k":2500}},{"id":"f1","b":4,"r":1,"x":-95.3,"y":55.0,"w":0,"l":["cor"],"df":{"ic":"pcat","nm":"Croquettes","fx":{"pex":1},"e":"familiers +10 %","d":"","cu":"d","k":40}},{"id":"exr","b":4,"r":2,"x":-159.6,"y":151.4,"w":0,"l":["f1"]},{"id":"prl","b":4,"r":2,"x":-210.9,"y":62.5,"w":0,"l":["f1"]},{"id":"col","b":4,"r":3,"x":-285.8,"y":165.0,"w":0,"l":["exr","prl"]},{"id":"tkt","b":4,"r":3,"x":-231.6,"y":235.0,"w":0,"l":["exr"]},{"id":"f2","b":4,"r":3,"x":-319.4,"y":83.1,"w":0,"l":["prl"],"df":{"ic":"pcat","nm":"Pelage brillant","fx":{"pex":2},"e":"familiers +20 %","d":"","cu":"d","k":640}},{"id":"exs","b":4,"r":4,"x":-354.8,"y":260.3,"w":0,"l":["col","tkt"]},{"id":"crf","b":4,"r":4,"x":-404.3,"y":173.7,"w":0,"l":["col","f2"]},{"id":"loo","b":4,"r":5,"x":-480.0,"y":268.6,"w":0,"l":["exs","crf"]},{"id":"f3","b":4,"r":5,"x":-421.2,"y":353.7,"w":0,"l":["exs"],"df":{"ic":"pcat","nm":"Lien profond","fx":{"pex":3},"e":"familiers +30 %","d":"","cu":"d","k":10240}},{"id":"po1","b":4,"r":6,"x":-584.1,"y":307.3,"w":1,"l":["loo"],"df":{"ic":"pgrif","nm":"Nid de griffon","fx":{"pex":3},"e":"familiers +30 %","d":"","cu":"s","ks":0,"k":40}},{"id":"po2","b":4,"r":6,"x":-522.1,"y":403.7,"w":1,"l":["f3"],"df":{"ic":"watch","nm":"Raccourci","fx":{"exr":1},"e":"expéditions −8 % de durée","d":"","cu":"s","ks":0,"k":40}},{"id":"po3","b":4,"r":7,"x":-649.6,"y":413.5,"w":2,"l":["po1","po2"],"df":{"ic":"pdrake","nm":"Souffle de dragon","fx":{"pex":3},"e":"familiers +30 %","d":"","cu":"s","ks":0,"k":150}},{"id":"po4","b":4,"r":7,"x":-703.7,"y":312.5,"w":2,"l":["po1"],"df":{"ic":"pearl","nm":"Huîtres géantes","fx":{"prl":2},"e":"+2 perles par expédition","d":"","cu":"s","ks":0,"k":150}},{"id":"kex","b":4,"r":8,"x":-769.4,"y":427.1,"w":3,"l":["po3","po4"],"df":{"ic":"portal","nm":"Grande expédition","fx":{"kex":1},"e":"les expéditions rapportent le double","d":"Étoile majeure : tes apprentis reviennent les poches pleines.","cu":"s","ks":1,"k":1200}},{"id":"po5","b":4,"r":8,"x":-709.5,"y":520.5,"w":3,"l":["po3"],"df":{"ic":"xbag","nm":"Sacoche sans fond","fx":{"loo":1},"e":"objets bonus +25 %","d":"","cu":"s","ks":0,"k":600}},{"id":"po6","b":4,"r":9,"x":-842.2,"y":520.4,"w":4,"l":["kex","po5"],"df":{"ic":"constel","nm":"Meute céleste","fx":{"gmx":1},"e":"gains ×1,2","d":"","cu":"s","ks":0,"k":2500}},{"id":"etu","b":5,"r":1,"x":-95.3,"y":-55.0,"w":0,"l":["cor"]},{"id":"cha","b":5,"r":2,"x":-210.9,"y":-62.5,"w":0,"l":["etu"]},{"id":"pow","b":5,"r":2,"x":-159.6,"y":-151.4,"w":0,"l":["etu"]},{"id":"aus","b":5,"r":3,"x":-297.8,"y":-142.1,"w":0,"l":["cha","pow"]},{"id":"ten","b":5,"r":3,"x":-324.2,"y":-61.4,"w":0,"l":["cha"]},{"id":"off","b":5,"r":3,"x":-239.4,"y":-227.1,"w":0,"l":["pow"]},{"id":"som","b":5,"r":4,"x":-363.3,"y":-248.2,"w":0,"l":["aus","off"]},{"id":"chs","b":5,"r":4,"x":-407.1,"y":-166.9,"w":0,"l":["aus","ten"]},{"id":"ecl","b":5,"r":4,"x":-306.2,"y":-316.0,"w":0,"l":["off"]},{"id":"s1","b":5,"r":5,"x":-492.1,"y":-245.7,"w":0,"l":["chs","som"],"df":{"ic":"scroll","nm":"Bibliothèque","fx":{"etu":3,"cha":2},"e":"+37,5 % bonus histoire · +2 % /palier","d":"","cu":"d","k":10240}},{"id":"s2","b":5,"r":5,"x":-435.1,"y":-336.4,"w":0,"l":["som","ecl"],"df":{"ic":"tree","nm":"Lignée","fx":{"aus":3},"e":"+1,5 % /éclat","d":"","cu":"d","k":10240}},{"id":"so1","b":5,"r":6,"x":-564.0,"y":-342.7,"w":1,"l":["s1","s2"],"df":{"ic":"shard","nm":"Prisme sylvestre","fx":{"ecx":1},"e":"éclats ×1,15","d":"","cu":"s","ks":0,"k":40}},{"id":"so2","b":5,"r":6,"x":-614.8,"y":-240.0,"w":1,"l":["s1"],"df":{"ic":"palette","nm":"Garde-robe","fx":{"ten":2},"e":"+10 % bonus skins","d":"","cu":"s","ks":0,"k":40}},{"id":"so3","b":5,"r":7,"x":-639.5,"y":-429.0,"w":2,"l":["so1"],"df":{"ic":"shard","nm":"Prisme de feu","fx":{"ecx":1},"e":"éclats ×1,15","d":"","cu":"s","ks":0,"k":150}},{"id":"so4","b":5,"r":7,"x":-692.8,"y":-336.0,"w":2,"l":["so1","so2"],"df":{"ic":"tree","nm":"Arbre généalogique","fx":{"aus":4},"e":"+2 % /éclat","d":"","cu":"s","ks":0,"k":150}},{"id":"kof","b":5,"r":8,"x":-773.0,"y":-420.6,"w":3,"l":["so3","so4"],"df":{"ic":"moon","nm":"Rêve éternel","fx":{"kof":1},"e":"hors ligne : 100 % des gains, jusqu’à 24 h","d":"Étoile majeure : le chaudron bout même quand tu dors.","cu":"s","ks":1,"k":1200}},{"id":"so5","b":5,"r":8,"x":-713.9,"y":-514.5,"w":3,"l":["so3"],"df":{"ic":"shard","nm":"Prisme des abysses","fx":{"ecx":2},"e":"éclats ×1,32","d":"","cu":"s","ks":0,"k":600}},{"id":"so6","b":5,"r":9,"x":-842.2,"y":-520.4,"w":4,"l":["kof","so5"],"df":{"ic":"constel","nm":"Sagesse cosmique","fx":{"gmx":1},"e":"gains ×1,2","d":"","cu":"s","ks":0,"k":2500}},{"id":"al1","b":-1,"r":4.6,"x":253.0,"y":-438.2,"w":0,"l":["m5","a2","m2","a1"]},{"id":"ul2","b":-1,"r":5.75,"x":316.3,"y":-547.8,"w":0,"l":["al1"]},{"id":"se1","b":-1,"r":5.5,"x":605.0,"y":0.0,"w":0,"l":["a4","boo"]},{"id":"al2","b":-1,"r":4.6,"x":253.0,"y":438.2,"w":0,"l":["fcd","g4","boo"]},{"id":"ult","b":-1,"r":5.5,"x":-302.5,"y":523.9,"w":0,"l":["g5","f3"]},{"id":"al3","b":-1,"r":4.6,"x":-506.0,"y":0.0,"w":0,"l":["crf","s2","loo"]},{"id":"se2","b":-1,"r":5.5,"x":-302.5,"y":-523.9,"w":0,"l":["s1","m4"]},{"id":"p0","b":-1,"r":7.6,"x":418.0,"y":-724.0,"w":3,"l":["mo4","ao4"],"df":{"ic":"constel","nm":"Pont des poings","fx":{"gmx":1},"e":"gains ×1,2","d":"","cu":"s","ks":0,"k":600}},{"id":"p1","b":-1,"r":7.6,"x":836.0,"y":0.0,"w":3,"l":["ao2","fo2"],"df":{"ic":"constel","nm":"Pont des alambics","fx":{"gmx":1},"e":"gains ×1,2","d":"","cu":"s","ks":0,"k":600}},{"id":"p2","b":-1,"r":7.6,"x":418.0,"y":724.0,"w":3,"l":["fo3","go1"],"df":{"ic":"constel","nm":"Pont du trésor","fx":{"gmx":1},"e":"gains ×1,2","d":"","cu":"s","ks":0,"k":600}},{"id":"p3","b":-1,"r":7.6,"x":-418.0,"y":724.0,"w":3,"l":["go4","po4"],"df":{"ic":"constel","nm":"Pont des arcanes","fx":{"gmx":1},"e":"gains ×1,2","d":"","cu":"s","ks":0,"k":600}},{"id":"p4","b":-1,"r":7.6,"x":-836.0,"y":0.0,"w":3,"l":["po2","so3"],"df":{"ic":"constel","nm":"Pont de la meute","fx":{"gmx":1},"e":"gains ×1,2","d":"","cu":"s","ks":0,"k":600}},{"id":"p5","b":-1,"r":7.6,"x":-418.0,"y":-724.0,"w":3,"l":["so2","mo2"],"df":{"ic":"constel","nm":"Pont du savoir","fx":{"gmx":1},"e":"gains ×1,2","d":"","cu":"s","ks":0,"k":600}},{"id":"h0","b":0,"r":10,"x":0.0,"y":-1100.0,"w":5,"l":["mo6"],"df":{"ic":"crown","nm":"Couronne du poing","fx":{"gmx":2},"e":"gains ×1,44","d":"","cu":"s","ks":0,"k":10000}},{"id":"h1","b":1,"r":10,"x":952.6,"y":-550.0,"w":5,"l":["ao6"],"df":{"ic":"crown","nm":"Couronne de l’alambic","fx":{"gmx":2},"e":"gains ×1,44","d":"","cu":"s","ks":0,"k":10000}},{"id":"h2","b":2,"r":10,"x":952.6,"y":550.0,"w":5,"l":["fo6"],"df":{"ic":"crown","nm":"Couronne du trésor","fx":{"gmx":2},"e":"gains ×1,44","d":"","cu":"s","ks":0,"k":10000}},{"id":"h3","b":3,"r":10,"x":0.0,"y":1100.0,"w":5,"l":["go5"],"df":{"ic":"crown","nm":"Couronne des arcanes","fx":{"gmx":2},"e":"gains ×1,44","d":"","cu":"s","ks":0,"k":10000}},{"id":"h4","b":4,"r":10,"x":-952.6,"y":550.0,"w":5,"l":["po6"],"df":{"ic":"crown","nm":"Couronne de la meute","fx":{"gmx":2},"e":"gains ×1,44","d":"","cu":"s","ks":0,"k":10000}},{"id":"h5","b":5,"r":10,"x":-952.6,"y":-550.0,"w":5,"l":["so6"],"df":{"ic":"crown","nm":"Couronne du savoir","fx":{"gmx":2},"e":"gains ×1,44","d":"","cu":"s","ks":0,"k":10000}},{"id":"v0","b":-1,"r":10.9,"x":599.5,"y":-1038.4,"w":6,"l":["h0","h1"],"df":{"ic":"hole","nm":"Fissure du Néant","fx":{"nx":1},"e":"tous les gains ×2","d":"Une déchirure dans le vide, pleine de puissance brute.","cu":"s","ks":1,"k":40000}},{"id":"v1","b":-1,"r":10.9,"x":1199.0,"y":0.0,"w":6,"l":["h1","h2"],"df":{"ic":"hole","nm":"Fissure du Néant","fx":{"nx":1},"e":"tous les gains ×2","d":"Une déchirure dans le vide, pleine de puissance brute.","cu":"s","ks":1,"k":40000}},{"id":"v2","b":-1,"r":10.9,"x":599.5,"y":1038.4,"w":6,"l":["h2","h3"],"df":{"ic":"hole","nm":"Fissure du Néant","fx":{"nx":1},"e":"tous les gains ×2","d":"Une déchirure dans le vide, pleine de puissance brute.","cu":"s","ks":1,"k":40000}},{"id":"v3","b":-1,"r":10.9,"x":-599.5,"y":1038.4,"w":6,"l":["h3","h4"],"df":{"ic":"hole","nm":"Fissure du Néant","fx":{"nx":1},"e":"tous les gains ×2","d":"Une déchirure dans le vide, pleine de puissance brute.","cu":"s","ks":1,"k":40000}},{"id":"v4","b":-1,"r":10.9,"x":-1199.0,"y":0.0,"w":6,"l":["h4","h5"],"df":{"ic":"hole","nm":"Fissure du Néant","fx":{"nx":1},"e":"tous les gains ×2","d":"Une déchirure dans le vide, pleine de puissance brute.","cu":"s","ks":1,"k":40000}},{"id":"v5","b":-1,"r":10.9,"x":-599.5,"y":-1038.4,"w":6,"l":["h5","h0"],"df":{"ic":"hole","nm":"Fissure du Néant","fx":{"nx":1},"e":"tous les gains ×2","d":"Une déchirure dans le vide, pleine de puissance brute.","cu":"s","ks":1,"k":40000}},{"id":"mv1","b":6,"r":3.3,"x":-181,"y":314,"w":2,"l":["cor"],"df":{"ic":"egg","nm":"Couveuse éternelle","fx":{"kegg":1},"e":"les œufs éclosent et se remplacent tout seuls","d":"La couveuse n’a plus besoin de toi, même pendant ton absence.","cu":"s","ks":0,"fn":1,"k":25000}},{"id":"mv2","b":6,"r":4.4,"x":-181,"y":449,"w":2,"l":["mv1"],"df":{"ic":"xsword","nm":"Second souffle","fx":{"kgr":1},"e":"plus de repos après un combat perdu contre un gardien","d":"Tu te relèves aussitôt, prêt à recommencer.","cu":"s","ks":0,"fn":1,"k":50000}},{"id":"mv3","b":6,"r":4.4,"x":-298,"y":381,"w":2,"l":["mv1"],"df":{"ic":"portal","nm":"Apprentis infatigables","fx":{"kxp":1},"e":"les expéditions se récupèrent et repartent toutes seules","d":"Chaque apprenti repart vers la même destination. Un bouton sur sa carte permet de l’arrêter. La limite de départs par jour ne change pas.","cu":"s","ks":0,"fn":1,"k":100000}},{"id":"mv4","b":6,"r":6.9,"x":-297,"y":699,"w":2,"l":["mv2"],"df":{"ic":"spark","nm":"Étincelle céleste","fx":{"kse":1},"e":"une étoile attrapée recharge un sortilège, au plus une fois par minute","d":"Le sortilège est choisi au hasard parmi ceux qui se rechargent (sauf la Pluie d’étoiles).","cu":"s","ks":0,"fn":1,"k":200000}},{"id":"mv5","b":6,"r":6.9,"x":-457,"y":606,"w":3,"l":["mv3"],"df":{"ic":"constel","nm":"Mémoire du ciel","fx":{"kci":1},"e":"la moitié de tes étoiles sans fin est gardée après une Ultra Ascension","d":"Le ciel se souvient enfin de toi. Un voyage vers un autre monde les efface toujours.","cu":"s","ks":0,"fn":1,"k":1500000}}];
 /* ---------- Constellation : arbre géant (diamants) + étoiles dorées (éclats) ---------- */
-const CBR=[{nm:'Main',c:'#ff7ad9',a:-90},{nm:'Alchimie',c:'#6fe08a',a:-30},{nm:'Fortune',c:'#ffc24d',a:30},{nm:'Magie',c:'#58d6ff',a:90},{nm:'Familiers',c:'#ff9a3d',a:150},{nm:'Savoir',c:'#b58cff',a:210}];
+const CBR=[{nm:'Main',c:'#ff7ad9',a:-90},{nm:'Alchimie',c:'#6fe08a',a:-30},{nm:'Fortune',c:'#ffc24d',a:30},{nm:'Magie',c:'#58d6ff',a:90},{nm:'Familiers',c:'#ff9a3d',a:150},{nm:'Savoir',c:'#b58cff',a:210},{nm:'Merveilles',c:'#5cf0c8',a:120,lr:12.1}];/* 4.0 : « Merveilles » (n.fn) = des fonctions, pas des bonus ; pas comptées comme étoiles majeures (grades) */
 const CN=CNL.map((e,i)=>{
   let f;
   if(e.df){const D=e.df;f=Object.assign({max:1,c:()=>D.k||0,eff:()=>D.e},D);}
@@ -3744,7 +3793,7 @@ function cnBuy(n,quiet){
   const c=cnCost(n);if(n.cu==='s')S.sh-=c;else S.dia-=c;
   S.cn[n.id]=cnL(n.id)+1;S.st.buys++;cfRe();petKey='';
   if(!quiet){const big=n.ks||n.cu==='s';blip(620,.16,'triangle',.08);setTimeout(()=>blip(big?1180:930,.18,'triangle',.07),90);if(big){flash(n.ks?'#ffd76a':cnCol(n));}if(navigator.vibrate)navigator.vibrate(10);
-    if(n.ks)say('Étoile majeure : '+n.nm+' !');}
+    if(n.ks)say('Étoile majeure : '+n.nm+' !');else if(n.fn){say('Nouveau pouvoir : '+n.nm+' !');jingle(4);}}if(n.id==='mv2')S.wo.cd=0;
   return true;
 }
 function cnBuyAll(){let k=0;for(let g=0;g<3000;g++){let b=null;for(const n of CN)if(n.cu==='d'&&cnCan(n)&&(!b||cnCost(n)<cnCost(b)))b=n;if(!b)break;cnBuy(b,true);k++;}
@@ -3759,9 +3808,9 @@ let cvw={s:.3,x:0,y:0},cvInit=false,cnSel=-1;
 (function(){
   let ln='',lb='';
   CN.forEach(n=>n.l.forEach(p=>{const q=CNI[p];ln+='<line data-a="'+n.id+'" data-b="'+p+'" x1="'+(CC+n.x)+'" y1="'+(CC+n.y)+'" x2="'+(CC+q.x)+'" y2="'+(CC+q.y)+'" style="--c:'+(n.b>=0?CBR[n.b].c:q.b>=0?CBR[q.b].c:'#e8dcff')+'"/>';}));
-  CBR.forEach(b=>{const a=b.a*Math.PI/180,r=11.5*110;lb+='<text x="'+(CC+r*Math.cos(a))+'" y="'+(CC+r*Math.sin(a)+30)+'" fill="'+b.c+'">'+b.nm+'</text>';});
+  CBR.forEach(b=>{const a=b.a*Math.PI/180,r=(b.lr||11.5)*110;lb+='<text x="'+(CC+r*Math.cos(a))+'" y="'+(CC+r*Math.sin(a)+30)+'" fill="'+b.c+'">'+b.nm+'</text>';});
   cw.innerHTML='<svg id="csv" viewBox="0 0 '+CWS+' '+CWS+'"><defs><radialGradient id="cfog"><stop offset="0" stop-color="#05020f" stop-opacity="0"/><stop offset="1" stop-color="#05020f" stop-opacity=".55"/></radialGradient></defs><g id="cgate"></g><g class="cl0">'+ln+'</g><g class="clb">'+lb+'</g></svg>';
-  CN.forEach(n=>{const b=document.createElement('button');b.className='cn'+(n.ks?' ks':'')+(n.cu==='s'?' gs':'')+(n.id==='cor'?' core':'');b.dataset.id=n.id;
+  CN.forEach(n=>{const b=document.createElement('button');b.className='cn'+(n.ks?' ks':'')+(n.fn?' fnw':'')+(n.cu==='s'?' gs':'')+(n.id==='cor'?' core':'');b.dataset.id=n.id;
     b.style.cssText='left:'+(CC+n.x)+'px;top:'+(CC+n.y)+'px;--c:'+cnCol(n);
     b.innerHTML=ICN(n.ic)+(n.max>1?'<small></small>':'')+'<i class="lk">'+ICN('lock')+'</i>';cw.appendChild(b);n.el=b;n.sm=b.querySelector('small');});
 })();
@@ -3818,7 +3867,7 @@ const SAGD=26;
    S.pad = compteurs du jour {k:jour, c:{source:points}, b:achats, s:étoiles} ; S.sav = niveaux des 3 savoirs (achetés avec la réserve).
    Sources à quota journalier (q) + sources ponctuelles sans quota. Ancien S.sag (heures) = points déjà placés (1 h = 1 point). */
 var PABN0=5;
-const PAS={t:{n:'Le temps qui passe',d:'1 par heure, 2 en jouant',q:30,ic:'moon'},ex:{n:'Expéditions',d:'1 par expédition',q:20,ic:'portal'},q:{n:'Objectifs et quêtes',d:'2 par objectif, 6 par coffre du jour',q:10,ic:'scroll'},st:{n:'Étoiles attrapées',d:'1 toutes les 10 étoiles',q:10,ic:'gstar'},rb:{n:'Ascensions',d:'1 par ascension, 5 par Ultra Ascension',q:10,ic:'dia'},cr:{n:'Artisanat',d:'1 par objet fabriqué',q:5,ic:'xbag'},jx:{n:'Roue et mini-jeux',d:'2 par tour ou partie',q:6,ic:'target'},
+const PAS={t:{n:'Le temps qui passe',d:'1 par heure, 2 en jouant',q:30,ic:'moon'},ex:{n:'Expéditions',d:'1 par expédition',q:20,ic:'portal'},q:{n:'Objectifs et quêtes',d:'2 par objectif, 6 par coffre du jour',q:10,ic:'scroll'},st:{n:'Étoiles attrapées',d:'1 toutes les 10 étoiles',q:10,ic:'gstar'},rb:{n:'Ascensions',d:'1 par ascension, 5 par Ultra Ascension',q:10,ic:'dia'},cr:{n:'Artisanat',d:'1 par objet fabriqué',q:5,ic:'xbag'},jm:{n:'Mémoire du Corbeau',d:'jusqu’à 6 par partie, selon ton score',q:12,ic:'praven'},jx:{n:'Roue et mini-jeux',d:'2 par tour ou partie',q:6,ic:'target'},
  bo:{n:'Gardiens et boss',d:'25 par gardien, 60 par boss',ic:'xsword'},fy:{n:'Boss en furie',d:'de 5 à 30, puis +150 au 10e',ic:'flame'},df:{n:'Défis réussis',d:'15 par palier',ic:'trophy'},wk:{n:'Coffre de la semaine',d:'10 points',ic:'urn'},mk:{n:'Marques et Hardcore',d:'1 par marque, 6 par Hardcore (36 max par monde)',ic:'spark'},ac:{n:'Achats',d:PABN0+' points par achat',ic:'coin'}};
 function paDay(){const k=todayK();if(!S.pad||S.pad.k!==k)S.pad={k:k,c:{},b:0,s:0};if(!S.pad.c)S.pad.c={};return S.pad;}
 function paGain(src,v){v=+v||0;if(!(v>0))return 0;const d=paDay(),Q=PAS[src]&&PAS[src].q;const g=Q?Math.max(0,Math.min(v,Q-(d.c[src]||0))):v;if(g<=0)return 0;d.c[src]=(d.c[src]||0)+g;S.pa=(+S.pa||0)+g;S.paT=(+S.paT||0)+g;return g;}
@@ -4037,8 +4086,9 @@ $('#cinx').addEventListener('click',()=>$('#cinf').classList.remove('on'));
 $('#cinl').addEventListener('click',e=>{const b=e.target.closest('button[data-ci]');if(!b)return;if(ciBuy(+b.dataset.ci)){ciKey='';renderCI();render();save();}});
 let ciKey='';
 function renderCI(){const on=ciOn();$('#cinb').hidden=!on;if(!on||!$('#cinf').classList.contains('on'))return;
-  const k=S.ci.join()+'|'+Math.floor(Math.log10(1+S.dia)*20);if(k===ciKey)return;ciKey=k;
-  $('#cinl').innerHTML=CI.map((c,j)=>{const l=ciL(j),co=ciCost(j);return '<div class="cir"><span class="cii">'+ICN(c.ic)+'</span><div><b>'+c.nm+' · niv '+l+'</b><small>'+(l?c.e(l)+' → '+c.e(l+1).replace(/^[^+−]*/,''):'Bonus : '+c.e(1))+'</small></div><button class="pb sm gold" data-ci="'+j+'"'+(S.dia<co?' disabled':'')+'>'+DIA+' '+fmt(co)+'</button></div>';}).join('');}
+  const k=S.ci.join()+up('kci')+'|'+Math.floor(Math.log10(1+S.dia)*20);if(k===ciKey)return;ciKey=k;
+  setTx($('#cimm'),up('kci')?' (tu en gardes la moitié grâce à la Mémoire du ciel)':'');
+  $('#cinl').innerHTML=CI.map((c,j)=>{const l=ciL(j),co=ciCost(j);return '<div class="cir"><span class="cii">'+ICN(c.ic)+'</span><div><b>'+c.nm+' · niv '+l+(S.cir&&S.cir[j]>l?' <em class="cirr">record '+S.cir[j]+'</em>':'')+'</b><small>'+(l?c.e(l)+' → '+c.e(l+1).replace(/^[^+−]*/,''):'Bonus : '+c.e(1))+'</small></div><button class="pb sm gold" data-ci="'+j+'"'+(S.dia<co?' disabled':'')+'>'+DIA+' '+fmt(co)+'</button></div>';}).join('');}
 let cnKey='';
 function renderCN(){
   cvOpen();renderCI();
@@ -4058,7 +4108,7 @@ function cnPopR(){
   const n=CN[cnSel],l=cnL(n.id),max=l>=n.max,wl=!cnWorldOk(n),av=cnAvail(n),c=cnCost(n);
   const ic=$('#cpi');ic.style.setProperty('--c',cnCol(n));ic.className='cpi'+(n.ks?' ks':'')+(n.cu==='s'?' gs':'');setHT(ic,ICN(n.ic));
   setTx($('#cpn'),n.nm);
-  setTx($('#cpt'),n.id==='cor'?'Centre de la constellation':(n.ks?'Étoile majeure · ':n.cu==='s'?'Étoile dorée · ':'Étoile bleue · ')+(n.b>=0?CBR[n.b].nm:'Lien entre deux branches'));
+  setTx($('#cpt'),n.id==='cor'?'Centre de la constellation':(n.ks?'Étoile majeure · ':n.fn?'Étoile de pouvoir · ':n.cu==='s'?'Étoile dorée · ':'Étoile bleue · ')+(n.b>=0?CBR[n.b].nm:'Lien entre deux branches'));
   $('#cpt').style.color=n.ks?'#ffd76a':cnCol(n);
   setTx($('#cpd'),n.d||'');
   const eff=n.id==='cor'?'':(n.max>1?(l>0?n.eff(l)+(max?'':' → '+n.eff(l+1)):n.eff(1)):n.eff(1));
@@ -4315,7 +4365,7 @@ function rateFit(){
 function render(){
   setTx(score,scoreTx());ulCheck();try{sideFit();}catch(e){}{const ab=$('#mab');if(ab){const ok=AUTO[0].ok();if(ab.style.display!==(ok?'':'none'))ab.style.display=ok?'':'none';ab.classList.toggle('on',!!S.auto.buy);}}renderGrb();if($('#grd').classList.contains('on'))renderGr();
   const a=auto()*mult()*warpM();
-  {const bm=boostM(),t=Math.min(1,Math.log(bm)/Math.log(400)),bs=bm>1?'<b style="font-size:'+Math.round(15+13*t)+'px;color:hsl('+Math.round(48-46*t)+' 95% '+Math.round(62-6*t)+'%)">'+(a>0?'<i>&nbsp;· </i>':'')+'Boost ×'+(Math.round(bm*10)/10)+'</b>':'';
+  {const bm=boostM()*chMul(),t=Math.min(1,Math.log(bm)/Math.log(400)),bs=bm>1?'<b style="font-size:'+Math.round(15+13*t)+'px;color:hsl('+Math.round(48-46*t)+' 95% '+Math.round(62-6*t)+'%)">'+(a>0?'<i>&nbsp;· </i>':'')+'Boost ×'+(Math.round(bm*10)/10)+'</b>':'';
   setHT($('#rate'),(a>0?fmt(a)+' /s':'')+bs);try{rateFit();}catch(e){}}
   document.body.classList.toggle('frenzy',S.boost>0||evT()>0);
   document.body.classList.toggle('rage',act[2]>0);
@@ -4444,9 +4494,9 @@ asb.addEventListener('pointerdown',e=>{
   if(!asT){asb.textContent='Confirmer l’Ultra Ascension ?';asT=setTimeout(()=>{asT=0;asb.textContent='Ultra Ascension';},3500);return;}
   clearTimeout(asT);asT=0;asb.textContent='Ultra Ascension';
   if(S.uaK!==todayK()){S.uaK=todayK();S.uaN=0;}S.uaN=(S.uaN|0)+1;
-  const ge=g+ash('ecl');
+  const ge=g+ash('ecl');S.ugl=Math.max(+S.ugl||0,ge);
   S.chl=-1;S.stars+=g;S.sh+=ge;S.st.asc++;paGain('rb',5);S.n=0;S.run=0;S.ess=0;S.dia=8*ash('dst')*ash('dst');S.essA=0;S.boost=0;evs.fill(0);combo=0;
-  S.lv=G.map(()=>0);cnResetD();act.fill(0);startLv();const itx=bagGive([],[13,14],true);
+  S.lv=G.map(()=>0);{const c0=S.ci.slice();cnResetD();if(up('kci'))S.ci=c0.map(x=>Math.floor((x|0)/2));}act.fill(0);startLv();const itx=bagGive([],[13,14],true);
   flash('#ffc24d');centerBurst('#ffc24d');jingle(5);
   showStory('Ultra Ascension','Tu t’élèves au-dessus du chaudron','Les étoiles se souviennent de toi. Tout recommence, mais tu brilles plus fort.','+'+ge+' '+SHD+'<br><small>Sac : '+itx+'</small>');
   save();render();
@@ -4455,7 +4505,7 @@ rs.addEventListener('pointerdown',e=>{e.preventDefault();rs.hidden=true;$('#rstc
 $('#rstn').addEventListener('pointerdown',e=>{e.preventDefault();$('#rstc').hidden=true;rs.hidden=false;});
 $('#rsty').addEventListener('pointerdown',e=>{
   e.preventDefault();$('#rstc').hidden=true;rs.hidden=false;
-  S.n=0;S.offP=0;S.total=0;S.run=0;S.ess=0;S.dia=0;S.essA=0;S.stars=0;S.lv=G.map(()=>0);S.cn={};S.ci=[0,0,0];S.mas=0;S.mgx=0;S.wx=0;S.dq=null;S.wq=null;S.gr=0;S.days=1;S.sag=0;S.pa=0;S.pad=null;S.sav=[0,0,0];S.sagT=Date.now();S.dayK=todayK();S.dayT=Date.now();S.ul={};S.uln=[];S.boost=0;S.bcd=90;S.pt=P.map(()=>0);S.pe=[];S.ing=0;S.en=G.map(()=>0);S.auto={};S.spa=[0,0,0,0,0];S.dfi=CHL.map(()=>0);S.chl=-1;S.chG=0;S.ps=P.map(()=>0);S.ch=P.map(()=>0);S.rb=P.map(()=>0);S.fu=null;S.fud=FUS.map(()=>0);S.du=[];S.eggs=0;S.inc=null;S.wo={w:0,g:0,bh:null,cd:0,rel:[],gk:0,cu:0,pk:0,beat:false,done:false,tw:{f:1,best:0,cd:0}};S.mgb=[0,0,0,0];S.ex=[null,null,null,null,null];S.bag=IT.map(()=>0);S.pot={};S.pl=[0,0,0,0,0,0];S.wj=0;S.wd='';S.wbE=0;S.mode=0;evs.fill(0);combo=0;tier=0;
+  S.n=0;S.offP=0;S.total=0;S.run=0;S.ess=0;S.dia=0;S.essA=0;S.stars=0;S.lv=G.map(()=>0);S.cn={};S.ci=[0,0,0];S.mas=0;S.mgx=0;S.bA=0;S.bAt=0;S.ugl=0;S.cir=null;S.exl=null;S.exa=null;S.cbS=0;S.cbG=0;S.wx=0;S.dq=null;S.wq=null;S.gr=0;S.days=1;S.sag=0;S.pa=0;S.pad=null;S.sav=[0,0,0];S.sagT=Date.now();S.dayK=todayK();S.dayT=Date.now();S.ul={};S.uln=[];S.boost=0;S.bcd=90;S.pt=P.map(()=>0);S.pe=[];S.ing=0;S.en=G.map(()=>0);S.auto={};S.spa=[0,0,0,0,0];S.dfi=CHL.map(()=>0);S.chl=-1;S.chG=0;S.ps=P.map(()=>0);S.ch=P.map(()=>0);S.rb=P.map(()=>0);S.fu=null;S.fud=FUS.map(()=>0);S.du=[];S.eggs=0;S.inc=null;S.wo={w:0,g:0,bh:null,cd:0,rel:[],gk:0,cu:0,pk:0,beat:false,done:false,tw:{f:1,best:0,cd:0}};S.mgb=[0,0,0,0];S.ex=[null,null,null,null,null];S.bag=IT.map(()=>0);S.pot={};S.pl=[0,0,0,0,0,0];S.wj=0;S.wd='';S.wbE=0;S.mode=0;evs.fill(0);combo=0;tier=0;
   S.q=0;S.st=ST0();S.intro=0;initShop(true);bgSync();cfRe();setBG(0);S.sk=SKINS.map(()=>0);S.skin=-1;S.sp=SP.map(()=>0);S.cd=SP.map(()=>0);act.fill(0);
   rows.forEach(r=>{r.t=-1;r.lk=false;});spoonT=-1;
   applyTier();modeUI();ulApply();setView('labo');sh.classList.remove('on');save();cloudWrite(true);render();
@@ -4465,7 +4515,7 @@ $('#rsty').addEventListener('pointerdown',e=>{
 let last=performance.now(),tk=0;
 setInterval(()=>{
   const now=performance.now(),dt=Math.min((now-last)/1000,1);last=now;
-  if(!document.hidden){addN(auto()*dt*mult()*warpM());S.st.time+=dt;}
+  if(!document.hidden){addN(auto()*dt*mult()*warpM());S.st.time+=dt;bTrack(dt);}
   if(act[0]>0){
     torAcc+=(6+spl(0)*2/3)*dt;const n=Math.floor(torAcc);
     if(n>0){torAcc-=n;const v=n*perTap()*mult()*ragM()*(chX('t')?0:1);addN(v);
@@ -4846,6 +4896,112 @@ let lf=0;
 function loopBG(t){requestAnimationFrame(loopBG);if(document.hidden)return;const idle=performance.now()-lastTap>20000;if(t-lf<(S.lite?500:idle?(performance.now()-lastAct>60000?250:70):42))return;lf=t;drawBG(t);}
 if(reduce)drawBG(0);else requestAnimationFrame(loopBG);
 
+
+/* ---------- Page développeur (outil de test du propriétaire, volontairement absente des notes de version) ---------- */
+(function(){
+  const KH='chaudron-dev-h:'+KEY,KU='chaudron-dev-u:'+KEY,K0='chaudron-dev-0:'+KEY,KS='chaudron-dev-s:'+KEY,KO='chaudron-dev-on';
+  const rd=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}};
+  const on=()=>rd(KO,0)===1,cur=()=>JSON.stringify(Object.assign({},S,{t:Date.now(),hid:0}));
+  const push=(k,max)=>{let a=rd(k,[]);a.push([Date.now(),cur()]);a=a.slice(-max);while(!wr(k,a)&&a.length>1)a=a.slice(Math.ceil(a.length/2));};
+  setInterval(()=>{if(on()&&!document.hidden&&!window.__ns)push(KH,61);},60000);
+  /* geste secret : la suite d’onglets est lue sans rien changer à la navigation */
+  let seq=[],sT=0;
+  document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('nav button'),n=Date.now();if(!b){if(e.isTrusted)seq=[];return;}/* les touchers automatiques (aimant à étoiles) ne comptent pas */
+    if(n-sT>1500)seq=[];sT=n;seq.push(b.id);seq=seq.slice(-12);
+    if(seq.length===12&&seq.every((x,i)=>x===(i<10?'t-gri':'t-labo'))){seq=[];if(S.did==='scx8xito')return;setTimeout(open,60);}},true);
+  /* décale toutes les dates de la partie (d ms) : avancer le temps = tout reculer, comme une vraie absence */
+  const shift=(o,d)=>{const f=(x,k)=>{if(x&&+x[k]>1e12)x[k]=+x[k]+d;};
+    ['t','hid','mysT','dayT','sagT','wt','cbS','cbG','wbE'].forEach(k=>f(o,k));[o.inc,o.fu].concat(o.ex||[]).forEach(x=>{f(x,'s');f(x,'e');});
+    (o.cd||[]).forEach((_,i)=>f(o.cd,i));for(const k in o.pot||{})f(o.pot,k);if(o.wo){f(o.wo,'cd');f(o.wo,'cu');f(o.wo.tw,'cd');}return o;};
+  const load=o=>{window.__ns=1;localStorage.setItem(KEY,JSON.stringify(o));if(/[?&](seed|wipe)/.test(location.search))location.replace(location.pathname);else location.reload();};
+  /* restaure un instantané comme s’il datait de maintenant (pas de gains hors ligne) */
+  const back=(a,ch)=>{const o=JSON.parse(a[1]);if(ch&&!o.dev){if(!S.dev)wr(K0,[Date.now(),cur()]);o.dev={n:1,t:Date.now()};}shift(o,Date.now()-a[0]);o.t=Date.now();o.hid=0;load(o);};
+  const mark=()=>{if(!S.dev){wr(K0,[Date.now(),cur()]);S.dev={n:0,t:Date.now()};}S.dev.n++;};
+  let mul=1,box=null,msg='',rep='';
+  const act=(txt,fn,win)=>{push(KU,10);mark();try{fn();msg=txt;}catch(e){msg='Erreur : '+e.message;}save();petKey='';if(win)box.classList.remove('on');render();draw();};
+  const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'à l’instant':m<60?'il y a '+m+' min':m<2880?'il y a '+Math.floor(m/60)+' h '+pad2(m%60):'il y a '+Math.floor(m/1440)+' j';};
+  const D={
+    pa:['Points d’alchimie','spark',()=>100,v=>{S.pa=(+S.pa||0)+v;S.paT=(+S.paT||0)+v;}],
+    dia:['Diamants','dia',()=>Math.max(1000,Math.floor(pg())),v=>{S.dia+=v;}],
+    sh:['Éclats','shard',()=>Math.max(100,Math.floor(uaRef())),v=>{S.sh+=v;}],
+    pl:['Perles (chaque sorte)','pearl',()=>10,v=>{S.pl=S.pl.map(x=>x+v);}],
+    n:['Élixir (1 h de production)','flask',()=>Math.max(1e4,auto()*gm()*3600),v=>{addN(v);}],
+    bag:['Objets du sac (chacun)','xbag',()=>5,v=>{S.bag=IT.map((_,i)=>(+S.bag[i]||0)+v);}],
+    tk:['Tickets et tours de roue','target',()=>3,v=>{S.mgx=(S.mgx|0)+v;S.wx=(S.wx|0)+v;}]};
+  const A={
+    cd:['Recharger sorts et turbo',()=>{S.cd=SP.map(()=>0);S.bcd=0;S.wo.cd=0;}],
+    fin:['Finir expéditions, œufs, fusion',()=>{const n=Date.now();S.ex.forEach(x=>{if(x)x.e=Math.min(x.e,n);});if(S.inc)S.inc.e=Math.min(S.inc.e,n);if(S.fu)S.fu.e=Math.min(S.fu.e,n);}],
+    ev:['5 étoiles actives (1 min)',()=>{for(let k=0;k<5;k++){evs[k]=60;evc[k]=1;evD[k]=60;}}],
+    gs:['Faire passer une étoile astrale',()=>{setView('labo');spawnGold(4);},1],
+    bl:['Lune de sang',()=>{setView('labo');startBlood();},1],
+    qd:['Terminer les quêtes',()=>{qdCheck();[S.dq,S.wq].forEach(B=>B.q.forEach(q=>q.b=-1e99));}],
+    df:['Réussir le défi en cours',()=>{if(S.chl<0)throw Error('aucun défi en cours');S.run=Math.max(S.run,chGoal(S.chl));chCheck();},1],
+    egg:['5 œufs',()=>{S.eggs=5;}],
+    pet:['Débloquer tous les familiers',()=>{S.pt=S.pt.map((x,i)=>P[i].ret?x:Math.max(1,x));}],
+    cn:['Allumer la Constellation du monde',()=>{CN.forEach(n=>{if(n.id!=='cor'&&cnWorldOk(n))S.cn[n.id]=n.max;});cfRe();}],
+    win:['Battre le prochain ennemi',()=>{const o=S.wo;if(o.g<2){fightStart(WORLDS[o.w].en[o.g],1,'g');fightEnd(true);}else if(!o.beat){if(!o.bh)siegeStart();o.bh.hp=0;bossDown();}else if(o.fy){o.fy.hp=0;fyDown();}else throw Error('plus d’ennemi ici');},1],
+    gr:['Grade suivant',()=>{if(S.gr>=GR.length-1)throw Error('dernier grade');S.gr++;}],
+    wo:['Monde suivant',()=>{const o=S.wo;if(o.w>=6)throw Error('dernier monde');S.gr=Math.max(S.gr,WGR[o.w+1]);o.g=2;o.beat=true;travel();},1]};
+  const errs=()=>rd('chaudron-errs',[]);
+  /* valeurs impossibles dans la partie */
+  function scan(){const o=[];(function w(x,p,d){if(d>5)return;if(typeof x==='number'){if(!isFinite(x)||(x<0&&!/^\.(chl|skin)/.test(p)&&!/\.b$/.test(p)))o.push(p.slice(1)+' = '+x);}else if(x&&typeof x==='object')for(const k in x)w(x[k],p+'.'+k,d+1);})(S,'',0);
+    [['production',auto()*gm()],['tap',perTap()],['boost',boostM()],['chance',chance()]].forEach(([n,v])=>{if(!isFinite(v)||v<0)o.push(n+' = '+v);});return o;}
+  function info(){const e=errs(),a=scan(),o=S.wo;return ['Version '+VERS+(KEY==='chaudron-v2'?' (officiel)':' (bêta)')+' · écran '+innerWidth+'×'+innerHeight+' · sauvegarde '+Math.round(cur().length/1024)+' Ko',
+    WORLDS[o.w].nm+' (monde '+(o.w+1)+') · grade '+(S.gr+1)+' '+GR[S.gr].nm+' · '+S.st.asc+' Ultra Ascensions',
+    'Production '+fmt(auto()*gm())+'/s · boost ×'+fmt(boostM()*chMul())+' (moyenne ×'+fmt(bAvg())+') · combo '+cmTx(),
+    'Points : '+Math.floor(+S.pa||0)+' en réserve, '+Math.floor(+S.sag||0)+' placés · éclats '+fmt(S.sh)+' · diamants '+fmt(S.dia),
+    a.length?'⚠ Valeurs anormales : '+a.slice(0,6).join(' ; '):'✓ Aucune valeur anormale',
+    e.length?'⚠ '+e.length+' erreur(s) enregistrée(s), dernière '+ago(e[e.length-1][0])+' : '+e[e.length-1][1]:'✓ Aucune erreur enregistrée'];}
+  /* visite automatique de toutes les pages : erreurs + boutons/textes qui sortent de l’écran */
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  async function tour(){
+    box.classList.remove('on');const R=[],got=[],h=e=>got.push(e.message||String(e.reason));addEventListener('error',h);addEventListener('unhandledrejection',h);
+    const chk=(n,root)=>{const bad=new Set();root.querySelectorAll('button,b,small,span,em').forEach(x=>{if(x.closest('#cmap,svg,#fx,#splash,.gstar,.curse')||!x.offsetParent||(x.tagName!=='BUTTON'&&!(x.firstChild&&x.firstChild.nodeType===3&&x.textContent.trim())))return;const r=x.getBoundingClientRect();
+      if(r.width&&(r.right>innerWidth+3||r.left<-3))bad.add((x.id?'#'+x.id:x.className&&x.className.split?'.'+x.className.split(' ')[0]:x.tagName)+' « '+x.textContent.trim().slice(0,18)+' »');});
+      if(got.length)R.push('⚠ '+n+' : '+got.splice(0).join(' ; '));if(bad.size)R.push('⚠ '+n+' déborde : '+[...bad].slice(0,3).join(', '));};
+    const v0=view;let n=0;
+    try{for(const [v,k] of [['labo'],['spells',0],['spells',1],['renais',0],['renais',1],['renais',2],['renais',3],['plus',0],['plus',1],['plus',2],['plus',3],['gri',0],['gri',1],['gri',2],['gri',3]]){try{goTo(v,k);}catch(e){got.push(e.message);}await wait(300);chk(v+(k==null?'':' '+(k+1)),$('#v-'+v));n++;}
+      setView('labo');const pd=el=>el.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));
+      for(const [nm,f,m] of [['quêtes',()=>pd(qb),qdm],['roue',()=>pd(wb),wm],['sac',()=>pd(bgb),bgm],['carte',()=>pd(bsb),wmo],['grades',grOpen,$('#grd')]]){try{f();}catch(e){got.push(e.message);}await wait(400);chk(nm,m);m.classList.remove('on');n++;}
+    }finally{removeEventListener('error',h);removeEventListener('unhandledrejection',h);}
+    setView(v0);rep=n+' pages visitées'+(R.length?'\n'+R.join('\n'):' : aucun problème trouvé ✓');msg='Visite terminée';box.classList.add('on');draw();}
+  function report(){return info().concat(['',navigator.userAgent,S.dev?'Mode développeur utilisé '+S.dev.n+' fois':'Partie sans triche',rep,'Erreurs :'].filter(x=>x!==''),errs().slice(-10).map(e=>new Date(e[0]).toLocaleString('fr-FR')+' '+e[1])).join('\n');}
+  const B=(a,t,c,dis)=>'<button data-v="'+a+'" class="'+(c||'')+'"'+(dis?' disabled':'')+'>'+t+'</button>';
+  function draw(){if(!box||!box.classList.contains('on'))return;const H=rd(KH,[]),U=rd(KU,[]),Z=rd(KS,[null,null,null]),o0=rd(K0,null),sc=box.querySelector('.dvb'),y=sc?sc.scrollTop:0;
+    box.innerHTML='<div class="dvc"><div class="dvh"><b>Page développeur</b>'+B('x','Fermer')+'</div><div class="dvb">'+
+      (msg?'<div class="dvm">'+esc(msg)+'</div>':'')+
+      '<h4>État</h4><div class="dvi">'+info().map(x=>'<div'+(x[0]==='⚠'?' class="w"':'')+'>'+esc(x)+'</div>').join('')+'</div>'+
+      '<h4>Dons</h4><div class="dvr">'+[1,10,100,1000].map(m=>B('m'+m,'×'+m,m===mul?'on':'')).join('')+'</div><div class="dvg">'+Object.keys(D).map(k=>B('d-'+k,ICN(D[k][1])+'<span>'+D[k][0]+'<em>+'+fmt(D[k][2]()*mul)+'</em></span>')).join('')+'</div>'+
+      '<h4>Revenir en arrière</h4><small>Un instantané par minute, sur la dernière heure de jeu'+(H.length?' ('+H.length+' gardés, le plus ancien '+ago(H[0][0])+')':' (le premier arrive dans une minute)')+'.</small><div class="dvr">'+[1,10,30,60].map(m=>B('b'+m,'−'+(m<60?m+' min':'1 h'),'',!H.length)).join('')+'</div>'+
+      B('undo','Annuler la dernière triche'+(U.length?' ('+ago(U[U.length-1][0])+')':''),'w1',!U.length)+
+      '<h4>Avancer dans le temps</h4><small>Comme si tu avais fermé le jeu pendant ce temps-là.</small><div class="dvr">'+[1,4,8,24].map(h=>B('f'+h,'+'+h+' h')).join('')+'</div><div class="dvr">'+B('day','Jour suivant (quotas et quêtes remis à neuf)')+B('week','Nouvelles quêtes de la semaine')+'</div>'+
+      '<h4>Actions</h4><div class="dvg">'+Object.keys(A).map(k=>B('a-'+k,A[k][0])).join('')+'</div>'+
+      '<h4>Chercher des bugs</h4><div class="dvr">'+B('tour','Visiter toutes les pages')+B('copy','Copier le rapport')+B('clr','Vider les erreurs')+'</div>'+(rep?'<pre>'+esc(rep)+'</pre>':'')+
+      '<h4>Points de sauvegarde</h4>'+[0,1,2].map(i=>'<div class="dvr">'+B('s'+i,'Enregistrer '+(i+1))+B('l'+i,Z[i]?'Charger ('+ago(Z[i][0])+')':'Vide','',!Z[i])+'</div>').join('')+
+      '<h4>Ma vraie partie</h4><small>'+(S.dev?'Copie faite juste avant ta première triche'+(o0?', '+ago(o0[0]):'')+'.':'Cette partie n’a aucune triche. Une copie sera gardée avant la première.')+'</small>'+B('real',cReal?'Confirmer : effacer les triches ?':'Retrouver ma vraie partie','w1 red',!S.dev||!o0)+
+      '</div></div>';const s2=box.querySelector('.dvb');s2.scrollTop=y;}
+  const esc=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));let cReal=0;
+  function click(e){const b=e.target.closest('button[data-v]');if(!b||b.disabled)return;const v=b.dataset.v,n=+v.slice(1);if(v!=='real')cReal=0;
+    if(v==='x'){box.classList.remove('on');return;}
+    if(/^m\d/.test(v)){mul=n;draw();return;}
+    if(v.startsWith('d-')){const d=D[v.slice(2)],q=d[2]()*mul;act(d[0]+' : +'+fmt(q),()=>d[3](q));return;}
+    if(v.startsWith('a-')){const a=A[v.slice(2)];act(a[0]+' : fait',a[1],a[2]);return;}
+    if(/^b\d/.test(v)){const H=rd(KH,[]),T=Date.now()-n*60000+5000,a=H.filter(x=>x[0]<=T).pop()||H[0];if(a){push(KU,10);back(a,1);}return;}
+    if(v==='undo'){const U=rd(KU,[]),a=U.pop();if(a){wr(KU,U);back(a);}return;}
+    if(/^f\d/.test(v)||v==='day'){push(KU,10);mark();const o=shift(JSON.parse(cur()),-(v==='day'?24:n)*3600000);
+      if(v==='day'){o.dq=null;o.pad=null;o.exd=null;o.skd=null;o.wbd=null;o.mk=null;o.uaK='';o.dayK='';o.mg={d:'',n:0};}load(o);return;}
+    if(v==='week'){act('Nouvelles quêtes de la semaine',()=>{S.wq=null;qdCheck();});return;}
+    if(v==='tour'){tour();return;}
+    if(v==='copy'){const t=report();const ok=()=>{msg='Rapport copié : colle-le à Claude';draw();};const ko=()=>{rep=t;msg='Copie impossible ici : sélectionne le texte du rapport plus bas';draw();};try{navigator.clipboard.writeText(t).then(ok,ko);}catch(x){ko();}return;}
+    if(v==='clr'){wr('chaudron-errs',[]);msg='Journal des erreurs vidé';draw();return;}
+    if(/^s\d/.test(v)){const Z=rd(KS,[null,null,null]);Z[n]=[Date.now(),cur()];msg=wr(KS,Z)?'Partie enregistrée dans l’emplacement '+(n+1):'Mémoire pleine : enregistrement impossible';draw();return;}
+    if(/^l\d/.test(v)){const a=rd(KS,[])[n];if(a){push(KU,10);back(a,!S.dev);}return;}
+    if(v==='real'){if(!cReal){cReal=1;draw();return;}const a=rd(K0,null);if(a){push(KU,10);const o=JSON.parse(a[1]);o.t=a[0];load(o);}}}
+  function open(){if(!on()){wr(KO,1);push(KH,61);}
+    if(!box){const st=document.createElement('style');st.textContent='#dvp{z-index:60;align-items:stretch}#dvp .dvc{width:100%;max-width:440px;background:#0d1420;border-radius:18px;display:flex;flex-direction:column;min-height:0;box-shadow:inset 0 0 0 1.5px #2f5a7a}#dvp .dvh{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font-size:18px}#dvp .dvb{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 14px 18px;display:flex;flex-direction:column;gap:8px;min-height:0;flex:1}#dvp h4{margin:12px 0 0;font-size:13px;color:#7fe7ff}#dvp small{color:#9fb0c8;font-size:12px;line-height:1.35}#dvp button{border:0;border-radius:11px;background:#1c2b40;color:#e8f2ff;font-weight:700;font-size:13px;min-height:40px;padding:8px 10px;touch-action:manipulation}#dvp button:active{background:#2b4566}#dvp button:disabled{opacity:.35}#dvp button.on{background:#7fe7ff;color:#06202a}#dvp button.red{background:#5a1f2e}#dvp .dvr{display:flex;gap:6px}#dvp .dvr button{flex:1;min-width:0;padding:8px 5px}#dvp .dvg{display:grid;grid-template-columns:1fr 1fr;gap:6px}#dvp .dvg button{display:flex;align-items:center;gap:8px;text-align:left;min-width:0}#dvp .dvg em{display:block;font-style:normal;color:#ffd36a;font-size:12px}#dvp .dvi{font-size:12px;line-height:1.45;background:#131f30;border-radius:11px;padding:9px 11px;overflow-wrap:anywhere}#dvp .dvi .w{color:#ffb35c}#dvp .dvm{position:sticky;top:0;z-index:2;background:#1d4a3a;color:#c8ffe2;border-radius:11px;padding:9px 11px;font-size:13px;font-weight:700}#dvp pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:11.5px;background:#131f30;border-radius:11px;padding:9px 11px;user-select:text;-webkit-user-select:text}';document.head.appendChild(st);
+      box=document.createElement('div');box.id='dvp';box.className='ov';document.body.appendChild(box);box.addEventListener('click',click);}
+    msg='';cReal=0;box.classList.add('on');draw();}
+})();
 
 /* ---------- Démarrage ---------- */
 (function(){const sp=document.getElementById('splash');if(!sp)return;
