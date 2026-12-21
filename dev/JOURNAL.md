@@ -197,3 +197,9 @@
 - Sims joueur normal (3, équilibrage 3.5) : Abysses j8,5–8,9, Cosmos j11,8–13,5, grade 8 j8,8–9,5, une partie au Palais j15,9 (visé : Abysses ~14, Cosmos ~21, Palais ~28). Aucune valeur aberrante. Nettement plus rapide que le rythme visé.
 - Proposé (pas fait) : ralentir à partir des Abysses (PV des boss 4–5 et/ou points demandés), à décider par l’utilisateur.
 - 2026-12-21 : 3.6 passée en officiel à la demande de l’utilisateur (cache chaudron-v56).
+
+## 2026-12-21 — 3.7 (bêta) : boss des Abysses et du Cosmos plus résistants (accord de l’utilisateur)
+- Mesure 3.6, joueur normal : Abysses j8,5–8,9, Cosmos j11,8–13,5, Palais j16–19,5, dernier grade vers j58. Seul le milieu était trop rapide (la fin est tenue par les points d’alchimie) → seuls ces 2 boss changent : Abysses ×3, Cosmos ×2,5 (`SHP` et `PPBW`, qui multiplie `PPB`). Points et autres mondes inchangés.
+- Après, joueur normal (3 sims) : Abysses j9,9–11,5, Cosmos j17,9–19,8, Palais j25,5–28,8 (visé 14/21/28), Néant j31,5 et dernier grade j59,5 (1 sim complète). Gros joueur (1 sim avant/après) : Cosmos j10,6 → 13,6, Palais j16,6 → 20,9.
+- Un siège déjà lancé garde ses PV (vérifié avec la partie de l’ami). Les furies de ces 2 mondes partent des PV du boss, donc plus longues aussi.
+- Simulations : les lancer une par une (en parallèle, elles sont beaucoup plus lentes).
