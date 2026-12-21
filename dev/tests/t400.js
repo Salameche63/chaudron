@@ -6,7 +6,8 @@ const p=await (await b.newContext({viewport:{width:w,height:h},deviceScaleFactor
 await p.goto('file:///tmp/test.html');await p.evaluate(s=>{window.__ns=1;localStorage['chaudron-v2']=s;},JSON.stringify({...sv,pnv:999,v1:1,offP:0,t:Date.now()}));
 await p.reload();await p.waitForTimeout(1200);const E=c=>p.evaluate(c=>window.__E(c),c);
 const cl="document.getElementById('splash')?.remove();document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));UL.forEach(u=>S.ul[u.k]=1);S.uln=[];";
-await E(cl+"S.chl=-1;S.st.reb=50;S.st.asc=5;S.wo.w=3;S.wo.beat=false;S.wo.bh=null;S.sh=1e6;0");
+await E(cl+"S.chl=-1;S.st.reb=50;S.st.asc=5;S.wo.w=3;S.wo.beat=false;S.wo.bh=null;S.sh=1e7;S.wo.w=1;0");
+console.log('Forêt : fermée',await E("['mv1','mv2','mv3','mv4','mv5'].every(id=>!cnBuy(CNI[id],true))"));await E('S.wo.w=2;0');console.log('Volcan',await E("['mv1','mv2','mv3','mv4','mv5'].map(id=>cnBuy(CNI[id],true)).join()+' reste '+S.sh+(delete S.cn.mv1,delete S.cn.mv2,delete S.cn.mv3,delete S.cn.mv4,cfRe(),S.sh=1e7,S.wo.w=3,'')"));
 const m0=await E("[nKs(),Math.round(1e6*(gm()/gm()))].join()");
 console.log(w,'achat dans l’ordre',await E("['mv2','mv1','mv2','mv3','mv4','mv5'].map(id=>cnBuy(CNI[id],true)).join()"),'| étoiles majeures inchangées',await E("nKs()")===+m0.split(',')[0]);
 console.log('œufs : 5 h d’absence',await E("(()=>{const n=Date.now(),h0=S.st.hat|0;S.eggs=5;S.inc={s:n-5*36e5,e:n-3*36e5};mvTick();return 'éclos '+((S.st.hat|0)-h0)+', en attente '+S.eggs+', prochain dans '+Math.round((S.inc.e-n)/6e4)+' min'})()"));

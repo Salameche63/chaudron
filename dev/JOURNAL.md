@@ -225,3 +225,4 @@
 - `mvTick()` (dans `plusTick`) rattrape l’absence ; expéditions à tour de rôle, 20 départs/jour respectés, bouton « Relance auto » par apprenti (`S.exa`, `S.exl`).
 - Tests OK (+t400). Sim normale 60 j : Cosmos j17,5, Palais j24,9, Néant j31,5, dernier grade j56,5.
 - Pour ajouter une merveille : fin de `CNL`, `b:6`, `df.fn:1`, et vérifier la place sur la carte.
+- 4.0 (suite, demande de l’utilisateur : trop bon marché, pas avant le monde 3) : Merveilles fermées avant le Volcan ; prix 25 k / 50 k / 100 k / 200 k (Volcan) et 1,5 M (Mémoire du ciel, Abysses). Calés sur les éclats gagnés par Ultra Ascension : Volcan ≈ 50 k (utilisateur), 30–110 k (sim normale), ≈ 200 k (ami) ; Abysses ≈ 400–600 k (sim), > 1 M (ami). Sim 34 j : rythme inchangé (Cosmos j18,5, Palais j25,5, Néant j31,8).
