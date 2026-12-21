@@ -196,3 +196,4 @@
 - Tests : pas d’erreur JS. t50b « tcine » s’affiche parfois vide (une fenêtre d’objectif bloque les taps du test avant le palier) : défaut du test, déjà présent en 3.5. Ne pas lancer les tests en même temps que des simulations (t50b plante par manque de temps).
 - Sims joueur normal (3, équilibrage 3.5) : Abysses j8,5–8,9, Cosmos j11,8–13,5, grade 8 j8,8–9,5, une partie au Palais j15,9 (visé : Abysses ~14, Cosmos ~21, Palais ~28). Aucune valeur aberrante. Nettement plus rapide que le rythme visé.
 - Proposé (pas fait) : ralentir à partir des Abysses (PV des boss 4–5 et/ou points demandés), à décider par l’utilisateur.
+- 2026-12-21 : 3.6 passée en officiel à la demande de l’utilisateur (cache chaudron-v56).
