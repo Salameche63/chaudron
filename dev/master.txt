@@ -1660,7 +1660,7 @@ const sk=k=>{let s=0;SKINS.forEach((x,i)=>{if(S.sk[i]&&x.b[k])s+=x.b[k];});retur
 /* éclats : +10 % chacun jusqu’à 100, puis l’effet ralentit (racine carrée) pour éviter l’emballement */
 const starsE=(s=S.stars)=>s<=100?s:100*Math.sqrt(s/100),starsM=(s=S.stars)=>1+(.1+.005*up('aus'))*starsE(s),fmx=v=>v<100?v.toFixed(2).replace('.',','):fmt(v);
 const savL=k=>(Array.isArray(S.sav)?(S.sav[k]|0):0);
-const gm=()=>(1+(.05+.01*up('cha'))*Math.min(tier,8)+.02*Math.max(0,tier-8))*(1+.25*Math.log2(1+S.ess/50))*(1+.004*S.q*(1+.125*up('etu')))*starsM()*(1+.06*up('ult'))*(1+.15*up('ul2'))*(1+.02*(up('al1')+up('al2')+up('al3')+up('se1')+up('se2')))*(1+ACN*.003)*(1+petB('g'))*(1+.05*en(12))*(1+.04*ciL(0))*(1+.04*(S.mas|0))*(1+.03*savL(0))*(1+.25*ash('pow'))*(potA('roy')?1.5:1)*worldM()*Math.pow(1.2,up('gmx'))*Math.pow(2,up('nx'))*grBon()*Math.pow(1.25,towP(0));
+const gm=()=>(1+(.05+.01*up('cha'))*Math.min(tier,8)+.02*Math.max(0,tier-8))*(1+.25*Math.log2(1+S.ess/50))*(1+.004*S.q*(1+.125*up('etu')))*starsM()*(1+.06*up('ult'))*(1+.15*up('ul2'))*(1+.02*(up('al1')+up('al2')+up('al3')+up('se1')+up('se2')))*(1+ACN*.003)*(1+petB('g'))*(1+.05*en(12))*(1+.05*en(19))*(1+.04*ciL(0))*(1+.04*(S.mas|0))*(1+.03*savL(0))*(1+.25*ash('pow'))*(potA('roy')?1.5:1)*worldM()*Math.pow(1.2,up('gmx'))*Math.pow(2,up('nx'))*grBon()*Math.pow(1.25,towP(0));
 const perTap=()=>((1+S.lv[0])*ms(0)*(1+.2*up('fee'))+gens()*.005*up('pui'))*(1+.1*ciL(1))*(1+sk('t'))*(1+petB('t'))*(1+dfB('t'))*(1+.15*en(0))*(potA('vig')?1.5:1)*(rel(0)?3:1)*(twk(3)?.5:1)*Math.pow(1.5,up('tpx'))*Math.pow(1.5,towP(1))*(1+.05*savL(1));
 const gpm=()=>(1+.125*up('bou'))*(1+.075*up('ren'))*(1+sk('p'))*(1+petB('p'))*(1+dfB('p'))*(1+.05*en(1))*(potA('atl')?1.5:1)*(twk(4)?.5:1)*Math.pow(1.3,up('prx'))*Math.pow(1.4,towP(2));
 const gens=()=>{if(chX('g'))return 0;let s=0;G.forEach((g,i)=>{if(g.p)s+=S.lv[i]*g.p*ms(i);});return s*gpm();};
@@ -1688,7 +1688,7 @@ const pg=()=>Math.floor(diaRaw(S.run)*(1+.075*up('ala')+sk('d')+dfB('d')+.04*en(
 const ascGain=()=>Math.floor(Math.sqrt(S.essA/ASC)*Math.pow(1.15,up('ecx')));
 const upCost=i=>Math.ceil(UP[i].b*2*Math.pow(1+(UP[i].g-1)*.7,S.up[i]));
 const reqOk=u=>!u.req||u.req.every(id=>up(id)>=1);
-const cdSec=i=>SP[i].cd(spl(i)||1)*Math.max(.4,1-.015*up('rag')-sk('s'));
+const cdSec=i=>SP[i].cd(spl(i)||1)*Math.max(.4,1-.015*up('rag')-sk('s')-.02*en(16));
 const spEcl=i=>spR(i)>=SPE,spCost=i=>spEcl(i)?Math.ceil((spR(i)<15?SPU[spR(i)-SPE]:100*EWF(3+Math.floor((spR(i)-15)/3))*Math.pow(1.6,(spR(i)-15)%3))*(1+.5*i)):SP[i].cb*Math.pow(12,spR(i)-1)*Math.max(.5,1-.025*up('mag'));
 
 const CSEG=[[100,0],[300,1.05],[MAXL,1.03]],QTY=[1,10,50,0];
@@ -2097,7 +2097,7 @@ function addN(v){
 }
 
 /* ---------- Étoile dorée ---------- */
-const astP=()=>Math.min(.5,.02+petB('a')+(potA('ast')?.2:0));
+const astP=()=>Math.min(.5,.02+petB('a')+.003*en(17)+(potA('ast')?.2:0));
 const STAR=[{m:5,d:15},{m:10,d:15},{m:25,d:15},{m:50,d:18},{m:100,d:30}];
 const SNM=['argent','d’or','arc-en-ciel','enflammée','astrale'],SCOL=['#dfe5f2','#ffc24d','#d49bff','#ff7a2f','#7fd7ff'],evD=[1,1,1,1,1];
 function superStar(now){sst=SSTD;sstCd=now+SSTCD;S.st.sst=(S.st.sst||0)+1;
@@ -2141,7 +2141,7 @@ const cmP=()=>{const k=cmK();if(k>=40)return 1;const a=CMS(k)*cmF(),b=CMS(k+1)*c
    1/2500 diamants · 1/5000 tour de roue offert · 1/7500 éclats · 1/10000 œuf · 1/50000 skin secret */
 const TLK=[[1/50000,'skin'],[1/10000,'egg'],[1/7500,'ecl'],[1/5000,'spin'],[1/2500,'dia']];
 const tlDia=()=>Math.ceil(Math.max(50*DWF(),pg()*.25,5));
-function tapLuck(x,y){let r=Math.random(),k=null;for(const [p,t] of TLK){if(r<p){k=t;break;}r-=p;}if(!k)return;
+function tapLuck(x,y){let r=Math.random()/(1+.1*en(18)),k=null;for(const [p,t] of TLK){if(r<p){k=t;break;}r-=p;}if(!k)return;
   const w=(S.wo&&S.wo.w)|0,si=SKINS.findIndex(z=>z.tap);
   if(k==='skin'&&(si<0||S.sk[si]))k='bigdia';
   if(k==='ecl'&&!(S.st.asc>0))k='dia';
@@ -2644,7 +2644,7 @@ const EXD=[{h:.5,pl:5,dia:0},{h:1,pl:5,dia:0},{h:3,pl:6,dia:1},{h:6,pl:6,dia:2},
 const exD=d=>Math.max(0,Math.min(5,+d||0));
 /* 2.4 : 20 départs d’expédition par jour au maximum */
 const EXMAX=20,exDay=()=>(S.exd&&S.exd.d===todayK())?(S.exd.n|0):0,exLeft=()=>Math.max(0,EXMAX-exDay());
-const exDur=d=>EXD[exD(d)].h*3600000*(1-Math.min(.6,petB('x')))*(1-.08*ash('exr'))*(twk(3)?.5:1)*(rel(3)?.7:1);
+const exDur=d=>EXD[exD(d)].h*3600000*(1-Math.min(.6,petB('x')))*(1-.03*en(14))*(1-.08*ash('exr'))*(twk(3)?.5:1)*(rel(3)?.7:1);
 const exRew=d=>{d=exD(d);return{el:Math.max(auto(),perTap()*3)*gm()*EXD[d].h*3600*.3*(up('kex')?2:1),pl:Math.floor((EXD[d].pl+ash('prl'))*(rel(3)?1.5:1)*(up('kex')?2:1)),dia:0};};
 const exF=ms=>{const t=Math.round(ms/60000),h=Math.floor(t/60),m=t%60;return h?h+' h'+(m?' '+String(m).padStart(2,'0'):''):m+' min';};
 const exOk=d=>d===0||P.some((p,i)=>p.r===d&&S.pt[i]>0);
@@ -3147,7 +3147,7 @@ function stepRow(e,i,html,btn){return '<div class="wst'+(e.boss?' bs':'')+'"><sp
 function mkRow(o){const n=o.mk|0;let h='<div class="mkr"><span class="mkp">';for(let k=0;k<MKN;k++)h+='<i class="'+(k<n?'on':'')+'"></i>';h+='</span><small>'+(n<MKN?'Marque '+(n+1)+' à <b>'+fmt(mkTh(o.w,o.g,n))+'/s</b> · '+(S.st.asc>0?SHD+' + perles':'perles'):'Toutes les marques franchies')+'</small></div>';return h;}
 const etaTxt=s=>s>=1e9?'très longtemps':s>=172800?Math.round(s/86400)+' jours':fmtTime(s);
 function renderMap(){
-  const o=S.wo,w=WORLDS[Math.min(o.w,6)],n=Date.now(),dps=dpsNow(),avg=gAvg>0?gAvg:dps;let h='';
+  const o=S.wo,w=WORLDS[Math.min(o.w,6)],n=Date.now(),dps=dpsNow(),avg=(gAvg>0?gAvg:dps)*bsDm();let h='';
   h+='<div class="wcur"><small>Monde '+(Math.min(o.w,6)+1)+'/7</small><b>'+w.nm+'</b><small>Particularité : '+w.tw+'</small><small class="cy">Bonus des mondes : gains ×'+fmt(Math.pow(25,o.w)*(rel(6)?10:1))+' · gardiens vaincus +'+(o.gk*10)+' %</small></div>';
   if(!o.done){
     w.en.forEach((e,i)=>{
@@ -3223,14 +3223,15 @@ $('#bfq').addEventListener('pointerdown',e=>{e.preventDefault();if(BF&&!BF.done)
 const SHP=[3e12,2.5e30,2.5e33,6e37,1.5e41,6e44,8e46];
 function siegeStart(){const o=S.wo;if(o.g<2||o.bh||o.beat)return;/* 2.3 : au moins 6 h de ta production de pointe (au lieu d’1 h) : le boss résiste aussi aux joueurs très forts */
   const mx=Math.max(SHP[Math.min(o.w,6)],Math.max(o.pk||0,auto()*gm())*3600*6,o.w>0?(o.pp||0)*PPB*PPBW[Math.min(o.w,6)]:0);o.bh={hp:mx,max:mx};say('Siège lancé contre '+WORLDS[o.w].en[2].nm+' !');jingle(4);flash(WORLDS[o.w].en[2].col);save();bsTick();}
-function siegeHit(v){const o=S.wo;if(!o.bh||o.beat)return;o.bh.hp-=v;if(o.bh.hp<=0)bossDown();}
+const bsDm=()=>1+.05*en(15);/* 3.8 : enchantement de la Forge */
+function siegeHit(v){v*=bsDm();const o=S.wo;if(!o.bh||o.beat)return;o.bh.hp-=v;if(o.bh.hp<=0)bossDown();}
 /* 2.12 : boss en furie (niveaux sans fin après la victoire) + heures d’alchimie gagnées en combattant (plafond par monde) */
 const FYM=1.5,FYMAX=10,SGBMAX=36;/* 3.2 : 10 boss en furie par monde (PV ×1,5 à chaque fois) ; 3.3 : chaque furie rapporte 5 à 30 points d’alchimie, +150 au 10e */
 const fyBase=()=>{const o=S.wo;return o.bmx>0?o.bmx:Math.max(SHP[Math.min(o.w,6)],(o.pp||0)*PPB*PPBW[Math.min(o.w,6)]);};
 function sagBonus(h,why){const o=S.wo;o.sgb=+o.sgb||0;const g=Math.max(0,Math.min(h,SGBMAX-o.sgb));if(g<=0)return '';o.sgb+=g;return paTx(paGain('mk',g));}
 function fyStart(){const o=S.wo;if(!o.beat||o.done||o.fy||(o.fyN|0)>=FYMAX)return;const n=(o.fyN|0)+1,mx=fyBase()*Math.pow(FYM,n);o.fy={lv:n,hp:mx,max:mx};say((WORLDS[o.w].en[2].nm)+' entre en furie ('+n+'/'+FYMAX+') !');jingle(4);flash('#ff4d6d');save();}
 if((S.fyv|0)<2){const o=S.wo;S.fyv=2;try{if(o&&o.fy&&o.fy.max>0){const f=Math.max(0,Math.min(1,o.fy.hp/o.fy.max)),mx=fyBase()*Math.pow(FYM,o.fy.lv);o.fy.max=mx;o.fy.hp=mx*f;}}catch(e){}}
-function fyHit(v){const o=S.wo;if(!o.fy)return;o.fy.hp-=v;if(o.fy.hp<=0)fyDown();}
+function fyHit(v){v*=bsDm();const o=S.wo;if(!o.fy)return;o.fy.hp-=v;if(o.fy.hp<=0)fyDown();}
 function fyDown(){const o=S.wo,n=o.fy.lv;o.fy=null;o.fyN=n;S.mas=(S.mas|0)+1;S.st.fyk=(S.st.fyk|0)+1;
   const e=2*(1+o.w),r=Math.min(5,o.w);S.sh+=e;S.pl[r]+=4+n;const hb=paTx(paGain('fy',5+Math.round((n-1)*25/9)));let fin='';
   if(n>=FYMAX){const g=paGain('fy',150);fin='<br><b style="color:var(--gold)">Les '+FYMAX+' boss en furie sont vaincus : +'+g+' points d’alchimie en bonus !</b>';}
@@ -3370,14 +3371,16 @@ function startBlood(){
 /* ---------- Enchantements ---------- */
 /* Enchantements : 3 étoiles (diamants) puis 3 flammes (éclats d’Ultra Ascension, dès le Volcan). Effet = niveau/2 : le niveau 6 vaut l’ancien niveau 3. */
 const enN=x=>(Math.round(x*100)/100).toString().replace('.',',');
-const ENC0={0:{f:l=>'Taps +'+enN(15*l)+' %'},1:{f:l=>'Production +'+enN(5*l)+' %'},2:{f:l=>'Coups critiques +'+enN(l)+' au multiplicateur'},4:{f:l=>'Gains hors ligne +'+enN(10*l)+' %'},5:{f:l=>'Prix du labo −'+enN(2*l)+' %'},6:{f:l=>'Chance de critique +'+enN(l)+' %'},13:{f:l=>'Mains fantômes +'+enN(15*l)+' % de vitesse'},7:{f:l=>'Turbo +'+enN(l)},8:{f:l=>'Durée des étoiles +'+enN(8*l)+' %'},9:{f:l=>'Étoiles plus fréquentes −'+enN(5*l)+' % d’attente'},10:{f:l=>'Recharge du turbo −'+enN(3*l)+' s'},11:{f:l=>'Diamants +'+enN(4*l)+' %'},12:{f:l=>'Tous les gains +'+enN(5*l)+' %'}};
+const ENC0={0:{f:l=>'Taps +'+enN(15*l)+' %'},1:{f:l=>'Production +'+enN(5*l)+' %'},2:{f:l=>'Coups critiques +'+enN(l)+' au multiplicateur'},4:{f:l=>'Gains hors ligne +'+enN(10*l)+' %'},5:{f:l=>'Prix du labo −'+enN(2*l)+' %'},6:{f:l=>'Chance de critique +'+enN(l)+' %'},13:{f:l=>'Mains fantômes +'+enN(15*l)+' % de vitesse'},7:{f:l=>'Turbo +'+enN(l)},8:{f:l=>'Durée des étoiles +'+enN(8*l)+' %'},9:{f:l=>'Étoiles plus fréquentes −'+enN(5*l)+' % d’attente'},10:{f:l=>'Recharge du turbo −'+enN(3*l)+' s'},11:{f:l=>'Diamants +'+enN(4*l)+' %'},12:{f:l=>'Tous les gains +'+enN(5*l)+' %'},
+  /* 3.8 : objets de monde (index 14 à 19) */
+  14:{f:l=>'Durée des expéditions −'+enN(3*l)+' %'},15:{f:l=>'Dégâts aux boss +'+enN(5*l)+' %'},16:{f:l=>'Recharge des sortilèges −'+enN(2*l)+' %'},17:{f:l=>'Chance d’étoile astrale +'+enN(.3*l)+' %'},18:{f:l=>'Trouvailles en tapant +'+enN(10*l)+' %'},19:{f:l=>'Tous les gains +'+enN(5*l)+' %'}};
 const ENC={};for(const k in ENC0)ENC[k]={f:l=>ENC0[k].f(enE(l))};
 const ENMAX=6,ENW=2,ENFL=[200,1000,4000],enFlOpen=()=>((S.wo&&S.wo.w)|0)>=ENW;
 /* 3.0 : comme le passage étoiles → flammes, chaque monde à partir des Abysses ouvre 3 marques de plus (perles, comètes, couronnes, éclipses).
    Effet : niv/2 jusqu’à 6 (inchangé), puis +1/4 par marque (rendement décroissant). Coût en éclats : 25 × EWF(monde du rang) × 1,6^(marque dans le rang). */
 const ENT=[{n:'perle',c:'#5fd8f0'},{n:'comète',c:'#c58cff'},{n:'couronne',c:'#ffd36a'},{n:'éclipse',c:'#9a7cff'}];
 const enMax=()=>ENMAX+3*Math.max(0,((S.wo&&S.wo.w)|0)-2),enE=l=>l<=6?l/2:3+(l-6)/4,enReq=l=>l<6?ENR[l]:600+25*(l-5);
-const ENO=[0,1,2,4,5,6,13,7,8,9,10,11,12],ENR=[10,50,150,250,400,600],ENM=[1,6,36];
+const ENO=[0,1,2,4,5,6,13,7,8,9,10,11,12,14,15,16,17,18,19],enVis=()=>ENO.filter(i=>gOk(i)||enL(i)>0),ENR=[10,50,150,250,400,600],ENM=[1,6,36];
 const enEcl=i=>enL(i)>=3,enCost=i=>enEcl(i)?Math.ceil((enL(i)<6?ENFL[enL(i)-3]:25*EWF(3+Math.floor((enL(i)-6)/3))*Math.pow(1.6,(enL(i)-6)%3))*(1+.25*ENO.indexOf(i))):Math.ceil(9*Math.pow(2.2,ENO.indexOf(i))*ENM[Math.min(2,enL(i))]);
 const ENCOL=['','#ffc24d','#ff7ad9','#7fe7ff','#ff9a3d','#ff4d6d','#8fd8ff'];
 const enStars=l=>!l?'':l>6?'<span class="ench w" style="color:'+ENT[Math.min(3,Math.floor((l-7)/3))].c+'">◆<b>'+(l-6)+'</b></span>':l<=3?'<span class="ench e'+l+'">'+'★'.repeat(l)+'</span>':'<span class="ench f e'+l+'">'+'<svg class=\"efl\" viewBox=\"0 0 10 14\"><path d=\"M5.4 0C5.9 2.8 9 4.6 9 8.7 9 11.7 7.1 13.6 5 13.6S1 11.7 1 9C1 6.8 2.3 5.5 3.1 4.6 3.2 6.3 3.9 7.2 4.7 7.4 4 4.7 4.6 2.2 5.4 0Z\"/><path fill=\"#fff8\" d=\"M5.2 7.6C5.6 9 7 9.8 7 11.4 7 12.6 6.1 13.3 5 13.3S3 12.6 3 11.5C3 10.4 3.7 9.9 4.1 9.4 4.3 10.3 4.7 10.7 5.1 10.8 4.8 9.6 4.9 8.6 5.2 7.6Z\"/></svg>'+(l>4?'<b>'+(l-3)+'</b>':'')+'</span>';
@@ -3401,10 +3404,11 @@ enlist.addEventListener('click',e=>{
   rows[i].t=-1;save();render();
 });
 function renderEnch(){
-  setTx($('#mq'),'Enchantements '+ENO.reduce((a,i)=>a+enL(i),0)+'/'+ENO.length*enMax());setHT($('#mb'),ICN('dia')+' '+fmt(S.dia)+(enFlOpen()?' · '+SHD+' '+fmt(S.sh):''));
-  $('#v-spells .gsum i b').style.width=Math.min(100,ENO.reduce((a,i)=>a+enL(i),0)/(ENO.length*enMax())*100)+'%';
+  const vs=enVis();/* objets de monde comptés seulement une fois débloqués */
+  setTx($('#mq'),'Enchantements '+vs.reduce((a,i)=>a+enL(i),0)+'/'+vs.length*enMax());setHT($('#mb'),ICN('dia')+' '+fmt(S.dia)+(enFlOpen()?' · '+SHD+' '+fmt(S.sh):''));
+  $('#v-spells .gsum i b').style.width=Math.min(100,vs.reduce((a,i)=>a+enL(i),0)/(vs.length*enMax())*100)+'%';
   ENO.forEach(i=>{
-    const R=enR[i],g=G[i],l=enL(i),seen=S.lv[i]>0||i<2||S.total>=g.base*.5||l>0;
+    const R=enR[i],g=G[i],l=enL(i),seen=l>0||gOk(i)&&(S.lv[i]>0||i<2||S.total>=g.base*.5);
     R.el.style.display=seen?'':'none';if(!seen)return;
     const t=tierItem(i),k=t+':'+l;
     if(R.k!==k){R.k=k;R.bd.innerHTML=iconHTML(i,t)+enStars(l);styleBadge(R.bd,t);}
@@ -3419,8 +3423,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=109,VERS='3.7';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
+const VER=110,VERS='3.8';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
+ [110,'3.8','Tous les objets du laboratoire peuvent maintenant être enchantés, même ceux découverts au fil des mondes.'],
  [109,'3.7','Le milieu de l’aventure prend un peu plus son temps : certains boss sont plus coriaces.'],
  [108,'3.6','Petites retouches d’affichage au laboratoire, surtout sur les écrans étroits.'],
  [107,'3.5','Le menu des grades (et quelques autres fenêtres) défile enfin au doigt.'],

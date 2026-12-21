@@ -204,3 +204,8 @@
 - Un siège déjà lancé garde ses PV (vérifié avec la partie de l’ami). Les furies de ces 2 mondes partent des PV du boss, donc plus longues aussi.
 - Simulations : les lancer une par une (en parallèle, elles sont beaucoup plus lentes).
 - 2026-12-21 : 3.7 passée en officiel à la demande de l’utilisateur (cache chaudron-v57).
+
+## 2026-12-21 — 3.8 (bêta) : enchantements pour les 6 objets de monde
+- Demande : les enchantements s’arrêtaient à la Singularité (index 12), rien pour les objets ajoutés en 2.1/2.2.
+- Fait (`ENC0` 14–19, ajoutés en fin de `ENO`, sauvegardes compatibles) : Graine = durée des expéditions −3 %, Forge = dégâts aux boss +5 % (`bsDm`, sièges et furies), Trident = recharge des sortilèges −2 %, Étoile = étoile astrale +0,3 point, Sceptre = trouvailles au tap +10 %, Vide = tous les gains +5 % (par unité de `en()`, soit 2 niveaux). Mêmes étoiles/flammes/marques et mêmes formules de prix (rang suivant : 254 k 💎 pour la 1re étoile de la Graine). Une ligne n’apparaît que si l’objet est débloqué (`enVis`), et le total « n/N » ne compte que ces lignes.
+- Tests sans erreur JS (+t380), 3 vraies parties OK. Sim joueur normal : Cosmos j18,8, Palais j26,5, Néant j32,5, dernier grade j56,5 (rythme 3.7 conservé).

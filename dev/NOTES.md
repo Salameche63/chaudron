@@ -1,6 +1,7 @@
 # Mémo technique « Ça mijote ! »
 
 ## ÉTAT ACTUEL (3.0 bêta : grande refonte du 19/12) — à lire d’abord, le reste du fichier est l’historique
+- **3.8** : enchantements des objets de monde (14–19) dans `ENC0`/`ENO` ; tout nouvel objet doit y avoir sa ligne ; `enVis()` = lignes affichées ; `bsDm()` = dégâts aux boss.
 - **3.7** : PV des boss Abysses ×3 et Cosmos ×2,5 : `SHP` (6e37, 1.5e41) et `PPBW` (facteur par monde appliqué à `PPB`).
 - **3.3** : heures d’alchimie → **points d’alchimie** : `PAS` (sources, quotas `q`), `paGain(src,v)`, `paDay()`, `paPlace()`, `paBuy()` (300×DWF ×2/achat, 3/jour), savoirs `SAV`/`savL`/`savBuy` (gm, perTap, durée des étoiles). `S.sag` = points placés (cumulés), épreuves `['pa',PAR[i]]`. `sagTick` donne des points (1/h, 2/h en jeu ; absence : jours passés en entier, aujourd’hui sous quota). `sagBonus` donne des points. Simulateur adapté (le bot place tout).
 - **3.2** : combo `CMS/cmK/cm` jusqu’à ×5 (`cmb` = −8 % de taps/niv) ; super étoile `sst` (les 5 sortes d’étoiles actives → `evM` ×2 pendant 30 s, attente 3 min, `superStar`) ; furie `FYM=1.5`, `FYMAX=10`/monde, la 10e met `S.sag` au niveau du prochain grade à heures.
