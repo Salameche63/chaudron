@@ -1,0 +1,16 @@
+// 4.2 : retour en portrait sur iPhone = redémarrage automatique sans rien perdre ; Android = aucun redémarrage
+const {chromium,devices}=require('playwright');const fs=require('fs'),path=require('path');
+(async()=>{const b=await chromium.launch();const sv=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../beta_seed.json'),'utf8'));
+for(const [nm,ua,w,h] of [['iPhone',devices['iPhone 13'].userAgent,440,894],['Android',devices['Galaxy S9+'].userAgent,360,697]]){
+const ctx=await b.newContext({viewport:{width:w,height:h},userAgent:ua,isMobile:true,hasTouch:true});const p=await ctx.newPage();const errs=[];let loads=0;p.on('pageerror',e=>errs.push(e.message));p.on('load',()=>loads++);
+await p.goto('file:///tmp/test.html');await p.evaluate(s=>{window.__ns=1;localStorage['chaudron-v2']=s;},JSON.stringify({...sv,w1:1,pnv:9999,v1:1,offP:0,t:Date.now(),chl:-1}));await p.reload();await p.waitForTimeout(1300);
+const E=c=>p.evaluate(c=>window.__E(c),c);await E("document.getElementById('splash')?.remove();document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));UL.forEach(u=>S.ul[u.k]=1);S.uln=[];ulApply();goTo('spells');evs[3]=200;evc[3]=2;evD[3]=200;act[4]=9;combo=300;S.boost=20;0");
+const c=await ctx.newCDPSession(p),set=(W,H,t,a)=>c.send('Emulation.setDeviceMetricsOverride',{width:W,height:H,screenWidth:W,screenHeight:H,deviceScaleFactor:2,mobile:true,screenOrientation:{type:t,angle:a}});
+const n0=await E('S.n'),l0=loads;await set(h,w,'landscapePrimary',90);await p.waitForTimeout(600);await set(w,h,'portraitPrimary',0);await p.waitForTimeout(3000);
+console.log(nm,'redémarrages',loads-l0,'| accueil affiché',await E("!!document.getElementById('splash')"),'| écran rotation',await E("document.getElementById('rot').classList.contains('on')"),'| onglet',await E('view'),'| étoile',await E('Math.round(evs[3])+" s ×"+evc[3]'),'| turbo',await E('Math.round(S.boost)'),'| élixir gardé',await E('S.n')>=n0,'| fenêtres ouvertes',await E("document.querySelectorAll('.ov.on').length"));
+await E("document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));0");
+for(const t of ['renais','plus','gri','spells','labo']){const r=await p.evaluate(t=>{const q=document.getElementById('t-'+t).getBoundingClientRect();return [q.x+q.width/2,q.y+q.height/2]},t);await p.touchscreen.tap(...r);await p.waitForTimeout(100);if(await E('view')!==t)console.log('toucher raté',t);}
+const t0=await E('S.st.taps'),r=await p.evaluate(()=>{const q=document.getElementById('pot').getBoundingClientRect();return [q.x+q.width/2,q.y+q.height*.6]});await p.touchscreen.tap(...r);console.log('chaudron répond',await E('S.st.taps')>t0);
+await set(h,w,'landscapePrimary',90);await p.waitForTimeout(200);await set(w,h,'portraitPrimary',0);await p.waitForTimeout(100);await set(h,w,'landscapePrimary',90);await p.waitForTimeout(900);console.log('aller-retour rapide, encore couché :',await E("document.getElementById('rot').classList.contains('on')"));await set(w,h,'portraitPrimary',0);await p.waitForTimeout(2500);console.log('redressé :',!(await E("document.getElementById('rot').classList.contains('on')")),'redémarrages',loads-l0);
+console.log(errs);await ctx.close();}
+await b.close();})();

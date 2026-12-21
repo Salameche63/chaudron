@@ -234,3 +234,8 @@
 - 4.1 (suite, capture de l’utilisateur) : pastilles du labo coupées et posées sur les boutons pendant la super étoile (aussi en 360 px avec 5 étoiles + combo). Super et étoiles fusionnées en une pastille, version courte `k1` si la place manque (`hudFit`). Test t430 (5 tailles d’écran).
 - 4.1 (suite, capture des Abysses) : carré grisé autour du chaudron = vignettage de `#stage::after` limité à la zone → déplacé sur tout l’écran (`#scene::after`) ; ombre du hublot rognée → `#win` en overflow visible ; « /s », boost et barre d’objectif lisibles sur fond clair ; barre du bas étendue aux bords. Vérifié dans les 7 mondes (440 et 360 px). Tout nouveau réglage visuel : regarder aussi Abysses et Palais (fonds clairs).
 - 2026-12-21 : 4.1 passée en officiel à la demande de l’utilisateur (cache chaudron-v59).
+
+## 2026-12-21 soir — 4.2 (bêta) : boutons déréglés après une rotation (iPhone)
+- Signalé par l’utilisateur : après un passage en paysage puis retour en portrait, les touchers ne répondent plus bien ; seul fermer/rouvrir répare. NON reproductible sous Chromium (mise en page identique avant/après) → hypothèse : décalage de Safari entre l’image et les touchers.
+- Fait : sur iPhone, au retour en portrait, sauvegarde + redémarrage automatique sans écran d’accueil ; étoiles, sorts, combo, turbo et onglet repris (`ROTK`, sessionStorage). Android : pas de redémarrage. Perdus : combat de gardien ou mini-jeu en cours.
+- À CONFIRMER par l’utilisateur sur son iPhone (un rechargement pourrait ne pas suffire là où fermer/rouvrir suffit). La page de test affiche les mesures de la dernière rotation. Test t440.

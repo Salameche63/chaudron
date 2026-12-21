@@ -922,6 +922,7 @@ body:not(.inlab) #tlab{display:none}
 .ench.f b{font-size:9px;margin-left:1px}
 /* 4.1 : l’assombrissement des bords couvre tout l’écran (avant : limité au labo, il dessinait un carré sur les fonds clairs) */
 #scene::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 95% 62% at 50% 34%,transparent 55%,rgba(8,2,22,.42) 100%)}
+.norsp #splash{display:none}
 #win,#win svg{overflow:visible}nav{margin:0 -12px;padding-left:12px;padding-right:12px}
 #rate{color:#e6defc;text-shadow:0 1px 2px rgba(8,2,22,.95),0 0 7px rgba(8,2,22,.8)}#rate b{text-shadow:0 1px 2px rgba(8,2,22,.9),0 0 7px rgba(8,2,22,.65)}
 #goal{background:rgba(20,11,44,.62)}#goal .gt{text-shadow:0 1px 2px rgba(8,2,22,.8)}
@@ -1230,11 +1231,12 @@ svg.pv{overflow:visible}
 <div id="wm" class="ov"><div class="card center" id="wc"></div></div>
 <div id="modal" class="ov"><div class="card center"><div class="bigic"><svg class="ic"><use href="#i-moon"/></svg></div><div id="mt"></div><div id="mg" class="big"></div><small id="mgs" class="mute"></small><button id="ok" class="pb brew">Encaisser</button></div></div>
 
-<script>/* journal des erreurs (envoyé avec la partie pour aider à corriger les bugs) */(()=>{const K='chaudron-errs';const add=m=>{try{const a=JSON.parse(localStorage.getItem(K)||'[]');a.push([Date.now(),String(m).slice(0,300)]);localStorage.setItem(K,JSON.stringify(a.slice(-30)));}catch(e){}};addEventListener('error',e=>add((e.message||'erreur')+' @'+(e.lineno||0)+':'+(e.colno||0)));addEventListener('unhandledrejection',e=>add('promesse : '+((e.reason&&e.reason.message)||e.reason)));})();</script>
+<script>/* pas d’écran d’accueil après une rotation */try{if(sessionStorage.getItem('chaudron-rot'))document.documentElement.classList.add('norsp');}catch(e){}/* journal des erreurs (envoyé avec la partie pour aider à corriger les bugs) */(()=>{const K='chaudron-errs';const add=m=>{try{const a=JSON.parse(localStorage.getItem(K)||'[]');a.push([Date.now(),String(m).slice(0,300)]);localStorage.setItem(K,JSON.stringify(a.slice(-30)));}catch(e){}};addEventListener('error',e=>add((e.message||'erreur')+' @'+(e.lineno||0)+':'+(e.colno||0)));addEventListener('unhandledrejection',e=>add('promesse : '+((e.reason&&e.reason.message)||e.reason)));})();</script>
 <script>/* version bêta : sauvegarde séparée, tout débloqué pour tester */try{if(!localStorage.getItem("chaudron-beta")||/[?&]seed/.test(location.search)){const o={"n":1e+33,"lv":[620,560,520,0,500,470,440,410,380,350,320,290,260,600],"boost":0,"mute":false,"t":1797436738893,"run":1e+33,"total":1e+33,"dia":5000,"ess":20000,"essA":0,"stars":1200,"sh":800,"up":[20,20,10,10,10,10,5,5,10,5,10,5,5,5,10,10,5,10,10,10,8,10,10,5,10,10,10,10,10,5,5,3],"sp":[10,10,10,10,10],"intro":1,"st":{"taps":28000,"crits":7000,"gold":5000,"combo":95,"reb":120,"buys":1100,"evo":25,"time":720000,"best":0,"off":2000000000,"casts":3000,"asc":100,"mx":[620,560,520,0,500,470,440,410,380,350,320,290,260,600],"start":1796946410418,"fl":600,"mys":40,"wheel":30,"chests":60,"exp":80,"dtap":6,"items":900,"craft":40},"pt":[10,10,10,10,10,10,10,10,10,10,10,10],"pe":[11,8,10],"pl":[500,400,300,200,120,60],"eggs":5,"mgfix":1,"mode":0,"ps":[1,2,1,2,1,2,1,2,1,2,1,2],"ch":[1,0,0,1,0,0,1,0,0,1,0,0],"du":[0,1,2,3,4,5,6,7,8,9],"mg":{"d":"","n":0},"mgb":[0,0,0,0],"inc":null,"ing":0,"ex":[null,null,null,null,null],"vib":true,"lite":false,"wbE":0,"wbM":0,"wd":"","wj":0,"wr":"","hq":false,"cbS":0,"cbG":0,"mysT":0,"dq":{"k":"2026-12-16","q":[{"id":"taps","g":400,"b":28000},{"id":"prod","g":1283433873,"b":25000000000},{"id":"crit","g":20,"b":7000}],"o":0},"wq":{"k":"2026-12-14","q":[{"id":"time","g":10800,"b":36000},{"id":"fl","g":14,"b":130},{"id":"mys","g":1,"b":3},{"id":"taps","g":4000,"b":28000},{"id":"buys","g":150,"b":1100},{"id":"crit","g":200,"b":7000},{"id":"prod","g":25668677454,"b":25000000000}],"o":0},"bcd":88.9318,"q":54,"sk":[1,1,1,1,1,1,1,1,1,1,1,1,1,1],"skin":-1,"cd":[0,0,0,0,0],"own":{"bg":[1,1,1,1,1,1],"snd":[1,1,1,1,1]},"sel":{"bg":1,"snd":0},"mv2":1,"mv3":1,"mq":0,"ash":{"pow":6,"tur":4,"col":1,"exs":1,"exr":2,"prl":2,"tkt":1,"crf":2,"loo":2,"hed":3,"dst":2,"dia":3},"auto":{"buy":0,"cast":1,"fl":1,"reb":0},"dfi":[3,3,2,2,1,1],"chl":-1,"en":[0,1,2,0,1,2,0,1,2,0,1,2,0,1],"pnv":70,"bag":[15,15,15,15,15,15,15,15,15,15,15,15,15,15,15],"pot":{},"shc":[],"shc2":1,"wt":0,"mgx":20};o.t=Date.now();localStorage.setItem("chaudron-beta",JSON.stringify(o));}}catch(e){}</script>
 <div style="position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 1px);transform:translateX(-50%);font:800 9px system-ui;letter-spacing:.12em;color:#ffd76a;opacity:.75;z-index:99;pointer-events:none">BÊTA</div>
 <script>
 (()=>{
+const ROTK='chaudron-rot';
 const KEY='chaudron-beta',GNAME='Ça mijote\u00a0!';
 const $=s=>document.querySelector(s);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -3471,8 +3473,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=113,VERS='4.1';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
+const VER=114,VERS='4.2';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
+ [114,'4.2','Correction : le jeu répond de nouveau normalement après avoir tourné le téléphone.'],
  [113,'4.1','Le jeu se joue en mode portrait : si le téléphone est couché, il te demande de le redresser.','Les bonus en cours s’affichent proprement, même quand tout brille en même temps.','Décors plus propres et chiffres plus lisibles dans les mondes clairs.'],
  [112,'4.0','Une nouvelle branche est apparue dans la Constellation. Ses étoiles ne donnent pas de bonus : elles changent ta façon de jouer.'],
  [111,'3.9','Les défis et les boss se mettent enfin à ta hauteur.','Coffres de quêtes bien plus généreux, avec des quêtes qui grandissent avec toi.','Chaque mini-jeu a sa spécialité, affichée avant de jouer.','Petites explications ajoutées dans les enchantements et les étoiles sans fin.'],
@@ -4963,6 +4966,7 @@ if(reduce)drawBG(0);else requestAnimationFrame(loopBG);
     WORLDS[o.w].nm+' (monde '+(o.w+1)+') · grade '+(S.gr+1)+' '+GR[S.gr].nm+' · '+S.st.asc+' Ultra Ascensions',
     'Production '+fmt(auto()*gm())+'/s · boost ×'+fmt(boostM()*chMul())+' (moyenne ×'+fmt(bAvg())+') · combo '+cmTx(),
     'Points : '+Math.floor(+S.pa||0)+' en réserve, '+Math.floor(+S.sag||0)+' placés · éclats '+fmt(S.sh)+' · diamants '+fmt(S.dia),
+    'Fenêtre '+innerWidth+'×'+innerHeight+(window.visualViewport?' vue '+Math.round(visualViewport.height)+' décalage '+Math.round(visualViewport.offsetTop):'')+' écran '+screen.width+'×'+screen.height+(window.__rot?' · dernière rotation : '+window.__rot:''),
     a.length?'⚠ Valeurs anormales : '+a.slice(0,6).join(' ; '):'✓ Aucune valeur anormale',
     e.length?'⚠ '+e.length+' erreur(s) enregistrée(s), dernière '+ago(e[e.length-1][0])+' : '+e[e.length-1][1]:'✓ Aucune erreur enregistrée'];}
   /* visite automatique de toutes les pages : erreurs + boutons/textes qui sortent de l’écran */
@@ -5023,10 +5027,24 @@ if(reduce)drawBG(0);else requestAnimationFrame(loopBG);
   const st=document.createElement('style');st.textContent='#rot{position:fixed;inset:0;z-index:10000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#120a24;color:#f4efff;text-align:center;padding:16px;touch-action:none}#rot.on{display:flex}#rot svg{width:84px;height:84px;animation:rotp 2.4s ease-in-out infinite}#rot b{font-size:20px}#rot small{font-size:14px;color:#a597cf}@keyframes rotp{0%,20%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}';document.head.appendChild(st);
   const d=document.createElement('div');d.id='rot';d.innerHTML='<svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="5" fill="#241548" stroke="#ffc24d" stroke-width="2.6"/><path d="M21 8.5h6" stroke="#ffc24d" stroke-width="2.2" stroke-linecap="round"/><path d="M17 24q7-4 14 0v8q0 5-7 5t-7-5z" fill="#4ff0b7"/></svg><b>Redresse ton téléphone</b><small>Le chaudron se renverse ! Le jeu se joue en mode portrait.</small>';document.body.appendChild(d);
   const land=()=>{if(!matchMedia('(pointer:coarse)').matches||Math.min(screen.width,screen.height)>=600)return false;const o=screen.orientation;return o&&o.type?o.type.startsWith('landscape'):Math.abs(+window.orientation||0)===90;};
-  const f=()=>d.classList.toggle('on',land());
+  /* 4.2 : sur iPhone, Safari garde après une rotation un décalage entre l’image et les touchers (boutons qui ne répondent plus) : seul un redémarrage le corrige.
+     Au retour en portrait : sauvegarde, puis redémarrage automatique sans écran d’accueil ; étoiles, sortilèges, combo et onglet sont repris (ROTK, sessionStorage). Ailleurs : simple remise à zéro du défilement. */
+  const IOS=/iPhone|iPod/.test(navigator.userAgent);let was=false,rt=0;const vm=()=>{const v=window.visualViewport;return innerWidth+'×'+innerHeight+' vue '+(v?Math.round(v.height)+' décalage '+Math.round(v.offsetTop)+' zoom '+v.scale.toFixed(2):'?')+' défilement '+Math.round(scrollY);};
+  const soft=()=>{scrollTo(0,0);document.documentElement.scrollTop=document.body.scrollTop=0;dispatchEvent(new Event('resize'));};
+  function fix(n){clearTimeout(rt);rt=setTimeout(()=>{if(land()){was=true;return;}if(innerWidth>innerHeight&&n<20){fix(n+1);return;}/* la fenêtre n’a pas fini de tourner */
+    const m=vm();soft();d.classList.remove('on');
+    if(!IOS||window.__ns)return;
+    try{save();sessionStorage.setItem(ROTK,JSON.stringify({t:Date.now(),evs:evs.slice(),evc:evc.slice(),evD:evD.slice(),act:act.slice(),sst,combo,view,m,boost:S.boost,bcd:S.bcd}));}catch(e){return;}
+    d.classList.add('on');window.__ns=1;if(/[?&](seed|wipe)/.test(location.search))location.replace(location.pathname);else location.reload();},n?150:350);}
+  const f=()=>{const l=land();if(l){was=true;clearTimeout(rt);d.classList.add('on');}else if(was){was=false;if(!IOS)d.classList.remove('on');fix(0);}else if(!rt)d.classList.remove('on');};
   f();addEventListener('resize',f);addEventListener('orientationchange',()=>setTimeout(f,150));if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',f);
 })();
 /* ---------- Démarrage ---------- */
+/* reprise après une rotation sur iPhone */
+{let o=null;try{o=JSON.parse(sessionStorage.getItem(ROTK));sessionStorage.removeItem(ROTK);}catch(e){}
+ if(o&&Date.now()-o.t<30000){const sp=document.getElementById('splash');if(sp)sp.remove();const q=(a,b)=>{if(Array.isArray(b))a.forEach((_,i)=>{if(isFinite(b[i]))a[i]=+b[i];});};
+  q(evs,o.evs);q(evc,o.evc);q(evD,o.evD);q(act,o.act);sst=+o.sst||0;if(+o.boost>0)S.boost=+o.boost;if(isFinite(o.bcd))S.bcd=+o.bcd;combo=+o.combo||0;lastTap=performance.now();window.__rot=o.m;if(VIEWS.includes(o.view)&&o.view!=='labo')setTimeout(()=>{setView(o.view);hubShow(o.view);},0);}
+ document.documentElement.classList.remove('norsp');}
 (function(){const sp=document.getElementById('splash');if(!sp)return;
   try{sp.style.setProperty('--sb',COL[Math.min(tier,COL.length-1)]);}catch(e){}
   const T=S.lite?1300:2300,M=['Allumage du feu…','Réveil des familiers…','Distillation des étoiles…','Comptage des diamants…','Le chaudron frémit…'],el=sp.querySelector('.smsg'),hint=sp.querySelector('.sskip'),go=sp.querySelector('.sgo');
