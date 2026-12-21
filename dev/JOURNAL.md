@@ -218,3 +218,10 @@
 - Sim joueur normal 34 j : Cosmos j18,5, Palais j26,5, Néant j32,9 (inchangé). Tests OK (+t390).
 - À faire ensuite : 4.0, branche « fonctionnalités » de la Constellation, une fois les idées choisies par l’utilisateur et son ami.
 - Idée restante : « Chaudron froid » (sans boost) reste court (~3 min en Hardcore pour l’utilisateur au Volcan).
+
+## 2026-12-21 soir — 4.0 (bêta) : branche « Merveilles » (idées 1 à 5 choisies par l’utilisateur et son ami ; « l’étoile astrale attire les autres » refusée)
+- 5 étoiles dorées `mv1`–`mv5` en fin de `CNL` (branche 6, angle 120°), `fn:1` = « Étoile de pouvoir », volontairement PAS `ks` (sinon l’épreuve de grade « étoile majeure » serait donnée). Permanentes.
+  - Couveuse éternelle (`kegg`, Labo, 15 éclats), Second souffle (`kgr`, Forêt, 60 : plus de repos de 90 s), Apprentis infatigables (`kxp`, Forêt, 120), Étincelle céleste (`kse`, Volcan, 800 : 1 sort au hasard/min, jamais la Pluie d’étoiles sinon boucle infinie), Mémoire du ciel (`kci`, Abysses, 5 000 : moitié des étoiles sans fin gardée après une UA, pas après un voyage).
+- `mvTick()` (dans `plusTick`) rattrape l’absence ; expéditions à tour de rôle, 20 départs/jour respectés, bouton « Relance auto » par apprenti (`S.exa`, `S.exl`).
+- Tests OK (+t400). Sim normale 60 j : Cosmos j17,5, Palais j24,9, Néant j31,5, dernier grade j56,5.
+- Pour ajouter une merveille : fin de `CNL`, `b:6`, `df.fn:1`, et vérifier la place sur la carte.
