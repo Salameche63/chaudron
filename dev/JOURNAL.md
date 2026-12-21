@@ -256,3 +256,4 @@
 - **Cycles** (`S.cy`, `cyShow`, `cyGo`, bouton dans la carte après le Néant) : gains ×3 (`CYM`), gardiens et boss ×8 (`CYH`) par cycle, points demandés ÷2, une règle surprise par monde (`CMD`, `wmd(k)`), un pouvoir au choix parmi 3 (`CPD`, `cp(k)`), trophées de diamant.
 - Sims joueur normal : 1er cycle inchangé (dernier grade j56,5), 2e cycle 17,5 j (13,5 avec `CYH`=3, 23,5 avec 12). Nouvel outil `dev/sim/cycle.js` (joue un cycle à partir d’une sauvegarde terminée). Le bot n’utilise pas les spécialités : leur équilibre reste à juger sur de vraies parties.
 - Bugs trouvés en route : `GR[].T` est préparé au démarrage → rappeler `grT()` si les épreuves changent. Test t500.
+- 2026-12-21 : 5.0 passée en officiel à la demande de l’utilisateur (cache chaudron-v62).
