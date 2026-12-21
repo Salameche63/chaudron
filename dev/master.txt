@@ -920,7 +920,11 @@ body:not(.inlab) #tlab{display:none}
 .up.ok .co{color:#fff2c2;text-shadow:0 0 8px rgba(255,194,77,.75)}
 .up .co{color:#c9b88a}
 .ench.f b{font-size:9px;margin-left:1px}
-#stage::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 80% 70% at 50% 46%,transparent 58%,rgba(8,2,22,.5) 100%)}
+/* 4.1 : l’assombrissement des bords couvre tout l’écran (avant : limité au labo, il dessinait un carré sur les fonds clairs) */
+#scene::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 95% 62% at 50% 34%,transparent 55%,rgba(8,2,22,.42) 100%)}
+#win,#win svg{overflow:visible}nav{margin:0 -12px;padding-left:12px;padding-right:12px}
+#rate{color:#e6defc;text-shadow:0 1px 2px rgba(8,2,22,.95),0 0 7px rgba(8,2,22,.8)}#rate b{text-shadow:0 1px 2px rgba(8,2,22,.9),0 0 7px rgba(8,2,22,.65)}
+#goal{background:rgba(20,11,44,.62)}#goal .gt{text-shadow:0 1px 2px rgba(8,2,22,.8)}
 #chip{box-shadow:inset 0 0 0 1.5px rgba(126,240,255,.45)}
 
 /* 3.0 roue */
@@ -3467,7 +3471,7 @@ function renderEnch(){
 /* ---------- Notes de version ---------- */
 const VER=113,VERS='4.1';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
- [113,'4.1','Le jeu se joue en mode portrait : si le téléphone est couché, il te demande de le redresser.','Les bonus en cours s’affichent proprement, même quand tout brille en même temps.'],
+ [113,'4.1','Le jeu se joue en mode portrait : si le téléphone est couché, il te demande de le redresser.','Les bonus en cours s’affichent proprement, même quand tout brille en même temps.','Décors plus propres et chiffres plus lisibles dans les mondes clairs.'],
  [112,'4.0','Une nouvelle branche est apparue dans la Constellation. Ses étoiles ne donnent pas de bonus : elles changent ta façon de jouer.'],
  [111,'3.9','Les défis et les boss se mettent enfin à ta hauteur.','Coffres de quêtes bien plus généreux, avec des quêtes qui grandissent avec toi.','Chaque mini-jeu a sa spécialité, affichée avant de jouer.','Petites explications ajoutées dans les enchantements et les étoiles sans fin.'],
  [110,'3.8','Tous les objets du laboratoire peuvent maintenant être enchantés, même ceux découverts au fil des mondes.'],
