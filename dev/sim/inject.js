@@ -15,13 +15,13 @@ window.__simRun=function(cfg){
     if(active){
       combo=200;lastTap=performance.now();if(S.st.combo<200)S.st.combo=200;
       const c=chance(),E=(1-c)+c*critM(),n=tps*dt;
-      addN(perTap()*E*mult()*cm()*ragM()*n*(chX('t')?0:1));S.st.taps+=Math.round(n);S.st.crits+=Math.round(n*c);
+      addN(perTap()*E*mult()*cmR()*n*(chX('t')?0:1));S.st.taps+=Math.round(n);S.st.crits+=Math.round(n*c);
       if(act[0]>0)addN((6+spl(0))*dt*perTap()*mult()*ragM());
     }
     for(let k=0;k<5;k++)if(act[k]>0)act[k]=Math.max(0,act[k]-dt);
     for(let k=0;k<5;k++)if(evs[k]>0)evs[k]=Math.max(0,evs[k]-dt);
     if(S.boost>0){S.boost=Math.max(0,S.boost-dt);if(S.boost===0)S.bcd=cd();}else if(S.bcd>0)S.bcd=Math.max(0,S.bcd-dt*(potA('trb')?2:1));
-    {const pr=auto()*gm();if(pr>pk)pk=pr;if(window.__pkD){const b=dpsNow();if(b>(S.wo.pk||0))S.wo.pk=b;}}S.st.time+=dt;adv(dt);paGain('t',dt/3600*(active?2:1));S.sagT=Date.now();
+    {const pr=auto()*gm();if(pr>pk)pk=pr;if(window.__pkD){const b=dpsNow();if(b>(S.wo.pk||0))S.wo.pk=b;}}S.st.time+=dt;if(active)bTrack(dt);adv(dt);paGain('t',dt/3600*(active?2:1));S.sagT=Date.now();
   }
   function bot(active){
     const now=Date.now();try{mkCheck(wStage());}catch(e){}paPlace();
@@ -67,12 +67,12 @@ window.__simRun=function(cfg){
     // mondes
     if(ulOn('bsb')&&active&&simT-lastFight>30){const o=S.wo,st=wStage();lastFight=simT;
       if(st==='g'&&!BF&&(o.cd||0)<=now){const req=wReq(o.w,o.g),e=WORLDS[o.w].en[o.g];const c=chance(),E=(1-c)+c*critM();
-        const dmg=dpsNow()*45+tps*45*(perTap()*mult()*cm()*ragM()*E*8+dpsNow()*.15);
+        const dmg=dpsNow()*45+tps*45*(perTap()*mult()*cmR()*E*8+dpsNow()*.15);
         if(dmg>=req*45){fightStart(e,req,'g');BF.hp=0;fightEnd(true);BF=null;document.querySelectorAll('.ov.on').forEach(x=>x.classList.remove('on'));log('gardien '+(o.g)+' monde '+(o.w+1));}}
       else if(st==='boss'&&!o.bh){siegeStart();log('siège monde '+(o.w+1));}
       else if(st==='travel'&&!o.fy&&!(S.gr>=WGR[o.w+1])&&typeof fyStart==='function'){fyStart();log('furie niveau '+((o.fyN|0)+2)+' monde '+(o.w+1));}
       else if(st==='travel'&&S.gr>=WGR[o.w+1]){log('AVANT '+JSON.stringify(Object.assign(gmParts(),{prod:fmt(auto()*gm()),boost:fmt(boostM()),stars:S.stars,lv:Math.max(...S.lv)})));travel();log('VOYAGE monde '+(S.wo.w+1));document.querySelectorAll('.ov.on').forEach(x=>x.classList.remove('on'));}}
-    if(ulOn('bsb')&&active&&wStage()==='tower'&&!BF&&simT-lastTow>60){lastTow=simT;const o=S.wo;for(let k=0;k<5;k++){if((o.tw.cd||0)>Date.now())break;const f=o.tw.f,req=towReq(f);const c=chance(),E=(1-c)+c*critM();const dmg=dpsNow()*45+tps*45*(perTap()*mult()*cm()*ragM()*E*8+dpsNow()*.15);if(dmg<req*45)break;fightStart(towEnemy(f),req,'t');BF.hp=0;fightEnd(true);BF=null;document.querySelectorAll('.ov.on').forEach(x=>x.classList.remove('on'));if(f%10===0)log('TOUR étage '+f);}}
+    if(ulOn('bsb')&&active&&wStage()==='tower'&&!BF&&simT-lastTow>60){lastTow=simT;const o=S.wo;for(let k=0;k<5;k++){if((o.tw.cd||0)>Date.now())break;const f=o.tw.f,req=towReq(f);const c=chance(),E=(1-c)+c*critM();const dmg=dpsNow()*45+tps*45*(perTap()*mult()*cmR()*E*8+dpsNow()*.15);if(dmg<req*45)break;fightStart(towEnemy(f),req,'t');BF.hp=0;fightEnd(true);BF=null;document.querySelectorAll('.ov.on').forEach(x=>x.classList.remove('on'));if(f%10===0)log('TOUR étage '+f);}}
     if(S.wo.beat&&!beat0){beat0=true;log('BOSS vaincu monde '+(S.wo.w+1));}if(!S.wo.beat)beat0=false;
     if(simT-lastSample>=(cfg.sample||3600)){lastSample=simT;if(cfg.diag)log('DIAG '+JSON.stringify(Object.assign(gmParts(),{prod:fmt(auto()*gm()),boost:fmt(boostM()),stars:S.stars,lv:Math.max(...S.lv)})));log('· prod '+fmt(auto()*gm())+'/s tap '+fmt(perTap()*gm())+' lv '+Math.max(...S.lv)+' dia '+fmt(S.dia)+' sh '+fmt(S.sh)+' stars '+S.stars+' gr '+S.gr+' w '+S.wo.w+' reb '+S.st.reb+' asc '+S.st.asc+' cn '+Object.keys(S.cn).length+' q '+S.q+' pets '+nPets()+' | gm '+fmt(gm())+' boost '+fmt(boostM())+' pg '+fmt(pg())+' ag '+fmt(ascGain())+' pow '+ash('pow')+' ess '+gmParts().ess+' starsF '+gmParts().stars+' obj: '+(QUESTS[S.q]?QUESTS[S.q].d||QUESTS[S.q].t:''));}
   }
@@ -94,7 +94,7 @@ window.__simRun=function(cfg){
     }
     if(h<24){S.t=Date.now();adv((24-h)*3600);S.sagT=Date.now()-(24-h)*3600000;sagTick(false);offline();offPay();document.querySelectorAll('.ov.on').forEach(x=>x.classList.remove('on'));bot(false);}
     grDay();
-    {const n=grNext();log('== fin jour : gr '+(S.gr+1)+' '+GR[S.gr].nm+' monde '+(S.wo.w+1)+' jours '+S.days+' pic '+fmt(pk)+' TOT '+S.total.toExponential(2)+(S.wo.bh?' SIEGE '+Math.round((1-S.wo.bh.hp/S.wo.bh.max)*100)+'% hp '+fmt(S.wo.bh.max):'')+' exp '+(S.st.exp|0)+(n?' | '+n.T.map(t=>t.t.slice(0,18)+' '+fmt(Math.min(t.g,t.cur()))+'/'+fmt(t.g)).join(' ; '):''));}
+    {const n=grNext();log('== fin jour : boost moyen '+bAvg().toFixed(0)+' gr '+(S.gr+1)+' '+GR[S.gr].nm+' monde '+(S.wo.w+1)+' jours '+S.days+' pic '+fmt(pk)+' TOT '+S.total.toExponential(2)+(S.wo.bh?' SIEGE '+Math.round((1-S.wo.bh.hp/S.wo.bh.max)*100)+'% hp '+fmt(S.wo.bh.max):'')+' exp '+(S.st.exp|0)+(n?' | '+n.T.map(t=>t.t.slice(0,18)+' '+fmt(Math.min(t.g,t.cur()))+'/'+fmt(t.g)).join(' ; '):''));}
   }
   return L;
 };

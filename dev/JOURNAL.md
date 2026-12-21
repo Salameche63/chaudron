@@ -209,3 +209,12 @@
 - Demande : les enchantements s’arrêtaient à la Singularité (index 12), rien pour les objets ajoutés en 2.1/2.2.
 - Fait (`ENC0` 14–19, ajoutés en fin de `ENO`, sauvegardes compatibles) : Graine = durée des expéditions −3 %, Forge = dégâts aux boss +5 % (`bsDm`, sièges et furies), Trident = recharge des sortilèges −2 %, Étoile = étoile astrale +0,3 point, Sceptre = trouvailles au tap +10 %, Vide = tous les gains +5 % (par unité de `en()`, soit 2 niveaux). Mêmes étoiles/flammes/marques et mêmes formules de prix (rang suivant : 254 k 💎 pour la 1re étoile de la Graine). Une ligne n’apparaît que si l’objet est débloqué (`enVis`), et le total « n/N » ne compte que ces lignes.
 - Tests sans erreur JS (+t380), 3 vraies parties OK. Sim joueur normal : Cosmos j18,8, Palais j26,5, Néant j32,5, dernier grade j56,5 (rythme 3.7 conservé).
+
+## 2026-12-21 après-midi — 3.9 (bêta) : retours de l’ami (accord de l’utilisateur)
+- Constat : `o.pk` ne compte pas les boosts. L’ami (boost moyen ~3 200 avec Distorsion, simulé sur sa partie) finissait un défi Hardcore en ~1 min et le boss des Abysses en quelques heures (siège lancé avant la 3.7).
+- Fait : boost moyen `S.bA` (`bTrack`, ~1 h de jeu), défis × `bF()` = max(1, moyenne/100) sauf contrainte « b » ; siège ≥ 6 h de jeu avec boosts (`bAvg`), furies toujours basées sur l’ancien calcul (`o.fb`). Mesuré : défi Hardcore de l’ami ~1 min → ~32 min ; utilisateur 12 et ~42 min (Volcan).
+- Coffres : multiplient les gains (`chMul` : ×1,5 / ×2, 30 / 60 min) + perles + éclats (10 / 50 % d’une Ultra Ascension, `uaRef`). Quêtes allongées selon le grade.
+- Mini-jeux : spécialités (`mgSp`) affichées avec le gain au record. Combo compté pour moitié pendant la Rage (`cmR`). Prix en « ≈ N Ultra Ascension » ; record et explication pour les étoiles sans fin.
+- Sim joueur normal 34 j : Cosmos j18,5, Palais j26,5, Néant j32,9 (inchangé). Tests OK (+t390).
+- À faire ensuite : 4.0, branche « fonctionnalités » de la Constellation, une fois les idées choisies par l’utilisateur et son ami.
+- Idée restante : « Chaudron froid » (sans boost) reste court (~3 min en Hardcore pour l’utilisateur au Volcan).
