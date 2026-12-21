@@ -1,6 +1,6 @@
 # Mémo technique « Ça mijote ! »
 
-## ÉTAT ACTUEL (3.0 bêta : grande refonte du 19/12) — à lire d’abord, le reste du fichier est l’historique
+## ÉTAT ACTUEL (5.0, 21/12 ; refonte 3.0 du 19/12 puis ajouts listés ci-dessous, du plus récent au plus ancien) — à lire d’abord, le reste du fichier est l’historique
 - **5.0** : spécialités (`sOn(k)`, `spTap spOff spPet spMag`) et cycles (`S.cy`, `cp(k)`, `wmd(k)`, `cyGo`), détails au JOURNAL du 21/12.
 - **4.0** : branche « Merveilles » (`mv1`–`mv5`, effets `kegg kgr kxp kse kci`, `mvTick`), détails au JOURNAL du 21/12.
 - **3.9** : `o.pk` = production SANS boost ; pour calibrer selon la vraie puissance, utiliser `bAvg()`/`bF()`. Coffres `chMul()` dans `mult()`. `uaRef()` = éclats d’une Ultra Ascension. Combo effectif : `cmR()`.
