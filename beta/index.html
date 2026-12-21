@@ -923,6 +923,15 @@ body:not(.inlab) #tlab{display:none}
 /* 4.1 : l’assombrissement des bords couvre tout l’écran (avant : limité au labo, il dessinait un carré sur les fonds clairs) */
 #scene::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 95% 62% at 50% 34%,transparent 55%,rgba(8,2,22,.42) 100%)}
 .norsp #splash{display:none}
+#wpm{z-index:34;align-items:center}#wpm .wmq{text-align:left;gap:10px;max-height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px}#wpm .wmq>*{flex:none}#wpm h4{margin:4px 0 0;font-size:14px;color:var(--gold);text-align:center}
+#wpm .wph{text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:18px;padding:12px;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--tc) 38%,transparent),transparent 70%)}#wpm .wph.t1{--tc:#d08a50}#wpm .wph.t2{--tc:#cfd8ea}#wpm .wph.t3{--tc:#ffc24d}#wpm .wph small{color:var(--tc);font-weight:800;font-size:13px}#wpm .wph>b{font-size:25px}#wpm .wph p{margin:0;font-size:14px;color:var(--ink);opacity:.9}
+#wpm .wpt .ic{width:86px;height:86px;animation:wptr .8s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 0 16px var(--tc))}@keyframes wptr{from{transform:scale(.2) rotate(-25deg);opacity:0}}
+.t1 .wpt,.wtr.t1{filter:hue-rotate(-16deg) saturate(.75) brightness(.86)}.t2 .wpt,.wtr.t2{filter:grayscale(1) brightness(1.18)}
+#wpm .wpg{display:grid;grid-template-columns:1fr 1fr;gap:6px}#wpm .wpg>div{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border-radius:12px;padding:7px 9px;min-width:0}#wpm .wpg .ic{width:24px;height:24px;flex:none}#wpm .wpg span{min-width:0}#wpm .wpg b{display:block;font-size:15px;font-variant-numeric:tabular-nums}#wpm .wpg small{display:block;font-size:11px;line-height:1.2;color:var(--mute)}
+#wpm .wpn{color:var(--mute);font-size:12px;text-align:center;line-height:1.35}
+#wpm .wpv{text-align:center;border-top:1.5px solid rgba(255,255,255,.12);padding-top:12px;margin-top:4px}#wpm .wpv small{display:block;color:var(--mute);font-size:12.5px}#wpm .wpv b{display:block;font-size:22px}#wpm .wpv em{font-style:normal;font-weight:800;color:var(--cy)}
+#wpm .wpl{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.06);border-radius:13px;padding:9px 11px}#wpm .wpl>.ic{width:26px;height:26px;flex:none}#wpm .wpl b{display:block;font-size:14px}#wpm .wpl small{display:block;font-size:12.5px;line-height:1.35;color:#c4b8e4}#wpm .wpl.hi{background:rgba(255,194,77,.13);box-shadow:inset 0 0 0 1.5px rgba(255,194,77,.55)}#wpm .wpl .wpi{width:44px;height:44px;flex:none;display:grid;place-items:center}#wpm .wpl .wpi svg{width:42px;height:42px}#wpm .wpl .ok{color:#7dff9a;font-weight:700}#wpm .wpl .lo{color:var(--gold);font-weight:700}
+body:has(#wpm.on) #tlab,body:has(#wpm.on) #note{visibility:hidden}#wpm .wpb{position:sticky;bottom:-16px;margin:0 -16px -16px;padding:10px 16px 16px;background:linear-gradient(transparent,var(--bg2) 12px)}#wpk{width:100%}.wpath .tr{cursor:pointer;box-shadow:inset 0 0 0 1.5px rgba(255,194,77,.5)}.wtr{display:inline-flex}.wtr .ic{width:15px!important;height:15px!important}
 #win,#win svg{overflow:visible}nav{margin:0 -12px;padding-left:12px;padding-right:12px}
 #rate{color:#e6defc;text-shadow:0 1px 2px rgba(8,2,22,.95),0 0 7px rgba(8,2,22,.8)}#rate b{text-shadow:0 1px 2px rgba(8,2,22,.9),0 0 7px rgba(8,2,22,.65)}
 #goal{background:rgba(20,11,44,.62)}#goal .gt{text-shadow:0 1px 2px rgba(8,2,22,.8)}
@@ -3217,7 +3226,7 @@ function renderMap(){
     if(o.beat&&o.w<6&&S.gr<WGR[o.w+1])h+='<button class="pb wtrav" data-gr="1">'+ICN('lock')+' Grade '+GR[WGR[o.w+1]].nm+' requis pour voyager</button>';
     else if(o.beat)h+='<button class="pb gold wtrav" data-tv="1">'+(trConf?'Confirmer le voyage ?':(o.w<6?'Voyager vers : '+WORLDS[o.w+1].nm:''))+'</button><small class="mute" style="text-align:center;display:block">Tu repars de zéro (élixir, objets, étoiles bleues, diamants, Ultra Ascensions et éclats) mais tu gardes familiers, sac, sorts, skins, succès, défis, achats d’éclats et reliques. Gains ×25 en plus.</small>';
   }
-  h+='<div class="wpath">'+WORLDS.map((x,k)=>'<span class="'+(k<o.w||o.done?'done':k===o.w?'cur':'')+'">'+(k<o.w||(o.done&&k<=6)?ICN('check'):'')+x.nm+'</span>').join('')+'</div>';
+  h+='<div class="wpath">'+WORLDS.map((x,k)=>'<span class="'+(k<o.w||o.done?'done':k===o.w?'cur':'')+(S.wh[k]?' tr" data-tr="'+k:'')+'">'+(S.wh[k]?'<i class="wtr t'+S.wh[k].tr+'">'+ICN('trophy')+'</i>':k<o.w||(o.done&&k<=6)?ICN('check'):'')+x.nm+'</span>').join('')+'</div>'+(Object.keys(S.wh).length?'<small class="mute" style="text-align:center">Touche un trophée pour revoir tes exploits.</small>':'');
   if(o.rel.length)h+='<div class="wrel"><b>Reliques</b>'+o.rel.map(k=>'<small>'+ICN('crown')+' '+WORLDS[k].rel+' · '+WORLDS[k].rd+'</small>').join('')+'</div>';
   const tw=o.tw;h+='<div class="wtow'+(o.done?'':' lock')+'"><b>'+ICN('urn')+' Tour infinie</b>'+(o.done?'<small>Étage '+tw.f+' · record '+tw.best+' · puissance conseillée '+fmt(towReq(tw.f))+'/s</small><small class="wtb">'+(()=>{const np=(Math.floor(tw.best/10)+1)*10,nu=Object.keys(TOWU).map(Number).find(x=>x>tw.best)||(Math.floor(tw.best/50)+1)*50,b=towSum();return 'Palier étage '+np+' : '+TOWB[(np/10-1)%5].t+' · Récompense unique étage '+nu+(TOWU[nu]?' : '+TOWU[nu]:'')+(b.length?'<br>Bonus acquis : '+b.join(' · '):'');})()+'</small><button class="pb sm gold" data-tw="1"'+(tw.cd>n?' disabled':'')+'>'+(tw.cd>n?'Repos '+mmss((tw.cd-n)/1000):'Monter à l’étage '+tw.f)+'</button>':'<small>'+ICN('lock')+' S’ouvre après avoir vaincu le Néant.</small>')+'</div>';
   setHT($('#wml'),h);
@@ -3270,6 +3279,7 @@ $('#bfq').addEventListener('pointerdown',e=>{e.preventDefault();if(BF&&!BF.done)
 /* --- siège du boss --- */
 /* PV des boss (dégâts totaux) : de ~1 jour au labo à ~10 jours dans le Néant pour un joueur régulier */
 const SHP=[3e12,2.5e30,2.5e33,6e37,1.5e41,6e44,8e46];
+$('#wmo').addEventListener('click',e=>{const t=e.target.closest('[data-tr]');if(t){const k=+t.dataset.tr;$('#wmo').classList.remove('on');wpShow(k,S.wh[k],-1);}});
 function siegeStart(){const o=S.wo;if(o.g<2||o.bh||o.beat)return;/* 2.3 : au moins 6 h de ta production de pointe (au lieu d’1 h) : le boss résiste aussi aux joueurs très forts */
   const m0=Math.max(SHP[Math.min(o.w,6)],Math.max(o.pk||0,auto()*gm())*3600*6,o.w>0?(o.pp||0)*PPB*PPBW[Math.min(o.w,6)]:0),mx=Math.max(m0,Math.max(o.pk||0,auto()*gm())*3600*6*bAvg());o.fb=m0;/* 3.9 : au moins 6 h de jeu AVEC tes boosts ; les furies partent de m0 */o.bh={hp:mx,max:mx};say('Siège lancé contre '+WORLDS[o.w].en[2].nm+' !');jingle(4);flash(WORLDS[o.w].en[2].col);save();bsTick();}
 const bsDm=()=>1+.05*en(15);/* 3.8 : enchantement de la Forge */
@@ -3288,7 +3298,7 @@ function fyDown(){const o=S.wo,n=o.fy.lv;o.fy=null;o.fyN=n;S.mas=(S.mas|0)+1;S.s
   centerBurst('#ff4d6d');flash('#ff4d6d');jingle(6);save();}
 function bossDown(){const o=S.wo,w=WORLDS[o.w];o.bmx=o.bh?o.bh.max:o.bmx;o.bh=null;o.beat=true;if(!Array.isArray(o.bt))o.bt=[];if(o.bt[o.w]==null)o.bt[o.w]=S.days|0;if(!o.rel.includes(o.w))o.rel.push(o.w);S.st.wkill=(S.st.wkill||0)+1;
   const it=bagGive([[4,3],[4,2],[3,2]],[14],true);if(S.eggs<5)S.eggs++;const pq=paGain('bo',60);
-  if(o.w>=6){o.done=true;o.beat=false;}
+  if(o.w>=6){o.done=true;o.beat=false;S.wh[6]=wpStats();const iv=setInterval(()=>{if(document.querySelector('.ov.on'))return;clearInterval(iv);wpShow(6,S.wh[6],-1);},700);}
   save();showStory(o.done?'Fin du voyage':'Boss vaincu',w.en[2].nm+' est tombé !',w.fl,'<span style="font-size:20px">Relique : '+w.rel+'</span><br><small style="font-size:13px;font-weight:600;color:var(--mute)">'+w.rd+' · Sac : '+it+' · un œuf'+paTx(pq)+'<br>'+(o.done?'La Tour infinie est ouverte !':'Ouvre la carte (les épées) pour voyager.')+'</small>');
   centerBurst('#ffd36a');flash('#ffd36a');jingle(7);bsTick();}
 /* malédictions pendant le siège */
@@ -3300,13 +3310,38 @@ setInterval(()=>{const o=S.wo;if(!o.bh||up('kcu')||document.hidden||view!=='labo
   const to=setTimeout(()=>{if(!b.isConnected)return;b.remove();S.wo.cu=Date.now()+30000;say('Malédiction : production ÷2 pendant 30 s');flash('#5a0f6a');},7000);
   b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();clearTimeout(to);b.remove();const v=dpsNow()*20;siegeHit(v);say('Malédiction brisée ! −'+fmt(v)+' PV au boss');jingle(4);centerBurst('#c58cff');});
 },1000);
+/* --- 4.3 : bilan du monde quitté (trophée + exploits) et présentation du suivant --- */
+/* o.s0 = compteurs à l’arrivée dans le monde ; est:1 = inconnus (partie d’avant la 4.3) → le bilan compte alors depuis le début de l’aventure */
+const WPS=['taps','gold','time','reb','asc','exp','casts','sst','hat','crits','craft'];
+const wpBase=()=>{const b={t:Date.now(),tot:S.total||0};WPS.forEach(k=>b[k]=+S.st[k]||0);return b;};
+const wpZero=e=>{const b={t:+S.st.start||Date.now(),tot:0,est:e?1:0};WPS.forEach(k=>b[k]=0);return b;};
+if(!S.wo.s0)S.wo.s0=wpZero(S.wo.w>0);if(!S.wh||typeof S.wh!=='object')S.wh={};
+function wpStats(){const o=S.wo,b=o.s0||wpZero(o.w>0),d={est:b.est?1:0,days:Math.max(1,Math.ceil((Date.now()-b.t)/864e5)),tot:Math.max(0,S.total-b.tot),fy:o.fyN|0};
+  WPS.forEach(k=>d[k]=Math.max(0,(+S.st[k]||0)-(b[k]||0)));let hc=0;CHL.forEach((c,i)=>{if(c.w===o.w&&(S.dfi[i]|0)>=3)hc++;});d.hc=hc;d.tr=(hc>=2&&d.fy>=FYMAX)?3:(hc>=2||d.fy>=FYMAX)?2:1;return d;}
+const WTN=['','de bronze','d’argent','d’or'],WPF=['Le labo de grand-mère n’a plus de secret pour toi !','La forêt entière murmure ton nom !','Même la lave s’écarte sur ton passage !','Les profondeurs s’inclinent devant toi !','Tu as dompté les étoiles elles-mêmes !','Le palais n’a jamais vu pareil alchimiste !','Tu as vaincu le Néant. Grand-mère peut être fière !'];
+/* w = monde terminé, d = son bilan, nx = monde où l’on arrive (ou -1 : simple souvenir) */
+function wpShow(w,d,nx){let m=$('#wpm');if(!m){m=document.createElement('div');m.id='wpm';m.className='ov';document.body.appendChild(m);m.addEventListener('click',e=>{if(e.target.closest('#wpk')&&Date.now()-m._t>600)m.classList.remove('on');});}
+  const T=[['wand','Taps sur le chaudron',fmt(d.taps)],['gstar','Étoiles attrapées',fmt(d.gold)],['spark','Super étoiles',fmt(d.sst)],['xsword','Boss en furie battus',d.fy+' / '+FYMAX],['trophy','Défis Hardcore',d.hc+' / 2'],['dia','Ascensions',fmt(d.reb)],['shard','Ultra Ascensions',fmt(d.asc)],['book','Sortilèges lancés',fmt(d.casts)],['portal','Expéditions',fmt(d.exp)],['egg','Œufs éclos',fmt(d.hat)],['flask','Élixir produit',fmt(d.tot)],['hourglass','Temps de jeu',fmtTime(d.time).replace(/ \d+ s$/,'')]].filter((x,i)=>i===3||i===4||x[2]!=='0');
+  let h='<div class="card wmq"><div class="wph t'+d.tr+'"><div class="wpt">'+ICN('trophy')+'</div><small>Trophée '+WTN[d.tr]+' · '+WORLDS[w].nm+'</small><b>Félicitations !</b><p>'+WPF[w]+'</p></div>'
+    +'<h4>'+(d.est?'Tes exploits depuis le début de l’aventure':'Tes exploits en '+d.days+' jour'+(d.days>1?'s':''))+'</h4><div class="wpg">'+T.map(x=>'<div>'+ICN(x[0])+'<span><b>'+x[2]+'</b><small>'+x[1]+'</small></span></div>').join('')+'</div>'
+    +'<small class="wpn">'+(d.tr<3?'Le trophée d’or récompense les 2 défis en Hardcore et les '+FYMAX+' boss en furie.':'Défis Hardcore et '+FYMAX+' boss en furie : tu as tout réussi ici !')+'</small>'
+    +'<div class="wpl">'+ICN('check')+'<span><b>Relique : '+WORLDS[w].rel+'</b><small>'+WORLDS[w].rd+', pour toujours</small></span></div>';
+  if(nx>0){const N=WORLDS[nx],gi=G.findIndex(g=>g.w===nx),g=G[gi],ok=gOk(gi),q=gHc(gi);
+    h+='<div class="wpv"><small>Tu arrives dans un nouveau monde</small><b>'+N.nm+'</b><em>Gains ×'+fmt(Math.pow(25,nx))+'</em></div>'
+      +'<div class="wpl">'+ICN('scroll')+'<span><b>Particularité</b><small>'+N.tw+'</small></span></div>'
+      +(g?'<div class="wpl hi"><i class="wpi">'+iconHTML(gi,0)+'</i><span><b>Nouvel objet : '+g.names[0]+'</b><small>'+g.d+'</small><small class="'+(ok?'ok':'lo')+'">'+(ok?'Déjà débloqué grâce à tes défis Hardcore ! Il t’attend tout en bas de la boutique.':'Pour le débloquer, réussis en Hardcore : '+CHL.filter((c,i)=>c.w===g.hc&&(S.dfi[i]|0)<3).map(c=>'« '+c.nm+' »').join(' et ')+' ('+q[0]+'/'+q[1]+').')+'</small></span></div>':'')
+      +(nx>=2?'<div class="wpl">'+ICN('spark')+'<span><b>Encore plus loin</b><small>'+(nx===2?'Les flammes d’enchantement s’allument, et une nouvelle branche s’ouvre dans la Constellation.':'3 marques d’enchantement et 3 niveaux de sortilège de plus, et de nouvelles étoiles dans la Constellation.')+'</small></span></div>':'<div class="wpl">'+ICN('constel')+'<span><b>Encore plus loin</b><small>De nouvelles étoiles s’ouvrent dans la Constellation.</small></span></div>')
+      +'<div class="wpl">'+ICN('tree')+'<span><b>Un nouveau départ</b><small>Objets, élixir, diamants et éclats repartent de zéro. Tu gardes tes familiers, reliques, enchantements, grades et étoiles dorées.</small></span></div>';}
+  h+='<div class="wpb"><button class="pb gold" id="wpk">'+(nx>0?'Entrer : '+WORLDS[nx].nm:'Fermer')+'</button></div></div>';m.innerHTML=h;m._t=Date.now();m.classList.add('on');}
 /* --- voyage vers le monde suivant --- */
 function travel(){const o=S.wo;if(!o.beat||o.w>=6||S.gr<WGR[o.w+1])return;
+  const w0=o.w,bil=wpStats();S.wh[w0]=bil;
   o.pp=Math.max(o.pk||0,o.pp||0);o.fy=null;o.fyN=0;o.sgb=0;o.bmx=0;o.fb=0;S.ugl=0;o.w++;o.g=0;o.mk=0;o.bh=null;o.beat=false;o.cd=0;o.pk=0;S.st.wtrav=(S.st.wtrav||0)+1;
   S.chl=-1;S.n=0;S.run=0;S.ess=0;S.dia=0;S.essA=0;S.stars=0;S.sh=0;S.boost=0;evs.fill(0);combo=0;
   S.lv=G.map(()=>0);cnResetD();act.fill(0);startLv();
   bgSync();const b=WORLDS[o.w].bg;S.own.bg[b]=1;S.sel.bg=b;setBG(b);
-  showStory('Nouveau monde','Bienvenue : '+WORLDS[o.w].nm,'Tout recommence ici, mais tes reliques et tes familiers t’accompagnent. Les gardiens de ce monde sont bien plus coriaces. Particularité : '+WORLDS[o.w].tw,'<span style="font-size:22px">Gains ×'+fmt(Math.pow(25,o.w))+'</span>');
+  o.s0=wpBase();{const u=o.w===1?'ygg':'it'+(13+o.w);if(!S.ul[u]&&UL.some(x=>x.k===u)){S.ul[u]=1;S.uln.push(u);ulApply();}}/* la page présente déjà l’objet : pas de petite carte en plus */
+  wpShow(w0,bil,o.w);
   flash('#7ef0ff');centerBurst('#7ef0ff');jingle(6);save();render();bsTick();}
 /* --- Tour infinie --- */
 const towReq=f=>wReq(6,1)*Math.pow(1.25,f-1);
@@ -3473,8 +3508,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=114,VERS='4.2';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
+const VER=115,VERS='4.3';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
+ [115,'4.3','Changer de monde se fête enfin : une page rien que pour toi, avec ton trophée, tes exploits et ce qui t’attend.','Tes trophées se retrouvent sur la carte des mondes.'],
  [114,'4.2','Correction : le jeu répond de nouveau normalement après avoir tourné le téléphone.'],
  [113,'4.1','Le jeu se joue en mode portrait : si le téléphone est couché, il te demande de le redresser.','Les bonus en cours s’affichent proprement, même quand tout brille en même temps.','Décors plus propres et chiffres plus lisibles dans les mondes clairs.'],
  [112,'4.0','Une nouvelle branche est apparue dans la Constellation. Ses étoiles ne donnent pas de bonus : elles changent ta façon de jouer.'],
@@ -4521,7 +4557,7 @@ rs.addEventListener('pointerdown',e=>{e.preventDefault();rs.hidden=true;$('#rstc
 $('#rstn').addEventListener('pointerdown',e=>{e.preventDefault();$('#rstc').hidden=true;rs.hidden=false;});
 $('#rsty').addEventListener('pointerdown',e=>{
   e.preventDefault();$('#rstc').hidden=true;rs.hidden=false;
-  S.n=0;S.offP=0;S.total=0;S.run=0;S.ess=0;S.dia=0;S.essA=0;S.stars=0;S.lv=G.map(()=>0);S.cn={};S.ci=[0,0,0];S.mas=0;S.mgx=0;S.bA=0;S.bAt=0;S.ugl=0;S.cir=null;S.exl=null;S.exa=null;S.cbS=0;S.cbG=0;S.wx=0;S.dq=null;S.wq=null;S.gr=0;S.days=1;S.sag=0;S.pa=0;S.pad=null;S.sav=[0,0,0];S.sagT=Date.now();S.dayK=todayK();S.dayT=Date.now();S.ul={};S.uln=[];S.boost=0;S.bcd=90;S.pt=P.map(()=>0);S.pe=[];S.ing=0;S.en=G.map(()=>0);S.auto={};S.spa=[0,0,0,0,0];S.dfi=CHL.map(()=>0);S.chl=-1;S.chG=0;S.ps=P.map(()=>0);S.ch=P.map(()=>0);S.rb=P.map(()=>0);S.fu=null;S.fud=FUS.map(()=>0);S.du=[];S.eggs=0;S.inc=null;S.wo={w:0,g:0,bh:null,cd:0,rel:[],gk:0,cu:0,pk:0,beat:false,done:false,tw:{f:1,best:0,cd:0}};S.mgb=[0,0,0,0];S.ex=[null,null,null,null,null];S.bag=IT.map(()=>0);S.pot={};S.pl=[0,0,0,0,0,0];S.wj=0;S.wd='';S.wbE=0;S.mode=0;evs.fill(0);combo=0;tier=0;
+  S.n=0;S.offP=0;S.total=0;S.run=0;S.ess=0;S.dia=0;S.essA=0;S.stars=0;S.lv=G.map(()=>0);S.cn={};S.ci=[0,0,0];S.mas=0;S.mgx=0;S.bA=0;S.bAt=0;S.ugl=0;S.wh={};S.cir=null;S.exl=null;S.exa=null;S.cbS=0;S.cbG=0;S.wx=0;S.dq=null;S.wq=null;S.gr=0;S.days=1;S.sag=0;S.pa=0;S.pad=null;S.sav=[0,0,0];S.sagT=Date.now();S.dayK=todayK();S.dayT=Date.now();S.ul={};S.uln=[];S.boost=0;S.bcd=90;S.pt=P.map(()=>0);S.pe=[];S.ing=0;S.en=G.map(()=>0);S.auto={};S.spa=[0,0,0,0,0];S.dfi=CHL.map(()=>0);S.chl=-1;S.chG=0;S.ps=P.map(()=>0);S.ch=P.map(()=>0);S.rb=P.map(()=>0);S.fu=null;S.fud=FUS.map(()=>0);S.du=[];S.eggs=0;S.inc=null;S.wo={w:0,g:0,bh:null,cd:0,rel:[],gk:0,cu:0,pk:0,beat:false,done:false,tw:{f:1,best:0,cd:0}};S.mgb=[0,0,0,0];S.ex=[null,null,null,null,null];S.bag=IT.map(()=>0);S.pot={};S.pl=[0,0,0,0,0,0];S.wj=0;S.wd='';S.wbE=0;S.mode=0;evs.fill(0);combo=0;tier=0;
   S.q=0;S.st=ST0();S.intro=0;initShop(true);bgSync();cfRe();setBG(0);S.sk=SKINS.map(()=>0);S.skin=-1;S.sp=SP.map(()=>0);S.cd=SP.map(()=>0);act.fill(0);
   rows.forEach(r=>{r.t=-1;r.lk=false;});spoonT=-1;
   applyTier();modeUI();ulApply();setView('labo');sh.classList.remove('on');save();cloudWrite(true);render();
@@ -4957,6 +4993,7 @@ if(reduce)drawBG(0);else requestAnimationFrame(loopBG);
     cn:['Allumer la Constellation du monde',()=>{CN.forEach(n=>{if(n.id!=='cor'&&cnWorldOk(n))S.cn[n.id]=n.max;});cfRe();}],
     win:['Battre le prochain ennemi',()=>{const o=S.wo;if(o.g<2){fightStart(WORLDS[o.w].en[o.g],1,'g');fightEnd(true);}else if(!o.beat){if(!o.bh)siegeStart();o.bh.hp=0;bossDown();}else if(o.fy){o.fy.hp=0;fyDown();}else throw Error('plus d’ennemi ici');},1],
     gr:['Grade suivant',()=>{if(S.gr>=GR.length-1)throw Error('dernier grade');S.gr++;}],
+    wp:['Aperçu : page de fin de monde',()=>{const w=Math.min(5,S.wo.w);wpShow(w,wpStats(),w+1);},1],
     wo:['Monde suivant',()=>{const o=S.wo;if(o.w>=6)throw Error('dernier monde');S.gr=Math.max(S.gr,WGR[o.w+1]);o.g=2;o.beat=true;travel();},1]};
   const errs=()=>rd('chaudron-errs',[]);
   /* valeurs impossibles dans la partie */

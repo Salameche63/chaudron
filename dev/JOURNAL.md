@@ -240,3 +240,7 @@
 - Fait : sur iPhone, au retour en portrait, sauvegarde + redémarrage automatique sans écran d’accueil ; étoiles, sorts, combo, turbo et onglet repris (`ROTK`, sessionStorage). Android : pas de redémarrage. Perdus : combat de gardien ou mini-jeu en cours.
 - À CONFIRMER par l’utilisateur sur son iPhone (un rechargement pourrait ne pas suffire là où fermer/rouvrir suffit). La page de test affiche les mesures de la dernière rotation. Test t440.
 - 2026-12-21 : 4.2 passée en officiel à la demande de l’utilisateur (cache chaudron-v60).
+
+## 2026-12-21 soir — 4.3 (bêta) : page de fin de monde
+- Demande : le message « nouvel objet » disparaissait trop vite → vraie page au voyage (`wpShow`) : trophée, exploits dans le monde quitté, relique, puis monde suivant (particularité, nouvel objet et comment le débloquer, ce qui repart de zéro). Reste affichée jusqu’au bouton « Entrer ». La petite carte « Un nouvel objet » ne s’affiche plus en double.
+- Compteurs par monde : `S.wo.s0` (valeurs à l’arrivée, `est:1` si partie d’avant la 4.3 → « depuis le début de l’aventure »), bilans gardés dans `S.wh[monde]`, revus depuis la carte. Trophée : or = 2 défis Hardcore + 10 furies, argent = l’un des deux, bronze sinon (sans récompense). Page aussi après le Néant. Test t450, aperçu dans la page de test.
