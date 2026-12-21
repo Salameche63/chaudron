@@ -1,6 +1,7 @@
 # Mémo technique « Ça mijote ! »
 
 ## ÉTAT ACTUEL (3.0 bêta : grande refonte du 19/12) — à lire d’abord, le reste du fichier est l’historique
+- **5.0** : spécialités (`sOn(k)`, `spTap spOff spPet spMag`) et cycles (`S.cy`, `cp(k)`, `wmd(k)`, `cyGo`), détails au JOURNAL du 21/12.
 - **4.0** : branche « Merveilles » (`mv1`–`mv5`, effets `kegg kgr kxp kse kci`, `mvTick`), détails au JOURNAL du 21/12.
 - **3.9** : `o.pk` = production SANS boost ; pour calibrer selon la vraie puissance, utiliser `bAvg()`/`bF()`. Coffres `chMul()` dans `mult()`. `uaRef()` = éclats d’une Ultra Ascension. Combo effectif : `cmR()`.
 - **3.8** : enchantements des objets de monde (14–19) dans `ENC0`/`ENO` ; tout nouvel objet doit y avoir sa ligne ; `enVis()` = lignes affichées ; `bsDm()` = dégâts aux boss.

@@ -250,3 +250,9 @@
 - Objectif de l’utilisateur : une fois le jeu bien fini, le mettre sur le Play Store. Récupération automatique de partie : proposée, refusée pour l’instant (le code de sauvegarde manuel suffit).
 - À régler avant une publication : l’envoi des parties (clé visible dans le code, pas de réglage pour le couper, à déclarer dans une politique de confidentialité), la page de test à retirer, les débuts de partie.
 - Idées proposées, en attente de réponse : spécialités au choix, nouveau cycle après le Néant, événement du week-end, duel entre amis. Constat : l’ami gagne ~300 points d’alchimie/jour → dernier grade dans 2–3 semaines, puis seulement la Tour.
+
+## 2026-12-21 — 5.0 (bêta) : spécialités et nouveau cycle (accord de l’utilisateur)
+- **Spécialités** (dès le Volcan, `S.spc`, `SPD`, `spcShow`) : Tapeur (5→9 % d’une seconde de production par tap × combo, plein effet jusqu’à 10 taps/s ; hors ligne ÷2), Dormeur (hors ligne ×2→×3, +4→8 h ; combo ≤ ×2), Dresseur (4e familier, familiers +0→20 % ; turbo 2× plus long), Mage (sort lancé à la main ×2→×3 ; autos coupés). 5 niveaux (`SPCX`), petite part gardée au niveau 5. Changement après une Ultra Ascension.
+- **Cycles** (`S.cy`, `cyShow`, `cyGo`, bouton dans la carte après le Néant) : gains ×3 (`CYM`), gardiens et boss ×8 (`CYH`) par cycle, points demandés ÷2, une règle surprise par monde (`CMD`, `wmd(k)`), un pouvoir au choix parmi 3 (`CPD`, `cp(k)`), trophées de diamant.
+- Sims joueur normal : 1er cycle inchangé (dernier grade j56,5), 2e cycle 17,5 j (13,5 avec `CYH`=3, 23,5 avec 12). Nouvel outil `dev/sim/cycle.js` (joue un cycle à partir d’une sauvegarde terminée). Le bot n’utilise pas les spécialités : leur équilibre reste à juger sur de vraies parties.
+- Bugs trouvés en route : `GR[].T` est préparé au démarrage → rappeler `grT()` si les épreuves changent. Test t500.

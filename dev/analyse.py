@@ -31,7 +31,7 @@ for d in sorted(glob.glob(os.path.join(base,'parties','*'))):
             print('  %s v%s · jour %d · grade %s · %s%s%s · total %s · renais. %s · ascens. %s · taps %s%s%s'%(
                 os.path.basename(f)[:10],str(b.get('v'))[:6],days,int(s.get('gr') or 0)+1,MONDES[min(w,6)],sg,
                 ' · tour %s'%tw if tw else '',fmt(s.get('total')),st.get('reb','?'),st.get('asc','?'),st.get('taps','?'),ret,
-                (' · terminé' if wo.get('done') else '')+(' · ⚠ MODE DÉVELOPPEUR : ne pas analyser' if s.get('dev') else '')))
+                (' · terminé' if wo.get('done') else '')+(' · cycle %d'%(int(s.get('cy') or 0)+1) if s.get('cy') else '')+(' · spé '+'+'.join(['Tapeur','Dormeur','Dresseur','Mage'][k] for k in ((s.get('spc') or {}).get('on') or []) if k in (0,1,2,3)) if (s.get('spc') or {}).get('on') else '')+(' · ⚠ MODE DÉVELOPPEUR : ne pas analyser' if s.get('dev') else '')))
             last=b
         except Exception as e:print('  fichier illisible',os.path.basename(f),type(e).__name__)
     if last:
