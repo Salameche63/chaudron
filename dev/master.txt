@@ -877,6 +877,7 @@ body:not(.inlab) #hud{display:none}body:has(.ov.on) #hud{visibility:hidden}
 /* 3.1 : HUD sur une seule ligne, messages du labo posés sur la barre d’objectif */
 #hud{flex-wrap:nowrap;overflow:hidden;max-width:calc(100% - 8px)}
 #hud .hc{flex:none;height:21px;font-size:11.5px;padding:0 8px}
+#hud u{text-decoration:none;white-space:pre}#hud .hci{display:none}#hud .hci .ic{width:13px;height:13px;vertical-align:-2px}#hud.k1 u{display:none}#hud.k1 .hci{display:inline}#hud.k1 .hc{padding:0 7px;gap:3px}
 #hud .hsd{display:inline-flex;gap:2px;margin-right:2px}#hud .hsd i{width:7px;height:7px;border-radius:50%;box-shadow:0 0 4px currentColor}
 #tlab{position:fixed;z-index:45;display:flex;align-items:center;justify-content:center;pointer-events:none}
 #tlab .tst{position:absolute;inset:0;width:auto;max-width:none;display:flex;align-items:center;justify-content:center;-webkit-line-clamp:unset;border-radius:14px;font-size:12.5px;line-height:1.25;padding:4px 10px;background:linear-gradient(90deg,#2a1458,#1d0d40);box-shadow:inset 0 0 0 1.5px rgba(255,194,77,.6),0 4px 12px rgba(0,0,0,.45);animation:tlin .22s ease-out}
@@ -3466,7 +3467,7 @@ function renderEnch(){
 /* ---------- Notes de version ---------- */
 const VER=113,VERS='4.1';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
- [113,'4.1','Le jeu se joue en mode portrait : si le téléphone est couché, il te demande de le redresser.'],
+ [113,'4.1','Le jeu se joue en mode portrait : si le téléphone est couché, il te demande de le redresser.','Les bonus en cours s’affichent proprement, même quand tout brille en même temps.'],
  [112,'4.0','Une nouvelle branche est apparue dans la Constellation. Ses étoiles ne donnent pas de bonus : elles changent ta façon de jouer.'],
  [111,'3.9','Les défis et les boss se mettent enfin à ta hauteur.','Coffres de quêtes bien plus généreux, avec des quêtes qui grandissent avec toi.','Chaque mini-jeu a sa spécialité, affichée avant de jouer.','Petites explications ajoutées dans les enchantements et les étoiles sans fin.'],
  [110,'3.8','Tous les objets du laboratoire peuvent maintenant être enchantés, même ceux découverts au fil des mondes.'],
@@ -4353,6 +4354,11 @@ $('#qok').addEventListener('pointerdown',e=>{e.preventDefault();$('#qmodal').cla
 }));
 
 /* ---------- Rendu général ---------- */
+/* 4.1 : pastilles raccourcies (classe k1) quand elles toucheraient les boutons des côtés */
+let hudH='';
+function hudFit(t){const H=$('#hud');if(t===hudH&&H.innerHTML)return;hudH=t;setHT(H,t);H.classList.remove('k1');if(!t||view!=='labo')return;
+  let m=0;document.querySelectorAll('.scol>*').forEach(x=>{if(!x.offsetParent)return;const q=x.getBoundingClientRect();if(q.width)m=Math.max(m,q.left+q.width/2<innerWidth/2?q.right:innerWidth-q.left);});
+  let w=-4;for(const c of H.children)w+=c.offsetWidth+4;if(w>innerWidth-2*m-6)H.classList.add('k1');}
 function rateFit(){
   const r=$('#rate'),hd=r&&r.closest('header');if(!r||!hd)return;
   r.style.transform='';r.classList.remove('r2');
@@ -4371,11 +4377,11 @@ function render(){
   document.body.classList.toggle('frenzy',S.boost>0||evT()>0);
   document.body.classList.toggle('rage',act[2]>0);
   spoon.classList.toggle('fast',act[0]>0||act[2]>0);
-  {const h=[];if(!chX('b')){const on=[4,3,2,1,0].filter(q=>evs[q]>0);if(sst>0)h.push('<span class="hc hss" data-s="S" style="--p:'+(sst/SSTD).toFixed(2)+'">✦ Super ×2<em>'+Math.ceil(sst)+' s</em></span>');
-    if(on.length===1){const q=on[0];h.push('<span class="hc" data-s="'+q+'" style="--sc:'+SCOL[q]+';--p:'+Math.min(1,evs[q]/evD[q]).toFixed(2)+'">★ ×'+STARM[q]*Math.max(1,evc[q])+'<em>'+Math.ceil(evs[q])+' s</em></span>');}
-    else if(on.length>1){const q0=on.reduce((a,q)=>evs[q]<evs[a]?q:a,on[0]);h.push('<span class="hc hst" data-s="t" style="--sc:'+SCOL[on[0]]+';--p:'+Math.min(1,evs[q0]/evD[q0]).toFixed(2)+'"><i class="hsd">'+on.map(q=>'<i style="background:'+SCOL[q]+'"></i>').join('')+'</i>'+on.length+' étoiles · gains '+xTxt(boostM()/Math.max(1,bmNoStar()))+'<em>'+Math.ceil(evs[q0])+' s</em></span>');}}
-   if(cm()>1)h.push('<span class="hc hcb" data-s="c" style="--p:'+cmP().toFixed(2)+'">Combo '+cmTx()+'</span>');
-   setHT($('#hud'),h.join(''));}
+  {const h=[];if(!chX('b')){const on=[4,3,2,1,0].filter(q=>evs[q]>0);/* 4.1 : la super étoile et les étoiles tiennent dans une seule pastille */if(sst>0)h.push('<span class="hc hss" data-s="S" style="--p:'+(sst/SSTD).toFixed(2)+'">✦ Super<u>'+(on.length?'×2 · gains':'')+'</u>'+(on.length?xTxt(boostM()/Math.max(1,bmNoStar())):'×2')+'<em>'+Math.ceil(sst)+' s</em></span>');
+    else if(on.length===1){const q=on[0];h.push('<span class="hc" data-s="'+q+'" style="--sc:'+SCOL[q]+';--p:'+Math.min(1,evs[q]/evD[q]).toFixed(2)+'">★ ×'+STARM[q]*Math.max(1,evc[q])+'<em>'+Math.ceil(evs[q])+' s</em></span>');}
+    else if(on.length>1){const q0=on.reduce((a,q)=>evs[q]<evs[a]?q:a,on[0]);h.push('<span class="hc hst" data-s="t" style="--sc:'+SCOL[on[0]]+';--p:'+Math.min(1,evs[q0]/evD[q0]).toFixed(2)+'"><i class="hsd">'+on.map(q=>'<i style="background:'+SCOL[q]+'"></i>').join('')+'</i><u>'+on.length+' étoiles · gains</u>'+xTxt(boostM()/Math.max(1,bmNoStar()))+'<em>'+Math.ceil(evs[q0])+' s</em></span>');}}
+   if(cm()>1)h.push('<span class="hc hcb" data-s="c" style="--p:'+cmP().toFixed(2)+'"><u>Combo</u><i class="hci">'+ICN('wand')+'</i>'+cmTx()+'</span>');
+   hudFit(h.join(''));}
   const nxT=TH[tier+1];$('#tbar b').style.width=(nxT?Math.min(100,(S.total-TH[tier])/(nxT-TH[tier])*100):100)+'%';
   $('#chip').classList.toggle('on',S.ess>0||S.dia>0);setTx($('#chipn'),fmt(S.dia));
   const can=pg()>=1||ascGain()>=1||cnAny();

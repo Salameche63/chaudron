@@ -231,3 +231,4 @@
 
 ## 2026-12-21 soir — 4.1 (bêta) : mode portrait
 - Demande : bloquer en portrait. Android installé : déjà fait par le manifeste. iPhone/navigateur : verrouillage impossible → écran « Redresse ton téléphone » (`#rot`) quand l’appareil est couché (orientation de l’appareil, pas de la fenêtre, à cause du clavier Android). Le jeu continue de tourner dessous. Tablettes et ordinateurs non concernés. Test t420.
+- 4.1 (suite, capture de l’utilisateur) : pastilles du labo coupées et posées sur les boutons pendant la super étoile (aussi en 360 px avec 5 étoiles + combo). Super et étoiles fusionnées en une pastille, version courte `k1` si la place manque (`hudFit`). Test t430 (5 tailles d’écran).
