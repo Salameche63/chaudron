@@ -877,6 +877,7 @@ body:not(.inlab) #hud{display:none}body:has(.ov.on) #hud{visibility:hidden}
 /* 3.1 : HUD sur une seule ligne, messages du labo posés sur la barre d’objectif */
 #hud{flex-wrap:nowrap;overflow:hidden;max-width:calc(100% - 8px)}
 #hud .hc{flex:none;height:21px;font-size:11.5px;padding:0 8px}
+#hud u{text-decoration:none;white-space:pre}#hud .hci{display:none}#hud .hci .ic{width:13px;height:13px;vertical-align:-2px}#hud.k1 u{display:none}#hud.k1 .hci{display:inline}#hud.k1 .hc{padding:0 7px;gap:3px}
 #hud .hsd{display:inline-flex;gap:2px;margin-right:2px}#hud .hsd i{width:7px;height:7px;border-radius:50%;box-shadow:0 0 4px currentColor}
 #tlab{position:fixed;z-index:45;display:flex;align-items:center;justify-content:center;pointer-events:none}
 #tlab .tst{position:absolute;inset:0;width:auto;max-width:none;display:flex;align-items:center;justify-content:center;-webkit-line-clamp:unset;border-radius:14px;font-size:12.5px;line-height:1.25;padding:4px 10px;background:linear-gradient(90deg,#2a1458,#1d0d40);box-shadow:inset 0 0 0 1.5px rgba(255,194,77,.6),0 4px 12px rgba(0,0,0,.45);animation:tlin .22s ease-out}
@@ -919,7 +920,11 @@ body:not(.inlab) #tlab{display:none}
 .up.ok .co{color:#fff2c2;text-shadow:0 0 8px rgba(255,194,77,.75)}
 .up .co{color:#c9b88a}
 .ench.f b{font-size:9px;margin-left:1px}
-#stage::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 80% 70% at 50% 46%,transparent 58%,rgba(8,2,22,.5) 100%)}
+/* 4.1 : l’assombrissement des bords couvre tout l’écran (avant : limité au labo, il dessinait un carré sur les fonds clairs) */
+#scene::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 95% 62% at 50% 34%,transparent 55%,rgba(8,2,22,.42) 100%)}
+#win,#win svg{overflow:visible}nav{margin:0 -12px;padding-left:12px;padding-right:12px}
+#rate{color:#e6defc;text-shadow:0 1px 2px rgba(8,2,22,.95),0 0 7px rgba(8,2,22,.8)}#rate b{text-shadow:0 1px 2px rgba(8,2,22,.9),0 0 7px rgba(8,2,22,.65)}
+#goal{background:rgba(20,11,44,.62)}#goal .gt{text-shadow:0 1px 2px rgba(8,2,22,.8)}
 #chip{box-shadow:inset 0 0 0 1.5px rgba(126,240,255,.45)}
 
 /* 3.0 roue */
@@ -3464,8 +3469,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=112,VERS='4.0';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
+const VER=113,VERS='4.1';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
+ [113,'4.1','Le jeu se joue en mode portrait : si le téléphone est couché, il te demande de le redresser.','Les bonus en cours s’affichent proprement, même quand tout brille en même temps.','Décors plus propres et chiffres plus lisibles dans les mondes clairs.'],
  [112,'4.0','Une nouvelle branche est apparue dans la Constellation. Ses étoiles ne donnent pas de bonus : elles changent ta façon de jouer.'],
  [111,'3.9','Les défis et les boss se mettent enfin à ta hauteur.','Coffres de quêtes bien plus généreux, avec des quêtes qui grandissent avec toi.','Chaque mini-jeu a sa spécialité, affichée avant de jouer.','Petites explications ajoutées dans les enchantements et les étoiles sans fin.'],
  [110,'3.8','Tous les objets du laboratoire peuvent maintenant être enchantés, même ceux découverts au fil des mondes.'],
@@ -4352,6 +4358,11 @@ $('#qok').addEventListener('pointerdown',e=>{e.preventDefault();$('#qmodal').cla
 }));
 
 /* ---------- Rendu général ---------- */
+/* 4.1 : pastilles raccourcies (classe k1) quand elles toucheraient les boutons des côtés */
+let hudH='';
+function hudFit(t){const H=$('#hud');if(t===hudH&&H.innerHTML)return;hudH=t;setHT(H,t);H.classList.remove('k1');if(!t||view!=='labo')return;
+  let m=0;document.querySelectorAll('.scol>*').forEach(x=>{if(!x.offsetParent)return;const q=x.getBoundingClientRect();if(q.width)m=Math.max(m,q.left+q.width/2<innerWidth/2?q.right:innerWidth-q.left);});
+  let w=-4;for(const c of H.children)w+=c.offsetWidth+4;if(w>innerWidth-2*m-6)H.classList.add('k1');}
 function rateFit(){
   const r=$('#rate'),hd=r&&r.closest('header');if(!r||!hd)return;
   r.style.transform='';r.classList.remove('r2');
@@ -4370,11 +4381,11 @@ function render(){
   document.body.classList.toggle('frenzy',S.boost>0||evT()>0);
   document.body.classList.toggle('rage',act[2]>0);
   spoon.classList.toggle('fast',act[0]>0||act[2]>0);
-  {const h=[];if(!chX('b')){const on=[4,3,2,1,0].filter(q=>evs[q]>0);if(sst>0)h.push('<span class="hc hss" data-s="S" style="--p:'+(sst/SSTD).toFixed(2)+'">✦ Super ×2<em>'+Math.ceil(sst)+' s</em></span>');
-    if(on.length===1){const q=on[0];h.push('<span class="hc" data-s="'+q+'" style="--sc:'+SCOL[q]+';--p:'+Math.min(1,evs[q]/evD[q]).toFixed(2)+'">★ ×'+STARM[q]*Math.max(1,evc[q])+'<em>'+Math.ceil(evs[q])+' s</em></span>');}
-    else if(on.length>1){const q0=on.reduce((a,q)=>evs[q]<evs[a]?q:a,on[0]);h.push('<span class="hc hst" data-s="t" style="--sc:'+SCOL[on[0]]+';--p:'+Math.min(1,evs[q0]/evD[q0]).toFixed(2)+'"><i class="hsd">'+on.map(q=>'<i style="background:'+SCOL[q]+'"></i>').join('')+'</i>'+on.length+' étoiles · gains '+xTxt(boostM()/Math.max(1,bmNoStar()))+'<em>'+Math.ceil(evs[q0])+' s</em></span>');}}
-   if(cm()>1)h.push('<span class="hc hcb" data-s="c" style="--p:'+cmP().toFixed(2)+'">Combo '+cmTx()+'</span>');
-   setHT($('#hud'),h.join(''));}
+  {const h=[];if(!chX('b')){const on=[4,3,2,1,0].filter(q=>evs[q]>0);/* 4.1 : la super étoile et les étoiles tiennent dans une seule pastille */if(sst>0)h.push('<span class="hc hss" data-s="S" style="--p:'+(sst/SSTD).toFixed(2)+'">✦ Super<u>'+(on.length?'×2 · gains':'')+'</u>'+(on.length?xTxt(boostM()/Math.max(1,bmNoStar())):'×2')+'<em>'+Math.ceil(sst)+' s</em></span>');
+    else if(on.length===1){const q=on[0];h.push('<span class="hc" data-s="'+q+'" style="--sc:'+SCOL[q]+';--p:'+Math.min(1,evs[q]/evD[q]).toFixed(2)+'">★ ×'+STARM[q]*Math.max(1,evc[q])+'<em>'+Math.ceil(evs[q])+' s</em></span>');}
+    else if(on.length>1){const q0=on.reduce((a,q)=>evs[q]<evs[a]?q:a,on[0]);h.push('<span class="hc hst" data-s="t" style="--sc:'+SCOL[on[0]]+';--p:'+Math.min(1,evs[q0]/evD[q0]).toFixed(2)+'"><i class="hsd">'+on.map(q=>'<i style="background:'+SCOL[q]+'"></i>').join('')+'</i><u>'+on.length+' étoiles · gains</u>'+xTxt(boostM()/Math.max(1,bmNoStar()))+'<em>'+Math.ceil(evs[q0])+' s</em></span>');}}
+   if(cm()>1)h.push('<span class="hc hcb" data-s="c" style="--p:'+cmP().toFixed(2)+'"><u>Combo</u><i class="hci">'+ICN('wand')+'</i>'+cmTx()+'</span>');
+   hudFit(h.join(''));}
   const nxT=TH[tier+1];$('#tbar b').style.width=(nxT?Math.min(100,(S.total-TH[tier])/(nxT-TH[tier])*100):100)+'%';
   $('#chip').classList.toggle('on',S.ess>0||S.dia>0);setTx($('#chipn'),fmt(S.dia));
   const can=pg()>=1||ascGain()>=1||cnAny();
@@ -5003,6 +5014,16 @@ if(reduce)drawBG(0);else requestAnimationFrame(loopBG);
     msg='';cReal=0;box.classList.add('on');draw();}
 })();
 
+/* ---------- Mode portrait ---------- */
+/* Android installé : bloqué par le manifeste. iPhone et navigateurs : impossible de verrouiller, donc un écran invite à redresser le téléphone.
+   On lit l’orientation de l’appareil (pas la forme de la fenêtre) : le clavier ouvert rend la fenêtre « couchée » sur Android. Tablettes et ordinateurs non concernés. */
+(function(){
+  const st=document.createElement('style');st.textContent='#rot{position:fixed;inset:0;z-index:10000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#120a24;color:#f4efff;text-align:center;padding:16px;touch-action:none}#rot.on{display:flex}#rot svg{width:84px;height:84px;animation:rotp 2.4s ease-in-out infinite}#rot b{font-size:20px}#rot small{font-size:14px;color:#a597cf}@keyframes rotp{0%,20%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}';document.head.appendChild(st);
+  const d=document.createElement('div');d.id='rot';d.innerHTML='<svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="5" fill="#241548" stroke="#ffc24d" stroke-width="2.6"/><path d="M21 8.5h6" stroke="#ffc24d" stroke-width="2.2" stroke-linecap="round"/><path d="M17 24q7-4 14 0v8q0 5-7 5t-7-5z" fill="#4ff0b7"/></svg><b>Redresse ton téléphone</b><small>Le chaudron se renverse ! Le jeu se joue en mode portrait.</small>';document.body.appendChild(d);
+  const land=()=>{if(!matchMedia('(pointer:coarse)').matches||Math.min(screen.width,screen.height)>=600)return false;const o=screen.orientation;return o&&o.type?o.type.startsWith('landscape'):Math.abs(+window.orientation||0)===90;};
+  const f=()=>d.classList.toggle('on',land());
+  f();addEventListener('resize',f);addEventListener('orientationchange',()=>setTimeout(f,150));if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',f);
+})();
 /* ---------- Démarrage ---------- */
 (function(){const sp=document.getElementById('splash');if(!sp)return;
   try{sp.style.setProperty('--sb',COL[Math.min(tier,COL.length-1)]);}catch(e){}
