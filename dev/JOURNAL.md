@@ -245,3 +245,8 @@
 - Demande : le message « nouvel objet » disparaissait trop vite → vraie page au voyage (`wpShow`) : trophée, exploits dans le monde quitté, relique, puis monde suivant (particularité, nouvel objet et comment le débloquer, ce qui repart de zéro). Reste affichée jusqu’au bouton « Entrer ». La petite carte « Un nouvel objet » ne s’affiche plus en double.
 - Compteurs par monde : `S.wo.s0` (valeurs à l’arrivée, `est:1` si partie d’avant la 4.3 → « depuis le début de l’aventure »), bilans gardés dans `S.wh[monde]`, revus depuis la carte. Trophée : or = 2 défis Hardcore + 10 furies, argent = l’un des deux, bronze sinon (sans récompense). Page aussi après le Néant. Test t450, aperçu dans la page de test.
 - 2026-12-21 : 4.3 passée en officiel à la demande de l’utilisateur (cache chaudron-v61).
+
+## 2026-12-21 soir — point sur le jeu et cap
+- Objectif de l’utilisateur : une fois le jeu bien fini, le mettre sur le Play Store. Récupération automatique de partie : proposée, refusée pour l’instant (le code de sauvegarde manuel suffit).
+- À régler avant une publication : l’envoi des parties (clé visible dans le code, pas de réglage pour le couper, à déclarer dans une politique de confidentialité), la page de test à retirer, les débuts de partie.
+- Idées proposées, en attente de réponse : spécialités au choix, nouveau cycle après le Néant, événement du week-end, duel entre amis. Constat : l’ami gagne ~300 points d’alchimie/jour → dernier grade dans 2–3 semaines, puis seulement la Tour.
