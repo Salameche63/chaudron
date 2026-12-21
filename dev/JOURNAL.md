@@ -203,3 +203,4 @@
 - Après, joueur normal (3 sims) : Abysses j9,9–11,5, Cosmos j17,9–19,8, Palais j25,5–28,8 (visé 14/21/28), Néant j31,5 et dernier grade j59,5 (1 sim complète). Gros joueur (1 sim avant/après) : Cosmos j10,6 → 13,6, Palais j16,6 → 20,9.
 - Un siège déjà lancé garde ses PV (vérifié avec la partie de l’ami). Les furies de ces 2 mondes partent des PV du boss, donc plus longues aussi.
 - Simulations : les lancer une par une (en parallèle, elles sont beaucoup plus lentes).
+- 2026-12-21 : 3.7 passée en officiel à la demande de l’utilisateur (cache chaudron-v57).
