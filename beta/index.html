@@ -26,7 +26,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-
 header{flex:none;position:relative;z-index:7;display:grid;grid-template-columns:104px minmax(0,1fr) 104px;align-items:start}
 .hc{text-align:center}
 #score{font-size:clamp(38px,12vw,56px);font-weight:800;color:var(--brew);line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 0 28px color-mix(in srgb,var(--brew) 45%,transparent)}
-#rate{color:var(--mute);font-size:14px;margin-top:3px;height:30px;line-height:30px;white-space:nowrap;display:flex;justify-content:center;align-items:center;gap:0 4px}.hc{min-width:0}#rate b{font-weight:800;text-shadow:0 0 10px currentColor;transition:font-size .25s,color .25s;vertical-align:middle}
+#rate{color:var(--mute);font-size:14px;margin-top:3px;height:30px;line-height:30px;white-space:nowrap;display:flex;justify-content:center;align-items:center;gap:0 4px}.hc{min-width:0}#rate b{font-weight:800;text-shadow:0 0 10px currentColor;vertical-align:middle}
 #tbar{height:4px;border-radius:2px;background:rgba(255,255,255,.1);margin:4px auto 0;width:60%;overflow:hidden}
 #tbar b{display:block;height:100%;width:0;background:var(--brew);transition:width .3s}
 .chip{justify-self:start;height:36px;padding:0 12px;border:0;border-radius:18px;background:rgba(126,240,255,.12);color:var(--cy);font-weight:800;font-size:15px;visibility:hidden}
@@ -858,7 +858,8 @@ body:not(.u-exp) #pmodes>:nth-child(2),body:not(.u-mg) #pmodes>:nth-child(3),bod
 /* ===== 3.0 : HUD, colonnes, sortilèges, sélecteur, grille, palette ===== */
 #note{gap:4px}
 #hud{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:100%}
-body:not(.inlab) #hud{display:none}
+body:not(.inlab) #hud{display:none}body:has(.ov.on) #hud{visibility:hidden}
+#rate.r2{flex-direction:column;gap:0;line-height:14px;font-size:12px}#rate.r2 b{font-size:15px!important;line-height:16px}#rate.r2 b i{display:none}#rate b i{font-style:normal}
 #hud .hc{pointer-events:auto;position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 9px;border-radius:11px;background:rgba(18,10,36,.84);color:var(--sc,var(--gold));font-weight:800;font-size:12px;box-shadow:inset 0 0 0 1.2px var(--sc,rgba(255,194,77,.6));font-variant-numeric:tabular-nums;white-space:nowrap}
 #hud .hc::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:calc(var(--p,0)*100%);background:var(--sc)}
 #hud .hc em{font-style:normal;font-weight:700;opacity:.8;font-size:11px}
@@ -3420,8 +3421,9 @@ function renderEnch(){
   });
 }
 /* ---------- Notes de version ---------- */
-const VER=107,VERS='3.5';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
+const VER=108,VERS='3.6';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
+ [108,'3.6','Petites retouches d’affichage au laboratoire, surtout sur les écrans étroits.'],
  [107,'3.5','Le menu des grades (et quelques autres fenêtres) défile enfin au doigt.'],
  [106,'3.4','Le menu des grades défile de nouveau sans accroc.'],
  [105,'3.3','Les heures d’alchimie deviennent des points d’alchimie : tout ce que tu fais dans le jeu en rapporte.','Place-les pour monter de grade… ou investis-les dans de nouveaux savoirs.','Tes heures déjà gagnées sont gardées.'],
@@ -4303,15 +4305,18 @@ $('#qok').addEventListener('pointerdown',e=>{e.preventDefault();$('#qmodal').cla
 /* ---------- Rendu général ---------- */
 function rateFit(){
   const r=$('#rate'),hd=r&&r.closest('header');if(!r||!hd)return;
-  r.style.transform='';const w=r.scrollWidth;if(!w)return;
+  r.style.transform='';r.classList.remove('r2');
+  /* largeur réelle du texte : scrollWidth ignore ce qui déborde à gauche d’un contenu centré */
+  const rg=document.createRange();rg.selectNodeContents(r);const tw=()=>rg.getBoundingClientRect().width;let w=tw();if(!w)return;
   const hr=hd.getBoundingClientRect(),gb=grb.getBoundingClientRect(),rr=r.getBoundingClientRect(),cx=rr.left+rr.width/2;
   const half=Math.min(cx-(gb.width?gb.right+6:hr.left+8),hr.right-8-cx);
+  if(half>40&&2*half/w<.8&&r.querySelector('b')&&r.firstChild.nodeType===3){r.classList.add('r2');w=tw();}/* trop étroit : production au-dessus, boost en dessous */
   if(w/2>half&&half>40)r.style.transform='scale('+(2*half/w).toFixed(3)+')';
 }
 function render(){
   setTx(score,scoreTx());ulCheck();try{sideFit();}catch(e){}{const ab=$('#mab');if(ab){const ok=AUTO[0].ok();if(ab.style.display!==(ok?'':'none'))ab.style.display=ok?'':'none';ab.classList.toggle('on',!!S.auto.buy);}}renderGrb();if($('#grd').classList.contains('on'))renderGr();
   const a=auto()*mult()*warpM();
-  {const bm=boostM(),t=Math.min(1,Math.log(bm)/Math.log(400)),bs=bm>1?'<b style="font-size:'+Math.round(15+13*t)+'px;color:hsl('+Math.round(48-46*t)+' 95% '+Math.round(62-6*t)+'%)">'+(a>0?' · ':'')+'Boost ×'+(Math.round(bm*10)/10)+'</b>':'';
+  {const bm=boostM(),t=Math.min(1,Math.log(bm)/Math.log(400)),bs=bm>1?'<b style="font-size:'+Math.round(15+13*t)+'px;color:hsl('+Math.round(48-46*t)+' 95% '+Math.round(62-6*t)+'%)">'+(a>0?'<i>&nbsp;· </i>':'')+'Boost ×'+(Math.round(bm*10)/10)+'</b>':'';
   setHT($('#rate'),(a>0?fmt(a)+' /s':'')+bs);try{rateFit();}catch(e){}}
   document.body.classList.toggle('frenzy',S.boost>0||evT()>0);
   document.body.classList.toggle('rage',act[2]>0);

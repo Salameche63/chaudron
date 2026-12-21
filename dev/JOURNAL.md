@@ -184,3 +184,15 @@
 - Correction : au `touchstart`, on cherche la zone qui défile vraiment sous le doigt (overflow auto/scroll + contenu plus grand) ; le glissement n’est bloqué que s’il n’y en a pas.
 - Vérifié avec de vrais gestes tactiles (CDP `Input.dispatchTouchEvent`, script /tmp/swipe.js) : grades 0 → 225 px par glissé (iPhone et Android), roue Android 0 → 40, boutique inchangée.
 - 20/12 20h58 : **3.5 publiée en officiel** à la demande de l’utilisateur.
+
+## 2026-12-21 matin — passage quotidien, 3.6 (bêta)
+- Parties (dernier envoi 21/12 00h48) : aucune nouvelle erreur JS, rien d’aberrant.
+  - `2tu314g2` (Salameche, iPhone, 3.5) : grade 6, Volcan, boss battu, 1 furie gagnée, défis en Difficile faits ; il ne reste que les points d’alchimie pour le grade 7 (202/600).
+  - `scx8xito` (Monsterchaps, Android 360×697, 3.5) : 10 furies du Volcan gagnées, grade 7 et arrivée aux Abysses le 21/12 (jour 5 ; visé ~j14, gros joueur), 1er gardien battu, 600/1300 points.
+  - `260c35m8` (Android 411×833, 3.1) : grade 4, Labo, 1 furie+ ; bloqué seulement par les 2 défis du Labo en Difficile (« Mains liées » en cours). `34rzb63b` : pas revenu.
+- Corrigé sur la bêta (VER 108), repéré en chargeant la partie de l’ami en 360×697 :
+  - production « /s » réduite à une taille illisible et en partie sous l’insigne de grade quand un gros boost est actif. `rateFit` mesurait `scrollWidth`, qui ignore le débordement à gauche d’un contenu centré → mesure par `Range`, et passage sur 2 lignes (`#rate.r2`) quand il faudrait réduire sous 80 %. Transition de `font-size` retirée (elle faussait la mesure).
+  - pastille des étoiles (`#hud`) affichée par-dessus les fenêtres (menu des grades…) → masquée tant qu’une fenêtre est ouverte.
+- Tests : pas d’erreur JS. t50b « tcine » s’affiche parfois vide (une fenêtre d’objectif bloque les taps du test avant le palier) : défaut du test, déjà présent en 3.5. Ne pas lancer les tests en même temps que des simulations (t50b plante par manque de temps).
+- Sims joueur normal (3, équilibrage 3.5) : Abysses j8,5–8,9, Cosmos j11,8–13,5, grade 8 j8,8–9,5, une partie au Palais j15,9 (visé : Abysses ~14, Cosmos ~21, Palais ~28). Aucune valeur aberrante. Nettement plus rapide que le rythme visé.
+- Proposé (pas fait) : ralentir à partir des Abysses (PV des boss 4–5 et/ou points demandés), à décider par l’utilisateur.
