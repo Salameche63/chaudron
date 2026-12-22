@@ -311,3 +311,11 @@
 - Les 21 adversaires et le Colosse sont redessinés (`PFD.b0…b21`, 2 états : calme, en colère), une arène par monde + Tour + Colosse (`ARN(k)`), entrée en scène, colère à 50 % de PV, chute avant l’écran de résultat, page du boss au début d’un siège ou d’une furie.
 - Les familiers équipés se battent : 20 pouvoirs (`PWR`, 8 familles `PWK`), charge en 28 s environ + un peu à chaque bonne action. Mesuré par robots (6 ruses, bon joueur) : +8 à +24 % de coups avec les formes de base, +19 à +59 % avec trois ★★★ (moyenne +37 %) ; les PV des gardiens montent si vite que cela avance un combat de quelques minutes au plus. Au Colosse, le pouvoir vaut pareil pour tous les joueurs.
 - Vérifié : batterie complète sans erreur JS, nouveau t700 (gestes au doigt, 360 et 440 px).
+
+## 2026-12-22 (7) — 7.0 (bêta), morceau 2 : Noël au village
+- Du 20 décembre au 6 janvier (`nxY()` = année en cours, 0 hors saison ou en simulation) : neige, guirlande, chaudron décoré, bouton cadeau dans la colonne de droite, écran titre enneigé.
+- Le sapin : 12 décorations à accrocher contre des **grelots** (étoiles, expéditions, commandes, combats, mini-jeux, temps de jeu ; plafond par source et par jour, `NXC`), 318 grelots au total, soit 5 à 9 jours. Sapin fini : « Chaudron de Noël » (skin 17) et +2 % de gains.
+- 12 paquets, un par jour du 22 décembre au 2 janvier ; un jour manqué se rattrape jusqu’au 6. Le 25 : nouveau familier « Renne des neiges » (index 22, `nx:1` = familier de fête, hors du total et des conditions de rareté).
+- Un traîneau passe au labo toutes les 4 à 7 minutes et lâche un paquet en parachute.
+- **Pour être vu en officiel, il faut un « passe en officiel » avant le 6 janvier.** Rien ne casse sinon : hors saison tout est éteint, et la fête revient l’année suivante.
+- Fluidité : +0,8 ms par image en effets réduits, +2,8 en complets, 60 et 53 images/s. Batterie complète + nouveau t710 (date simulée, gestes au doigt).
