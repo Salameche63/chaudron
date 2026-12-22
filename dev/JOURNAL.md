@@ -420,3 +420,6 @@
 ## 2026-12-22 (23 h 45) — version 7.2 (bêta)
 - Demande de l’utilisateur : une lettre de remerciement avec 10 perles divines. Le courrier ne savait donner que des perles du monde du joueur : cadeaux `p0` à `p5` ajoutés (`t790` complété).
 - Lettre `2026-12-22-merci-de-jouer` prête, visible **sur la bêta seulement** (`b`). Au prochain « passe en officiel » : publier la 7.2, puis enlever `b` de cette lettre dans `courrier.json` et pousser.
+- 23h50 : l’utilisateur demande d’envoyer la lettre sans que cela compte comme une mise à jour. L’ajout (`p0` à `p5`, une ligne) est donc parti en officiel **sous le numéro 7.1**, sans note de version ; cache `chaudron-v65` ; lettre visible par tous jusqu’au 21/01. Vérifié au doigt avec les 4 dernières parties : +10 perles divines, une seule fois, aucune erreur.
+- Le numéro interne 121 (« 7.2 ») a existé quelques minutes sur la bêta : **la prochaine version prendra `VER=122`, `VERS='7.2'`**, pour que sa note s’affiche aussi sur la bêta.
+- Pour tester une fenêtre `pgBox`, utiliser de vrais appuis (`touchscreen.tap`) : elle ignore exprès les `click()` sans appui.

@@ -10,7 +10,7 @@ Le jeu lit ce fichier (même adresse que lui, aucun service extérieur). Il suff
 Cadeaux (chacun a un plafond dans le jeu, voir CRG dans le master) :
   h  heures de production (24)   pl perles du monde du joueur (150)      oe œufs (5)       it objets du sac (12)   tk tickets de mini-jeux (10)
   ro tours de roue (10)          ec éclats (10 parts) pa points d’alchimie (100)                ch 1 familier chromatique
-  p0 à p5 perles d'une rareté précise, dès la 7.2 : communes (150), rares (150), épiques (100), légendaires (60), mythiques (40), divines (30)
+  p0 à p5 perles d'une rareté précise (depuis le 22/12/2026 au soir) : communes (150), rares (150), épiques (100), légendaires (60), mythiques (40), divines (30)
 Le dépôt est public : ne jamais y écrire un code en clair (seule son empreinte est enregistrée), ni d’information personnelle.
 --beta : visible seulement sur la bêta."""
 import argparse,datetime,hashlib,json,os,re,sys,unicodedata

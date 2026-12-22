@@ -39,7 +39,7 @@ for(const [w,h] of [[360,697],[440,956]]){console.log('=====',w,h);
   await E("save();0");ok('retenu dans la sauvegarde',await p.evaluate(()=>{const c=JSON.parse(localStorage['chaudron-v2']).cr;return c.l.l1===2&&c.l.l2===1&&Object.keys(c.c).length===1;}));
   const L=await p.evaluate(()=>{const c=document.querySelector('.crc').getBoundingClientRect();return [c.left,c.right,c.bottom];});ok('fenêtre dans l’écran',L[0]>=0&&L[1]<=w&&L[2]<=h+1,L);console.log(errs);if(errs.length)ko++;await ctx.close();}
  {const {ctx,E,errs}=await open({s:{gz:999},abs:1000,mail:0});await E("document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));crShow();0");ok('sans réseau : message clair',/réseau/.test(await E("$('.crl').innerText")));if(errs.length){ko++;console.log(errs);}await ctx.close();}
- /* 7.2 : perles d’une rareté précise */
+ /* 7.1 : perles d’une rareté précise */
  {const {ctx,p,E,errs,tap}=await open({s:{gz:999,pnv:999},abs:1000});await E("document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));crShow();0");await p.waitForTimeout(200);
   await E("crIn({lettres:[{id:'dv',d:'2026-01-01',t:'Merci',x:'Bonjour',g:{p5:10,p9:4}}]},'');crO='dv';crDraw();window.__p=S.pl.slice();0");ok('annonce les perles divines',/10 perles divines/.test(await E("$('.crp small').textContent"))&&!/undefined/.test(await E("$('.crp').textContent")));
   await tap('[data-cg=dv]');ok('10 perles divines, rien d’autre',await E("S.pl.every((v,r)=>v-window.__p[r]===(r===5?10:0))&&/10 perles divines/.test($('.crg').textContent)"));ok('borné',await E("crGc({p5:9999}).p5===30"));if(errs.length){ko++;console.log(errs);}await ctx.close();}

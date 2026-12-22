@@ -1,7 +1,7 @@
 # Mémo technique « Ça mijote ! »
 
 ## ÉTAT ACTUEL (7.1 en officiel depuis le 22/12 ; refonte 3.0 du 19/12 puis ajouts listés ci-dessous, du plus récent au plus ancien) — à lire d’abord, le reste du fichier est l’historique
-- **7.2 (bêta), courrier** : cadeaux `p0` à `p5` = perles d’une rareté précise (`p5` divines, 30 au plus), en plus de `pl` (perles du monde du joueur). Une version plus ancienne du jeu affiche la lettre sans le cadeau, qui devient prenable une fois le jeu à jour.
+- **7.1, courrier** (ajouté sans changer de version, à la demande de l’utilisateur) : cadeaux `p0` à `p5` = perles d’une rareté précise (`p5` divines, 30 au plus), en plus de `pl` (perles du monde du joueur). Une version plus ancienne du jeu affiche la lettre sans le cadeau, qui devient prenable une fois le jeu à jour.
 - **7.1, emblèmes** : `EMB(rang)` (6 petits dessins fixes : flamme, lune, soleil, planète, étoile, couronne, même ordre que `TADJ`) posé sur le cadre dès le rang 9, à la place des flammes animées `FLM`/`fl6` (supprimées). Ajouté par `iconHTML`, style `.badge svg.emb` (17 px dans la boutique compacte). Un nouveau rang de `TIER` après 14 garde la couronne tant qu’on n’ajoute pas un dessin.
 - **7.1, traîneau** : dessiné en couleurs (`NXD.sleigh`), touchable une fois par passage (`#nxt button`) → `nxDrop(x,y,true)` = paquet doré (grelots dans le même plafond `NXC.tr`, 3 perles, puis 1 objet ou 1 étoile rare). Le paquet normal tombe toujours. Tout paquet ouvert passe par `nxTell` (bulle avec le contenu, 3 s). Page développeur : « Faire passer le traîneau ».
 - **7.1, « À faire »** : jamais de ligne dont le bouton dépense quelque chose que le joueur préfère garder (étoile mystère retirée).

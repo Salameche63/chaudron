@@ -4748,9 +4748,8 @@ function renderEnch(){
   enA.style.display=ok.length>1?'':'none';enB.parentNode.classList.toggle('vid',(x.st==='m'||x.st==='v')&&ok.length<2);setTx(enA,'Tout allumer ('+ok.length+')');
 }
 /* ---------- Notes de version ---------- */
-const VER=121,VERS='7.2';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
+const VER=120,VERS='7.1';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
- [121,'7.2','Le facteur a un plus grand sac : le courrier peut contenir de nouveaux cadeaux.'],
  [120,'7.1','Les objets les plus avancés portent un petit emblème à la place des flammes.','Le traîneau de Noël réagit quand on le touche… et ses paquets montrent ce qu’ils cachent.','L’étoile mystère n’est plus dans « À faire » : à toi de choisir le bon moment.'],
  [119,'7.0','Les combats se jouent en grand : gardiens et boss redessinés, une arène par monde… et ils peuvent se mettre en colère.','Tes familiers équipés se battent avec toi : touche-les quand ils brillent.','Au labo, chaque familier a trouvé sa place. Tu peux les toucher !','Le sac a déménagé : il est à côté de « Max » et « Auto ».','C’est Noël au village, jusqu’au 6 janvier : va voir le sapin !','La vieille maison de grand-mère a besoin de bras. Elle est dans le Grimoire.','Tes apprentis partent accompagnés, font des rencontres et te demandent ton avis.','Les décors de tous les mondes sont redessinés, et la carte du voyage aussi.','Tu peux rendre visite aux autres joueurs et leur offrir un cadeau par jour. Ton nom, ton labo et ta maison sont visibles par eux.','Une petite gazette raconte ce qui s’est passé pendant ton absence, et le courrier arrive dans les réglages.','La roue a de nouveaux grands prix.','Les boss des mondes lointains ne se laissent plus battre en une journée.','La magie est toute neuve : un vrai livre de sorts, une table d’enchantement et un nouveau ciel étoilé.','Arrivés à leur sommet, tes sortilèges te demandent un choix.','L’Ultra Ascension, la fusion et la couveuse ont chacune leur scène.'],
  [118,'6.1','Tous les familiers ont été redessinés, et chacun change maintenant de forme à sa façon en s’éveillant.','Les familiers chromatiques ont chacun leurs propres couleurs.','Nouvel écran titre.','Les étoiles qui traversent le labo ralentissent moins le jeu.'],
@@ -6766,7 +6765,7 @@ UL.forEach(u=>ULI[u.k]=u);ulApply();
    S.cr = {l:{id de lettre:1 lue, 2 cadeau pris},c:{début d’empreinte:1 code utilisé}} */
 const CRF='courrier.json';
 const CRG={h:[24,n=>n+' h de production',nxEl],pl:[150,n=>n+' perles',nxPl],oe:[5,n=>n+' œuf'+(n>1?'s':''),n=>{const a=Math.min(n,Math.max(0,5-S.eggs));S.eggs+=a;return [a?ICN('egg')+' '+a+' œuf'+(a>1?'s':''):'',n>a?nxPl(5*(n-a)):''].filter(Boolean).join(' · ');}],it:[12,n=>n+' objet'+(n>1?'s':'')+' pour le sac',n=>nxIt(Array(n).fill([2,0]))],tk:[10,n=>n+' ticket'+(n>1?'s':'')+' de mini-jeux',nxTk],ro:[10,n=>n+' tour'+(n>1?'s':'')+' de roue',nxTr],ec:[10,()=>'des éclats',nxSh],pa:[100,n=>n+' points d’alchimie',nxPa],ch:[1,()=>'un familier chromatique',()=>{const i=chrGive();return i>=0?ICN('spark')+' '+P[i].nm+' devient chromatique':nxPl(40);}]};
-/* 7.2 : p0 à p5 = perles d’une rareté précise (p5 = divines), alors que pl suit le monde du joueur */
+/* 7.1 : p0 à p5 = perles d’une rareté précise (p5 = divines), alors que pl suit le monde du joueur */
 [150,150,100,60,40,30].forEach((m,r)=>{const t=n=>n+' perle'+(n>1?'s ':' ')+PRAR[r].pn+(n>1?'s':'');CRG['p'+r]=[m,t,n=>{S.pl[r]+=n;return PRL(r)+' '+t(n);}];});
 {const a=S.cr&&typeof S.cr==='object'?S.cr:{},f=(x,m)=>{const o={};if(x&&typeof x==='object')for(const k of Object.keys(x).slice(-300))if(/^[a-z0-9-]{1,40}$/.test(k))o[k]=Math.min(m,Math.max(1,x[k]|0));return o;};S.cr={l:f(a.l,2),c:f(a.c,1)};}
 let crL=[],crC=[],crT=0,crSt='',crO='',crMg='';

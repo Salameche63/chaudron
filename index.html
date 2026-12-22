@@ -6765,6 +6765,8 @@ UL.forEach(u=>ULI[u.k]=u);ulApply();
    S.cr = {l:{id de lettre:1 lue, 2 cadeau pris},c:{début d’empreinte:1 code utilisé}} */
 const CRF='courrier.json';
 const CRG={h:[24,n=>n+' h de production',nxEl],pl:[150,n=>n+' perles',nxPl],oe:[5,n=>n+' œuf'+(n>1?'s':''),n=>{const a=Math.min(n,Math.max(0,5-S.eggs));S.eggs+=a;return [a?ICN('egg')+' '+a+' œuf'+(a>1?'s':''):'',n>a?nxPl(5*(n-a)):''].filter(Boolean).join(' · ');}],it:[12,n=>n+' objet'+(n>1?'s':'')+' pour le sac',n=>nxIt(Array(n).fill([2,0]))],tk:[10,n=>n+' ticket'+(n>1?'s':'')+' de mini-jeux',nxTk],ro:[10,n=>n+' tour'+(n>1?'s':'')+' de roue',nxTr],ec:[10,()=>'des éclats',nxSh],pa:[100,n=>n+' points d’alchimie',nxPa],ch:[1,()=>'un familier chromatique',()=>{const i=chrGive();return i>=0?ICN('spark')+' '+P[i].nm+' devient chromatique':nxPl(40);}]};
+/* 7.1 : p0 à p5 = perles d’une rareté précise (p5 = divines), alors que pl suit le monde du joueur */
+[150,150,100,60,40,30].forEach((m,r)=>{const t=n=>n+' perle'+(n>1?'s ':' ')+PRAR[r].pn+(n>1?'s':'');CRG['p'+r]=[m,t,n=>{S.pl[r]+=n;return PRL(r)+' '+t(n);}];});
 {const a=S.cr&&typeof S.cr==='object'?S.cr:{},f=(x,m)=>{const o={};if(x&&typeof x==='object')for(const k of Object.keys(x).slice(-300))if(/^[a-z0-9-]{1,40}$/.test(k))o[k]=Math.min(m,Math.max(1,x[k]|0));return o;};S.cr={l:f(a.l,2),c:f(a.c,1)};}
 let crL=[],crC=[],crT=0,crSt='',crO='',crMg='';
 const crBt=KEY!=='chaudron-v2',crTx=(x,n)=>typeof x==='string'?x.slice(0,n):'',crDt=x=>amDate(x)?x:'';
