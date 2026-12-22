@@ -305,3 +305,9 @@
 - Fluidité (médiane de 7 mesures, calcul par seconde) : effets complets 1 553 ms contre 1 638 avant ; effets réduits 919 ms contre 752 avant, 60 images/s dans les deux cas (les animations du titre jouent maintenant aussi en réduits). Fichier du jeu : +78 Ko.
 - Les couches fixes sont limitées à la taille de l’écran (mémoire sur iPhone). Moteur de Safari non disponible dans l’espace de travail : rendu à confirmer sur l’iPhone.
 - Nouveau t620 (5 tailles d’écran, START au doigt). Le message « ♪ Touche l’écran… » et le déroulé du chargement n’ont pas changé.
+
+## 2026-12-22 (6) — 7.0 (bêta), morceau 1 : combats en grand, familiers au combat
+- Demande de l’utilisateur : une très grosse mise à jour (7 morceaux), livrée morceau par morceau sur la bêta. **Pas de passage en officiel sans « passe en officiel ».**
+- Les 21 adversaires et le Colosse sont redessinés (`PFD.b0…b21`, 2 états : calme, en colère), une arène par monde + Tour + Colosse (`ARN(k)`), entrée en scène, colère à 50 % de PV, chute avant l’écran de résultat, page du boss au début d’un siège ou d’une furie.
+- Les familiers équipés se battent : 20 pouvoirs (`PWR`, 8 familles `PWK`), charge en 28 s environ + un peu à chaque bonne action. Mesuré par robots (6 ruses, bon joueur) : +8 à +24 % de coups avec les formes de base, +19 à +59 % avec trois ★★★ (moyenne +37 %) ; les PV des gardiens montent si vite que cela avance un combat de quelques minutes au plus. Au Colosse, le pouvoir vaut pareil pour tous les joueurs.
+- Vérifié : batterie complète sans erreur JS, nouveau t700 (gestes au doigt, 360 et 440 px).
