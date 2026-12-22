@@ -58,7 +58,7 @@
 - Hooks de test : `window.__E(code)` / `window.__S()` (injectés par `build.py test`), `window.__ns=1` coupe les sauvegardes, `window.__sim` coupe la boucle (simulateur).
 - Versions : `const VER=..,VERS='..'`, notes `const PN=[[VER,'x.y','ligne',...],...]`. Nom du jeu : `GNAME`.
 - Version 1.0 : remise à zéro unique des parties officielles d'avant 1.0 (drapeau `S.w1`, copie gardée dans `chaudron-v2-avant-1.0`), import des anciens codes refusé.
-- Partage de partie (1.3) : `SYNC={r:'Salameche63/chaudron-saves',k:'<jeton base64 inversé>'}`, `syncUp()` envoie `parties/<S.did>/<AAAA-MM-JJ>.json` au plus toutes les 2 h (seulement sur l'officiel en https ; sur la bêta, `?synctest` fait un envoi de test dans `test/`). Pas de réglage pour le couper (choix de l'utilisateur), les notes de version l'annoncent. Journal des erreurs JS dans localStorage `chaudron-errs` (30 dernières), envoyé avec la partie.
+- Partage de partie (1.3) : `SYNC={u:'<adresse du relais>'}` (depuis la 7.0, voir `dev/relais/relais.js` ; la clé est chez Cloudflare), `syncUp()` envoie `parties/<S.did>/<AAAA-MM-JJ>.json` au plus toutes les 2 h (seulement sur l'officiel en https ; sur la bêta, `?synctest` fait un envoi de test dans `test/`). Pas de réglage pour le couper (choix de l'utilisateur), les notes de version l'annoncent. Journal des erreurs JS dans localStorage `chaudron-errs` (30 dernières), envoyé avec la partie.
 - Affichage : colonnes latérales du labo adaptatives (`sideFit()`, classe `#stage.tight`), ligne /s·Boost réduite si besoin (`rateFit()`), bouton de pliage `#hb` (Quêtes/Roue/Sac, `S.hq`).
 
 ## Économie (réglages actuels)
