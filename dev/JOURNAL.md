@@ -257,3 +257,15 @@
 - Sims joueur normal : 1er cycle inchangé (dernier grade j56,5), 2e cycle 17,5 j (13,5 avec `CYH`=3, 23,5 avec 12). Nouvel outil `dev/sim/cycle.js` (joue un cycle à partir d’une sauvegarde terminée). Le bot n’utilise pas les spécialités : leur équilibre reste à juger sur de vraies parties.
 - Bugs trouvés en route : `GR[].T` est préparé au démarrage → rappeler `grT()` si les épreuves changent. Test t500.
 - 2026-12-21 : 5.0 passée en officiel à la demande de l’utilisateur (cache chaudron-v62).
+
+## 2026-12-22 nuit — 6.0 (bêta) : ruses, commandes, carnet, fêtes, Colosse, « À faire » (accord de l’utilisateur : « tu peux faire tout ce que tu as dit »)
+- **Ruses de combat** : 14 ruses + un mélange (`RUSE`, `BFM` nom → ruse, moteur `RT`). Écran de départ (`#bfgo`, `BF.wait`, `bfGo()`), le temps ne démarre qu’au toucher. Coup ordinaire ×0,6 (`BNB`), bonnes actions 4 à 18 coups. Mesuré avec des robots (45 s, 5,5 touchers/s, ancien système = 247) : bon joueur 235 à 320, taper au hasard 10 à 270, souvent 130 à 210. « Sans faute » (≥ 4 bonnes actions, 0 erreur) : 5 perles.
+- **Commandes du village** : remplacent les 3 quêtes du jour (`S.dq.v6`, `OT`, `VL`), objectifs calés sur la moyenne par jour du joueur ; 1 échange par jour ; 4 commandes → souvenir du villageois. Le coffre d’argent est inchangé ; un coffre déjà ouvert le jour de la mise à jour reste ouvert.
+- **Carnet** (`S.nb`, `NB`) : 35 pages + 8 souvenirs + 5 cachées, 7 réponses à +2 %. Suite pour les cycles : 14 pages au 2e, 7 au 3e (`cyPage`).
+- **Fêtes** (samedi-dimanche, `feteK`, 6 en rotation) : lampions, 3 cadeaux, fanions +1 %. **Colosse** (`cb*`) : boss commun de la semaine, un fichier par joueur dans `chaudron-saves/boss/` (bêta : `test/boss/`).
+- **« À faire »** (`#tdb`, `tdList`) et **3 équipes de familiers** (`S.eqp`).
+- Page développeur : fête suivante, +50 lampions, page du carnet, assauts du Colosse, nouvelles commandes, combat d’essai.
+- Corrigé en route : la carte « Nouveau » et les messages du labo passaient par-dessus les fenêtres ; une fenêtre `pgBox` se refermait si on appuyait longtemps sur le bouton qui l’ouvre.
+- Sims avant/après : joueur normal (2 graines) dernier grade jour 56,5–57 dans les deux cas, arrivée au Néant 1 à 5 jours plus tôt (28,5–32 au lieu de 29,5–37) ; gros joueur : Cosmos jour 11,9 au lieu de 12,6. Le bot ne joue ni les commandes, ni les cadeaux des fêtes, ni le Colosse.
+- À JUGER sur de vraies parties : difficulté des ruses au doigt (robots seulement), PV du Colosse (3 500 + 2 500 par joueur en plus), échange réel entre deux téléphones (réseau simulé dans les tests).
+- Un 3e joueur est actif (`260c35m8`, Android 411×833, sans nom, Forêt).

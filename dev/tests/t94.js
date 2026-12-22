@@ -9,16 +9,16 @@ await p.waitForTimeout(1200);await p.screenshot({path:'w_labo.png'});
 console.log('bulle',await E("document.querySelector('#bsb .fzc').textContent"),'dps',await E("fmt(dpsNow())"));
 await E("document.querySelector('#bsb').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))");await p.waitForTimeout(600);await p.screenshot({path:'w_map.png'});
 // combat gardien 1
-await E("document.querySelector('#wml button[data-f=\"0\"]').click()");await p.waitForTimeout(300);
+await E("document.querySelector('#wml button[data-f=\"0\"]').click()");await p.waitForTimeout(300);await E("bfGo()");await p.waitForTimeout(200);
 await p.screenshot({path:'w_fight.png'});
 for(let i=0;i<5;i++){await p.mouse.click(195,420);await p.waitForTimeout(60);}
 await p.waitForTimeout(800);await p.screenshot({path:'w_win.png'});
 console.log('g',await E("S.wo.g"),'gk',await E("S.wo.gk"));
 await E("document.querySelector('#bfok').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))");
 // gardien 2 perdu : on réduit la puissance
-await E("fightStart(WORLDS[0].en[1],1e40,'g')");await p.waitForTimeout(300);await E("BF.t0-=46000");await p.waitForTimeout(400);await p.screenshot({path:'w_lose.png'});
+await E("fightStart(WORLDS[0].en[1],1e40,'g');bfGo()");await p.waitForTimeout(300);await E("BF.t0-=46000");await p.waitForTimeout(400);await p.screenshot({path:'w_lose.png'});
 console.log('cd',await E("S.wo.cd>Date.now()"));await E("document.querySelector('#bfok').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))");
-await E("S.wo.cd=0;fightStart(WORLDS[0].en[1],wReq(0,1),'g')");await p.waitForTimeout(700);await E("document.querySelector('#bfok')&&document.querySelector('#bfok').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))");
+await E("S.wo.cd=0;fightStart(WORLDS[0].en[1],wReq(0,1),'g');bfGo()");await p.waitForTimeout(700);await E("document.querySelector('#bfok')&&document.querySelector('#bfok').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))");
 console.log('g après G2',await E("S.wo.g"));
 await E("siegeStart()");console.log('siège',await E("[fmt(S.wo.bh.max),document.querySelector('#bsb .fzc').textContent]"));
 await E("document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));curT=Date.now()-1");await p.waitForTimeout(1500);console.log('malédiction',await E("!!document.querySelector('.curse')"));await p.screenshot({path:'w_curse.png'});

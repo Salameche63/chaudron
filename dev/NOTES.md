@@ -1,6 +1,7 @@
 # Mémo technique « Ça mijote ! »
 
-## ÉTAT ACTUEL (5.0, 21/12 ; refonte 3.0 du 19/12 puis ajouts listés ci-dessous, du plus récent au plus ancien) — à lire d’abord, le reste du fichier est l’historique
+## ÉTAT ACTUEL (6.0 en bêta, 22/12 ; refonte 3.0 du 19/12 puis ajouts listés ci-dessous, du plus récent au plus ancien) — à lire d’abord, le reste du fichier est l’historique
+- **6.0** : fenêtres redessinées en boucle → toujours vérifier `touchBusy()` avant (sinon touchers perdus et défilement coupé). Combat : ajouter un adversaire = une ligne dans `BFM` ; une ruse = `RUSE` + `RT` (`i` début, `t` instant, `h` coup → multiplicateur, `z` nettoyage, `bfOk/bfKo`). `fightStart` attend `bfGo()` (sauf Tour déjà vue) ; kinds `g t c x`. Commandes : `OT` (nouveau type = une entrée ; `S.dq.q[].id` doit exister sinon retirage). Carnet : `nbAdd(id)` page précise, `nbFind(proba, force)` page au hasard des mondes atteints ; les listes `NB…` ne s’allongent qu’à la fin. Fêtes : `feteK()` (−1 hors week-end, forcée par `S.fetX`), `ftAdd(source,n)` plafonné par source. Petits bonus réunis dans `bon6(k)` (t p s o b g). `incMs()` = durée d’un œuf, `exM()` = départs par jour. Colosse : `cbS()` état de la semaine, `cbClean()` obligatoire sur tout ce qui vient des autres joueurs. Test t600.
 - **5.0** : spécialités (`sOn(k)`, `spTap spOff spPet spMag`) et cycles (`S.cy`, `cp(k)`, `wmd(k)`, `cyGo`), détails au JOURNAL du 21/12.
 - **4.0** : branche « Merveilles » (`mv1`–`mv5`, effets `kegg kgr kxp kse kci`, `mvTick`), détails au JOURNAL du 21/12.
 - **3.9** : `o.pk` = production SANS boost ; pour calibrer selon la vraie puissance, utiliser `bAvg()`/`bF()`. Coffres `chMul()` dans `mult()`. `uaRef()` = éclats d’une Ultra Ascension. Combo effectif : `cmR()`.
