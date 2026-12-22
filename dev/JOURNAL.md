@@ -291,3 +291,9 @@
 - Les 5 étoiles n’utilisent plus aucun `filter` : couleurs dans les dessins `i-gstar0/2/2b/3/4`, halo en dégradé. Après : astrale 8,5 ms en réduits (= sans étoile), 19,8 en complets.
 - L’arc-en-ciel a de vraies couleurs d’arc-en-ciel qui glissent, au lieu d’une étoile dont la teinte tourne. Zone de toucher, vitesse et bonus inchangés.
 - Nouveau t611 (attrape au doigt des 5 étoiles, 360 et 440 px, démo + 3 vraies parties).
+
+## 2026-12-22 (4) — 6.1 (bêta) : tous les familiers de face
+- Demande de l’utilisateur : il aime les nouveaux familiers, mais pas ceux de profil. 24 formes redessinées de face : Corbeau 1-2, Phénix 1-2, Phénix d’ombre 1, Drake de jade, Wyverne 1 et 3, Léviathan 1-3, Griffon 1-3, Licorne 1-3, Pégase 1-3, Kitsune 1-2, Chat-huant 1 et Salamandre (retraitée, maintenant noire à taches dorées).
+- **Règle de style à garder : toujours de face.** Pour varier les étapes, jouer sur la pose (assis, debout, en vol, cabré, rampant), pas sur le profil.
+- Têtes de face réutilisables : `df` (dragon), `lf` (serpent de mer), `ef` (aigle), `hf` (cheval). Les anciennes têtes de profil `dh`, `lh`, `eh`, `hh` sont supprimées.
+- Aucun autre changement (noms, effets, teintes, sauvegardes).
