@@ -4674,17 +4674,19 @@ setInterval(()=>{if(!document.hidden&&view==='labo'&&performance.now()-lastTap>4
 const _vib=navigator.vibrate?navigator.vibrate.bind(navigator):null;
 try{navigator.vibrate=function(p){return S.vib===false?false:(_vib?_vib(p):false);};}catch(e){}
 /* ---------- Partage de partie : une copie par jour dans un dépôt GitHub privé, lue par Claude pour améliorer le jeu ---------- */
-const SYNC={r:'Salameche63/chaudron-saves',k:'rd2TrhWOURUNDNlN1glMzsUMmZ1RqVFM1YjVO1kbuJ0V1F1Z6ZWS0NjValmUxxkeGJlR0R1bQRXSBN1XCN1c41mMMp0d2FzMwEUSRF1MPJUMx8FdhB3XiVHa0l2Z'},SYNCT=KEY!=='chaudron-v2'&&/[?&]synctest\b/.test(location.search);
+const SYNC={u:'https://relais-mijote.pandakoda.workers.dev'},SYNCT=KEY!=='chaudron-v2'&&/[?&]synctest\b/.test(location.search);
+/* `SYNC.u` = adresse du relais (dev/relais/relais.js, chez Cloudflare) : lui seul connaît la clé du dépôt des parties. Ne jamais remettre de clé dans le jeu. */
+const syOk=()=>!!SYNC.u,syU=p=>SYNC.u+'/contents/'+p,syH=raw=>({Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'});
 let syncBusy=false;
 async function syncUp(force){
-  if(syncBusy||!SYNC.k||(KEY!=='chaudron-v2'&&!SYNCT)||location.protocol!=='https:'||navigator.onLine===false)return;
+  if(syncBusy||!syOk()||(KEY!=='chaudron-v2'&&!SYNCT)||location.protocol!=='https:'||navigator.onLine===false)return;
   const now=Date.now();if(!force&&now-(+S.syncT||0)<2*3600e3)return;
   syncBusy=true;
   try{
     if(!S.did)S.did=Math.random().toString(36).slice(2,10);
     S.syncT=now;save();
-    const tok=atob(SYNC.k.split('').reverse().join('')),d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-    const url='https://api.github.com/repos/'+SYNC.r+'/contents/'+(SYNCT?'test/':'parties/')+S.did+'/'+day+'.json',h={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'};
+    const d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const url=syU((SYNCT?'test/':'parties/')+S.did+'/'+day+'.json'),h=syH();
     let err=[];try{err=JSON.parse(localStorage.getItem('chaudron-errs')||'[]');}catch(e){}
     const body={v:VERS,ver:VER,t:now,did:S.did,nm:S.nm||'',ua:navigator.userAgent.slice(0,160),ecran:innerWidth+'x'+innerHeight,err:err,s:S};
     let sha;const g=await fetch(url,{headers:h,cache:'no-store'});if(g.ok)sha=(await g.json()).sha;
@@ -6353,7 +6355,7 @@ setInterval(()=>{const m=$('#mam');if(m&&m.classList.contains('on')&&!touchBusy(
 function maBtn(){const b=$('#maib'),on=ulOn('mai');b.style.display=on?'':'none';if(!on)return;const n=S.mai.l.reduce((a,c)=>a+c,0),t=maTr().length;setTx(b.querySelector('small'),S.mai.b?(maRdy()?'Un chantier est terminé !':MA[S.mai.b.r].n+' : encore '+maTm(S.mai.b.e-Date.now())):t?t+' trouvaille'+(t>1?'s':'')+' à ramasser':n+' travaux sur 24');b.classList.toggle('n',maRdy()||t>0||MA.some((_,i)=>maCan(i)));}
 
 /* ---------- Colosse : un boss commun à tous les joueurs, chaque semaine ----------
-   Chaque jeu écrit SEULEMENT son fichier `boss/<lundi>/<did>.json` (= {n:nom,d:dégâts,a:attaques,t}) dans le dépôt privé des parties, avec la clé déjà utilisée par `syncUp`, et lit ceux des autres.
+   Chaque jeu écrit SEULEMENT son fichier `boss/<lundi>/<did>.json` (= {n:nom,d:dégâts,a:attaques,t}) dans le dépôt privé des parties, par le même relais que `syncUp`, et lit ceux des autres.
    Ces fichiers sont une donnée non fiable : tout est nettoyé (`cbClean`) avant affichage ou calcul. Bêta : dossier `test/boss/`.
    Dégâts = adresse au combat (jamais la puissance du labo) + 2 par point d’alchimie gagné : un joueur occasionnel compte autant qu’un gros joueur. */
 const CBN=3,CBM=20,CBRU=['wk','sh','rg','sq','mv','bul','cp'],cbHP=n=>3500+2500*(Math.max(1,n)-1),CBC=['#8fb8d8','#d8a08f','#9fd8a8','#c7a0e0','#e0cf8a','#8fd8d0','#e09ab8'];
@@ -6365,12 +6367,12 @@ const cbNP=()=>{const c=cbS();return c.o.length+1;},cbTot=()=>{const c=cbS();ret
 function cbWin(){const c=cbS();if(!c.w&&cbTot()>=cbHP(cbNP()))c.w=1;return !!c.w;}
 function cbClean(x){x=x&&typeof x==='object'?x:{};const n=String(x.n==null?'':x.n).normalize('NFC').replace(/[^\p{L}\p{N} '’.\-]/gu,'').trim().slice(0,16);return{n:n||'Alchimiste',d:Math.max(0,Math.min(30000,Math.round(+x.d||0))),a:Math.max(0,Math.min(21,x.a|0))};}
 let cbT=0,cbBusy=false,cbNet='';
-const cbNetOk=()=>!!SYNC.k&&!(location.protocol!=='https:')&&navigator.onLine!==false&&!window.__sim;
+const cbNetOk=()=>syOk()&&!(location.protocol!=='https:')&&navigator.onLine!==false&&!window.__sim;
 async function cbSync(force){const c=cbS();if(cbBusy||!cbOn())return;if(!cbNetOk()){cbNet='off';cbDraw();return;}if(!force&&Date.now()-cbT<60000)return;cbBusy=true;cbT=Date.now();cbNet='…';cbDraw();
   try{if(!S.did)S.did=Math.random().toString(36).slice(2,10);
-    const tok=atob(SYNC.k.split('').reverse().join('')),base='https://api.github.com/repos/'+SYNC.r+'/contents/'+(KEY==='chaudron-v2'?'':'test/')+'boss/',H={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'},me=S.did+'.json';
+    const base=syU((KEY==='chaudron-v2'?'':'test/')+'boss/'),H=syH(),me=S.did+'.json';
     const ls=async k=>{const r=await fetch(base+k,{headers:H,cache:'no-store'});if(r.status===404)return [];if(!r.ok)throw Error('liste '+r.status);const a=await r.json();return Array.isArray(a)?a.filter(f=>f&&f.type==='file'&&/^[a-z0-9]{3,14}\.json$/.test(f.name)).slice(0,12):[];};
-    const rd=async(k,f)=>{const r=await fetch(base+k+'/'+f.name,{headers:Object.assign({},H,{Accept:'application/vnd.github.raw+json'}),cache:'no-store'});if(!r.ok)return null;const t=await r.text();if(t.length>600)return null;try{return cbClean(JSON.parse(t));}catch(e){return null;}};
+    const rd=async(k,f)=>{const r=await fetch(base+k+'/'+f.name,{headers:syH(1),cache:'no-store'});if(!r.ok)return null;const t=await r.text();if(t.length>600)return null;try{return cbClean(JSON.parse(t));}catch(e){return null;}};
     const L=await ls(c.k),mine=L.find(f=>f.name===me);const o=(await Promise.all(L.filter(f=>f.name!==me).map(f=>rd(c.k,f)))).filter(x=>x&&x.d>0);
     if(S.cb.k!==c.k){cbBusy=false;return;}c.o=o;
     const v=Math.round(c.d);if(c.a>0&&v!==c.pv){const r=await fetch(base+c.k+'/'+me,{method:'PUT',headers:H,body:JSON.stringify({message:'colosse '+S.did,content:btoa(unescape(encodeURIComponent(JSON.stringify({n:(S.nm||'Alchimiste').slice(0,16),d:v,a:c.a,t:Date.now()})))),sha:mine?mine.sha:undefined})});if(r.ok)c.pv=v;else throw Error('envoi '+r.status);}
@@ -6401,7 +6403,7 @@ setTimeout(()=>{if(cbOn()&&(cbS().a>0||cbS().p))cbSync();},45000);
 setInterval(()=>{const c=S.cb;if(!document.hidden&&cbOn()&&c&&c.a>0&&Math.round(c.d)!==c.pv)cbSync();},20*60e3);
 
 /* ---------- 7.0 : les voisins (cadeau du jour et visite) ----------
-   Même dépôt privé et même clé que l’envoi des parties. Chaque jeu écrit SEULEMENT `amis/<did>.json` (sa vitrine) et `cadeaux/<destinataire>/<did>.json` (ses 5 derniers cadeaux pour cette personne) ; bêta : dossier `test/`.
+   Même dépôt privé et même relais que l’envoi des parties. Chaque jeu écrit SEULEMENT `amis/<did>.json` (sa vitrine) et `cadeaux/<destinataire>/<did>.json` (ses 5 derniers cadeaux pour cette personne) ; bêta : dossier `test/`.
    Tout ce qui est lu est une donnée NON FIABLE : `amClean` et `amGift` ne gardent que des nombres bornés et un nom nettoyé. Jamais de HTML, jamais de récompense choisie par l’expéditeur : il envoie seulement un numéro (0–2), la valeur est calculée ici.
    S.am = {s:{did:jour du dernier envoi},r:{did:jour du dernier cadeau reçu},v:{did:jour de la dernière visite},L:[vitrines connues],q:[cadeaux à ouvrir {n,k}],p:heure du dernier envoi de vitrine,h:contenu envoyé} */
 const AMG=[{n:'Une soupe chaude',ic:'xpot',d:'1 h de production'},{n:'Un bouquet de perles',ic:'pearl',d:'des perles du monde'},{n:'Un paquet surprise',ic:'xbag',d:'des objets pour le sac'}];
@@ -6416,9 +6418,9 @@ const amTest={id:'essai0',n:'Voisin d’essai',w:3,dn:0,g:6,sk:7,pe:[[11,2,0],[3
 let amT=0,amBusy=false,amNet='';
 async function amSync(force){if(amBusy||!ulOn('ami'))return;if(!cbNetOk()){amNet='off';amDraw();return;}if(!force&&Date.now()-amT<90000)return;amBusy=true;amT=Date.now();amNet='…';amDraw();const A=S.am;
   try{if(!S.did)S.did=Math.random().toString(36).slice(2,10);
-    const tok=atob(SYNC.k.split('').reverse().join('')),base='https://api.github.com/repos/'+SYNC.r+'/contents/'+(KEY==='chaudron-v2'?'':'test/'),H={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'},me=S.did+'.json',b64=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+    const base=syU(KEY==='chaudron-v2'?'':'test/'),H=syH(),me=S.did+'.json',b64=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
     const ls=async p=>{const r=await fetch(base+p,{headers:H,cache:'no-store'});if(r.status===404)return [];if(!r.ok)throw Error('liste '+r.status);const a=await r.json();return Array.isArray(a)?a.filter(f=>f&&f.type==='file'&&/^[a-z0-9]{3,14}\.json$/.test(f.name)).slice(0,14):[];};
-    const rd=async(p,f)=>{const r=await fetch(base+p+'/'+f.name,{headers:Object.assign({},H,{Accept:'application/vnd.github.raw+json'}),cache:'no-store'});if(!r.ok)return null;const t=await r.text();if(t.length>1200)return null;try{return JSON.parse(t);}catch(e){return null;}};
+    const rd=async(p,f)=>{const r=await fetch(base+p+'/'+f.name,{headers:syH(1),cache:'no-store'});if(!r.ok)return null;const t=await r.text();if(t.length>1200)return null;try{return JSON.parse(t);}catch(e){return null;}};
     const L=await ls('amis'),mine=L.find(f=>f.name===me);
     A.L=(await Promise.all(L.filter(f=>f.name!==me).map(async f=>{const x=await rd('amis',f);return x?Object.assign(amClean(x),{id:f.name.slice(0,-5)}):null;}))).filter(Boolean);
     /* ma vitrine : seulement si elle a changé, au plus toutes les 30 min */
@@ -6429,7 +6431,7 @@ async function amSync(force){if(amBusy||!ulOn('ami'))return;if(!cbNetOk()){amNet
   }catch(e){amNet='off';amT=Date.now()-60000;}
   amBusy=false;amDraw();tdDot();}
 async function amPut(id,k){/* ajoute un cadeau dans le fichier destiné à `id` (relu avant d’écrire ; un second essai si quelqu’un a écrit au même moment) */
-  const tok=atob(SYNC.k.split('').reverse().join('')),url='https://api.github.com/repos/'+SYNC.r+'/contents/'+(KEY==='chaudron-v2'?'':'test/')+'cadeaux/'+id+'/'+S.did+'.json',H={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'};
+  const url=syU((KEY==='chaudron-v2'?'':'test/')+'cadeaux/'+id+'/'+S.did+'.json'),H=syH();
   for(let t=0;t<2;t++){let sha,old=[];const g=await fetch(url,{headers:H,cache:'no-store'});if(g.ok){const j=await g.json();sha=j.sha;try{old=amGift(JSON.parse(decodeURIComponent(escape(atob(String(j.content||'').replace(/\s/g,''))))));}catch(e){}}
     const day=amDay(),L=old.filter(a=>a[0]!==day).slice(-4).concat([[day,k]]),r=await fetch(url,{method:'PUT',headers:H,body:JSON.stringify({message:'cadeau '+S.did,content:btoa(unescape(encodeURIComponent(JSON.stringify({n:(S.nm||'Alchimiste').slice(0,16),g:L})))),sha})});if(r.ok)return true;if(r.status!==409&&r.status!==422)return false;}
   return false;}

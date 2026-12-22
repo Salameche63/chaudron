@@ -350,3 +350,8 @@
 - Tests : `t760` (le vrai relais + faux GitHub + le jeu à travers lui) et essai dans le moteur de Cloudflare (miniflare 4) : 0 échec.
 - **Ordre à respecter pour ne rien couper** : 1) compte Cloudflare et Worker, 2) NOUVELLE clé GitHub (seulement `chaudron-saves`, Contents lecture/écriture) mise directement dans le secret, 3) `SYNC.u` rempli et `k` retiré du master → batterie complète → bêta, 4) vérifier `?synctest`, voisins, Colosse, 5) officiel sur « passe en officiel », 6) l’utilisateur supprime l’ancienne clé seulement quand tous les téléphones envoient avec la nouvelle version.
 - Connu, à revoir avant le Play Store : un joueur qui connaît l’identifiant d’un autre peut encore écrire à sa place (vitrine, Colosse, partie du jour), comme avant.
+
+## 2026-12-22 (16 h) — relais branché sur la bêta
+- Relais en ligne (page d’état « Tout est prêt »), nouvelle clé dans son secret. Master et bêta : `SYNC.u` rempli, ancienne clé et accès direct à GitHub retirés. `t760` vérifie aussi qu’aucune clé, même brouillée, n’est dans les fichiers publics générés.
+- Batterie complète : aucune erreur JS, 0 échec. L’officiel (5.0) n’a pas changé : il utilise encore l’ancienne clé.
+- **Reste à faire** : essai réel sur le téléphone de l’utilisateur (`beta/?synctest`, voisins, Colosse), puis « passe en officiel », puis suppression de l’ancienne clé par l’utilisateur quand tous les téléphones envoient en 7.0 (champ `v` des parties). L’ancienne clé reste lisible dans l’historique public jusqu’à cette suppression.

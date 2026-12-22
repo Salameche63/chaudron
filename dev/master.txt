@@ -4672,9 +4672,9 @@ setInterval(()=>{if(!document.hidden&&view==='labo'&&performance.now()-lastTap>4
 const _vib=navigator.vibrate?navigator.vibrate.bind(navigator):null;
 try{navigator.vibrate=function(p){return S.vib===false?false:(_vib?_vib(p):false);};}catch(e){}
 /* ---------- Partage de partie : une copie par jour dans un dépôt GitHub privé, lue par Claude pour améliorer le jeu ---------- */
-const SYNC={u:'',r:'Salameche63/chaudron-saves',k:'rd2TrhWOURUNDNlN1glMzsUMmZ1RqVFM1YjVO1kbuJ0V1F1Z6ZWS0NjValmUxxkeGJlR0R1bQRXSBN1XCN1c41mMMp0d2FzMwEUSRF1MPJUMx8FdhB3XiVHa0l2Z'},SYNCT=KEY!=='chaudron-v2'&&/[?&]synctest\b/.test(location.search);
-/* `SYNC.u` = adresse du relais (dev/relais/relais.js) : la clé est alors chez lui et plus dans le jeu. Vide = ancien chemin direct, avec `SYNC.k`. */
-const syOk=()=>!!(SYNC.u||SYNC.k),syU=p=>(SYNC.u||'https://api.github.com/repos/'+SYNC.r)+'/contents/'+p,syH=raw=>Object.assign({Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'},SYNC.u?{}:{Authorization:'Bearer '+atob(SYNC.k.split('').reverse().join(''))});
+const SYNC={u:'https://relais-mijote.pandakoda.workers.dev'},SYNCT=KEY!=='chaudron-v2'&&/[?&]synctest\b/.test(location.search);
+/* `SYNC.u` = adresse du relais (dev/relais/relais.js, chez Cloudflare) : lui seul connaît la clé du dépôt des parties. Ne jamais remettre de clé dans le jeu. */
+const syOk=()=>!!SYNC.u,syU=p=>SYNC.u+'/contents/'+p,syH=raw=>({Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'});
 let syncBusy=false;
 async function syncUp(force){
   if(syncBusy||!syOk()||(KEY!=='chaudron-v2'&&!SYNCT)||location.protocol!=='https:'||navigator.onLine===false)return;
@@ -6353,7 +6353,7 @@ setInterval(()=>{const m=$('#mam');if(m&&m.classList.contains('on')&&!touchBusy(
 function maBtn(){const b=$('#maib'),on=ulOn('mai');b.style.display=on?'':'none';if(!on)return;const n=S.mai.l.reduce((a,c)=>a+c,0),t=maTr().length;setTx(b.querySelector('small'),S.mai.b?(maRdy()?'Un chantier est terminé !':MA[S.mai.b.r].n+' : encore '+maTm(S.mai.b.e-Date.now())):t?t+' trouvaille'+(t>1?'s':'')+' à ramasser':n+' travaux sur 24');b.classList.toggle('n',maRdy()||t>0||MA.some((_,i)=>maCan(i)));}
 
 /* ---------- Colosse : un boss commun à tous les joueurs, chaque semaine ----------
-   Chaque jeu écrit SEULEMENT son fichier `boss/<lundi>/<did>.json` (= {n:nom,d:dégâts,a:attaques,t}) dans le dépôt privé des parties, avec la clé déjà utilisée par `syncUp`, et lit ceux des autres.
+   Chaque jeu écrit SEULEMENT son fichier `boss/<lundi>/<did>.json` (= {n:nom,d:dégâts,a:attaques,t}) dans le dépôt privé des parties, par le même relais que `syncUp`, et lit ceux des autres.
    Ces fichiers sont une donnée non fiable : tout est nettoyé (`cbClean`) avant affichage ou calcul. Bêta : dossier `test/boss/`.
    Dégâts = adresse au combat (jamais la puissance du labo) + 2 par point d’alchimie gagné : un joueur occasionnel compte autant qu’un gros joueur. */
 const CBN=3,CBM=20,CBRU=['wk','sh','rg','sq','mv','bul','cp'],cbHP=n=>3500+2500*(Math.max(1,n)-1),CBC=['#8fb8d8','#d8a08f','#9fd8a8','#c7a0e0','#e0cf8a','#8fd8d0','#e09ab8'];
@@ -6401,7 +6401,7 @@ setTimeout(()=>{if(cbOn()&&(cbS().a>0||cbS().p))cbSync();},45000);
 setInterval(()=>{const c=S.cb;if(!document.hidden&&cbOn()&&c&&c.a>0&&Math.round(c.d)!==c.pv)cbSync();},20*60e3);
 
 /* ---------- 7.0 : les voisins (cadeau du jour et visite) ----------
-   Même dépôt privé et même clé que l’envoi des parties. Chaque jeu écrit SEULEMENT `amis/<did>.json` (sa vitrine) et `cadeaux/<destinataire>/<did>.json` (ses 5 derniers cadeaux pour cette personne) ; bêta : dossier `test/`.
+   Même dépôt privé et même relais que l’envoi des parties. Chaque jeu écrit SEULEMENT `amis/<did>.json` (sa vitrine) et `cadeaux/<destinataire>/<did>.json` (ses 5 derniers cadeaux pour cette personne) ; bêta : dossier `test/`.
    Tout ce qui est lu est une donnée NON FIABLE : `amClean` et `amGift` ne gardent que des nombres bornés et un nom nettoyé. Jamais de HTML, jamais de récompense choisie par l’expéditeur : il envoie seulement un numéro (0–2), la valeur est calculée ici.
    S.am = {s:{did:jour du dernier envoi},r:{did:jour du dernier cadeau reçu},v:{did:jour de la dernière visite},L:[vitrines connues],q:[cadeaux à ouvrir {n,k}],p:heure du dernier envoi de vitrine,h:contenu envoyé} */
 const AMG=[{n:'Une soupe chaude',ic:'xpot',d:'1 h de production'},{n:'Un bouquet de perles',ic:'pearl',d:'des perles du monde'},{n:'Un paquet surprise',ic:'xbag',d:'des objets pour le sac'}];
