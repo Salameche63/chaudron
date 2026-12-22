@@ -363,3 +363,10 @@
 - Ils s’endorment (yeux fermés) après une minute sans toucher l’écran, se réveillent au premier toucher, sautent et envoient un cœur quand on les touche (le tap compte).
 - Fluidité (partie de l’utilisateur, médiane de 5) : réduits 13,7 ms par image contre 15,4 avant, complets 35,4 contre 35,0. L’arc-en-ciel des familiers du labo passe à 8 teintes par seconde.
 - Vérifié : toutes les équipes de 1 à 4 familiers ont une place, 4 tailles d’écran (dont 440×796 et 320×568), 3 vraies parties et la démo, gestes au doigt, batterie complète.
+
+## 2026-12-22 (soir) — 7.0 (bêta) : boutons du labo rééquilibrés
+- Demande : sac dans la rangée ×1 / Max / Auto, Noël à gauche à sa place, étoile mystère à gauche aussi « sauf si tu as une meilleure idée ».
+- Fait : sac au bout de la rangée (zone de toucher agrandie, temps de potion affiché dedans), Noël à gauche avec son libellé. L’étoile reste à droite : comparée en images, à gauche elle donnait 4 boutons contre 2 et poussait la flèche sous les sorts sur l’écran de l’ami. Résultat : 3 et 3 pendant l’événement, 2 (+ flèche) et 3 le reste de l’année. Sur l’écran de l’ami, les boutons sont plus grands (38 px au lieu de 34, 44 hors Noël).
+- Libellé du turbo ramené à la taille des autres. Tout petits écrans (320 px) : plus de chevauchement avec les sorts.
+- Test `t780`, 4 tailles, avec et sans Noël, 3 vraies parties.
+- Tests : `t94` (combats et siège) s’arrêtait depuis la 7.0 sans que le résumé le montre. Le jeu n’était pas en cause (un message d’histoire ouvert retient la malédiction du siège, voulu depuis la 7.0) : test adapté. `t710` : une étoile qui passe devant un bouton prenait le toucher, étoiles masquées dans ce test. `run_all.sh` finit maintenant par une ligne `BILAN` qui signale tout arrêt, tout KO et toute erreur JS : **ne lire que cette ligne ne suffit que si elle est là**.
