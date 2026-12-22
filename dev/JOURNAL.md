@@ -332,7 +332,8 @@
   |---|---|---|---|
   | Normal | 2,5 · 5,8 · 8,5 · 15,9 · 28,5 | 3,9 · 6,9 · 11,5 · 17,8 · 24,5 · 29,5 | 3,5 · 6,5 · 9,5 · 14,9 · 19,5 · 22,5 |
   | Gros | 1,9 · 3,9 · 6,6 · 12,6 | 2,0 · 4,6 · 7,6 · 12,9 | 1,6 · 3,9 · 5,9 · 10,5 · 14,0 |
-  Le cas extrême allait 15 à 20 % trop vite en fin de partie : bonus de la maison réduits ensuite d’environ un tiers (production, étoiles, taps, boost 10 % au lieu de 12, diamants 12 au lieu de 20, gains 15 % au total au lieu de 23). Valeurs réduites pas re-simulées ; à surveiller sur les vraies parties.
+  Le cas extrême allait trop vite en fin de partie. Réduits ensuite : bonus de la maison (environ un tiers) et surtout points d’alchimie des travaux (5 → 2 par niveau, soit 96 au total au lieu de 240). Re-simulé deux fois, joueur normal, cas extrême : 2,5 · 5,8 · 7,5 · 13,5 · 22,9 · 27,9 et 2,5 · 5,5 · 9,8 · 15,8 · 21,5 · 26,8, soit au plus 2 à 3 jours d’avance à l’arrivée au Néant. Gros joueur pas re-simulé après ce dernier réglage.
 - Objectifs de l’histoire : le message d’un objectif attend maintenant que le message déjà ouvert soit lu (avant, il pouvait remplacer celui du boss vaincu).
 - Vérifié : batterie complète sans erreur JS ; tests 7.0 sur les 3 vraies parties, 360 et 440 px, gestes au doigt ; aucun débordement sur 26 écrans. Fluidité du labo contre la 6.1 (médiane de 5) : réduits 10,1 ms par image contre 8,2 et 60 images/s dans les deux cas ; complets 24,7 contre 21,8.
 - **Pas testé** : Safari réel, vrais téléphones, échange de cadeaux entre deux vrais appareils.
+- Bêta seulement (`KEY==='chaudron-beta'`) : la maison (pièces des 4 premiers mondes) et les voisins sont ouverts tout de suite, car la partie de démo est encore dans le Labo.
