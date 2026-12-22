@@ -285,3 +285,9 @@
 - Tests : tous sans erreur JS (t600 + t610 relancés à part : la batterie complète dépasse 10 min).
 - Sim joueur normal 30 j (1 graine) : Forêt j2,8, Volcan j6,5, Abysses j9,5, Cosmos j16,8, Palais j23,5, grade 10 j25,8. Dans la fourchette déjà mesurée (partie plutôt rapide sur le Volcan) ; rien d’aberrant.
 - Rien corrigé. Propositions en attente inchangées (ruses et Colosse à juger sur de vraies parties en 6.0/6.1, étoile enflammée à alléger).
+
+## 2026-12-22 (3) — 6.1 (bêta) : étoiles du labo allégées
+- Demande de l’utilisateur : que l’étoile enflammée ralentisse moins le jeu. Mesures refaites proprement (temps processeur par image, 5 passages) : la vraie coupable est l’étoile **astrale** (3 ombres floues) — 18,6 ms par image contre 8,4 sans étoile en effets réduits, 31 contre 18 en complets. L’enflammée ne coûtait qu’environ 10 % en complets ; la note du 22/12 (2) sur `flk` venait d’une seule observation et était fausse.
+- Les 5 étoiles n’utilisent plus aucun `filter` : couleurs dans les dessins `i-gstar0/2/2b/3/4`, halo en dégradé. Après : astrale 8,5 ms en réduits (= sans étoile), 19,8 en complets.
+- L’arc-en-ciel a de vraies couleurs d’arc-en-ciel qui glissent, au lieu d’une étoile dont la teinte tourne. Zone de toucher, vitesse et bonus inchangés.
+- Nouveau t611 (attrape au doigt des 5 étoiles, 360 et 440 px, démo + 3 vraies parties).
