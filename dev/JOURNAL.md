@@ -279,3 +279,9 @@
 - Aucun changement d’équilibrage ni de sauvegarde. Page développeur : « Familiers équipés : forme suivante » et « Voir une évolution ».
 - Vérifié : nouveau t610 (gestes au doigt, 360 et 440 px, partie de démo + les 3 vraies parties), t310 adapté. Fluidité mesurée avant/après : 60 images/s en effets réduits dans les deux cas, 48 contre 46 en effets complets.
 - Repéré au passage (déjà présent avant) : l’étoile enflammée (animation `flk`) fait tomber à environ 35 images/s en effets complets. À alléger un jour.
+
+## 2026-12-22 — passage quotidien (6.1 en bêta, 5.0 en officiel)
+- Parties (dernier envoi 22/12 00h22) : ami `scx8xito` grade 7 Abysses (jour 6, en 5.0), utilisateur `2tu314g2` grade 6 Volcan (jour 6, en 4.3), `260c35m8` grade 5 Forêt (jour 5). `34rzb63b` pas revenu. Aucune nouvelle erreur JS (seule l’ancienne « reading 'c' » du 18/12, corrigée en 2.3), aucune valeur aberrante (NaN, Infinity, négatifs).
+- Tests : tous sans erreur JS (t600 + t610 relancés à part : la batterie complète dépasse 10 min).
+- Sim joueur normal 30 j (1 graine) : Forêt j2,8, Volcan j6,5, Abysses j9,5, Cosmos j16,8, Palais j23,5, grade 10 j25,8. Dans la fourchette déjà mesurée (partie plutôt rapide sur le Volcan) ; rien d’aberrant.
+- Rien corrigé. Propositions en attente inchangées (ruses et Colosse à juger sur de vraies parties en 6.0/6.1, étoile enflammée à alléger).
