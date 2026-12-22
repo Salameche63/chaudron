@@ -319,3 +319,20 @@
 - Un traîneau passe au labo toutes les 4 à 7 minutes et lâche un paquet en parachute.
 - **Pour être vu en officiel, il faut un « passe en officiel » avant le 6 janvier.** Rien ne casse sinon : hors saison tout est éteint, et la fête revient l’année suivante.
 - Fluidité : +0,8 ms par image en effets réduits, +2,8 en complets, 60 et 53 images/s. Batterie complète + nouveau t710 (date simulée, gestes au doigt).
+
+## 2026-12-22 (8) — 7.0 (bêta), morceaux 3 à 6 : maison, expéditions, décors, voisins
+- **La maison de grand-mère** (Grimoire, dès la Forêt) : 8 pièces × 3 travaux, payés en objets du sac et en temps (20 min à 14 h), un chantier à la fois, chef de chantier = familier libre le plus éveillé. Chaque travail donne un petit texte de grand-mère et un bonus (hors ligne, production, étoiles, taps, boost, diamants, gains). Les familiers non équipés y vivent ; une trouvaille par jour et par pièce réparée. Pièce 8 cachée, ouverte quand les 7 autres sont réparées. Maison finie : +3 % de gains.
+- **Expéditions vivantes** : compagnon (choisi ou au hasard), bande animée par apprenti, une rencontre par expédition avec 3 choix (prudent 80 %, audacieux 50 % et double, compagnon 45 à 97 % selon ses qualités et son éveil). 18 rencontres, 18 cartes postales (+0,5 % de gains chacune). Sans réponse, rien n’est perdu ; la relance automatique marche comme avant ; les expéditions déjà en cours se terminent normalement.
+- **Décors** des 7 mondes redessinés (`DEC`), effets animés recalés, carte du voyage illustrée (`CAR`, nuages sur les mondes pas encore vus).
+- **Les voisins** (Grimoire, dès la Forêt) : visite du labo et de la maison des autres joueurs, un cadeau par jour et par voisin. Vitrines `amis/<did>.json`, cadeaux `cadeaux/<destinataire>/<expéditeur>.json` (bêta : `test/`). Contenu reçu = donnée non fiable, nettoyée par `amClean`/`amGift` ; la valeur des cadeaux est calculée chez celui qui reçoit. Sur la bêta, un « Voisin d’essai » permet de tout tester seul.
+- Corrigé au passage : les fenêtres Colosse et Fête rejouaient leur animation d’ouverture à chaque mise à jour, ce qui faisait rater des touchers (`setPG`).
+- Tests : t720 (maison), t730 (expéditions), t740 (voisins, dépôt simulé en mémoire : aucun appel ne sort), t750 (décors et carte).
+- Simulation (jour d’arrivée dans chaque monde, de la Forêt au Néant) :
+  | Joueur | 6.1 | 7.0, objets gardés pour les potions | 7.0, maison au plus vite (objets offerts : cas extrême) |
+  |---|---|---|---|
+  | Normal | 2,5 · 5,8 · 8,5 · 15,9 · 28,5 | 3,9 · 6,9 · 11,5 · 17,8 · 24,5 · 29,5 | 3,5 · 6,5 · 9,5 · 14,9 · 19,5 · 22,5 |
+  | Gros | 1,9 · 3,9 · 6,6 · 12,6 | 2,0 · 4,6 · 7,6 · 12,9 | 1,6 · 3,9 · 5,9 · 10,5 · 14,0 |
+  Le cas extrême allait 15 à 20 % trop vite en fin de partie : bonus de la maison réduits ensuite d’environ un tiers (production, étoiles, taps, boost 10 % au lieu de 12, diamants 12 au lieu de 20, gains 15 % au total au lieu de 23). Valeurs réduites pas re-simulées ; à surveiller sur les vraies parties.
+- Objectifs de l’histoire : le message d’un objectif attend maintenant que le message déjà ouvert soit lu (avant, il pouvait remplacer celui du boss vaincu).
+- Vérifié : batterie complète sans erreur JS ; tests 7.0 sur les 3 vraies parties, 360 et 440 px, gestes au doigt ; aucun débordement sur 26 écrans. Fluidité du labo contre la 6.1 (médiane de 5) : réduits 10,1 ms par image contre 8,2 et 60 images/s dans les deux cas ; complets 24,7 contre 21,8.
+- **Pas testé** : Safari réel, vrais téléphones, échange de cadeaux entre deux vrais appareils.

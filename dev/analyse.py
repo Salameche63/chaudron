@@ -36,6 +36,10 @@ for d in sorted(glob.glob(os.path.join(base,'parties','*'))):
         except Exception as e:print('  fichier illisible',os.path.basename(f),type(e).__name__)
     if last:
         print('  appareil :',str(last.get('ua'))[:110],'· écran',str(last.get('ecran'))[:12],'· nom',repr(str(last.get('nm'))[:20]))
+        try: # nouveautés 7.0
+            s=last.get('s') or {};m=s.get('mai') or {};n=s.get('nx') or {}
+            if m or n:print('  7.0 : maison %s/24 · cartes postales %s/18 · sapin %s/12, paquets %s/12 · cadeaux offerts %s, reçus %s'%(sum(int(v) for v in (m.get('l') or [])),sum(1 for v in (s.get('cpt') or []) if v),n.get('n',0),sum(1 for v in (n.get('o') or []) if v),(s.get('st') or {}).get('amc',0),(s.get('st') or {}).get('amr',0)))
+        except Exception:pass
         er=last.get('err') or []
         if er:
             print('  erreurs JS récentes (%d) :'%len(er))

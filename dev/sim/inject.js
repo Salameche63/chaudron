@@ -64,15 +64,19 @@ window.__simRun=function(cfg){
     const ag=ascGain();
     if(active&&sessEnd-simT>900&&ulOn('asc')&&ag>=Math.max(cfg.ascMinG||2,(cfg.ascK||.5)*S.stars)&&simT-lastAsc>(cfg.ascMin||900)){bestRate=0;asb.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));asb.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));lastAsc=simT;lastReb=simT;}
     if(S.st.asc!==nAsc){nAsc=S.st.asc;if(nAsc<=5||nAsc%5===0)log('ASC '+nAsc+' stars '+S.stars);}
+    // rencontres d’expédition (7.0) : le compagnon s’en charge, sinon le choix prudent
+    if(active&&typeof exAsk==='function')S.ex.forEach((x,k)=>{if(exAsk(x))exChoose(k,x.f>=0?2:0);});
+    // maison (7.0) : le premier chantier possible, les trouvailles du jour
+    if(typeof maGo==='function'&&ulOn('mai')&&!cfg.noMai){if(maRdy()){const i=maFin();if(S.mai.l.every(v=>v>=3))S.mai.z=1;log('MAISON '+S.mai.l.join('')+' ('+MA[i].n+')');}if(!S.mai.b)for(let i=0;i<8;i++){if(cfg.maiFree&&S.mai.l[i]<3&&maOpen(i))maNeed(i,S.mai.l[i]).forEach(([k,n])=>{S.bag[k]=Math.max(S.bag[k]|0,n);});if(maCan(i)){maGo(i);break;}}maTr().forEach(i=>{maDay().t[i]=1;MAT[i]();});}
     // mondes
     if(ulOn('bsb')&&active&&simT-lastFight>30){const o=S.wo,st=wStage();lastFight=simT;
       if(st==='g'&&!BF&&(o.cd||0)<=now){const req=wReq(o.w,o.g),e=WORLDS[o.w].en[o.g];const c=chance(),E=(1-c)+c*critM();
-        const dmg=dpsNow()*45+tps*45*(perTap()*mult()*cmR()*E*8+dpsNow()*.15);
+        const dmg=dpsNow()*45+tps*45*(typeof PWR!=='undefined'&&S.pe.length?1.2:1)*(perTap()*mult()*cmR()*E*8+dpsNow()*.15);
         if(dmg>=req*45){fightStart(e,req,'g');BF.hp=0;fightEnd(true);BF=null;document.querySelectorAll('.ov.on').forEach(x=>x.classList.remove('on'));log('gardien '+(o.g)+' monde '+(o.w+1));}}
       else if(st==='boss'&&!o.bh){siegeStart();log('siège monde '+(o.w+1));}
       else if(st==='travel'&&!o.fy&&!(S.gr>=WGR[o.w+1])&&typeof fyStart==='function'){fyStart();log('furie niveau '+((o.fyN|0)+2)+' monde '+(o.w+1));}
       else if(st==='travel'&&S.gr>=WGR[o.w+1]){log('AVANT '+JSON.stringify(Object.assign(gmParts(),{prod:fmt(auto()*gm()),boost:fmt(boostM()),stars:S.stars,lv:Math.max(...S.lv)})));travel();log('VOYAGE monde '+(S.wo.w+1));document.querySelectorAll('.ov.on').forEach(x=>x.classList.remove('on'));}}
-    if(ulOn('bsb')&&active&&wStage()==='tower'&&!BF&&simT-lastTow>60){lastTow=simT;const o=S.wo;for(let k=0;k<5;k++){if((o.tw.cd||0)>Date.now())break;const f=o.tw.f,req=towReq(f);const c=chance(),E=(1-c)+c*critM();const dmg=dpsNow()*45+tps*45*(perTap()*mult()*cmR()*E*8+dpsNow()*.15);if(dmg<req*45)break;fightStart(towEnemy(f),req,'t');BF.hp=0;fightEnd(true);BF=null;document.querySelectorAll('.ov.on').forEach(x=>x.classList.remove('on'));if(f%10===0)log('TOUR étage '+f);}}
+    if(ulOn('bsb')&&active&&wStage()==='tower'&&!BF&&simT-lastTow>60){lastTow=simT;const o=S.wo;for(let k=0;k<5;k++){if((o.tw.cd||0)>Date.now())break;const f=o.tw.f,req=towReq(f);const c=chance(),E=(1-c)+c*critM();const dmg=dpsNow()*45+tps*45*(typeof PWR!=='undefined'&&S.pe.length?1.2:1)*(perTap()*mult()*cmR()*E*8+dpsNow()*.15);if(dmg<req*45)break;fightStart(towEnemy(f),req,'t');BF.hp=0;fightEnd(true);BF=null;document.querySelectorAll('.ov.on').forEach(x=>x.classList.remove('on'));if(f%10===0)log('TOUR étage '+f);}}
     if(S.wo.beat&&!beat0){beat0=true;log('BOSS vaincu monde '+(S.wo.w+1));}if(!S.wo.beat)beat0=false;
     if(simT-lastSample>=(cfg.sample||3600)){lastSample=simT;if(cfg.diag)log('DIAG '+JSON.stringify(Object.assign(gmParts(),{prod:fmt(auto()*gm()),boost:fmt(boostM()),stars:S.stars,lv:Math.max(...S.lv)})));log('· prod '+fmt(auto()*gm())+'/s tap '+fmt(perTap()*gm())+' lv '+Math.max(...S.lv)+' dia '+fmt(S.dia)+' sh '+fmt(S.sh)+' stars '+S.stars+' gr '+S.gr+' w '+S.wo.w+' reb '+S.st.reb+' asc '+S.st.asc+' cn '+Object.keys(S.cn).length+' q '+S.q+' pets '+nPets()+' | gm '+fmt(gm())+' boost '+fmt(boostM())+' pg '+fmt(pg())+' ag '+fmt(ascGain())+' pow '+ash('pow')+' ess '+gmParts().ess+' starsF '+gmParts().stars+' obj: '+(QUESTS[S.q]?QUESTS[S.q].d||QUESTS[S.q].t:''));}
   }
