@@ -1,6 +1,6 @@
 # Mémo technique « Ça mijote ! »
 
-## ÉTAT ACTUEL (7.0 en bêta, 22/12 ; refonte 3.0 du 19/12 puis ajouts listés ci-dessous, du plus récent au plus ancien) — à lire d’abord, le reste du fichier est l’historique
+## ÉTAT ACTUEL (7.0 en officiel depuis le 22/12 ; refonte 3.0 du 19/12 puis ajouts listés ci-dessous, du plus récent au plus ancien) — à lire d’abord, le reste du fichier est l’historique
 - **7.0, versions des sortilèges** : au niveau 15 (`SPMAX`), choix entre deux versions, `S.spv[i]` = 0, 1 ou 2 ; lire toujours `spV(i)` (vaut 0 sous le niveau 15). Textes `SPV[i][v-1]` (`d(l)` donne les vrais chiffres), effets dans `cast`, `ragM`, `warpM`, `torS`, `torE` et la boucle principale. Changer = recharge complète (`spSet`). Un changement de chiffre se fait aux deux endroits : effet et texte. Poids réels mesurés : le Tourbillon seul et l’Éclair seul rapportent moins de 1 % des gains, la Distorsion et les étoiles presque tout.
 - **7.0, livre de sorts** : page `spP`, illustration `spArt(i,v)` (SVG 340×190, animations en `transform`/`opacity`, 5 tours seulement en effets réduits).
 - **7.0, table d’enchantement** : `enS` = objet posé, `enI(i)` = son état (`ok`, `p` trop cher, `n` niveau trop bas, `v` attend le Volcan, `m` complet), `enBuy(i)` achète puis anime, `enAll()` allume tout ce qui est possible, le moins cher d’abord. Rune = `ENG[rang]`.

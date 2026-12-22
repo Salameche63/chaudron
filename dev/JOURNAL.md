@@ -403,3 +403,9 @@
 - Fluidité (partie de l’utilisateur, médiane de 3, ms par image) : sortilèges 3,0 contre 3,8 avant ; enchantements 2,5 contre 1,9 ; constellation déplacée 3,3 contre 2,9. Une règle de style (`:has` + `[style*=]`) avait triplé le coût de la carte : retirée.
 - Test `t800` : 4 combinaisons d’écran et d’effets, vrais touchers, démo et 3 vraies parties.
 - Batterie complète : « BILAN : tout est bon ». Non testé : vrais téléphones.
+
+## 2026-12-22 (22 h 30) — 7.0 en OFFICIEL (« Passe en officiel »)
+- Passage direct de la 5.0 à la 7.0 (la 6.0 et la 6.1 n’étaient sorties qu’en bêta). Cache du service worker : v63. Retour en arrière possible : `index.html` et `sw.js` du commit `7deff86` (5.0).
+- Avant publication : les 3 vraies parties les plus récentes (5.0) ouvertes dans la version officielle, comparées champ par champ (éclats, étoiles, familiers, skins, enchantements, sorts, défis, reliques, boutique, sac, perles, grade, points) : aucune perte, aucune erreur JS. Relais : « Tout est prêt ».
+- **À suivre au prochain passage** : champ `v` des parties envoyées (7.0 attendu par le relais), scores du Colosse et cadeaux entre les deux vrais joueurs. L’ancienne clé `chaudron-saves` ne se supprime que quand tous les téléphones envoient en 7.0.
+- Prochaine modification de la bêta : `VER` 120, `VERS` 7.1 et nouvelle entrée dans `PN`.
