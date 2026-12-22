@@ -297,3 +297,11 @@
 - **Règle de style à garder : toujours de face.** Pour varier les étapes, jouer sur la pose (assis, debout, en vol, cabré, rampant), pas sur le profil.
 - Têtes de face réutilisables : `df` (dragon), `lf` (serpent de mer), `ef` (aigle), `hf` (cheval). Les anciennes têtes de profil `dh`, `lh`, `eh`, `hh` sont supprimées.
 - Aucun autre changement (noms, effets, teintes, sauvegardes).
+
+## 2026-12-22 (5) — 6.1 (bêta) : nouvel écran titre
+- Demande de l’utilisateur : un vrai écran titre épique, avec des décors et quelques nouveaux familiers, sans tout dévoiler. Avant : un chaudron dans le vide et 12 vignettes en cercle.
+- Scène complète : lune, aurore, îles volantes, volcan, maison de grand-mère, lac (tentacules), créature en ombre devant la lune, gros chaudron, logo dessiné. 5 familiers en première évolution (Lutin, Kitsune, Dragonneau, Hibou, Fée).
+- La potion prend la couleur du joueur ; irisée pour la couleur la plus haute (blanc), le cas des deux joueurs. START : colonne de lumière qui jaillit du chaudron.
+- Fluidité (médiane de 7 mesures, calcul par seconde) : effets complets 1 553 ms contre 1 638 avant ; effets réduits 919 ms contre 752 avant, 60 images/s dans les deux cas (les animations du titre jouent maintenant aussi en réduits). Fichier du jeu : +78 Ko.
+- Les couches fixes sont limitées à la taille de l’écran (mémoire sur iPhone). Moteur de Safari non disponible dans l’espace de travail : rendu à confirmer sur l’iPhone.
+- Nouveau t620 (5 tailles d’écran, START au doigt). Le message « ♪ Touche l’écran… » et le déroulé du chargement n’ont pas changé.
