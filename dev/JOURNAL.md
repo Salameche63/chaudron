@@ -356,3 +356,10 @@
 - Batterie complète : aucune erreur JS, 0 échec. L’officiel (5.0) n’a pas changé : il utilise encore l’ancienne clé.
 - **Reste à faire** : essai réel sur le téléphone de l’utilisateur (`beta/?synctest`, voisins, Colosse), puis « passe en officiel », puis suppression de l’ancienne clé par l’utilisateur quand tous les téléphones envoient en 7.0 (champ `v` des parties). L’ancienne clé reste lisible dans l’historique public jusqu’à cette suppression.
 - 15h56 : essai réel réussi depuis l’iPhone de l’utilisateur (Safari, bêta 7.0) : `test/o1zriat3/2026-12-22.json` et sa vitrine sont arrivés par le relais, sans erreur JS. Le message « Test d’envoi réussi » s’affiche 4 s après l’ouverture, donc caché derrière l’écran titre : vérifier plutôt dans `chaudron-saves`.
+
+## 2026-12-22 (fin d’après-midi) — 7.0 (bêta) : la place des familiers au labo
+- Demande : l’emplacement des familiers équipés n’était « pas très beau, pas naturel » (deux flottaient au bord du chaudron, deux étaient à moitié sous les boutons, contour clair d’autocollant). Trois idées montrées en images ; choix : « B, chacun sa place ».
+- Ailés sur un perchoir (2 au plus), marins dans un baquet d’eau, les autres sur un tapis près du feu. Mobilier dessiné pour les 7 mondes (21 dessins). Plus de contour : ombre au sol et lueur de la couleur du feu.
+- Ils s’endorment (yeux fermés) après une minute sans toucher l’écran, se réveillent au premier toucher, sautent et envoient un cœur quand on les touche (le tap compte).
+- Fluidité (partie de l’utilisateur, médiane de 5) : réduits 13,7 ms par image contre 15,4 avant, complets 35,4 contre 35,0. L’arc-en-ciel des familiers du labo passe à 8 teintes par seconde.
+- Vérifié : toutes les équipes de 1 à 4 familiers ont une place, 4 tailles d’écran (dont 440×796 et 320×568), 3 vraies parties et la démo, gestes au doigt, batterie complète.
