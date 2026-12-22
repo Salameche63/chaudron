@@ -337,3 +337,9 @@
 - Vérifié : batterie complète sans erreur JS ; tests 7.0 sur les 3 vraies parties, 360 et 440 px, gestes au doigt ; aucun débordement sur 26 écrans. Fluidité du labo contre la 6.1 (médiane de 5) : réduits 10,1 ms par image contre 8,2 et 60 images/s dans les deux cas ; complets 24,7 contre 21,8.
 - **Pas testé** : Safari réel, vrais téléphones, échange de cadeaux entre deux vrais appareils.
 - Bêta seulement (`KEY==='chaudron-beta'`) : la maison (pièces des 4 premiers mondes) et les voisins sont ouverts tout de suite, car la partie de démo est encore dans le Labo.
+
+## 2026-12-22 (après-midi) — licence et mention © (bêta)
+- Nom affiché choisi par l’utilisateur : **Pandakoda** (en un seul mot). Fichier `LICENSE` ajouté à la racine (tous droits réservés, français + anglais, le français fait foi), avec le crédit de la police Galindo (OFL 1.1) pour les lettres du logo.
+- Réglages : « © 2026 Pandakoda – Tous droits réservés » sous le numéro de version (`.stv`). Pas de changement de version (la 7.0 n’est pas encore sortie) ni de note de version.
+- Vérifié sur 360×697 et 440×956 avec les vraies parties : sur 360, la fenêtre des réglages dépasse de 15 px et défile au doigt jusqu’à la mention.
+- À faire avant une sortie commerciale : vérifier le nom à l’INPI et sur le Play Store. En attente de l’accord de l’utilisateur : relais pour cacher la clé d’envoi des parties.

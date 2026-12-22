@@ -2,6 +2,7 @@
 
 Jeu idle/clicker d'alchimie (laboratoire de grand-mère), **un seul fichier HTML** autonome (CSS/JS/SVG inline), en PWA sur GitHub Pages.
 Propriétaire : Salameche63 (français, joue sur iPhone 17 Pro Max). Son ami joue sur Samsung Galaxy S25 (Chrome Android, écran ~384×700 utiles).
+Nom d’auteur affiché : **Pandakoda** (en un seul mot), « Tous droits réservés » : fichier `LICENSE` + mention dans les réglages du jeu.
 **Toujours répondre en français**, simplement, sans jargon. Ne jamais spoiler le contenu du jeu dans ce que voit l'ami (notes de version courtes et vagues).
 
 ## Où est quoi
