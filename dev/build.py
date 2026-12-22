@@ -27,7 +27,7 @@ def test():
     print('/tmp/test.html, /tmp/testw.html, /tmp/tests.html prêts')
 def beta():
     s=master();check(s)
-    for a,b in [('<title>','<title>[BETA] '),('href="manifest.webmanifest"','href="../manifest.webmanifest"'),('href="apple-touch-icon.png"','href="../apple-touch-icon.png"'),('href="icon-192.png"','href="../icon-192.png"'),("const KEY='chaudron-v2',","const KEY='chaudron-beta',"),("fetch('saves/'+t.toLowerCase()","fetch('../saves/'+t.toLowerCase()")]:
+    for a,b in [('<title>','<title>[BETA] '),('href="manifest.webmanifest"','href="../manifest.webmanifest"'),('href="apple-touch-icon.png"','href="../apple-touch-icon.png"'),('href="icon-192.png"','href="../icon-192.png"'),("const KEY='chaudron-v2',","const KEY='chaudron-beta',"),("fetch('saves/'+t.toLowerCase()","fetch('../saves/'+t.toLowerCase()"),("const CRF='courrier.json'","const CRF='../courrier.json'")]:
         assert s.count(a)==1,a;s=s.replace(a,b)
     s=s.replace('<script>\n(()=>{',open(os.path.join(D,'beta_inject.html'),encoding='utf8').read()+'<script>\n(()=>{')
     open(os.path.join(R,'beta','index.html'),'w',encoding='utf8').write(s);print('beta/index.html écrit')

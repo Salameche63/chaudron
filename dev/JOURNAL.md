@@ -370,3 +370,24 @@
 - Libellé du turbo ramené à la taille des autres. Tout petits écrans (320 px) : plus de chevauchement avec les sorts.
 - Test `t780`, 4 tailles, avec et sans Noël, 3 vraies parties.
 - Tests : `t94` (combats et siège) s’arrêtait depuis la 7.0 sans que le résumé le montre. Le jeu n’était pas en cause (un message d’histoire ouvert retient la malédiction du siège, voulu depuis la 7.0) : test adapté. `t710` : une étoile qui passe devant un bouton prenait le toucher, étoiles masquées dans ce test. `run_all.sh` finit maintenant par une ligne `BILAN` qui signale tout arrêt, tout KO et toute erreur JS : **ne lire que cette ligne ne suffit que si elle est là**.
+
+## 2026-12-22 (soirée) — 7.0 (bêta) : gazette, courrier, roue, difficulté des derniers mondes
+- Demandes de l’utilisateur (7 points) :
+  1. Grand prix de la roue après le skin secret : deux nouveaux chaudrons secrets (18 porte-bonheur, 19 fortune), puis un familier chromatique, puis un trésor. Les deux joueurs avaient déjà presque tous leurs familiers chromatiques (12/12 et 17/18), d’où de vrais nouveaux skins.
+  2. Boss en furie : l’icône du labo montre l’avancée (comme pour un siège) au lieu de « Voyage ! » clignotant.
+  3. Gazette « Pendant ton absence », seulement au lancement ; au retour d’arrière-plan, l’ancienne petite fenêtre reste.
+  4. Courrier dans les réglages : lettres et codes cadeaux (`courrier.json`, `dev/courrier.py`). Une lettre et un code d’essai, visibles sur la bêta seulement.
+  5. Zoom au double toucher dans Safari : geste bloqué hors de l’appli installée. **Pas testé sur un vrai Safari.**
+  6. « Mes ressources » : les perles passaient sous le bouton « Voir » ; grille de 3 colonnes (2 sur l’écran de l’ami).
+  7. Difficulté des mondes (ci-dessous).
+- Partie de l’ami (5.0, environ 11 h de jeu par jour) : boss tombés aux jours 1, 2, 3, 5 et 7 ; Abysses puis Cosmos en un jour chacun. Cause : la production est multipliée par 500 à 1000 dans la journée de l’arrivée, alors que les PV du boss étaient calés sur la puissance sans boost (ses boosts valent ×2000, contre ×400 pour un joueur normal).
+- Réglages : carapace (part maximale par jour), PV liés à la puissance boostée à l’arrivée (`SGW`), PV fixes du Cosmos ×1,2, du Palais ×3,7 et du Néant ×31 (ces deux-là tombaient en 4 à 6 jours chez un joueur normal, au lieu des 10 visés). Furies inchangées. Un siège déjà lancé garde ses PV et n’a pas de carapace.
+- Simulations avec les réglages finaux, sauf la carapace du Néant (mesurée à 25 %, passée ensuite à 20 %) :
+  | Joueur | Abysses | Cosmos | Palais | Néant |
+  |---|---|---|---|---|
+  | Normal (1 h 30 par jour) | 7,4 j | 7,6 j | 12 j | arrivée au jour 41 (visé : 38) |
+  | Utilisateur, depuis sa vraie partie (3 h par jour) | 5 j | 7 j | 8 j | au moins 4 j |
+  | Ami, depuis sa vraie partie (11 h par jour) | — | — | 2 j | au moins 4 j |
+  Abysses pour l’ami, avec une carapace un peu moins forte (40 %, dégâts ÷ 20) : boss en 1,3 jour au lieu de 2 heures ; réglage renforcé ensuite (35 %, ÷ 50), non re-simulé.
+- Tests : `t790` (nouveau) ; `t300` et `t410` ne touchaient pas vraiment l’écran (la page « Redresse ton téléphone » couvrait le jeu, faute de `isMobile`) : corrigés, `t300` signale maintenant ses échecs. Lancer la batterie **sans simulation en parallèle** : quatre tests ont échoué faute de temps processeur, puis réussi seuls.
+- Batterie complète sur la version finale : tout passe, sauf `t400` et `t600`, qui dépendaient du hasard (un message de la partie de démo, un point d’alchimie gagné entre deux mesures) ; tests corrigés puis relancés plusieurs fois sans échec. `t790` sur la démo et les 3 vraies parties : 0 échec.

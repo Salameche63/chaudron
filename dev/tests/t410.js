@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
 (async()=>{const b=await chromium.launch();const raw=JSON.parse(fs.readFileSync(process.argv[2]||path.resolve(__dirname,'../beta_seed.json'),'utf8')),sv={...(raw.s||raw)};delete sv.did;
 for(const [w,h] of [[360,697],[440,956]]){
-const ctx=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:2,hasTouch:true});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+const ctx=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:2,hasTouch:true,isMobile:true});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.goto('file:///tmp/test.html');await p.evaluate(s=>{window.__ns=1;localStorage.clear();localStorage['chaudron-v2']=s;},JSON.stringify({...sv,pnv:999,v1:1,w1:1,offP:0,t:Date.now(),chl:-1}));
 const E=c=>p.evaluate(c=>window.__E(c),c),ready=async()=>{await p.waitForLoadState();await p.waitForTimeout(1300);await E("document.getElementById('splash')?.remove();document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));UL.forEach(u=>S.ul[u.k]=1);S.uln=[];ulApply();0");};
 const tap=async(id,n)=>{for(let i=0;i<n;i++)await p.evaluate(id=>document.getElementById(id).dispatchEvent(new PointerEvent('pointerdown',{bubbles:true})),id);},shown=()=>p.evaluate(()=>!!document.querySelector('#dvp.on'));

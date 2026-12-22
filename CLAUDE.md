@@ -11,6 +11,7 @@ Nom d’auteur affiché : **Pandakoda** (en un seul mot), « Tous droits réserv
 - `index.html` + `sw.js` : le **jeu officiel**. Généré par `dev/build.py release` UNIQUEMENT.
 - `dev/NOTES.md` : mémo technique (structure du code, économie, grades, rythme visé). À lire avant de toucher à l'équilibrage.
 - `dev/JOURNAL.md` : journal des passages quotidiens (à lire en premier, à compléter à la fin).
+- `courrier.json` : lettres et codes cadeaux lus par le jeu. Écrit seulement avec `python3 dev/courrier.py` (lettre, code, liste, retire), sur demande de l’utilisateur ; un simple commit/push suffit. Dépôt public : jamais de code en clair ailleurs.
 - `dev/tests/` (Playwright, `bash dev/tests/run_all.sh`), `dev/sim/` (simulateur de joueur), `dev/analyse.py` (résumé des parties envoyées).
 
 ## Règles d'or
@@ -37,7 +38,7 @@ Nom d’auteur affiché : **Pandakoda** (en un seul mot), « Tous droits réserv
 - Les listes indexées par position ne s’allongent **qu’à la fin** (sinon les sauvegardes se décalent) : `G` (objets, `S.lv`/`S.en`), `P` (familiers, `S.pt`…), `SKINS` + `ART` (même index), `CHL`, `FUS`, `DUO`, `UL`.
 - Un changement d’équilibrage se vérifie avec la simulation (`dev/sim`, voir NOTES) : un joueur normal (`sessions [[12,12.75],[20,20.75]]`) et un gros joueur (`[[13,15],[21,23]]`, `dt:4`). Les parties simulées varient beaucoup : en lancer 2 si un résultat surprend.
 - Pour analyser une vraie partie : `git log -- parties/<id>/` dans `chaudron-saves` donne un instantané toutes les 2 h ; charger la sauvegarde dans `/tmp/test.html` (`python3 dev/build.py test`) avec `window.__ns=1` posé AVANT d’écrire le localStorage.
-- Nouveautés 7.0 (bêta) : combats en plein écran avec pouvoirs des familiers, Noël (20 décembre au 6 janvier), maison de grand-mère, expéditions avec rencontres, décors et carte, voisins. Un nouveau familier doit aussi avoir : son pouvoir (`PWR`), ses qualités et sa phrase d’expédition (`PXT`, `PXL`), et sa place au labo (`PLF` s’il est ailé, `PLW` s’il est marin). Un familier de fête porte `nx:1`.
+- Nouveautés 7.0 (bêta) : combats en plein écran avec pouvoirs des familiers, Noël (20 décembre au 6 janvier), maison de grand-mère, expéditions avec rencontres, décors et carte, voisins, gazette au lancement, courrier, carapace des boss. Un nouveau familier doit aussi avoir : son pouvoir (`PWR`), ses qualités et sa phrase d’expédition (`PXT`, `PXL`), et sa place au labo (`PLF` s’il est ailé, `PLW` s’il est marin). Un familier de fête porte `nx:1`.
 - Familiers (6.1) : chaque familier a 4 dessins propres, `PFD.<icône>=st=>…` (grille 100×100, sol à y=95, outils dans `PF`). Un nouveau familier doit avoir : son dessin, ses 4 noms dans `PFN`, sa teinte chromatique dans `PCH`, puis `node dev/cadre.js --ecrire` pour recalculer le cadrage `FIT` (à relancer aussi après toute retouche).
 - Écran titre (6.1) : la scène est fabriquée par `dev/titre.js` et rangée dans le master entre `<!--TITRE-->` et `<!--/TITRE-->`. Pour la changer : modifier `dev/titre.js` puis `node dev/titre.js --ecrire` (ne pas retoucher le résultat à la main). Pas de spoiler dessus : seulement des premières formes de familiers et des silhouettes.
 - Effets « réduits » / pause au repos : ne jamais faire dépendre la suppression d’un élément de `animationend` seul (minuterie de secours, ou vérifier `getAnimations()` comme pour les étoiles).

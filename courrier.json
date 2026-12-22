@@ -1,0 +1,30 @@
+{
+ "lettres": [
+  {
+   "id": "2026-12-22-premier-essai-du-courr",
+   "d": "2026-12-22",
+   "fin": "2027-02-20",
+   "t": "Premier essai du courrier",
+   "x": "Bonjour !\nSi tu lis ces lignes, le courrier fonctionne.\nCette lettre n’existe que sur la bêta : prends ton cadeau pour vérifier.",
+   "g": {
+    "h": 1,
+    "pl": 10
+   },
+   "b": 1
+  }
+ ],
+ "codes": [
+  {
+   "h": "c0a19d2ae786705c79e2729f6a830aeca20109eee3e5c62c5bca526df7f214cb",
+   "d": "2026-12-22",
+   "fin": "2027-02-20",
+   "t": "Code d’essai accepté !",
+   "x": "",
+   "g": {
+    "ro": 2,
+    "tk": 1
+   },
+   "b": 1
+  }
+ ]
+}
