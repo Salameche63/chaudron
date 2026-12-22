@@ -16,7 +16,7 @@ window.__simRun=function(cfg){
       combo=200;lastTap=performance.now();if(S.st.combo<200)S.st.combo=200;
       const c=chance(),E=(1-c)+c*critM(),n=tps*dt;
       addN(perTap()*E*mult()*cmR()*n*(chX('t')?0:1));S.st.taps+=Math.round(n);S.st.crits+=Math.round(n*c);
-      if(act[0]>0)addN((6+spl(0))*dt*perTap()*mult()*ragM());
+      if(act[0]>0)addN((typeof torS==='function'?torS():6+spl(0)*2/3)*dt*perTap()*mult()*ragM());
     }
     for(let k=0;k<5;k++)if(act[k]>0)act[k]=Math.max(0,act[k]-dt);
     for(let k=0;k<5;k++)if(evs[k]>0)evs[k]=Math.max(0,evs[k]-dt);
@@ -27,7 +27,7 @@ window.__simRun=function(cfg){
     const now=Date.now();try{mkCheck(wStage());}catch(e){}paPlace();
     if(active){
       if(S.boost<=0&&S.bcd<=0&&ulOn('fz'))ignite();
-      SP.forEach((s,i)=>{if(spl(i)>0&&S.cd[i]<=now)cast(i);});
+      SP.forEach((s,i)=>{if(typeof spSet==='function'&&spR(i)>=SPMAX&&!S.spv[i]&&cfg.spv!==0)spSet(i,cfg.spv||1+(i%2));if(spl(i)>0&&S.cd[i]<=now)cast(i);});
       if(simT-lastGold>(cfg.goldEvery||45)&&ulOn('fz')){lastGold=simT;spawnGold();const g=[...document.querySelectorAll('.gstar')].pop();if(g){g.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:150,clientY:200}));}document.querySelectorAll('.gstar').forEach(x=>x.remove());}
       SP.forEach((s,i)=>{if(spl(i)>0&&spl(i)<SPMAX&&(spEcl(i)?spCost(i)<S.sh*.3:spCost(i)<S.n*.25))buySp(i);});
     }

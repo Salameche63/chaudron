@@ -13,7 +13,7 @@ console.log('après Hardcore du Labo : visible',await E("enR[14].el.style.displa
 await E("S.wo.w=6;S.dfi=S.dfi.map(()=>3);S.dia=1e15;S.sh=1e9;S.lv=S.lv.map((x,i)=>i>13?2000:x);S.petsOff=1;render()");
 const m="[exDur(1),bsDm(),cdSec(0),astP(),gm()].map(x=>+x.toPrecision(5)).join(' ')";const v0=await E(m);
 const seen=await E("ENO.slice(13).map(i=>enCost(i)).join(' ')");
-for(let i=14;i<20;i++)for(let k=0;k<18;k++)await p.evaluate(i=>document.querySelector('[data-en="'+i+'"]').click(),i);
+for(let i=14;i<20;i++)for(let k=0;k<18;k++)await E('enBuy('+i+');0');
 console.log('coûts 1re étoile',seen);console.log('niveaux',await E("S.en.slice(14).join()"),'|',v0,'->',await E(m));
 console.log((await E("[14,15,16,17,18,19].map(i=>ENC[i].f(enL(i))).join(' | ')")));
 await E("S.en=S.en.map((x,i)=>i>13?i-13:x);S.wo.w=6;render();"+cl+"enR[14].el.scrollIntoView()");await p.waitForTimeout(5000);await E(cl+"0");await p.screenshot({path:'/tmp/en_'+w+'.png'});

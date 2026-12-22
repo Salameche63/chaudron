@@ -391,3 +391,15 @@
   Abysses pour l’ami, avec une carapace un peu moins forte (40 %, dégâts ÷ 20) : boss en 1,3 jour au lieu de 2 heures ; réglage renforcé ensuite (35 %, ÷ 50), non re-simulé.
 - Tests : `t790` (nouveau) ; `t300` et `t410` ne touchaient pas vraiment l’écran (la page « Redresse ton téléphone » couvrait le jeu, faute de `isMobile`) : corrigés, `t300` signale maintenant ses échecs. Lancer la batterie **sans simulation en parallèle** : quatre tests ont échoué faute de temps processeur, puis réussi seuls.
 - Batterie complète sur la version finale : tout passe, sauf `t400` et `t600`, qui dépendaient du hasard (un message de la partie de démo, un point d’alchimie gagné entre deux mesures) ; tests corrigés puis relancés plusieurs fois sans échec. `t790` sur la démo et les 3 vraies parties : 0 échec.
+
+## 2026-12-22 (nuit) — 7.0 (bêta) : Magie, constellation et scènes refaites
+- Question de l’utilisateur : « qu’est-ce qui fait vieillot ? », toutes les pages passées en revue avec sa partie. Puis : « Faisons tout ce que tu as cité maintenant », donc dans la 7.0 et non dans une 7.1.
+- **Sortilèges** : livre à onglets, une illustration animée par sort (avec le chaudron du joueur), et un choix entre deux versions au niveau 15. Première idée des versions mesurée puis corrigée : le Tourbillon et l’Éclair ne pèsent presque rien dans les gains, leurs versions ne servaient à rien, et « tout en version 2 » donnait ×3. Après réglage, chaque version rapporte environ 6 à 26 % selon la partie (le plus fort : Temps suspendu chez l’ami) ; toutes ensemble ×1,7 à ×1,9.
+- **Enchantements** : table avec 18 runes, objets en grille, « Tout allumer ».
+- **Constellation** : six figures qui s’illuminent, noms sur l’anneau (ils étaient coupés), boutons sortis de la carte (l’un cachait des étoiles chez l’ami).
+- **Scènes** : Ultra Ascension (1,6 s, passable d’un toucher), autel de fusion, nid et œuf qui se fissure, page d’éclosion et de fusion. Page Ultra allégée (« Tu perds / Tu gardes »).
+- **Retouches** : texte des Défis raccourci, décor des Bulles de la Fée, titre du Cache-cache sur une ligne.
+- Rythme vérifié (joueur normal) : Abysses jour 7, Cosmos 14, Palais 25, Néant 37 (visé : 14, 21, 28, 38 ; le début reste plus rapide que prévu, comme avant).
+- Fluidité (partie de l’utilisateur, médiane de 3, ms par image) : sortilèges 3,0 contre 3,8 avant ; enchantements 2,5 contre 1,9 ; constellation déplacée 3,3 contre 2,9. Une règle de style (`:has` + `[style*=]`) avait triplé le coût de la carte : retirée.
+- Test `t800` : 4 combinaisons d’écran et d’effets, vrais touchers, démo et 3 vraies parties.
+- Batterie complète : « BILAN : tout est bon ». Non testé : vrais téléphones.
