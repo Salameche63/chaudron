@@ -1,6 +1,17 @@
 {
  "lettres": [
   {
+   "id": "2026-12-22-merci-de-jouer",
+   "d": "2026-12-22",
+   "fin": "2027-01-21",
+   "t": "Merci de jouer !",
+   "x": "Bonjour !\nMerci de jouer à « Ça mijote ! » et de faire bouillir le chaudron jour après jour.\nPour te remercier, voici 10 perles divines pour tes familiers.\nBonnes potions, et à bientôt !",
+   "g": {
+    "p5": 10
+   },
+   "b": 1
+  },
+  {
    "id": "2026-12-22-premier-essai-du-courr",
    "d": "2026-12-22",
    "fin": "2027-02-20",

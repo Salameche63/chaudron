@@ -8,13 +8,14 @@ Le jeu lit ce fichier (même adresse que lui, aucun service extérieur). Il suff
   python3 dev/courrier.py retire <identifiant de lettre | CODE>
 
 Cadeaux (chacun a un plafond dans le jeu, voir CRG dans le master) :
-  h  heures de production (24)   pl perles (150)      oe œufs (5)       it objets du sac (12)   tk tickets de mini-jeux (10)
+  h  heures de production (24)   pl perles du monde du joueur (150)      oe œufs (5)       it objets du sac (12)   tk tickets de mini-jeux (10)
   ro tours de roue (10)          ec éclats (10 parts) pa points d’alchimie (100)                ch 1 familier chromatique
+  p0 à p5 perles d'une rareté précise, dès la 7.2 : communes (150), rares (150), épiques (100), légendaires (60), mythiques (40), divines (30)
 Le dépôt est public : ne jamais y écrire un code en clair (seule son empreinte est enregistrée), ni d’information personnelle.
 --beta : visible seulement sur la bêta."""
 import argparse,datetime,hashlib,json,os,re,sys,unicodedata
 F=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'courrier.json')
-MAX=dict(h=24,pl=150,oe=5,it=12,tk=10,ro=10,ec=10,pa=100,ch=1)
+MAX=dict(h=24,pl=150,oe=5,it=12,tk=10,ro=10,ec=10,pa=100,ch=1,p0=150,p1=150,p2=100,p3=60,p4=40,p5=30)
 def lire():
     try:return json.load(open(F,encoding='utf8'))
     except FileNotFoundError:return {'lettres':[],'codes':[]}

@@ -416,3 +416,7 @@
 - Tests : `t710` complété (traîneau au doigt, un seul paquet doré par passage, bulle dans l’écran, « À faire » sans étoile mystère).
 - 23h35 : **7.1 publiée en officiel** (« passe en officiel » de l’utilisateur). Avant : les 4 dernières parties envoyées (une en 7.0, trois en 5.0) ouvertes dans la version officielle, comparées champ par champ : rien de perdu, aucune erreur. Cache `chaudron-v64`. Retour en arrière : `index.html` et `sw.js` du commit `004b8a9`.
 - Relais : la partie de l’utilisateur est arrivée en 7.0, avec sa vitrine, un cadeau et son score du Colosse. Les trois autres téléphones étaient encore en 5.0 : garder l’ancienne clé pour l’instant.
+
+## 2026-12-22 (23 h 45) — version 7.2 (bêta)
+- Demande de l’utilisateur : une lettre de remerciement avec 10 perles divines. Le courrier ne savait donner que des perles du monde du joueur : cadeaux `p0` à `p5` ajoutés (`t790` complété).
+- Lettre `2026-12-22-merci-de-jouer` prête, visible **sur la bêta seulement** (`b`). Au prochain « passe en officiel » : publier la 7.2, puis enlever `b` de cette lettre dans `courrier.json` et pousser.
