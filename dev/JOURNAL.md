@@ -343,3 +343,10 @@
 - Réglages : « © 2026 Pandakoda – Tous droits réservés » sous le numéro de version (`.stv`). Pas de changement de version (la 7.0 n’est pas encore sortie) ni de note de version.
 - Vérifié sur 360×697 et 440×956 avec les vraies parties : sur 360, la fenêtre des réglages dépasse de 15 px et défile au doigt jusqu’à la mention.
 - À faire avant une sortie commerciale : vérifier le nom à l’INPI et sur le Play Store. En attente de l’accord de l’utilisateur : relais pour cacher la clé d’envoi des parties.
+
+## 2026-12-22 (15 h) — relais Cloudflare pour cacher la clé (en préparation, accord de l’utilisateur)
+- `dev/relais/relais.js` : programme à coller dans un Worker Cloudflare gratuit. La clé GitHub sera dans son secret `CLE_GITHUB`, jamais dans le dépôt. Il n’accepte que les chemins du jeu (parties, boss, amis, cadeaux, et `test/` pour la bêta), pas de suppression, parties non relisibles, jours passés non modifiables, tailles limitées, frein par adresse internet. `/` = page d’état.
+- Jeu : `SYNC.u` = adresse du relais (vide pour l’instant : rien ne change), `syU`, `syH`, `syOk` remplacent les 4 accès directs à GitHub. Bêta pas encore refaite.
+- Tests : `t760` (le vrai relais + faux GitHub + le jeu à travers lui) et essai dans le moteur de Cloudflare (miniflare 4) : 0 échec.
+- **Ordre à respecter pour ne rien couper** : 1) compte Cloudflare et Worker, 2) NOUVELLE clé GitHub (seulement `chaudron-saves`, Contents lecture/écriture) mise directement dans le secret, 3) `SYNC.u` rempli et `k` retiré du master → batterie complète → bêta, 4) vérifier `?synctest`, voisins, Colosse, 5) officiel sur « passe en officiel », 6) l’utilisateur supprime l’ancienne clé seulement quand tous les téléphones envoient avec la nouvelle version.
+- Connu, à revoir avant le Play Store : un joueur qui connaît l’identifiant d’un autre peut encore écrire à sa place (vitrine, Colosse, partie du jour), comme avant.
