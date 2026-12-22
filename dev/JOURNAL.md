@@ -409,3 +409,8 @@
 - Avant publication : les 3 vraies parties les plus récentes (5.0) ouvertes dans la version officielle, comparées champ par champ (éclats, étoiles, familiers, skins, enchantements, sorts, défis, reliques, boutique, sac, perles, grade, points) : aucune perte, aucune erreur JS. Relais : « Tout est prêt ».
 - **À suivre au prochain passage** : champ `v` des parties envoyées (7.0 attendu par le relais), scores du Colosse et cadeaux entre les deux vrais joueurs. L’ancienne clé `chaudron-saves` ne se supprime que quand tous les téléphones envoient en 7.0.
 - Prochaine modification de la bêta : `VER` 120, `VERS` 7.1 et nouvelle entrée dans `PN`.
+
+## 2026-12-22 (23 h) — version 7.1 (bêta)
+- Demandes de l’utilisateur après la sortie de la 7.0 : flammes au-dessus des icônes jugées peu jolies → petit emblème par rang ; étoile mystère retirée de « À faire » (le bouton la lançait) ; traîneau du père Noël « pas sûr qu’il se passe quelque chose ».
+- Cause pour le traîneau : le traîneau lui-même ne se touchait pas (seul le paquet en parachute, 3,6 s plus tard, donnait un gain, annoncé par une petite ligne). Il se touche maintenant, lâche un paquet doré, et chaque paquet ouvert montre son contenu. Redessiné en couleurs : l’ombre se voyait mal sur les mondes sombres.
+- Tests : `t710` complété (traîneau au doigt, un seul paquet doré par passage, bulle dans l’écran, « À faire » sans étoile mystère).
