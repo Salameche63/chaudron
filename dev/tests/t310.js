@@ -6,8 +6,8 @@ const p=await (await b.newContext({viewport:{width:W,height:H},isMobile:true,has
 await p.goto('file:///tmp/test.html');await p.evaluate(s=>{window.__ns=1;localStorage['chaudron-v2']=s;},JSON.stringify({...sv,t:Date.now(),pnv:999,v1:1}));
 await p.reload();await p.waitForTimeout(1500);const E=c=>p.evaluate(c=>window.__E(c),c);
 await E("$('#splash')?.remove();document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));goTo('labo',0)");
-console.log(W,'dessins familiers 22×4 :',await E("pvInit();let ok=0;P.forEach((x,i)=>[0,1,2,3].forEach(k=>{const h=petSVG(i,k);if(h.includes('#i-'+x.ic)&&(k<3||h.includes('pvcg'))&&(k<2||h.includes('pvwr')))ok++;}));ok+' masques '+document.querySelectorAll('#pvdefs mask').length"));
-console.log(W,'labo : familier ★3 dessiné',await E("S.pt[8]=Math.max(10,S.pt[8]||0);S.ps[8]=3;S.pe=[8];petKey='';renderPets();!!document.querySelector('#pets .pet svg.pv3')+' plus d’anneau '+!document.querySelector('#pets .awx')"));
+console.log(W,'formes des familiers :',await E("let ok=0;P.forEach((x,i)=>[0,1,2,3].forEach(k=>{const id=petSVG(i,k).match(/#(i-[\\w-]+)/)[1];if(document.getElementById(id))ok++;}));ok+' / '+P.length*4"));
+console.log(W,'labo : familier ★3 dessiné',await E("S.pt[8]=Math.max(10,S.pt[8]||0);S.ps[8]=3;S.pe=[8];petKey='';renderPets();!!document.querySelector('#pets .pet use[href=\"#i-puni-3\"]')+' plus d’anneau '+!document.querySelector('#pets .awx')"));
 console.log(W,'message du labo :',await E("say('Message de test');const t=$('#tlab'),g=$('#goal'),r=t.getBoundingClientRect();(t.querySelectorAll('.tst:not(.out)').length===1)+' posé sur la barre '+(g.classList.contains('hide')||Math.abs(r.top-g.getBoundingClientRect().top)<2)"));
 console.log(W,'HUD :',await E("evs[0]=20;evs[2]=15;evs[4]=10;render();const h=$('#hud');h.children.length+' pastille(s), hauteur '+Math.round(h.getBoundingClientRect().height)"));
 await E("S.wt=0;renderW();wm.classList.add('on')");await p.waitForTimeout(600);

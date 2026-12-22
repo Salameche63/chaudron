@@ -30,12 +30,12 @@ Propriétaire : Salameche63 (français, joue sur iPhone 17 Pro Max). Son ami jou
 6. Ajouter une entrée datée à `dev/JOURNAL.md`, commit/push.
 7. Terminer par un rapport court en français pour l'utilisateur : ce qui a été vu, corrigé (sur la bêta), proposé. S'il n'y a rien de notable, le dire en 2 lignes.
 
-## À savoir avant de toucher au code (mis à jour le 22/12/2026, version 6.0 en bêta — l’état détaillé est en tête de `dev/NOTES.md`, l’historique dans `dev/JOURNAL.md`)
+## À savoir avant de toucher au code (mis à jour le 22/12/2026, version 6.1 en bêta — l’état détaillé est en tête de `dev/NOTES.md`, l’historique dans `dev/JOURNAL.md`)
 - Joueurs : l’utilisateur (« Salameche », id `2tu314g2`, iPhone 17 Pro Max ≈ 440×956) et son ami (« Monsterchaps », id `scx8xito`, Android ≈ 360×697). Toujours vérifier l’affichage sur ces deux tailles (captures Playwright).
 - Les listes indexées par position ne s’allongent **qu’à la fin** (sinon les sauvegardes se décalent) : `G` (objets, `S.lv`/`S.en`), `P` (familiers, `S.pt`…), `SKINS` + `ART` (même index), `CHL`, `FUS`, `DUO`, `UL`.
 - Un changement d’équilibrage se vérifie avec la simulation (`dev/sim`, voir NOTES) : un joueur normal (`sessions [[12,12.75],[20,20.75]]`) et un gros joueur (`[[13,15],[21,23]]`, `dt:4`). Les parties simulées varient beaucoup : en lancer 2 si un résultat surprend.
 - Pour analyser une vraie partie : `git log -- parties/<id>/` dans `chaudron-saves` donne un instantané toutes les 2 h ; charger la sauvegarde dans `/tmp/test.html` (`python3 dev/build.py test`) avec `window.__ns=1` posé AVANT d’écrire le localStorage.
-- Familiers : un nouveau familier doit aussi avoir sa ligne dans `PAN` (repères tête/cou pour couronne, foulard, ailes) — sinon valeurs par défaut.
+- Familiers (6.1) : chaque familier a 4 dessins propres, `PFD.<icône>=st=>…` (grille 100×100, sol à y=95, outils dans `PF`). Un nouveau familier doit avoir : son dessin, ses 4 noms dans `PFN`, sa teinte chromatique dans `PCH`, puis `node dev/cadre.js --ecrire` pour recalculer le cadrage `FIT` (à relancer aussi après toute retouche).
 - Effets « réduits » / pause au repos : ne jamais faire dépendre la suppression d’un élément de `animationend` seul (minuterie de secours, ou vérifier `getAnimations()` comme pour les étoiles).
 - Défilement au doigt : un `touchmove` global bloque le glissement hors des zones qui défilent vraiment (overflow auto/scroll + contenu plus grand). Une fenêtre qui défile doit donc avoir `overflow-y:auto` sur son conteneur. Tester avec de vrais gestes tactiles (CDP `Input.dispatchTouchEvent`), pas en réglant `scrollTop`.
 - Une fenêtre redessinée par `render()` (ex. menu des grades) ne doit être reconstruite que si son contenu change (sinon le défilement casse sur iPhone).

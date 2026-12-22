@@ -269,3 +269,13 @@
 - Sims avant/après : joueur normal (2 graines) dernier grade jour 56,5–57 dans les deux cas, arrivée au Néant 1 à 5 jours plus tôt (28,5–32 au lieu de 29,5–37) ; gros joueur : Cosmos jour 11,9 au lieu de 12,6. Le bot ne joue ni les commandes, ni les cadeaux des fêtes, ni le Colosse.
 - À JUGER sur de vraies parties : difficulté des ruses au doigt (robots seulement), PV du Colosse (3 500 + 2 500 par joueur en plus), échange réel entre deux téléphones (réseau simulé dans les tests).
 - Un 3e joueur est actif (`260c35m8`, Android 411×833, sans nom, Forêt).
+
+## 2026-12-22 (2) — 6.1 (bêta) : familiers redessinés
+- Demande de l’utilisateur : refaire tous les familiers, surtout leurs évolutions (l’ancien système posait les mêmes foulard, ailes et couronne sur tout le monde).
+- 20 familiers × 4 formes, toutes dessinées à part (silhouette, pose et accessoires propres), plus Minou et Salamandre en une forme. Chaque forme a son nom ; les formes à venir restent en ombre « ? ? ? » dans la carte.
+- Page d’évolution à chaque éveil (ancienne forme → éclat → nouvelle forme et son nom). Marche aussi en effets réduits.
+- La forme évoluée est affichée partout (labo, liste, trios, équipes, fusion). Familiers un peu plus grands au labo. Teinte chromatique choisie pour chacun au lieu d’une seule rotation pour tous.
+- Affichage corrigé : Dragonneau, Léviathan et Wyverne annonçaient jusqu’à « −303 % de durée » d’expédition ; le texte s’arrête maintenant à −60 % (max), le plafond déjà appliqué par `exDur`.
+- Aucun changement d’équilibrage ni de sauvegarde. Page développeur : « Familiers équipés : forme suivante » et « Voir une évolution ».
+- Vérifié : nouveau t610 (gestes au doigt, 360 et 440 px, partie de démo + les 3 vraies parties), t310 adapté. Fluidité mesurée avant/après : 60 images/s en effets réduits dans les deux cas, 48 contre 46 en effets complets.
+- Repéré au passage (déjà présent avant) : l’étoile enflammée (animation `flk`) fait tomber à environ 35 images/s en effets complets. À alléger un jour.
