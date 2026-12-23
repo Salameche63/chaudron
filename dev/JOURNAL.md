@@ -455,4 +455,4 @@
 - Il demande des idées pour harmoniser sur le thème chaudron, grimoire, fioles : maquette proposée (sorts en fioles qui se remplissent, tubes de verre pour les barres, plaques de cuivre et cuir pour les boutons, étagère en bas, objets modernes redessinés). Il a tout aimé, sauf le soufflet de forge et les boutons de côté trop gros.
 - Fait dans la foulée, toujours sur la bêta 8.0 : sorts en fioles, jauges en verre, boutons de cuivre et de cuir, étagère en bas, petits médaillons sur les côtés, piment à la place de la fusée, table d’alchimiste derrière les pages, bocaux, roue en vieux bois, petits bruits d’atelier. Nouveau test `t830`.
 - Défaut ancien corrigé au passage : la fiche d’un familier dépassait en haut de l’écran sur certains Android (bouton « Fermer » coupé) ; elle défile maintenant.
-
+- Retour vidéo de l’utilisateur : les taches du papier restaient figées pendant le défilement. Corrigé partout (pages et fenêtres), nouveau test `t840`. Tous les tests sont bons ; `t700` et `t740` peuvent échouer si on lance deux batteries en même temps (machine trop chargée).

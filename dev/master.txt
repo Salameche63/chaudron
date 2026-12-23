@@ -1225,7 +1225,7 @@ svg.pvn{overflow:visible}
 /* ===== 7.2 : vieux grimoire =====
    .pap = une feuille de vieux papier (images fabriquées par dev/papier.py) : toutes les pages hors labo et toutes les fenêtres qui se lisent.
    Elle change les couleurs de base (encre brune au lieu de clair sur sombre). .nuit = un décor sombre posé sur le papier : il remet les couleurs claires. */
-.pap,.card.pap{--ck:#2f7a3c;--ink:#2e1b0c;--mute:#523413;--gold:#864800;--cy:#17556c;--brew:#25632f;--crit:#a01f3c;--bg2:rgba(255,247,220,.3);--tr:rgba(82,48,16,.42);--sf:Georgia,'Times New Roman',serif;color:var(--ink);color-scheme:light;border:11px solid transparent;border-image:var(--bor) 66/22px round;background:var(--pap) 0 0/460px padding-box;border-radius:0;box-shadow:none}
+.pap,.card.pap{--ck:#2f7a3c;--ink:#2e1b0c;--mute:#523413;--gold:#864800;--cy:#17556c;--brew:#25632f;--crit:#a01f3c;--bg2:rgba(255,247,220,.3);--tr:rgba(82,48,16,.42);--sf:Georgia,'Times New Roman',serif;color:var(--ink);color-scheme:light;border:11px solid transparent;border-image:var(--bor) 66/22px round;background:var(--pap) 0 0/460px local padding-box;border-radius:0;box-shadow:none}
 .view:not(#v-labo)>.pap{margin:0 -12px;padding:12px 10px 14px;position:relative;z-index:1}
 .ov>.card.pap{padding:15px 12px 16px;max-width:440px}.ov:has(>.pap){padding-left:10px;padding-right:10px}
 :is(.nuit,#cmap,.fal,.ent,.exs,#mga){--ck:#4ff0b7;--ink:#f4efff;--mute:#c9b9ea;--gold:#ffc24d;--cy:#7ef0ff;--brew:#4ff0b7;--crit:#ff5e93;color:#f4efff}
@@ -1485,6 +1485,10 @@ body:has(:is(#v-renais,#v-plus).on) .cfl:not(.c2){display:none}
 /* les étiquettes sont assez petites pour rester visibles même sur les écrans courts */
 #stage.tight2:not(.tight3) .scol :is(#qb,#nxb) .fzc{display:block}
 .pap .bgd em{filter:brightness(.6) saturate(1.25)}
+/* le papier défile avec ce qui est écrit dessus : « local » sur .pap (pages), et le même papier sur les listes à l’intérieur des fenêtres, fondu en haut et en bas pour cacher le raccord */
+.card.pap>.scroll{margin:-7px -12px 0;padding:7px 12px 10px;background:var(--pap) 0 0/460px local;-webkit-mask-image:linear-gradient(transparent,#000 9px,#000 calc(100% - 9px),transparent);mask-image:linear-gradient(transparent,#000 9px,#000 calc(100% - 9px),transparent)}
+@media (max-width:389px){.card.pap>.scroll{margin-left:-8px;margin-right:-8px;padding-left:8px;padding-right:8px}}
+.pap.nob{border-image:none}.pbd{position:absolute;box-sizing:border-box;z-index:2;pointer-events:none;border:11px solid transparent;border-image:var(--bor) 66/22px round}
 /*FIN GRIM*/
 </style>
 </head>
@@ -6099,6 +6103,9 @@ for(const v in HUBS){const H=HUBS[v],M=$(H.m),sec=$('#v-'+v);
   bk.querySelector('.hubb').addEventListener('click',()=>hubShow(v));
   [...M.children].forEach((b,k)=>b.addEventListener('pointerdown',()=>{sec.classList.remove('hubon');hubSt[v]=0;setTx(bk.querySelector('b'),b.textContent);}));
   H.hub=hub;H.bk=bk;M.classList.add('hubm');}
+/* 8.0 : le papier des pages défile avec le texte (background-attachment:local). Le bord déchiré, lui, est posé à part (.pbd) : une border-image sur l’élément qui défile obligeait Chrome à tout redessiner à chaque image */
+document.querySelectorAll('.view:not(#v-labo)>.pap').forEach(p=>{const e=document.createElement('i');e.className='pbd';p.parentNode.appendChild(e);p.classList.add('nob');
+  const f=()=>{const h=p.offsetHeight;e.style.cssText=h?'left:'+p.offsetLeft+'px;top:'+p.offsetTop+'px;width:'+p.offsetWidth+'px;height:'+h+'px':'display:none';};f();if(window.ResizeObserver)new ResizeObserver(f).observe(p);else p.classList.remove('nob'),e.remove();});
 function hubShow(v){const H=HUBS[v];if(!H)return;$('#v-'+v).classList.add('hubon');hubSt[v]=1;hubRender(v,true);pgTurn();}
 /* 7.2 : la page qui se tourne. Une seule feuille vierge pivote par-dessus la nouvelle page (transform seulement), vers la gauche si on avance dans le grimoire, vers la droite si on recule.
    pgTurn() est appelée après chaque navigation ; elle compare la page affichée à la précédente et ne fait rien si c’est la même. */
