@@ -1,6 +1,12 @@
 # Mémo technique « Ça mijote ! »
 
 ## ÉTAT ACTUEL (7.1 en officiel depuis le 22/12 ; refonte 3.0 du 19/12 puis ajouts listés ci-dessous, du plus récent au plus ancien) — à lire d’abord, le reste du fichier est l’historique
+- **8.0, la pièce du labo** (l’utilisateur trouvait le chaudron et son décor trop colorés à côté du bois et du cuivre) : on est dans l’atelier de grand-mère, et le monde se voit par une grande fenêtre ronde. Bloc entre `/*PIECE*/` et `/*FIN PIECE*/`.
+  - `ROO.fen(k)` fenêtre (monde `DEC.sc(k)` cadré par `RMV[k]` ; particules `#bg` et neige derrière la vitre ; monde 1 = nuit sur le village). `ROO.et/ca/so(k)` : étagère avec une peluche, cadre au mur, objet à côté des fioles. **Trois petits objets par monde, pas plus** : il veut une pièce « décorée légèrement sans surcharger ». `RMT` teinte légèrement le mur et le sol. Images `--mur` et `--sol` par `dev/table.py`.
+  - `roomFit()` place la fenêtre, le sol et les objets d’après l’écran, et cache un objet qui n’a pas la place (écrans courts). `t850` vérifie que rien ne se touche.
+  - **Plus de bûches ni de flammes sous le chaudron** : un réchaud de cuivre (`.chf`), hublot de la couleur `--fire` du chaudron, aiguille qui monte avec le turbo.
+  - Perchoirs, tapis et baquet du labo dans tous les mondes (`mobK` = 0) ; les supports propres à chaque monde (7.0) sont retirés, à reprendre dans l’historique du dépôt si besoin. La visite chez un voisin utilise la même pièce (`ROO.soc`).
+  - Retirés : `win1` à `win6`, `SFX`/`#scfx`, rayons `.ray`. Le labo affiche plus d’images par seconde qu’avant.
 - **8.0, cuivre, cuir, verre et bois** : tout l’habillage est dans le bloc CSS « 8.0 : cuivre, cuir, bois et verre » (fin de `/*GRIM*/`) : `--bcu` cuivre (action), `--bcr` cuir (le reste). **Plus de violet brillant ni d’objet moderne** : la fusée du turbo est un piment (`i-rocket`), la cible une cible de paille (`i-target`), les tickets des cartes (`i-cards`), les réglages une clé (`i-key`), les automates un balai enchanté (`HUV.gear`). L’utilisateur n’a pas aimé le soufflet de forge.
   - **Boutons de côté** : l’utilisateur les veut petits et sans chevauchement. 40 px (35 puis 32 si la hauteur manque), écarts calculés dans `sideFit` (penser au bouchon des fioles, 9 px). `t830` mesure les chevauchements sur 7 tailles d’écran.
   - **Sorts en fioles** : `FIOB` (5 formes), `fiole(i)` ; le liquide `.fli` suit `--p`. Pas de transition ni de filtre dessus : cela coûtait 1,5 ms par image.

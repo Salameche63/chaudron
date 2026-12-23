@@ -54,3 +54,27 @@ if '--ecrire' in sys.argv:
     m,n=re.subn(r'--tbl:url\("data:image/svg\+xml,[^"]*"\)',lambda _:'--tbl:url("data:image/svg+xml,'+u+'")',m);assert n==1,n
     open(p,'w',encoding='utf8').write(m)
 print(len(u),'caractères')
+# --mur : planches verticales du labo (tuile 220×300) ; --sol : dalles de pierre (tuile 184×56)
+random.seed(11)
+q=["<svg xmlns='http://www.w3.org/2000/svg' width='220' height='300'><rect width='220' height='300' fill='#4e2e1a'/>"]
+for i,c in enumerate(('#4a2b18','#553320','#472916','#50301c')):
+    x=i*55
+    q.append(f"<rect x='{x}' width='55' height='300' fill='{c}'/><path d='M{x+1} 0V300' stroke='#1a0c06' stroke-width='2.4'/><path d='M{x+3.6} 0V300' stroke='#8a5a34' stroke-width='1' opacity='.4'/>")
+    for k in range(4):
+        y=random.randint(8,240);xx=x+random.randint(12,46)
+        q.append(f"<path d='M{xx} {y}q{random.randint(-4,4)} 18 0 {random.randint(28,52)}' stroke='#1a0c06' fill='none' opacity='.4'/>")
+    y=random.randint(40,250);q.append(f"<ellipse cx='{x+random.randint(18,40)}' cy='{y}' rx='3.4' ry='5.4' fill='#2a150a' opacity='.5'/>")
+q.append("</svg>")
+o=["<svg xmlns='http://www.w3.org/2000/svg' width='184' height='56'><rect width='184' height='56' fill='#1f130c'/>"]
+for r_,(y,dx) in enumerate(((0,0),(28,-46))):
+    for k in range(3):
+        c=('#6e5640','#7a6048','#665039','#745b44')[(k+r_*2)%4]
+        o.append(f"<rect x='{dx+k*92+1.2}' y='{y+1.2}' width='89.6' height='25.6' rx='4' fill='{c}'/><path d='M{dx+k*92+7} {y+3.6}h76' stroke='#b89878' stroke-width='1.3' opacity='.4' stroke-linecap='round'/>")
+o.append("</svg>")
+enc=lambda t:t.replace('%','%25').replace('#','%23').replace('<','%3C').replace('>','%3E')
+if '--ecrire' in sys.argv:
+    m=open(p,encoding='utf8').read()
+    for nom,t in (('mur',q),('sol',o)):
+        m,n=re.subn(r'--'+nom+r':url\("data:image/svg\+xml,[^"]*"\)',lambda _:'--'+nom+':url("data:image/svg+xml,'+enc(''.join(t))+'")',m);assert n==1,(nom,n)
+    open(p,'w',encoding='utf8').write(m)
+print(len(enc(''.join(q))),len(enc(''.join(o))),'caractères (mur, sol)')
