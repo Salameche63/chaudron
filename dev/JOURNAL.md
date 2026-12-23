@@ -449,3 +449,7 @@
   | 3 (sans herbier) | 2,9 | 4,9 | 7,9 | 13,5 | 18,8 | 34,5 |
   Le Palais et le Néant arrivent 4 à 7 jours plus tôt que visé (28 et 38), avec ou sans herbier : l’herbier n’en est pas la cause. À proposer (rééquilibrage, pas fait d’office). Peut-être l’effet de Noël (la simulation tourne à la date du jour), à vérifier.
 - Rien corrigé, bêta inchangée.
+
+## 2026-12-23 (matin, avec l’utilisateur) — bêta 8.0 retouchée
+- « J’aime pas trop les notes écrites au stylo » : notes de grand-mère retirées, énigmes présentées sur un petit papier scellé de cire rouge, plus aucune police manuscrite. Officiel inchangé (7.1).
+- Il demande des idées pour harmoniser sur le thème chaudron, grimoire, fioles : maquette proposée (sorts en fioles qui se remplissent, tubes de verre pour les barres, plaques de cuivre et cuir pour les boutons, étagère en bas, objets modernes redessinés). En attente de son choix.
