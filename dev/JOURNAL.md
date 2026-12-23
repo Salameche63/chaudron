@@ -429,3 +429,11 @@
 - Au passage : la carte de joueur dépassait à droite sur l’écran de l’ami (nom des boss), corrigé.
 - Nouveau test `t810` : ouvre 17 pages et 20 fenêtres sur les deux écrans et mesure la lisibilité de chaque texte. 0 défaut avec la démo et 3 vraies parties. Fluidité mesurée avant/après : identique.
 - Relais : l’ami envoie maintenant en 7.0. Restent deux téléphones en 5.0 (`260c35m8`, `34rzb63b`) : garder l’ancienne clé.
+
+## 2026-12-23 (nuit, suite) — version 8.0 (bêta)
+- L’utilisateur a choisi les propositions 1 et 2 : finir le vieux grimoire (étiquettes d’apothicaire, page qui se tourne, notes de grand-mère) et les recettes secrètes.
+- Constat de départ : 689 objets inutilisés dans le sac de l’utilisateur, 4 740 chez son ami. Les expériences et les infusions leur donnent un usage.
+- Contenu : 24 découvertes dessinées à l’encre, 24 énigmes, 9 ratés, 34 notes de grand-mère, un succès « Botaniste ». La 8.0 contient aussi le vieux grimoire de la 7.2, jamais sorti en officiel.
+- Nouveau test `t820` ; il a trouvé deux défauts corrigés avant la bêta : une sauvegarde abîmée bloquait le lancement, et le bonus d’une infusion restait après sa fin.
+- Équilibrage : chaque découverte donnait 5 points d’alchimie, ce qui faisait gagner presque un jour par monde à un gros joueur. Retirés (la découverte garde +0,5 % de gains et 3 perles). Détail des simulations dans NOTES.
+- Batterie complète bonne avant ce dernier retrait ; après, contrôles ciblés seulement (`t810`, `t820`, points, sauvegardes). Officiel inchangé (7.1).

@@ -63,7 +63,19 @@ def bords(n=660,s=66):
     pr=np.minimum(np.minimum(X,n-1-X),np.minimum(Y,n-1-Y));k=np.clip((64-pr)/27,0,1);a=a*k*k*(3-2*k)*(pr<66)+a*0 # se fond dans le grain, posé dessous à partir de 11 px
     A=a+om*(1-a)*(k>=1);C=im*(a/np.maximum(A,1e-4))[...,None]+np.array([26,8,14],np.float32)*(1-a/np.maximum(A,1e-4))[...,None]
     out=np.dstack([np.clip(C,0,255),np.clip(A,0,1)*255]).astype(np.uint8);out[s+2:n-s-2,s+2:n-s-2]=0;return out
-G=ecrit('grain',grain(),66);B=ecrit('bords',bords(),70)
+def etiquette(n=240,s=54):
+    """étiquette d'apothicaire : coins creusés, double filet imprimé, papier bruni au bord ; les côtés sont droits (étirés sans défaut)"""
+    k=4;N=n*k;Y,X=np.mgrid[0:N,0:N].astype(np.float32);X=(X+.5)/k;Y=(Y+.5)/k;x=np.minimum(X,n-X);y=np.minimum(Y,n-Y);m=4.;R=20.
+    def bord(e,rr):return np.minimum(np.minimum(x-m-e,y-m-e),np.hypot(x-m,y-m)-rr)       # distance au bord, creusé d'un quart de cercle à chaque coin
+    d=bord(0,R);a=np.clip(d*k+.5,0,1);f1=bord(6.5,R+6.5);f2=bord(12.5,R+12.5)
+    im=np.ones((N,N,3),np.float32)*BASE;nz=np.zeros((N,N),np.float32)
+    im=melange(im,(150,98,46),np.clip(1-d/22,0,1)**1.4*.5);im=melange(im,(92,52,20),np.clip(1-d/4,0,1)*.6)
+    t1=np.clip(1.9-np.abs(f1),0,1);t2=np.clip(1.1-np.abs(f2),0,1);im=melange(im,(74,40,16),t1*.9);im=melange(im,(74,40,16),t2*.8)
+    pr=np.minimum(x,y);fo=np.clip((50-pr)/22,0,1);fo=fo*fo*(3-2*fo);al=a*np.maximum(fo,np.maximum(t1*.9,t2*.8)*(pr<50))
+    omb=cv2.GaussianBlur(a,(0,0),2.6*k);omb=np.roll(omb,int(2.4*k),0);om=np.clip(omb*.7,0,1)*(1-a)
+    A=al+om*(1-al);C=im*(al/np.maximum(A,1e-4))[...,None]+np.array([22,8,12],np.float32)*(1-al/np.maximum(A,1e-4))[...,None]
+    out=np.dstack([C,A*255]);out=cv2.resize(out,(n,n),interpolation=cv2.INTER_AREA);out=np.clip(out,0,255).astype(np.uint8);out[s:n-s,s:n-s]=0;return out
+G=ecrit('grain',grain(),66);B=ecrit('bords',bords(),70);E=ecrit('etiquette',etiquette(),82)
 if '--ecrire' in sys.argv:
     p=R+'/master.txt';s=open(p,encoding='utf8').read();i=s.index('/*PAPIER*/')+len('/*PAPIER*/');j=s.index('/*FIN PAPIER*/')
-    s=s[:i]+':root{--pap:'+G+';--bor:'+B+'}'+s[j:];open(p,'w',encoding='utf8').write(s);print('écrit dans le master')
+    s=s[:i]+':root{--pap:'+G+';--bor:'+B+';--eti:'+E+'}'+s[j:];open(p,'w',encoding='utf8').write(s);print('écrit dans le master')
