@@ -452,4 +452,7 @@
 
 ## 2026-12-23 (matin, avec l’utilisateur) — bêta 8.0 retouchée
 - « J’aime pas trop les notes écrites au stylo » : notes de grand-mère retirées, énigmes présentées sur un petit papier scellé de cire rouge, plus aucune police manuscrite. Officiel inchangé (7.1).
-- Il demande des idées pour harmoniser sur le thème chaudron, grimoire, fioles : maquette proposée (sorts en fioles qui se remplissent, tubes de verre pour les barres, plaques de cuivre et cuir pour les boutons, étagère en bas, objets modernes redessinés). En attente de son choix.
+- Il demande des idées pour harmoniser sur le thème chaudron, grimoire, fioles : maquette proposée (sorts en fioles qui se remplissent, tubes de verre pour les barres, plaques de cuivre et cuir pour les boutons, étagère en bas, objets modernes redessinés). Il a tout aimé, sauf le soufflet de forge et les boutons de côté trop gros.
+- Fait dans la foulée, toujours sur la bêta 8.0 : sorts en fioles, jauges en verre, boutons de cuivre et de cuir, étagère en bas, petits médaillons sur les côtés, piment à la place de la fusée, table d’alchimiste derrière les pages, bocaux, roue en vieux bois, petits bruits d’atelier. Nouveau test `t830`.
+- Défaut ancien corrigé au passage : la fiche d’un familier dépassait en haut de l’écran sur certains Android (bouton « Fermer » coupé) ; elle défile maintenant.
+

@@ -1,0 +1,56 @@
+# Fond des pages (hors labo) : la table d'alchimiste, une image SVG fixe rangée dans la variable CSS --tbl du master.
+# python3 dev/table.py            -> écrit /tmp/table.svg pour la regarder
+# python3 dev/table.py --ecrire   -> remplace --tbl dans dev/master.txt
+import os,re,sys
+import random
+random.seed(7)
+o=[]
+A=o.append
+A("<rect width='440' height='956' fill='#1d0f0a'/>")
+# mur de planches
+A("<linearGradient id='w' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#24130c'/><stop offset='1' stop-color='#4a2a17'/></linearGradient><linearGradient id='t' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#7d4c26'/><stop offset='.25' stop-color='#5b3419'/><stop offset='1' stop-color='#2c170b'/></linearGradient><radialGradient id='g'><stop offset='0' stop-color='#ffc565' stop-opacity='.55'/><stop offset='.45' stop-color='#ff9c3a' stop-opacity='.2'/><stop offset='1' stop-color='#ff9c3a' stop-opacity='0'/></radialGradient>")
+A("<rect width='440' height='226' fill='url(#w)'/>")
+for x in range(-10,450,55):
+    A(f"<path d='M{x} 0V226' stroke='#150a05' stroke-width='2.4'/><path d='M{x+3} 0V226' stroke='#6b4122' stroke-width='1' opacity='.4'/>")
+    for k in range(3):
+        y=random.randint(8,210);xx=x+random.randint(12,44)
+        A(f"<path d='M{xx} {y}q{random.randint(-3,3)} 14 0 {random.randint(24,44)}' stroke='#150a05' stroke-width='1' fill='none' opacity='.5'/>")
+# herbes séchées pendues au plafond
+def herbe(x,n,c,l):
+    A(f"<path d='M{x} -4V{n}' stroke='#a07a48' stroke-width='1.6'/>")
+    for i in range(7):
+        a=(i-3)*l*.17
+        A(f"<path d='M{x} {n}Q{x+a*.5:.0f} {n+l*.5:.0f} {x+a:.0f} {n+l}' stroke='{c}' stroke-width='3.4' stroke-linecap='round' fill='none'/>")
+        A(f"<circle cx='{x+a:.0f}' cy='{n+l}' r='2.6' fill='{c}'/>")
+    A(f"<path d='M{x-4} {n+1}h8' stroke='#c9a060' stroke-width='3.4' stroke-linecap='round'/>")
+A("<g opacity='.42'>")
+herbe(326,3,'#8a7a3c',30);herbe(344,8,'#8a5f7c',34)
+A("</g>")
+# étagère et bocaux, derrière la plaque et les onglets
+A("<path d='M0 214H440V226H0Z' fill='#6b4020'/><path d='M0 215H440' stroke='#a87040' stroke-width='1.4'/>")
+def bocal(x,c,h=44,w=30):
+    y=214
+    A(f"<path d='M{x-w/2} {y-h+8}q0-6 5-8h{w-10}q5 2 5 8V{y-3}q0 3-3 3h-{w-6}q-3 0-3-3Z' fill='#cfe2ee' fill-opacity='.14' stroke='#dcecf6' stroke-opacity='.5' stroke-width='1.6'/><path d='M{x-w/2+2.5} {y-h*.55}h{w-5}V{y-2.5}h-{w-5}Z' fill='{c}' opacity='.75'/><path d='M{x-w/2+4} {y-h-6}h{w-8}v7h-{w-8}Z' fill='#b07a40' stroke='#2a1408' stroke-width='1.2'/><path d='M{x-w/2+5} {y-h+10}v{h*.45:.0f}' stroke='#fff' stroke-width='2' stroke-linecap='round' opacity='.35'/>")
+def fio(x,c):
+    y=214
+    A(f"<path d='M{x-4} {y-46}v15l-11 24q-1 7 5 7h20q6 0 5-7l-11-24v-15Z' fill='#cfe2ee' fill-opacity='.14' stroke='#dcecf6' stroke-opacity='.5' stroke-width='1.6'/><path d='M{x-9} {y-19}h18l5 12q0 5-3 5h-22q-3 0-3-5Z' fill='{c}' opacity='.8'/><path d='M{x-4.5} {y-52}h9v7h-9Z' fill='#b07a40' stroke='#2a1408' stroke-width='1.2'/>")
+bocal(26,'#7a4a9a',52,34);fio(64,'#3f9a6a');bocal(100,'#c0702a',38,28);bocal(338,'#4a8a4a',40,30);fio(376,'#b8405e');bocal(412,'#c89a3a',54,34)
+# la table
+A("<path d='M0 226H440V956H0Z' fill='url(#t)'/><path d='M0 227H440' stroke='#c08850' stroke-width='2'/>")
+for y in (300,392,500,622,760,880):
+    A(f"<path d='M0 {y}H440' stroke='#1c0d05' stroke-width='2.6'/><path d='M0 {y+2.4}H440' stroke='#8a5a30' stroke-width='1' opacity='.4'/>")
+for i in range(26):
+    y=random.randint(236,940);x=random.choice([random.randint(-20,30),random.randint(380,430)])
+    A(f"<path d='M{x} {y}q{random.randint(16,34)} {random.randint(-4,4)} {random.randint(40,70)} 0' stroke='#1c0d05' stroke-width='1.1' fill='none' opacity='.45'/>")
+A("<ellipse cx='220' cy='590' rx='330' ry='420' fill='url(#g)' opacity='.35'/>")
+# deux bougies
+for x,h in ((20,30),(421,24)):
+    A(f"<circle cx='{x}' cy='{186-h}' r='92' fill='url(#g)'/>")
+svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 956' preserveAspectRatio='xMidYMin slice'>"+''.join(o)+"</svg>"
+u=svg.replace('%','%25').replace('#','%23').replace('<','%3C').replace('>','%3E')
+open('/tmp/table.svg','w').write(svg)
+if '--ecrire' in sys.argv:
+    p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'master.txt');m=open(p,encoding='utf8').read()
+    m,n=re.subn(r'--tbl:url\("data:image/svg\+xml,[^"]*"\)',lambda _:'--tbl:url("data:image/svg+xml,'+u+'")',m);assert n==1,n
+    open(p,'w',encoding='utf8').write(m)
+print(len(u),'caractères')
