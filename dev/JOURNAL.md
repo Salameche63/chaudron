@@ -423,3 +423,9 @@
 - 23h50 : l’utilisateur demande d’envoyer la lettre sans que cela compte comme une mise à jour. L’ajout (`p0` à `p5`, une ligne) est donc parti en officiel **sous le numéro 7.1**, sans note de version ; cache `chaudron-v65` ; lettre visible par tous jusqu’au 21/01. Vérifié au doigt avec les 4 dernières parties : +10 perles divines, une seule fois, aucune erreur.
 - Le numéro interne 121 (« 7.2 ») a existé quelques minutes sur la bêta : **la prochaine version prendra `VER=122`, `VERS='7.2'`**, pour que sa note s’affiche aussi sur la bêta.
 - Pour tester une fenêtre `pgBox`, utiliser de vrais appuis (`touchscreen.tap`) : elle ignore exprès les `click()` sans appui.
+
+## 2026-12-23 (nuit) — version 7.2 (bêta)
+- Demande de l’utilisateur : le style « page de grimoire » lui plaît beaucoup mais fait « papier trop neuf », et les menus Ascension et Familiers restaient dans un style « astre ». Tout harmonisé : vieux papier (fibres, taches, bords brûlés) sur toutes les pages et 25 fenêtres, menus Ascension et Familiers illustrés, reliure en cuir, signets, encre rouge pour les titres. Rien ne change dans les règles, les prix ni les sauvegardes.
+- Au passage : la carte de joueur dépassait à droite sur l’écran de l’ami (nom des boss), corrigé.
+- Nouveau test `t810` : ouvre 17 pages et 20 fenêtres sur les deux écrans et mesure la lisibilité de chaque texte. 0 défaut avec la démo et 3 vraies parties. Fluidité mesurée avant/après : identique.
+- Relais : l’ami envoie maintenant en 7.0. Restent deux téléphones en 5.0 (`260c35m8`, `34rzb63b`) : garder l’ancienne clé.
