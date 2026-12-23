@@ -1,0 +1,23 @@
+// 8.0 : objets du labo redessinés, cadres par forme, Noël à l'ancienne. node t870.js [sauvegarde.json]
+const {chromium}=require('playwright');const fs=require('fs');let ko=0;const ok=(n,c,d)=>{if(!c){ko++;console.log('KO ',n,JSON.stringify(d));}else console.log('ok ',n);};
+(async()=>{const b=await chromium.launch();
+for(const [w,h] of [[440,796],[360,697]]){const c=await b.newContext({viewport:{width:w,height:h},hasTouch:true,isMobile:true}),p=await c.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));
+ const E=x=>p.evaluate(c=>__E(c),x);if(process.argv[2]){const s=JSON.parse(fs.readFileSync(process.argv[2]));s.t=Date.now();s.gz=999;s.pnv=999;s.cr={};await p.addInitScript(x=>localStorage.setItem('chaudron-v2',x),JSON.stringify(s));}
+ await p.goto('file:///tmp/test'+(process.argv[2]?'':'s')+'.html');await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('splash')?.remove());await p.waitForTimeout(1500);
+ const net="document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));S.uln=[];S.mute=true;try{dq.length=0;discHide()}catch(e){};";await E(net+"setView('labo');0");
+ /* dessins */
+ const D=JSON.parse(await E("JSON.stringify(G.map((g,i)=>{if(i===0)return {i,ok:spoonSVG(0).length>800,g:[],n:1};const y=document.getElementById('i-'+g.ic);if(!y)return {i,ok:false,g:[],n:1};const t=y.innerHTML,ids=[...new Set([...t.matchAll(/url\\(#([\\w-]+)\\)/g)].map(m=>m[1]))];return {i,ok:t.length>600&&!/NaN|undefined/.test(t),g:ids.filter(x=>!document.getElementById(x)),n:document.querySelectorAll('[id=\"i-'+g.ic+'\"]').length};}))"));
+ ok('20 objets dessinés',D.length===20&&D.every(x=>x.ok||x.i===3),D.filter(x=>!x.ok));/* 3 : l’ancienne flamme, retirée du jeu */ok('dégradés présents, pas de doublon',D.every(x=>!x.g.length&&x.n===1),D.filter(x=>x.g.length||x.n!==1));
+ ok('cuillère : 15 allures différentes',await E("new Set([...Array(15)].map((_,t)=>spoonSVG(t))).size===15"));ok('cadres : 15 formes complètes',await E("TIER.length===15&&TIER.every(t=>t.c&&t.m&&t.bg&&t.gl>=0)&&new Set(TIER.map(t=>t.bg)).size===15"));
+ /* liste, en une et deux colonnes : cadre et dessin entiers, texte non caché */
+ for(const m of [0,1]){await E("S.lv=S.lv.map((x,i)=>[1200,900,790,650,560,450,350,260,170,110,70,30,12,900,800,700,600,500,320,240][i]);S.cmp="+m+";applyCmp();render();0");await E(net+'0');await p.waitForTimeout(250);
+  const r=await p.evaluate(()=>[...document.querySelectorAll('#shop .up')].filter(u=>u.offsetHeight).map(u=>{const q=e=>e.getBoundingClientRect(),z=q(u.querySelector('.badge')),i=q(u.querySelector('.badge>svg:not(.emb)')),n=q(u.querySelector('.nm')),k=q(u);return {b:z.width>=38&&Math.abs(z.width-z.height)<1,i:i.left>=z.left-1&&i.right<=z.right+1&&i.top>=z.top-1&&i.bottom<=z.bottom+1,t:n.left>=z.right-1,d:i.width>=26,s:z.left>=k.left-3};}));
+  ok('liste '+(m?'2 colonnes':'1 colonne')+' : '+r.length+' objets bien cadrés',r.length>0&&r.every(x=>x.b&&x.i&&x.t&&x.d&&x.s),r.filter(x=>!(x.b&&x.i&&x.t&&x.d&&x.s)).slice(0,3));}
+ /* Noël */
+ await E("S.nxX=Date.now()+36e5;_nxT=0;nxS();for(const k in UL)S.ul[UL[k].k||k]=1;nxDress();0");if(await E('nxOn()')){
+  ok('dessins de Noël complets',await E("[...Array(13)].every((_,n)=>{const t=NXD.tree(Math.min(12,n),n===12);return t.length>20000&&!/NaN|undefined/.test(t)&&!/2a1746/.test(t);})&&NXP.every((c,i)=>[0,1].every(o=>{const t=NXD.gift(i,c[0],c[1],o,i===3);return t.length>900&&!/NaN|undefined/.test(t);}))&&[NXD.garl(),NXD.pot(),NXD.sleigh(),NXD.para(0),NXD.para(1)].every(t=>t.length>900&&!/NaN|undefined|2a1746/.test(t))&&NXD.OR.length===12"));
+  await E("nxS().g=400;nxS().n=5;nxShow();0");await p.waitForTimeout(600);
+  const g=await p.evaluate(()=>{const q=s=>document.querySelector(s).getBoundingClientRect(),L=[...document.querySelectorAll('.nxg button')].map(e=>e.getBoundingClientRect()),T=[...document.querySelectorAll('.nxg button')].map(e=>[e.querySelector('svg').getBoundingClientRect(),e.querySelector('small').getBoundingClientRect(),e.getBoundingClientRect()]);const ids=[...document.querySelector('#nxs').innerHTML.matchAll(/url\(#([\w-]+)\)/g)].map(m=>m[1]).filter(x=>!document.getElementById(x));return {n:L.length,in:L.every(r=>r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight),case:T.every(([s,m,r])=>s.top>=r.top-1&&m.bottom<=r.bottom+1&&m.top>=s.bottom-4),scene:q('#nxs').height>innerHeight*.35,ids};});
+  ok('page du sapin : 12 cases entières, scène assez grande, dégradés présents',g.n===12&&g.in&&g.case&&g.scene&&!g.ids.length,g);await E(net+'0');}
+ if(errs.length){ko++;console.log(errs);}await c.close();}
+console.log('échecs',ko);console.log(ko?'!! échec':'[]');await b.close();})();
