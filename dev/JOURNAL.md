@@ -437,3 +437,15 @@
 - Nouveau test `t820` ; il a trouvé deux défauts corrigés avant la bêta : une sauvegarde abîmée bloquait le lancement, et le bonus d’une infusion restait après sa fin.
 - Équilibrage : chaque découverte donnait 5 points d’alchimie, ce qui faisait gagner presque un jour par monde à un gros joueur. Retirés (la découverte garde +0,5 % de gains et 3 perles). Détail des simulations dans NOTES.
 - Batterie complète bonne avant ce dernier retrait ; après, contrôles ciblés seulement (`t810`, `t820`, points, sauvegardes). Officiel inchangé (7.1).
+
+## 2026-12-23 (matin) — passage quotidien
+- Parties : l’utilisateur (7.1) est arrivé aux Abysses au jour 7 (grade 7) ; l’ami (7.0) est au Cosmos (grade 8, jour 7) ; `260c35m8` (Forêt, grade 5) et `34rzb63b` (Labo, grade 1) toujours en 5.0, rien de neuf. Aucune erreur JS récente (seulement celles du 18/12 chez l’ami, déjà connues, ancienne version). Pas de valeur aberrante.
+- Batterie complète sur la bêta 8.0 : « BILAN : tout est bon » (57 tests). Les appels au relais sont refusés depuis le passage automatique (réseau limité) : sans effet sur les résultats.
+- Simulations joueur normal (8.0), arrivée dans chaque monde, en jours : 
+  | Partie | Forêt | Volcan | Abysses | Cosmos | Palais | Néant |
+  |---|---|---|---|---|---|---|
+  | 1 | 2,5 | 4,8 | 7,5 | 12,9 | 20,8 | 32,5 |
+  | 2 | 3,5 | 6,5 | 8,5 | 14,5 | 20,5 | 30,8 |
+  | 3 (sans herbier) | 2,9 | 4,9 | 7,9 | 13,5 | 18,8 | 34,5 |
+  Le Palais et le Néant arrivent 4 à 7 jours plus tôt que visé (28 et 38), avec ou sans herbier : l’herbier n’en est pas la cause. À proposer (rééquilibrage, pas fait d’office). Peut-être l’effet de Noël (la simulation tourne à la date du jour), à vérifier.
+- Rien corrigé, bêta inchangée.
