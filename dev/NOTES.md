@@ -1,6 +1,12 @@
 # Mémo technique « Ça mijote ! »
 
 ## ÉTAT ACTUEL (7.1 en officiel depuis le 22/12 ; refonte 3.0 du 19/12 puis ajouts listés ci-dessous, du plus récent au plus ancien) — à lire d’abord, le reste du fichier est l’historique
+- **8.0, les chaudrons en vraie matière** (l’utilisateur : « le seul truc qui dénote c’est le chaudron lui-même ») : les 20 skins et le chaudron de départ sont redessinés, chacun garde son identité. Bloc entre `/*CHAUDRONS*/` et `/*FIN CHAUDRONS*/`.
+  - `CV` = outils. Le ventre est une surface ronde : `CV.p(angle −90…90, hauteur 84…178)` donne un point dessus ; bandes, pierres, planches et écailles se dessinent avec `pat`/`arc`/`ln` et suivent la rondeur. Ordre d’un dessin : `feet` + ventre `BL` + `clip(matière)` + `vol()` (ombres et reflets) + `out()` + `rings` ou motifs + `lip()` (bord épais) ; `front` = ce qui passe devant le breuvage (`bord(n, dessin)` pose des perles ou clous sur le bord).
+  - **Nouveau skin** : une ligne `mk(index, graine, ()=>({liq, back, front}))` **à la fin** de la liste, même index que `SKINS`. Contour brun `O`, couleurs un peu sourdes, 160 morceaux au plus. Tout dégradé va dans `CV.DEF` (posé dans `#cvd`, commun à la page), jamais dans le dessin : sinon il disparaît quand le labo est caché.
+  - `ART.dep[0..3]` : quatre allures du chaudron de départ selon le palier du pouce (`depT()`). Les dessins sont fabriqués à la demande.
+  - `#pb` = trois calques : ventre (`#pa`, fixe), breuvage (`svg.body`, le seul qui bouge), devant (`#pf`). C’est `#pb` qui s’écrase sous le doigt. Mesuré : 55 → 83 images par seconde au repos en effets réduits, 80 → 100 en tapant ; pareil en « tous les effets ».
+  - Collection : vignettes sur fond de bois au lieu du violet. Test `t860`.
 - **8.0, la pièce du labo** (l’utilisateur trouvait le chaudron et son décor trop colorés à côté du bois et du cuivre) : on est dans l’atelier de grand-mère, et le monde se voit par une grande fenêtre ronde. Bloc entre `/*PIECE*/` et `/*FIN PIECE*/`.
   - `ROO.fen(k)` fenêtre (monde `DEC.sc(k)` cadré par `RMV[k]` ; particules `#bg` et neige derrière la vitre ; monde 1 = nuit sur le village). `ROO.et/ca/so(k)` : étagère avec une peluche, cadre au mur, objet à côté des fioles. **Trois petits objets par monde, pas plus** : il veut une pièce « décorée légèrement sans surcharger ». `RMT` teinte légèrement le mur et le sol. Images `--mur` et `--sol` par `dev/table.py`.
   - `roomFit()` place la fenêtre, le sol et les objets d’après l’écran, et cache un objet qui n’a pas la place (écrans courts). `t850` vérifie que rien ne se touche.
