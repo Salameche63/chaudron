@@ -33,7 +33,7 @@ Nom d’auteur affiché : **Pandakoda** (en un seul mot), « Tous droits réserv
 6. Ajouter une entrée datée à `dev/JOURNAL.md`, commit/push.
 7. Terminer par un rapport court en français pour l'utilisateur : ce qui a été vu, corrigé (sur la bêta), proposé. S'il n'y a rien de notable, le dire en 2 lignes.
 
-## À savoir avant de toucher au code (mis à jour le 22/12/2026, version 7.1 en officiel — l’état détaillé est en tête de `dev/NOTES.md`, l’historique dans `dev/JOURNAL.md`)
+## À savoir avant de toucher au code (mis à jour le 23/12/2026, version 8.0 en officiel — l’état détaillé est en tête de `dev/NOTES.md`, l’historique dans `dev/JOURNAL.md`)
 - Joueurs : l’utilisateur (« Salameche », id `2tu314g2`, iPhone 17 Pro Max : 440×796 dans Safari, 440×956 en appli dont 62 points réservés en haut et 34 en bas) et son ami (« Monsterchaps », id `scx8xito`, Android ≈ 360×697). Toujours vérifier l’affichage sur ces deux tailles (captures Playwright).
 - Les listes indexées par position ne s’allongent **qu’à la fin** (sinon les sauvegardes se décalent) : `G` (objets, `S.lv`/`S.en`), `P` (familiers, `S.pt`…), `SKINS` + `ART` (même index), `CHL`, `FUS`, `DUO`, `UL`.
 - Un changement d’équilibrage se vérifie avec la simulation (`dev/sim`, voir NOTES) : un joueur normal (`sessions [[12,12.75],[20,20.75]]`) et un gros joueur (`[[13,15],[21,23]]`, `dt:4`). Les parties simulées varient beaucoup : en lancer 2 si un résultat surprend.
