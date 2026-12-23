@@ -78,3 +78,34 @@ if '--ecrire' in sys.argv:
         m,n=re.subn(r'--'+nom+r':url\("data:image/svg\+xml,[^"]*"\)',lambda _:'--'+nom+':url("data:image/svg+xml,'+enc(''.join(t))+'")',m);assert n==1,(nom,n)
     open(p,'w',encoding='utf8').write(m)
 print(len(enc(''.join(q))),len(enc(''.join(o))),'caractères (mur, sol)')
+# menu du bas : --chv petit chevalet, --cho le même éclairé (onglet ouvert), --tab dessus de table vu de haut
+def chevalet(on):
+    K="#2d1506";f,p0,p1=("#f2c063","#fffbe6","#ffe2a0") if on else ("#b97f45","#f3e4bd","#d3b679")
+    j=lambda d,w=5.4:f"<path d='{d}' stroke='{K}' stroke-width='{w+3}' stroke-linecap='round'/><path d='{d}' stroke='#a56a36' stroke-width='{w}' stroke-linecap='round'/>"
+    h=lambda d:f"<path d='{d}' stroke='#e0ac6c' stroke-width='1.3' stroke-linecap='round' opacity='.8'/>"
+    return ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 80'><radialGradient id='p' cx='.5' cy='.42' r='.72'><stop offset='0' stop-color='"+p0+"'/><stop offset='1' stop-color='"+p1+"'/></radialGradient><linearGradient id='b' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#dba468'/><stop offset='.3' stop-color='#a86c38'/><stop offset='1' stop-color='#6e4120'/></linearGradient>"
+     # ombres sur la table
+     "<g fill='#120601' opacity='.42'><ellipse cx='45' cy='75.500' rx='34' ry='3.400'/><ellipse cx='17' cy='76' rx='7' ry='2.400'/><ellipse cx='69' cy='76' rx='7' ry='2.400'/></g>"
+     # pied arrière, puis les deux pieds avant
+     "<path d='M42 10V66' stroke='#2d1506' stroke-width='6.500' stroke-linecap='round'/><path d='M42 10V66' stroke='#5c3719' stroke-width='3.600' stroke-linecap='round'/>"
+     +j('M37 6L18 74')+j('M47 6L66 74')+h('M35.500 8L17 73.500')+h('M45.500 8L64.500 73.500')
+     +f"<rect x='34' y='1.500' width='16' height='7' rx='3' fill='url(#b)' stroke='{K}' stroke-width='1.700'/>"
+     # tableau : cadre, feuille
+     +f"<rect x='15' y='7.500' width='54' height='43.500' rx='4' fill='{f}' stroke='{K}' stroke-width='1.900'/><path d='M18 9.700H66' stroke='#fff0c8' stroke-width='1.200' stroke-linecap='round' opacity='.7'/><rect x='18.700' y='11.200' width='46.600' height='37' rx='2' fill='url(#p)' stroke='{K}' stroke-width='1.100'/>"
+     +f"<path d='M20 45.500q8-2.500 14 0M50 13.500q7 2 13 .4' stroke='#8a5a24' stroke-width='.9' fill='none' opacity='.35'/>"
+     # tablette qui porte le tableau
+     +f"<rect x='9.500' y='49.500' width='65' height='6.500' rx='2.400' fill='url(#b)' stroke='{K}' stroke-width='1.800'/><path d='M12.500 51.500H71.500' stroke='#ffe0b0' stroke-width='1.100' stroke-linecap='round' opacity='.75'/></svg>")
+tab=["<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 40' preserveAspectRatio='none'><linearGradient id='t' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#6a4122'/><stop offset='1' stop-color='#a56d3c'/></linearGradient><rect width='440' height='40' fill='url(#t)'/>"]
+for i in range(-7,8):
+    tab.append(f"<path d='M{220+i*38} 0L{220+i*58} 40' stroke='#2d1506' stroke-width='1.500' opacity='.55'/><path d='M{221.5+i*38} 0L{221.8+i*58} 40' stroke='#e0ac6c' stroke-width='.8' opacity='.4'/>")
+random.seed(5)
+for i in range(16):
+    a=random.uniform(-6,6);y=random.randint(4,24);l=random.randint(8,14);X=lambda v:220+a*(38+20*v/40)
+    tab.append(f"<path d='M{X(y):.0f} {y}L{X(y+l):.0f} {y+l}' stroke='#3a1c0a' stroke-width='1' opacity='.35'/>")
+tab.append("</svg>")
+if '--ecrire' in sys.argv:
+    m=open(p,encoding='utf8').read()
+    for nom,t in (('chv',chevalet(0)),('cho',chevalet(1)),('tab',''.join(tab))):
+        m,n=re.subn(r'--'+nom+r':url\("data:image/svg\+xml,[^"]*"\)',lambda _:'--'+nom+':url("data:image/svg+xml,'+enc(t)+'")',m);assert n==1,(nom,n)
+    open(p,'w',encoding='utf8').write(m)
+print(len(enc(chevalet(0))),len(enc(''.join(tab))),'caractères (chevalet, dessus de table)')
