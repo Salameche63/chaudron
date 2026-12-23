@@ -1385,16 +1385,23 @@ nav button.dot::after{background:#ffc24d;box-shadow:0 0 0 1.5px #271330,0 0 7px 
 :is(.gsum>i,.rbcard .bar2,#goal i,.q i,.ac i,.xc>i,.pap .sk i,.qi i,.pap .bar2,.pap .bhp,.pap .pcmb,.pap .enp,.cbl i,.par i,.paq i,.grtt i,.spcc i,.ord i,.qm i,.fts i,.pap .pgb)>b{border-radius:0;box-shadow:inset 0 2px 0 rgba(255,255,255,.42),inset 0 -2px 0 rgba(0,0,0,.2)}
 .gsum>i,.rbcard .bar2{border-color:var(--cu1);background:rgba(0,0,0,.42);box-shadow:inset 0 0 0 1.1px rgba(255,225,170,.22)}
 /* fioles des sortilèges */
-.spb,.spb.rbw,.spb.rdy,.spb.act,.spb.au,.spb.rbw.act,.spb.rbw.rdy{width:52px;height:52px;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
-.spb.rbw,.spb.rbw.act,.spb.rbw.cd{animation:none}.spb.rbw.rdy{animation:wig 3.2s ease-in-out infinite}.lite .spb.rbw.rdy{animation:none}
-.spb::after,.spb.cd::before{display:none}.spb.cd>span{filter:none}
-.fio{position:absolute;left:-1px;top:-9px;width:54px;height:62px}.fsv{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.spb,.spb.rbw,.spb.rdy,.spb.act,.spb.au,.spb.rbw.act,.spb.rbw.rdy{width:52px;height:60px;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;animation:none}
+.spb::after{display:none}.spb.cd>span{filter:none}
+/* ombre et reflet du liquide sur le bois : la fiole est posée, elle ne flotte pas */
+.spb::before,.spb.cd::before{content:'';display:block;position:absolute;z-index:0;inset:auto -2px 5px;height:13px;border-radius:50%;background:radial-gradient(closest-side,rgba(24,8,0,.72) 40%,transparent),radial-gradient(closest-side,color-mix(in srgb,var(--tc) 60%,transparent),transparent)}
+.fio{position:absolute;left:-1px;bottom:10px;width:54px;height:62px;transform:scale(.9);transform-origin:50% 59.500px}.spb.rdy .fio{animation:wigf 3.200s ease-in-out infinite}.lite .spb.rdy .fio{animation:none}
+@keyframes wigf{0%,84%,100%{transform:scale(.9)}86%{transform:scale(.9) rotate(-6deg)}88%{transform:scale(.9) rotate(5deg)}90%{transform:scale(.9) rotate(-4deg)}92%{transform:scale(.9) rotate(3deg)}94%{transform:scale(.9) rotate(-1.500deg)}}
+.fsv{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .fio>.ic{position:absolute;left:14px;top:29px;width:26px;height:26px}.fli{transform:translateY(calc(var(--p,0)*35px))}
-.fco{stroke:#eaf4ff;stroke-width:2.2;stroke-linejoin:round}.spb.rbw .fco{stroke:url(#gIr);stroke-width:2.8}.fha{opacity:0;transition:opacity .3s}.spb.rdy .fha{opacity:.8}.spb.act .fha{opacity:1}
+.fco{stroke:#dfeae6;stroke-opacity:.85;stroke-width:1.700;stroke-linejoin:round}.spb.rbw .fco{stroke:url(#gIr);stroke-opacity:.95;stroke-width:2}.fha{opacity:0;transition:opacity .3s}.spb.rdy .fha{opacity:.45}.spb.act .fha{opacity:.95}
 .fbo{transition:transform .22s cubic-bezier(.3,1.7,.6,1),opacity .2s}.spb.act .fbo{transform:translateY(-9px) rotate(9deg);opacity:0}
-.spb .cdt{bottom:-5px;z-index:3;border-radius:3px;background:linear-gradient(#f6e4b6,#dcbd80);color:#351a07;box-shadow:0 0 0 1px #7a4a1c;padding:0 5px;line-height:14px;font-size:11px}.spb .cdt:empty{display:none}
-.spb .sau{top:0;border-radius:3px;background:var(--bcu);color:#351a07;box-shadow:0 0 0 1px #6b3d10;font-size:7.5px;line-height:9.5px}
-.spb .slp{inset:-1px -1px -4px;border-radius:50%}
+/* étiquette clouée sur la tranche de la planche : parchemin, ou laiton si le sort se lance tout seul */
+.spq{position:absolute;z-index:3;left:50%;bottom:-6.500px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:3px;min-width:34px;height:12.500px;padding:0 7px;box-sizing:border-box;border-radius:2px;white-space:nowrap;color:#2d1506;background:radial-gradient(circle at 3.200px 50%,#2d1506 0 .9px,transparent 1.200px),radial-gradient(circle at calc(100% - 3.200px) 50%,#2d1506 0 .9px,transparent 1.200px),linear-gradient(#f8e8c0,#dcbf82);box-shadow:0 0 0 1.200px #2d1506,0 1.500px 2px rgba(10,4,0,.45)}
+.spb.au .spq{background:radial-gradient(circle at 3.200px 50%,#2d1506 0 .9px,transparent 1.200px),radial-gradient(circle at calc(100% - 3.200px) 50%,#2d1506 0 .9px,transparent 1.200px),linear-gradient(#ffeab0,#dda850 60%,#b27a30)}
+.spb .cdt{position:static;padding:0;margin:0;background:none;box-shadow:none;color:inherit;text-shadow:none;font-size:10.500px;font-weight:800;line-height:12.500px}.spb .cdt:empty{display:none}
+.spb .sau{display:none;position:static;transform:none;padding:0;background:none;box-shadow:none;color:inherit;font-size:9px;font-weight:800;letter-spacing:0;line-height:12.500px}.spb.au .sau{display:block}
+.spb .slp{inset:-6px -3px 2px;border-radius:50%}
+.spq{padding:0 5.500px;gap:2px}.spb .cdt{font-size:10px}.spb .sau{font-size:8.500px}
 /* boutons de côté : six médaillons de même taille, cerclés de cuivre, étiquette dessous sans rien toucher */
 .scol{gap:21px}
 .scol :is(#qb,#wb,#nxb,#my,#bsb,#fz),.scol :is(#wb,#nxb,#bsb).n{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 50% 36%,#5d3a4c 0,#2b1530 57%,#1e0c10 61%,transparent 62%),linear-gradient(145deg,#ffe6ae,#dba554 32%,#9a5f28 60%,#e0ab60 88%);box-shadow:0 0 0 1.2px #2d1506,0 2px 4px rgba(0,0,0,.5)}
@@ -1449,6 +1456,14 @@ body:not(.u-spells) #t-spells::before,body:not(.u-renais) #t-renais::before,body
 @media (max-width:389px){#lmp{--q:.9;margin-left:calc(-104px*var(--q) + 10px)}#rate,#rate.r2{font-size:11.500px;line-height:15.500px}#rate b,#rate.r2 b{font-size:10.800px!important;line-height:13px}}
 @media (max-width:374px){#lmp{--q:.8}#rate,#rate.r2{font-size:11px;line-height:15px}#rate b,#rate.r2 b{font-size:10.500px!important;line-height:12.500px}}
 @media (max-width:345px){#lmp{--q:.61}#rate,#rate.r2{font-size:9.500px;line-height:13px}#rate b,#rate.r2 b{font-size:9px!important;line-height:11px}}
+/* combo et étoiles : pancartes de parchemin accrochées à la poutre par deux cordelettes */
+#hud{overflow:visible;gap:11px;margin-top:11px}#hud s{text-decoration:none}#hud.k0 s{display:none}
+#hud .hc,#hud .hss{height:20px;padding:0 9px;overflow:visible;border-radius:2px;font-size:11.800px;color:#8c1833;background:linear-gradient(#f8e8c0,#dfc48a);box-shadow:0 0 0 1.200px #2d1506,0 0 0 3.200px #a06a36,0 0 0 4.200px #2d1506,0 4px 6px rgba(10,4,0,.5);animation:none;transform-origin:50% -14px}
+#hud .hc::before{content:'';position:absolute;left:15%;right:15%;top:-12px;height:9px;background:radial-gradient(circle at 2.500px 2.500px,#ffe39a 0 1.200px,#b27a30 1.300px 2px,#2d1506 2.100px 2.700px,transparent 2.900px) 0 0/5px 5px no-repeat,radial-gradient(circle at 2.500px 2.500px,#ffe39a 0 1.200px,#b27a30 1.300px 2px,#2d1506 2.100px 2.700px,transparent 2.900px) 100% 0/5px 5px no-repeat,linear-gradient(90deg,#2d1506 1px,#d8b478 1px 2.600px,#2d1506 2.600px) .700px 3px/3.600px 6px no-repeat,linear-gradient(90deg,#2d1506 1px,#d8b478 1px 2.600px,#2d1506 2.600px) calc(100% - .700px) 3px/3.600px 6px no-repeat}
+#hud .hc::after{left:4px;right:4px;bottom:1.500px;width:auto;height:2.500px;border-radius:2px;background:linear-gradient(90deg,var(--sc) calc(var(--p,0)*100%),rgba(82,48,16,.22) 0);box-shadow:0 0 0 .6px rgba(45,21,6,.55)}
+#hud .hc,#hud .ht,#hud .hcb{line-height:17px;align-items:flex-start}#hud .hcb{--sc:#c9752a}#hud u{color:#3a1d0a}#hud .hc em{color:#6a4620;opacity:1;font-size:10.800px}#hud .hci{color:#3a1d0a}
+#hud .hss{background:linear-gradient(#fff6d8,#ffd98a);--sc:#d98f1e;box-shadow:0 0 0 1.200px #2d1506,0 0 0 3.200px #e8b448,0 0 0 4.200px #2d1506,0 0 14px 4px rgba(255,214,120,.55)}
+#hud .hsd{align-self:center;gap:3px;margin:-3px 2px 0 0}#hud .hsd i{width:8px;height:8px;box-shadow:0 0 0 1.100px #2d1506,inset 1.500px 1.500px 1.500px rgba(255,255,255,.75),inset -1px -1px 1.500px rgba(45,21,6,.4)}
 /* cadres des objets : une matière par forme (--tm : cadre, --tg : fond), quatre petits clous, plus de halo fluo */
 .badge,.badge[data-t]{box-sizing:border-box;border:4px solid transparent;border-radius:13px;background:radial-gradient(circle at 6px 6px,rgba(255,250,230,.9) 0 .8px,rgba(45,21,6,.75) 1px 1.700px,transparent 1.900px) border-box,radial-gradient(circle at calc(100% - 6px) 6px,rgba(255,250,230,.9) 0 .8px,rgba(45,21,6,.75) 1px 1.700px,transparent 1.900px) border-box,radial-gradient(circle at 6px calc(100% - 6px),rgba(255,250,230,.9) 0 .8px,rgba(45,21,6,.75) 1px 1.700px,transparent 1.900px) border-box,radial-gradient(circle at calc(100% - 6px) calc(100% - 6px),rgba(255,250,230,.9) 0 .8px,rgba(45,21,6,.75) 1px 1.700px,transparent 1.900px) border-box,var(--tg,radial-gradient(circle at 40% 28%,#5a4434,#2a1c12)) padding-box,var(--tm,linear-gradient(145deg,#8a7058,#54402e 50%,#33241a)) border-box;box-shadow:0 0 0 1.400px #2d1506,inset 0 0 0 1.200px rgba(45,21,6,.85),inset 0 3px 6px rgba(10,4,0,.5),0 2px 3px rgba(10,4,0,.4),0 0 var(--gl,0px) var(--tc,transparent)}
 .badge[data-t]::after{content:none!important}.badge>svg:not(.emb){filter:none}.badge .ic,.badge>svg:not(.emb){width:42px;height:42px}
@@ -1543,7 +1558,10 @@ body.blood .fno{background:rgba(190,16,44,.4)}
 #pot{width:min(53vw,21.500vh,220px)}
 @media (min-height:741px){#stage.hasSp{padding-bottom:76px}.shopwrap{flex-basis:40%}}/* un peu de hauteur prise aux objets : on voit le ciel au-dessus du chaudron */
 @media (max-height:700px){#pot{width:min(46vw,19.500vh,196px)}#stage.hasSp{padding-bottom:80px}}
-#spellbar::before{content:'';position:absolute;z-index:-1;left:0;right:0;bottom:-5px;height:9px;border-radius:2px;background:linear-gradient(#c98f54 0 1.500px,#9a6432 1.500px 6px,#4a2911 6px);box-shadow:0 0 0 1.400px #2d1506,0 3px 5px rgba(0,0,0,.4)}
+/* étagère des fioles : dessus de planche vu un peu de haut, puis la tranche où sont clouées les étiquettes */
+.rmt{position:absolute;left:0;right:0;height:28px}
+.rmt::before{content:'';position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(90deg,transparent 0 53px,rgba(45,21,6,.35) 53px 54.500px,transparent 54.500px 107px),repeating-linear-gradient(0deg,transparent 0 3px,rgba(60,28,8,.16) 3px 4px),linear-gradient(#6e4424,#a8713e 55%,#c08a52);box-shadow:0 -1.500px 0 #2d1506,0 -7px 9px -2px rgba(10,4,0,.42)}
+.rmt::after{content:'';position:absolute;left:0;right:0;top:14px;height:14px;background:linear-gradient(#e6b880 0 1.600px,#9a6432 1.600px,#7a4a24 11px,#4a2911 11px);box-shadow:0 0 0 1.400px #2d1506,0 5px 8px rgba(10,4,0,.5)}
 .scol :is(#wb.n,#bsb.rdy){animation:none}.scol #bsb .fi{display:grid;place-items:center;width:33px;height:33px;border-radius:50%;overflow:hidden}
 /* visite chez un voisin : la même pièce, à son monde */
 div.avd{--ry:calc(43% + min(62vw,300px)*.49);--rx:50%;background:#2a160b}div.avd i{position:absolute;left:0;right:0;display:block}
@@ -2793,7 +2811,7 @@ pot.addEventListener('pointerdown',e=>{
   e.preventDefault();
   const nowT=performance.now();if(nowT-lastTap<45)return;
   const dTap=nowT-lastTap,ck0=cmK();combo=(nowT-lastTap<700+30*up('com'))?combo+1:1;lastTap=nowT;
-  if(combo===30)speak('Ça chauffe !');else if(combo===100)speak('Je bous de joie !');if(cmK()>ck0){if(cmK()===cmM())say('Combo maximum : '+cmTx()+' sur tes taps !');const ce=document.querySelector('#hud .hcb');if(ce)ce.animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:180});}
+  if(combo===30)speak('Ça chauffe !');else if(combo===100)speak('Je bous de joie !');if(cmK()>ck0){if(cmK()===cmM())say('Combo maximum : '+cmTx()+' sur tes taps !');const ce=document.querySelector('#hud .hcb');if(ce)ce.animate([{transform:'rotate(0)'},{transform:'rotate(-3.500deg)'},{transform:'rotate(2.400deg)'},{transform:'rotate(0)'}],{duration:420,easing:'ease-out'});}
   const crit=Math.random()<chance()||(up('kcr')>0&&S.st.taps%10===9);
   const val=perTap()*(crit?critM():1)*mult()*cmR()*(chX('t')?0:1)+(spTap()>0&&!chX('t')?dpsNow()*spTap()*cm()*Math.min(1,dTap/100):0);/* Tapeur : plein effet jusqu’à 10 taps par seconde */
   addN(val);
@@ -2823,10 +2841,10 @@ function spAutoTog(i){
   say(SP[i].nm+' : lancement automatique '+(S.spa[i]?'activé':'désactivé'));updSpellBar();save();
 }
 /* 8.0 : chaque sortilège est une fiole à sa forme. Le liquide (.fli) descend de --p (part de recharge restante), donc il remonte pendant la recharge */
-const FIOB=['M20 13V21.5A20.5 19.5 0 1 0 34 21.5V13Z','M20 13V23L6 51A6 6 0 0 0 11.500 59.500H42.500A6 6 0 0 0 48 51L34 23V13Z','M20 13V20C12 21 8 25 8 31V53A6.500 6.500 0 0 0 14.500 59.500H39.500A6.500 6.500 0 0 0 46 53V31C46 25 42 21 34 20V13Z','M20 13V19C17 27 6 32 6 45C6 54 14 59.500 27 59.500S48 54 48 45C48 32 37 27 34 19V13Z','M20 13V16C10 19 9 30 18 34C8 37 5 45 7 52C9 57.500 15 59.500 27 59.500S45 57.500 47 52C49 45 46 37 36 34C45 30 44 19 34 16V13Z'],FIOH=['M11.500 38C12 33 14 29.500 18 27','M12.500 48L19 35','M13 45V33C13 30 14 28 16.500 27','M11 46C11 39 14 35 18 31','M12 49C11.500 44 13 41 16 39'];
-const fiole=i=>'<svg class="fsv" viewBox="0 0 54 62"><defs><clipPath id="fio'+i+'"><path d="'+FIOB[i]+'"/></clipPath></defs><ellipse class="fha" cx="27" cy="39" rx="30" ry="28" fill="url(#gFh)"/><path d="'+FIOB[i]+'" fill="#1b1030" fill-opacity=".8"/><g clip-path="url(#fio'+i+')"><g class="fli"><rect x="0" y="24" width="54" height="40" style="fill:var(--tc)" fill-opacity=".86"/><ellipse cx="27" cy="24" rx="27" ry="2.800" fill="#fff" fill-opacity=".5"/><circle cx="15" cy="33" r="1.800" fill="#fff" fill-opacity=".6"/><circle cx="39" cy="38" r="1.400" fill="#fff" fill-opacity=".6"/><circle cx="17" cy="50" r="1.300" fill="#fff" fill-opacity=".5"/></g></g><path class="fco" d="'+FIOB[i]+'" fill="none"/><path d="'+FIOH[i]+'" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-opacity=".75"/><g class="fbo"><path d="M20.500 11V4Q27 1 33.500 4V11Z" fill="#c48a4c" stroke="#3c2110" stroke-width="1.500"/><path d="M23 5.500h8" stroke="#e8bd80" stroke-width="1.300" stroke-linecap="round"/></g><rect x="17.500" y="10" width="19" height="4.800" rx="2.200" fill="#d8e8f4" stroke="#20123a" stroke-width="1.300"/></svg>';
+const FIOB=['M20 13V21.5A20.5 19.5 0 1 0 34 21.5V13Z','M20 13V23L6 51A6 6 0 0 0 11.500 59.500H42.500A6 6 0 0 0 48 51L34 23V13Z','M20 13V20C12 21 8 25 8 31V53A6.500 6.500 0 0 0 14.500 59.500H39.500A6.500 6.500 0 0 0 46 53V31C46 25 42 21 34 20V13Z','M20 13V19C17 27 6 32 6 45C6 53 10 59.500 17 59.500H37C44 59.500 48 53 48 45C48 32 37 27 34 19V13Z','M20 13V16C10 19 9 30 18 34C8 37 5 45 7 52C8 57 12 59.500 17 59.500H37C42 59.500 46 57 47 52C49 45 46 37 36 34C45 30 44 19 34 16V13Z'],FIOH=['M11.500 38C12 33 14 29.500 18 27','M12.500 48L19 35','M13 45V33C13 30 14 28 16.500 27','M11 46C11 39 14 35 18 31','M12 49C11.500 44 13 41 16 39'];
+const fiole=i=>'<svg class="fsv" viewBox="0 0 54 62"><defs><clipPath id="fio'+i+'"><path d="'+FIOB[i]+'"/></clipPath></defs><ellipse class="fha" cx="27" cy="39" rx="30" ry="28" fill="url(#gFh)"/><path d="'+FIOB[i]+'" fill="#26302c" fill-opacity=".7" stroke="#2d1506" stroke-width="5" stroke-linejoin="round"/><g clip-path="url(#fio'+i+')"><g class="fli"><rect x="0" y="24" width="54" height="40" style="fill:var(--tc)" fill-opacity=".86"/><ellipse cx="27" cy="24" rx="27" ry="2.800" fill="#fff" fill-opacity=".5"/><circle cx="15" cy="33" r="1.800" fill="#fff" fill-opacity=".6"/><circle cx="39" cy="38" r="1.400" fill="#fff" fill-opacity=".6"/><circle cx="17" cy="50" r="1.300" fill="#fff" fill-opacity=".5"/></g><path d="M0 62V52Q27 62 54 52V62Z" fill="#1c0a04" fill-opacity=".3"/></g><path class="fco" d="'+FIOB[i]+'" fill="none"/><path d="'+FIOH[i]+'" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-opacity=".7"/>'+(i?'':'<path d="M12.500 53.500Q27 60 41.500 53.500L44 60Q27 65.500 10 60Z" fill="#b57c44" stroke="#2d1506" stroke-width="1.700" stroke-linejoin="round"/><path d="M15 56.800Q27 61.300 39 56.800" fill="none" stroke="#e6b47c" stroke-width="1.100" stroke-linecap="round"/>')+'<g class="fbo"><path d="M20.500 11V4Q27 1 33.500 4V11Z" fill="#c48a4c" stroke="#2d1506" stroke-width="1.700"/><path d="M23 5.500h8" stroke="#e8bd80" stroke-width="1.300" stroke-linecap="round"/></g><rect x="17.500" y="10" width="19" height="4.800" rx="2.200" fill="#dfe8e4" stroke="#2d1506" stroke-width="1.600"/></svg>';
 const spb=$('#spellbar'),spbtn=SP.map((s,i)=>{
-  const b=document.createElement('button');b.className='spb';b.innerHTML='<span class="fio">'+fiole(i)+ICN(s.ic)+'</span><em class="cdt"></em><i class="sau">AUTO</i><i class="slp"></i>';
+  const b=document.createElement('button');b.className='spb';b.innerHTML='<span class="fio">'+fiole(i)+ICN(s.ic)+'</span><span class="spq"><i class="sau">Auto</i><em class="cdt"></em></span><i class="slp"></i>';
   b.style.setProperty('--tc',SPC[i]);
   const R={el:b,t:b.querySelector('.cdt'),on:false,k:'',lp:null};
   const stop=fire=>{if(!R.lp)return;cancelAnimationFrame(R.lp.raf);clearTimeout(R.lp.to);b.classList.remove('lp');b.style.setProperty('--lpk',0);R.lp=null;if(fire)cast(i,true);};
@@ -2867,8 +2885,8 @@ function updSpellBar(){
     {const au=on&&spAuto(i);if(R.au!==au){R.au=au;R.el.classList.toggle('au',au);}}
     if(!on)return;
     const left=Math.max(0,(S.cd[i]-now)/1000),p=left>0?Math.min(1,left/cdSec(i)):0;
-    const a=act[i]>0,key=Math.round(p*100)+(a?'a':'')+Math.ceil(left);
-    if(R.k!==key){R.k=key;R.el.style.setProperty('--p',p);R.el.classList.toggle('act',a);{const rd=left<=0&&!a;if(rd&&!R.el.classList.contains('rdy')&&R.k0&&S.vib&&navigator.vibrate&&!document.hidden)navigator.vibrate(10);R.k0=1;R.el.classList.toggle('rdy',rd);}R.el.classList.toggle('cd',left>0);setTx(R.t,left>0?(left>=60?mmss(left):String(Math.ceil(left))):'');}
+    const a=act[i]>0,key=Math.round(p*100)+(a?'a':'')+(R.au?'u':'')+Math.ceil(left);
+    if(R.k!==key){R.k=key;R.el.style.setProperty('--p',p);R.el.classList.toggle('act',a);{const rd=left<=0&&!a;if(rd&&!R.el.classList.contains('rdy')&&R.k0&&S.vib&&navigator.vibrate&&!document.hidden)navigator.vibrate(10);R.k0=1;R.el.classList.toggle('rdy',rd);}R.el.classList.toggle('cd',left>0);setTx(R.t,left>0?(left>=60?mmss(left):String(Math.ceil(left))):R.au?'':'Prêt');}
   });
   $('#stage').classList.toggle('hasSp',any);
 }
@@ -6083,9 +6101,9 @@ $('#qok').addEventListener('pointerdown',e=>{e.preventDefault();$('#qmodal').cla
 /* ---------- Rendu général ---------- */
 /* 4.1 : pastilles raccourcies (classe k1) quand elles toucheraient les boutons des côtés */
 let hudH='';
-function hudFit(t){const H=$('#hud');if(t===hudH&&H.innerHTML)return;hudH=t;setHT(H,t);H.classList.remove('k1');if(!t||view!=='labo')return;
+function hudFit(t){const H=$('#hud');if(t===hudH&&H.innerHTML)return;hudH=t;setHT(H,t);H.classList.remove('k0','k1');if(!t||view!=='labo')return;
   let m=0;document.querySelectorAll('.scol>*').forEach(x=>{if(!x.offsetParent)return;const q=x.getBoundingClientRect();if(q.width)m=Math.max(m,q.left+q.width/2<innerWidth/2?q.right:innerWidth-q.left);});
-  let w=-4;for(const c of H.children)w+=c.offsetWidth+4;if(w>innerWidth-2*m-6)H.classList.add('k1');}
+  for(const k of ['k0','k1']){let w=-3;for(const c of H.children)w+=c.offsetWidth+11;/* 11 : cadres de bois et jour entre deux pancartes */if(w<=innerWidth-2*m-4)return;H.classList.add(k);}}
 /* 8.0 : compteur à lampes. Trois ampoules pour les chiffres (la virgule est un point lumineux entre deux), une pour l’unité. Seules les ampoules qui changent sont touchées. */
 const cpL=[...score.children],cpH=$('.lmh');let cpT='';
 function cpTx(t){if(t===cpT)return;cpT=t;const m=/^([\d.]*)(.*)$/.exec(t),n=m[1].replace('.',''),k=m[1].indexOf('.'),z=3-n.length;
@@ -6102,9 +6120,9 @@ function render(){
   document.body.classList.toggle('frenzy',S.boost>0||evT()>0);
   document.body.classList.toggle('rage',act[2]>0);
   spoon.classList.toggle('fast',act[0]>0||act[2]>0);
-  {const h=[];if(!chX('b')){const on=[4,3,2,1,0].filter(q=>evs[q]>0);/* 4.1 : la super étoile et les étoiles tiennent dans une seule pastille */if(sst>0)h.push('<span class="hc hss" data-s="S" style="--p:'+(sst/SSTD).toFixed(2)+'">✦ Super<u>'+(on.length?'×2 · gains':'')+'</u>'+(on.length?xTxt(boostM()/Math.max(1,bmNoStar())):'×2')+'<em>'+Math.ceil(sst)+' s</em></span>');
+  {const h=[];if(!chX('b')){const on=[4,3,2,1,0].filter(q=>evs[q]>0);/* 4.1 : la super étoile et les étoiles tiennent dans une seule pastille */if(sst>0)h.push('<span class="hc hss" data-s="S" style="--p:'+(sst/SSTD).toFixed(2)+'">✦ Super<u>'+(on.length?'×2<s> · gains</s>':'')+'</u> '+(on.length?xTxt(boostM()/Math.max(1,bmNoStar())):'×2')+'<em>'+Math.ceil(sst)+' s</em></span>');
     else if(on.length===1){const q=on[0];h.push('<span class="hc" data-s="'+q+'" style="--sc:'+SCOL[q]+';--p:'+Math.min(1,evs[q]/evD[q]).toFixed(2)+'">★ ×'+STARM[q]*Math.max(1,evc[q])+'<em>'+Math.ceil(evs[q])+' s</em></span>');}
-    else if(on.length>1){const q0=on.reduce((a,q)=>evs[q]<evs[a]?q:a,on[0]);h.push('<span class="hc hst" data-s="t" style="--sc:'+SCOL[on[0]]+';--p:'+Math.min(1,evs[q0]/evD[q0]).toFixed(2)+'"><i class="hsd">'+on.map(q=>'<i style="background:'+SCOL[q]+'"></i>').join('')+'</i><u>'+on.length+' étoiles · gains</u>'+xTxt(boostM()/Math.max(1,bmNoStar()))+'<em>'+Math.ceil(evs[q0])+' s</em></span>');}}
+    else if(on.length>1){const q0=on.reduce((a,q)=>evs[q]<evs[a]?q:a,on[0]);h.push('<span class="hc hst" data-s="t" style="--sc:'+SCOL[on[0]]+';--p:'+Math.min(1,evs[q0]/evD[q0]).toFixed(2)+'"><i class="hsd">'+on.map(q=>'<i style="background:'+SCOL[q]+'"></i>').join('')+'</i><u>'+on.length+' étoiles<s> · gains</s></u>'+xTxt(boostM()/Math.max(1,bmNoStar()))+'<em>'+Math.ceil(evs[q0])+' s</em></span>');}}
    if(cm()>1)h.push('<span class="hc hcb" data-s="c" style="--p:'+cmP().toFixed(2)+'"><u>Combo</u><i class="hci">'+ICN('wand')+'</i>'+cmTx()+'</span>');
    hudFit(h.join(''));}
   const nxT=TH[tier+1];$('#tbar b').style.width=(nxT?Math.min(100,(S.total-TH[tier])/(nxT-TH[tier])*100):100)+'%';
@@ -6502,8 +6520,9 @@ function roomFit(){const st=stgEl,sc=$('#scene');if(!winEl||!st||!st.clientHeigh
   sc.style.setProperty('--ry',(z.top+sol)+'px');sc.style.setProperty('--rp',(z.top-4)+'px');sc.style.setProperty('--rx',(z.left+sW/2)+'px');
   const put=(c,x,y,s,ok)=>{const e=sc.querySelector(c);if(e)e.style.cssText=ok?'left:'+(z.left+x)+'px;top:'+(z.top+y)+'px;width:'+s+'px':'display:none';};
   put('.rmc',3,yl,48,sol-yl>50);
-  const s=Math.min(52,(sW-296)/2-8),a=sp&&s>30,m=sol-yr>62,E=sc.querySelector('.rme');if(E)E.classList.toggle('pl',!m);/* pas la place au mur : la peluche s’assoit sur l’étagère des fioles, à droite */put('.rme',m?sW-59:sW-2-s,m?yr:st.clientHeight-2-s*50.5/64,m?58:s,m||a);
-  const q=Math.min(40,sol+13-yr-(m?64:0));/* pas de place à côté des fioles : par terre, à droite */put('.rms',a?2:sW-q-4,a?st.clientHeight-2-s:sol+13-q,a?s:q,a||q>27&&(!sp||sol+13<=sb.offsetTop-10));
+  {const e=sc.querySelector('.rmt');if(e)e.style.cssText=sp?'top:'+(z.top+st.clientHeight-22)+'px':'display:none';}/* étagère des fioles : dessus à 22 points du bas de la scène, objets posés à 14 */
+  const s=Math.min(52,(sW-296)/2-8),a=sp&&s>30,m=sol-yr>62,E=sc.querySelector('.rme');if(E)E.classList.toggle('pl',!m);/* pas la place au mur : la peluche s’assoit sur l’étagère des fioles, à droite */put('.rme',m?sW-59:sW-2-s,m?yr:st.clientHeight-14-s*50.5/64,m?58:s,m||a);
+  const q=Math.min(40,sol+13-yr-(m?64:0));/* pas de place à côté des fioles : par terre, à droite */put('.rms',a?2:sW-q-4,a?st.clientHeight-14-s*62/64:sol+13-q,a?s:q,a||q>27&&(!sp||sol+13<=sb.offsetTop-10));
   sizeBG();}
 /*FIN PIECE*/
 const SCN=[0,1,2,3,4,5,6].map(k=>()=>DEC.sc(k));/* 7.0 : décors dessinés par DEC */
@@ -6533,7 +6552,7 @@ function sizeBG(){
 function setBG(k){
   if(k===bgK)return;bgK=k;cfg=BGC[k];for(let q=0;q<7;q++)document.body.classList.toggle('bg'+q,q===k);
   winEl.innerHTML=ROO.fen(k);winEl.querySelector('.fnv').insertBefore(cv,winEl.querySelector('.nxf'));motes=[];
-  $('#scene').innerHTML='<i class="rmw"></i><i class="rms0"></i><i class="rmp"></i><i class="rml"></i><div class="rmc">'+ROO.ca(k)+'</div><div class="rme">'+ROO.et(k)+'</div><div class="rms">'+ROO.so(k)+'</div>';$('#scene').style.setProperty('--mt',RMT[k]);rmK='';roomFit();
+  $('#scene').innerHTML='<i class="rmw"></i><i class="rms0"></i><i class="rmp"></i><i class="rml"></i><div class="rmt"></div><div class="rmc">'+ROO.ca(k)+'</div><div class="rme">'+ROO.et(k)+'</div><div class="rms">'+ROO.so(k)+'</div>';$('#scene').style.setProperty('--mt',RMT[k]);rmK='';roomFit();
   sizeBG();
 }
 function drawBG(t){
