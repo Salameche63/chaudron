@@ -1,6 +1,6 @@
 # Mémo technique « Ça mijote ! »
 
-## ÉTAT ACTUEL (8.0 en officiel depuis le 23/12 au soir, 8.1 en bêta ; refonte 3.0 du 19/12 puis ajouts listés ci-dessous, du plus récent au plus ancien) — à lire d’abord, le reste du fichier est l’historique
+## ÉTAT ACTUEL (8.1 en officiel depuis le 23/12 à 22 h 20 ; refonte 3.0 du 19/12 puis ajouts listés ci-dessous, du plus récent au plus ancien) — à lire d’abord, le reste du fichier est l’historique
 - **8.0, objets du labo et cadres** : `node dev/objets.js --ecrire` fabrique les dessins des objets (`i-mage`, `i-clover`…), du menu et de deux icônes de Noël, entre `<!--OBJETS-->` et `<!--/OBJETS-->` (sans option : planche `/tmp/objets.html`). Grille 64×64, contour brun `#2d1506`, dégradés communs `ob0…`. La cuillère est à part (`spoonSVG`, 15 matières). Cadres : `TIER[t].m` (matière du cadre), `.bg` (fond), `.gl` (lueur, seulement à partir d’ardent). Le trône a son propre dessin `i-throne` (la couronne sert ailleurs).
 - **8.0, Noël à l’ancienne** : `NXD` refait (contour brun, couleurs sourdes, gradients `F(c)`), page du sapin au coin du feu, calendrier en cases de bois, paquets en papier kraft (`NXP`), guirlandes de sapin avec pommes de pin et oranges séchées. `PF.wrap` peut maintenant être appelé à l’intérieur d’un autre (avant, les dégradés du premier étaient perdus).
 - **Piège** : avant de donner un nom de classe court à un décor, vérifier qu’il ne sert pas déjà (`.wv` des ressources s’est retrouvé avec le fond bleu de la fenêtre ; `t790` le surveille maintenant).

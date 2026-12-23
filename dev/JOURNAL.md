@@ -475,3 +475,6 @@
 ## 2026-12-23 (22 h) — version 8.1 (bêta)
 - Captures de l’utilisateur (iPhone) et de son ami (S25), tous les deux en plein défi : « il a une petite fenêtre laissant peu voir le décor ». Cause : écran moins haut, et bandeau du défi qui prenait encore 37 points. Fenêtre agrandie sur les petits écrans, défi en cours affiché sur l’étiquette sous les fioles, dans le style du labo.
 - Vu aussi sur ces captures et corrigé : nom du défi et montant coupés (les deux téléphones), niveau des objets coupé chez l’ami (« 4.. »), rectangle rouge aux bords nets par-dessus la pièce, bulle blanche du chaudron.
+- 22 h 20, « Passe en officiel » : la 8.1 remplace la 8.0 (cache `chaudron-v67`). Dernières parties des 4 téléphones ouvertes et comparées champ par champ : rien de perdu, aucune erreur JS.
+- Relais : l’utilisateur, son ami et `260c35m8` envoient maintenant en 8.0. Il ne reste que `34rzb63b` en 5.0 : garder encore l’ancienne clé `chaudron-saves`.
+- La prochaine modification de la bêta prendra `VER=125`, `VERS='8.2'` et une nouvelle entrée dans `PN`.
