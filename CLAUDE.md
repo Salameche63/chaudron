@@ -34,6 +34,7 @@ Nom d’auteur affiché : **Pandakoda** (en un seul mot), « Tous droits réserv
 7. Terminer par un rapport court en français pour l'utilisateur : ce qui a été vu, corrigé (sur la bêta), proposé. S'il n'y a rien de notable, le dire en 2 lignes.
 
 ## À savoir avant de toucher au code (mis à jour le 23/12/2026, version 8.1 en officiel — l’état détaillé est en tête de `dev/NOTES.md`, l’historique dans `dev/JOURNAL.md`)
+- Le téléphone `34rzb63b` ne joue plus : l’ignorer dans les analyses.
 - Joueurs : l’utilisateur (« Salameche », id `2tu314g2`, iPhone 17 Pro Max : 440×796 dans Safari, 440×956 en appli dont 62 points réservés en haut et 34 en bas) et son ami (« Monsterchaps », id `scx8xito`, Android ≈ 360×697). Toujours vérifier l’affichage sur ces deux tailles (captures Playwright).
 - Les listes indexées par position ne s’allongent **qu’à la fin** (sinon les sauvegardes se décalent) : `G` (objets, `S.lv`/`S.en`), `P` (familiers, `S.pt`…), `SKINS` + `ART` (même index), `CHL`, `FUS`, `DUO`, `UL`.
 - Un changement d’équilibrage se vérifie avec la simulation (`dev/sim`, voir NOTES) : un joueur normal (`sessions [[12,12.75],[20,20.75]]`) et un gros joueur (`[[13,15],[21,23]]`, `dt:4`). Les parties simulées varient beaucoup : en lancer 2 si un résultat surprend.
@@ -43,6 +44,7 @@ Nom d’auteur affiché : **Pandakoda** (en un seul mot), « Tous droits réserv
 - Chaudrons (8.0) : dessinés par le bloc `/*CHAUDRONS*/` du master (outils `CV`, une ligne `mk(…)` par chaudron, voir NOTES) ; dégradés dans `CV.DEF`, jamais dans le dessin ; test `t860`.
 - Objets du labo, menu du bas (8.0) : dessinés par `dev/objets.js` (puis `--ecrire`), jamais à la main dans le master ; dessus de table, murs et sols par `dev/table.py --ecrire` ; test `t870`.
 - Écran titre (8.0) : grimoire fermé puis ouvert, maison de papier ; la scène est fabriquée par `dev/titre.js` et rangée dans le master entre `<!--TITRE-->` et `<!--/TITRE-->`. Pour la changer : modifier `dev/titre.js` puis `node dev/titre.js --ecrire` (ne pas retoucher le résultat à la main). Pas de spoiler dessus : seulement des premières formes de familiers et des silhouettes. Icône de l’appli : `node dev/icone.js` (dossier `dev/icones/`, copié à la racine seulement par `release`).
+- Musique de l’écran titre (8.2) : boîte à musique, bloc `MUS` du master, préparée par petits morceaux pour ne pas gêner l’ouverture du livre ; test `t900`. L’utilisateur ne voulait plus du son « vieille console ».
 - Effets « réduits » / pause au repos : ne jamais faire dépendre la suppression d’un élément de `animationend` seul (minuterie de secours, ou vérifier `getAnimations()` comme pour les étoiles).
 - Défilement au doigt : un `touchmove` global bloque le glissement hors des zones qui défilent vraiment (overflow auto/scroll + contenu plus grand). Une fenêtre qui défile doit donc avoir `overflow-y:auto` sur son conteneur. Tester avec de vrais gestes tactiles (CDP `Input.dispatchTouchEvent`), pas en réglant `scrollTop`.
 - Une fenêtre redessinée par `render()` (ex. menu des grades) ne doit être reconstruite que si son contenu change (sinon le défilement casse sur iPhone).

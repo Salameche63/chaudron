@@ -478,3 +478,11 @@
 - 22 h 20, « Passe en officiel » : la 8.1 remplace la 8.0 (cache `chaudron-v67`). Dernières parties des 4 téléphones ouvertes et comparées champ par champ : rien de perdu, aucune erreur JS.
 - Relais : l’utilisateur, son ami et `260c35m8` envoient maintenant en 8.0. Il ne reste que `34rzb63b` en 5.0 : garder encore l’ancienne clé `chaudron-saves`.
 - La prochaine modification de la bêta prendra `VER=125`, `VERS='8.2'` et une nouvelle entrée dans `PN`.
+
+## 2026-12-23 (23 h) — version 8.2 (bêta)
+- « Pour la musique tu peux y aller » : la musique « vieille console » de l’écran titre est remplacée par une boîte à musique (valse lente originale, 54 s puis elle recommence, trois petites bulles de temps en temps) ; « Entrer » joue une petite gamme qui monte et un accord. Détails dans NOTES. Rien d’autre ne change dans le jeu, aucune sauvegarde touchée.
+- Trouvé et corrigé avant la bêta : la préparation des sons figeait l’écran 0,2 s d’un coup (processeur ralenti 4 fois), en plein pendant l’ouverture du livre. Elle est découpée en petits morceaux.
+- La musique se tait maintenant quand l’appli passe en arrière-plan.
+- Nouveau test `t900`. Batterie complète : « tout est bon ». Pas écouté à l’oreille ici (mesures seulement) : à faire confirmer par l’utilisateur sur les deux téléphones.
+- Ouverture du livre : **confirmée** par l’utilisateur (« c’est ok »).
+- Téléphone `34rzb63b` : **à oublier**, ce joueur ne jouera plus. Les trois autres envoient en 8.0 par le relais : l’ancienne clé GitHub de `chaudron-saves` peut être supprimée par l’utilisateur (celle créée vers le 17/12, surtout pas la nouvelle du 22/12, qui est dans le relais).

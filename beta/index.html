@@ -2540,35 +2540,47 @@ function tapSnd(crit,k){
 function jingle(t){[0,1,2,3].forEach(k=>setTimeout(()=>blip(380*Math.pow(1.26,k)*(1+t*.08),.22,'triangle',.09),k*90));}
 function sndIcon(){$('#snd2').classList.toggle('on',!S.mute);}
 
-/* musique d’écran titre : chiptune rétro générée à la volée */
+/* musique d’écran titre (8.2) : une boîte à musique, valse lente fabriquée à la volée. Une « lame » = une dent de métal pincée, calculée une fois puis rejouée plus ou moins vite */
 const MUS=(function(){
-  let ctx=null,bus=null,lg=null,tm=0,step=0,nx=0,on=false;
-  const F=n=>440*Math.pow(2,(n-69)/12),Q=60/152/4;
-  const CH=[[57,60,64],[53,57,60],[55,60,64],[55,59,62]];
-  const ML=[[81,0,0,84,88,0,86,84,83,0,84,0,81,0,0,0],[77,0,0,81,84,0,83,81,79,0,81,0,77,0,0,0],[76,0,0,79,84,0,83,84,86,0,88,0,84,0,0,0],[86,0,0,83,79,0,83,86,91,0,89,0,88,86,84,83]];
-  function init(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();ctx=AC;if(!bus){const c=ctx.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=4;bus=ctx.createGain();bus.gain.value=.55;bus.connect(c);c.connect(ctx.destination);}}
-  function tone(type,f,t,d,v,out,vib){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
-    if(vib){const l=ctx.createOscillator(),lg2=ctx.createGain();l.frequency.value=6;lg2.gain.value=f*.012;l.connect(lg2);lg2.connect(o.frequency);l.start(t);l.stop(t+d+.05);}
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(out||bus);o.start(t);o.stop(t+d+.03);}
-  let nb=null;function noise(t,d,v,hp,out){if(!nb){nb=ctx.createBuffer(1,ctx.sampleRate*.5,ctx.sampleRate);const a=nb.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;}
-    const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=nb;f.type='highpass';f.frequency.value=hp||5000;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(f);f.connect(g);g.connect(out||bus);s.start(t);s.stop(t+d+.02);}
-  function kick(t,out){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g);g.connect(out||bus);o.start(t);o.stop(t+.18);}
-  function sched(){while(on&&nx<ctx.currentTime+.15){const b=Math.floor(step/16)%4,k=step%16,t=nx,c=CH[b];
-      tone('square',F(c[k%3]+24),t,Q*.85,.03,lg);
-      const m=ML[b][k];if(m){let l=1;while(l<4&&!ML[b][k+l]&&k+l<16)l++;tone('square',F(m),t,Q*l*1.05,.055,lg,l>2);tone('triangle',F(m-12),t,Q*l,.03,lg);}
-      if(k%2===0)tone('triangle',F(c[0]-(k%4===0?24:12)),t,Q*1.6,.2,lg);
-      if(k===0||k===8||(b===3&&k===14))kick(t,lg);if(k===4||k===12)noise(t,.12,.16,1800,lg);if(k%2===1)noise(t,.03,.035,7000,lg);
-      nx+=Q;step++;}}
+  let ctx=null,bus=null,ent=null,lg=null,tm=0,m=0,nx=0,on=false,np=0;const LM={},Q=.28,F=n=>440*Math.pow(2,(n-69)/12);
+  /* accords [basse, milieu, haut] et mélodie : une ligne = une mesure de 6 croches, 0 = on laisse sonner */
+  const AC3={F:[53,60,69],D:[50,57,65],B:[46,53,62],C:[48,55,64],A:[45,52,60],G:[43,58,62],E:[51,58,67],K:[48,58,64],f:[45,60,65]};
+  const S1='FDBCFABK',S2='FDGCDKFF',S3='DABfGDEK',
+    M1=[[81,0,0,0,84,0],[86,0,0,84,81,0],[82,0,0,0,86,0],[79,0,0,0,0,0],[77,0,79,0,81,0],[84,0,0,81,76,0],[74,0,77,0,82,0],[81,0,79,0,0,0]],
+    M2=[[81,0,0,0,84,0],[86,0,0,84,81,0],[82,0,0,86,91,0],[88,0,0,0,84,0],[89,0,0,88,86,0],[84,0,82,0,79,0],[77,0,0,0,0,0],[0,0,72,77,81,84]],
+    M3=[[74,77,81,0,86,0],[84,0,0,81,76,0],[74,77,82,0,86,0],[84,0,0,0,81,0],[70,74,79,0,82,0],[81,0,0,77,74,0],[75,79,82,0,87,0],[84,0,82,0,79,0]];
+  const HA=S1+S2+S3+S2,ML=M1.concat(M2,M3,M2);
+  function init(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();ctx=AC;if(bus)return;
+    const c=ctx.createDynamicsCompressor(),l=ctx.createBiquadFilter(),r=ctx.createConvolver(),w=ctx.createGain(),sr=ctx.sampleRate,L=Math.floor(sr*1.3),b=ctx.createBuffer(2,L,sr);
+    c.threshold.value=-12;c.ratio.value=3;l.type='lowpass';l.frequency.value=7500;l.Q.value=.3;w.gain.value=.4;
+    /* l’écho de la pièce */BA.splice(9,0,...[0,1].map(k=>()=>{const a=b.getChannelData(k),d=Math.exp(-1/(sr*.36));let y=0,v=1;for(let i=Math.floor(sr*.012);i<L;i++){y+=(Math.random()*2-1-y)*.35;v*=d;a[i]=y*v*(1-i/L);}if(k)r.buffer=b;}));ent=ctx.createGain();bus=ctx.createGain();bus.gain.value=.15;ent.connect(l);l.connect(bus);l.connect(r);r.connect(w);w.connect(bus);bus.connect(c);c.connect(ctx.destination);prep();}
+  /* les lames se préparent une par une pendant le chargement : toutes d’un coup, elles figeaient l’ouverture du livre (0,2 s) */
+  const ba=n=>Math.round(n/3)*3,BA=[...new Set(ML.flatMap((l,k)=>AC3[HA[k]].flatMap(n=>[n,n+12]).concat(l.filter(n=>n))).concat(41,89,93,96,101).map(ba))];
+  function prep(){if(np<BA.length){const x=BA[np++];if(x.call)x();else lame(x);setTimeout(prep,30);}}
+  function lame(b){if(LM[b])return LM[b];const sr=24000,L=sr*2,B=ctx.createBuffer(1,L,sr),a=B.getChannelData(0),f=F(b),T=.24+.42*Math.pow(440/f,.6);
+    [[1,.7,1],[1.0016,.3,1.1],[2.002,f<300?.4:.17,.55],[3.01,f<300?.16:.03,.35],[6.27,.13,.1]].forEach(([r,v,k])=>{const w=2*Math.PI*f*r/sr;if(w>2.4)return;const d=Math.exp(-1/(sr*T*k)),p=2*Math.cos(w)*d,q=d*d;let y1=0,y2=-v*Math.sin(w)/d;for(let i=0,n=Math.min(L,sr*T*k*8);i<n;i++){a[i]+=y1;const y=p*y1-q*y2;y2=y1;y1=y;}});
+    let z=0;for(let i=0,n=sr*.012;i<n;i++){z+=(Math.random()*2-1-z)*.4;a[i]+=z*.16*Math.exp(-i/(sr*.0025));}
+    for(let i=0,n=sr*.0015;i<n;i++)a[i]*=i/n;for(let i=0,n=Math.floor(L*.2);i<n;i++)a[L-1-i]*=i/n;return LM[b]=B;}
+  function note(n,t,v,out){const b=ba(n),s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=lame(b);s.playbackRate.value=Math.pow(2,(n-b)/12);g.gain.value=v;s.connect(g);g.connect(out);s.start(Math.max(0,t));}
+  function bulle(t,out){const o=ctx.createOscillator(),g=ctx.createGain(),f=250+Math.random()*200;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*2.3,t+.09);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.02);g.gain.exponentialRampToValueAtTime(.0008,t+.1);o.connect(g);g.connect(out);o.start(t);o.stop(t+.12);}
+  function mesure(){const k=m%32,p=k>>3,c=AC3[HA[k]],h=()=>Math.random()*.012,e=()=>.92+Math.random()*.16;let t=nx;
+    for(let i=0;i<6;i++){const n=ML[k][i];
+      if(n){note(n,t+h(),(i?.34:.4)*e(),lg);if(p===3)note(n+12,t+h()+.01,.1*e(),lg);}
+      if(!i){note(c[0],t,.2,lg);note(c[0]+12,t,.13,lg);}
+      else if(p<2){if(i===2||i===4){note(c[1],t+h(),.12*e(),lg);note(c[2],t+h(),.13*e(),lg);}}
+      else note([0,c[1],c[2],c[1]+12,c[2],c[1]][i],t+h(),.12*e(),lg);
+      t+=Q*(k%8===7?1+i*.035:1);}/* la boîte ralentit un peu à la fin de chaque phrase */
+    if(k%4===1)for(let i=0;i<3;i++)bulle(nx+Q*3+i*.13+Math.random()*.05,lg);
+    nx=t;m++;}
+  function sched(){if(!on||document.hidden||np<Math.min(9,BA.length))return;if(nx<ctx.currentTime)nx=ctx.currentTime+.08;while(nx<ctx.currentTime+.6)mesure();}
   function loop(){if(on||S.mute)return;try{init();if(ctx.state!=='running'){ctx.resume();if(ctx.state!=='running'){setTimeout(()=>{if(ctx.state==='running')loop();},120);return;}}
-      on=true;step=0;nx=ctx.currentTime+.06;lg=ctx.createGain();lg.connect(bus);lg.gain.setValueAtTime(.0001,nx);lg.gain.exponentialRampToValueAtTime(1,nx+.5);tm=setInterval(sched,30);sched();}catch(e){}}
-  function stop(f){if(!on)return;on=false;const t=ctx.currentTime,g=lg;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(Math.max(.0001,g.gain.value),t);g.gain.exponentialRampToValueAtTime(.0001,t+f);setTimeout(()=>{clearInterval(tm);try{g.disconnect();}catch(e){}},f*1000+300);}
-  function fanfare(){if(S.mute)return;try{init();if(ctx.state!=='running')ctx.resume();const t=ctx.currentTime+.03;
-      stop(.9);kick(t);noise(t,.9,.22,3000);
-      [69,72,76,81,84,88,93].forEach((n,k)=>tone('square',F(n),t+k*.045,.12,.06));
-      const h=t+.34;kick(h);noise(h,1.2,.2,2500);noise(h,.18,.25,1200);
-      [81,85,88].forEach(n=>{tone('square',F(n),h,1.5,.05,0,1);tone('sawtooth',F(n-12),h,1.4,.025);});
-      tone('square',F(93),h,1.6,.045,0,1);tone('triangle',F(45),h,1.5,.3);tone('triangle',F(33),h,1.2,.25);
-      [[0,93],[.18,95],[.36,97]].forEach(([d,n])=>tone('square',F(n),h+.9+d,.16,.035));}catch(e){}}
+      on=true;m=0;nx=ctx.currentTime+.08;lg=ctx.createGain();lg.connect(ent);sched();tm=setInterval(sched,100);}catch(e){}}
+  function stop(f){if(!on)return;on=false;const t=ctx.currentTime,g=lg;clearInterval(tm);g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(.0001,t+f);setTimeout(()=>{try{g.disconnect();}catch(e){}},f*1000+300);}
+  /* « Entrer » : une gamme qui monte, puis l’accord final */
+  function fanfare(){if(S.mute)return;try{init();if(ctx.state!=='running')ctx.resume();const t=ctx.currentTime+.03,h=t+.46;stop(.3);
+      [65,69,72,77,81,84,89,93].forEach((n,k)=>note(n,t+k*.055,.2+k*.02,ent));
+      [41,53,60,69,77,81,84,89].forEach((n,k)=>note(n,h+k*.016,k<2?.34:.24,ent));
+      [[.42,96],[.6,93],[.78,101]].forEach(([d,n])=>note(n,h+d,.1,ent));}catch(e){}}
   return{loop,stop,fanfare,on:()=>on};
 })();
 /* ---------- Effets ---------- */
@@ -5178,8 +5190,9 @@ function renderEnch(){
   enA.style.display=ok.length>1?'':'none';enB.parentNode.classList.toggle('vid',(x.st==='m'||x.st==='v')&&ok.length<2);setTx(enA,'Tout allumer ('+ok.length+')');
 }
 /* ---------- Notes de version ---------- */
-const VER=124,VERS='8.1';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
+const VER=125,VERS='8.2';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
+ [125,'8.2','Une musique plus douce accompagne l’ouverture du vieux livre.'],
  [124,'8.1','Sur les petits écrans, la fenêtre du labo laisse mieux voir dehors. Le défi en cours s’affiche sur l’étiquette sous les fioles.'],
  [123,'8.0','Trois objets, un petit chaudron, et… on verra bien. Tes trouvailles remplissent un herbier.','De petits papiers scellés se cachent entre les pages du grimoire.','Au labo, chaque objet a reçu sa vieille étiquette, et les pages du grimoire se tournent.','Du cuivre, du cuir, du verre et du bois un peu partout. Tends l’oreille, aussi.','Grand-mère a refait la décoration de son labo, astiqué tous ses chaudrons et ressorti ses décorations de Noël. Un drôle de compteur s’allume au-dessus de la fenêtre. Et un vieux livre attend d’être ouvert au lancement.'],
  [122,'7.2','Le grimoire a pris de l’âge : toutes les pages et les fenêtres sont maintenant sur du vieux papier.','Les menus Ascension et Familiers sont illustrés… à toi de regarder de près.'],
