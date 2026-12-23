@@ -606,9 +606,9 @@ body:not(.inlab) .bub,body:not(.inlab) .stm,body:not(.inlab) #pets *,body:not(.i
 #chb[data-d="2"] i b{background:linear-gradient(90deg,#ff4d6d,#fff04d,#4dff88,#4dd2ff,#ff4dd8)}
 #chb[data-d="1"] i b{background:#ff5a5a}
 @keyframes chrgb{to{filter:hue-rotate(360deg)}}
-body.chd1 #stage::after,body.chd2 #stage::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;border-radius:inherit}
-body.chd1 #stage::after{box-shadow:inset 0 0 60px rgba(255,40,40,.35)}
-body.chd2 #stage::after{box-shadow:inset 0 0 70px rgba(255,77,216,.35);animation:chrgb 4s linear infinite}
+/* défi difficile ou hardcore : la lueur est dans la vitre, plus de rectangle teinté par-dessus la pièce */
+body.chd1 .fnv::after,body.chd2 .fnv::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset 0 0 26px 5px rgba(255,58,30,.6)}
+body.chd2 .fnv::after{box-shadow:inset 8px 0 22px 2px rgba(255,77,109,.6),inset -8px 0 22px 2px rgba(77,210,255,.6),inset 0 8px 22px 2px rgba(255,216,77,.55),inset 0 -8px 22px 2px rgba(190,90,255,.6)}
 #chb i{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.15);margin-top:3px;overflow:hidden}#chb i b{display:block;height:100%;background:#ff5e93}
 #tcine{position:fixed;inset:0;z-index:44;pointer-events:none;display:none;place-items:center;overflow:hidden}
 #tcine.on{display:grid;animation:tcf 2.6s ease forwards}
@@ -1466,7 +1466,13 @@ body:not(.u-spells) #t-spells::before,body:not(.u-renais) #t-renais::before,body
 #rate,#rate.r2{position:absolute;left:50%;top:calc(73.500px*var(--q));height:auto;min-width:calc(84px*var(--q));margin:0;padding:0 calc(9px*var(--q));box-sizing:border-box;transform:translateX(-50%);display:flex;gap:calc(6px*var(--q));justify-content:center;align-items:center;font-size:calc(12.500px*var(--q));font-weight:800;line-height:calc(17px*var(--q));color:#2d1506;text-shadow:none;border-radius:3px;background:radial-gradient(circle at calc(4px*var(--q)) 50%,#2d1506 0 calc(1.200px*var(--q)),transparent calc(1.500px*var(--q))),radial-gradient(circle at calc(100% - 4px*var(--q)) 50%,#2d1506 0 calc(1.200px*var(--q)),transparent calc(1.500px*var(--q))),linear-gradient(#ffe9ae,#d9a24e 60%,#a86f28);box-shadow:0 0 0 1.400px #2d1506,0 2px 3px rgba(10,4,0,.4)}
 #rate b,#rate.r2 b{font-size:calc(12px*var(--q))!important;line-height:calc(14px*var(--q));padding:0 calc(5px*var(--q));margin-right:calc(-3px*var(--q));border-radius:3px;background:linear-gradient(#3a1e10,#1e0d06);text-shadow:0 0 5px currentColor;box-shadow:inset 0 0 0 1px rgba(45,21,6,.9)}
 #tbar{position:absolute;left:calc(24px*var(--q));width:calc(160px*var(--q));top:calc(95px*var(--q));margin:0;background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.05) 45%,rgba(255,255,255,.12)),#1e110c}
-#chb{margin-top:calc(9px*var(--q,1))}
+/* défi en cours : étiquette rouge sous les fioles au labo, petite pancarte sous le compteur sur les autres pages */
+body.inlab #chb{display:none!important}#chb,#chb[data-d]{position:relative;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 28px);margin:calc(9px*var(--q,1)) 0 0;border-radius:2px;padding:2px 10px 5px;font-size:11.8px;line-height:16px;color:#3a1d0a;background:linear-gradient(#f8e8c0,#dfc48a);box-shadow:0 0 0 1.2px #2d1506,0 0 0 3.2px #8c2a2a,0 0 0 4.2px #2d1506,0 4px 6px rgba(10,4,0,.5);animation:none}
+#chb .ic{width:15px;height:15px;vertical-align:-3px}#chb em{font-style:normal;font-weight:600;color:#8c1833}#chb>b{color:#8c1833;margin-left:4px;font-variant-numeric:tabular-nums}#chb i{height:4px;background:rgba(82,48,16,.26);box-shadow:0 0 0 .8px rgba(45,21,6,.55)}
+#chb i b,#chb[data-d="1"] i b,#goal.gch i b{background:#c23a2a!important}#chb[data-d="2"] i b,#goal.gch[data-d="2"] i b{background:linear-gradient(90deg,#d8453f,#e0a83a,#5aa65a,#4a8fc4,#9a5cc4)!important}
+/* bulle du chaudron : parchemin, comme les pancartes */
+#say2{border-radius:9px;padding:4px 12px 5px;font-size:12.5px;color:#3a1d0a;background:linear-gradient(#fbeecb,#e3c88e);box-shadow:0 0 0 1.4px #2d1506,0 4px 8px rgba(10,4,0,.45)}#say2::after{content:'';position:absolute;left:50%;bottom:-6px;width:10px;height:10px;margin-left:-5px;transform:rotate(45deg);background:#e3c88e;box-shadow:1.4px 1.4px 0 #2d1506}
+#goal.gch{box-shadow:0 0 0 1.3px #2d1506,0 0 0 3.2px #8c2a2a,0 0 0 4.4px #2d1506,0 3px 7px rgba(0,0,0,.45)}#goal.gch em{font-style:normal;font-weight:600;font-size:11.5px;color:#8c1833}
 /* largeur : le grade se resserre un peu, puis le compteur rapetisse */
 @media (max-width:425px){#lmp{margin-left:calc(-104px*var(--q) + 6px)}#grb{padding-right:7px;gap:5px}.grpa{right:-2px}}
 @media (max-width:393px){#lmp{--q:.95}}
@@ -1533,6 +1539,8 @@ body:not(.inlab) #tbl{display:block}body:has(#v-renais.on:not(.hubon)) #tbl{back
 .pap #exa{background:rgba(255,250,232,.7);color:#351a07}
 body:has(:is(#v-renais,#v-plus).on) .cfl:not(.c2){display:none}
 @media (max-width:389px){#shop.cmp .up .nm{font-size:12.5px;letter-spacing:-.01em}}
+/* achats par centaines : le prix se resserre pour que le niveau reste lisible en entier */
+@media (max-width:400px){#shop.cmp .up{grid-template-columns:40px max-content minmax(0,1fr);column-gap:5px}#shop.cmp .up .nm{width:0;min-width:100%}#shop.cmp .up .lvp{display:none}#shop.cmp .up.mx3 .co{font-size:11px;letter-spacing:-.02em}#shop.cmp .up.mx4{column-gap:4px}#shop.cmp .up.mx4 .co{font-size:10px;letter-spacing:-.03em}}@media (max-width:389px){#goal.gch .gt{font-size:12px;letter-spacing:-.01em}#goal.gch em{font-size:10.5px}#goal.gch .gp{font-size:11.5px}}@media (max-width:345px){#goal.gch em,#chb em{display:none}#shop.cmp .up.mx3 .co{font-size:8.8px}#shop.cmp .up.mx4 .co{font-size:8.6px}}
 /* fiche d’un familier : plus haute que l’écran sur certains Android, elle défile au lieu de dépasser en haut */
 #pcm>.card{max-height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#pcm>.card>*{flex:none}
 .pap .row>.pb.sm{white-space:nowrap;flex:none}
@@ -1574,7 +1582,9 @@ body.blood .fno{background:rgba(190,16,44,.4)}
 #stage{place-items:end center;padding-bottom:26px}#stage.hasSp{padding-bottom:84px}
 #pot{width:min(53vw,21.500vh,220px)}
 @media (min-height:741px){#stage.hasSp{padding-bottom:76px}.shopwrap{flex-basis:40%}}/* un peu de hauteur prise aux objets : on voit le ciel au-dessus du chaudron */
-@media (max-height:700px){#pot{width:min(46vw,19.500vh,196px)}#stage.hasSp{padding-bottom:80px}}
+/* écrans étroits (S25 : 360×697) : boutons plus près des bords, chaudron et familiers un peu plus petits, un peu de hauteur prise aux objets : la fenêtre s’élargit et laisse voir dehors */
+@media (max-width:400px){.scol.sl{left:-7px}.scol.sr{right:-7px}}
+@media (max-width:400px) and (max-height:740px){.shopwrap{flex-basis:39%}#pot{width:min(38vw,18vh,150px)}#stage.hasSp{padding-bottom:76px}}
 /* étagère des fioles : dessus de planche vu un peu de haut, puis la tranche où sont clouées les étiquettes */
 .rmt{position:absolute;left:0;right:0;height:28px}
 .rmt::before{content:'';position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(90deg,transparent 0 53px,rgba(45,21,6,.35) 53px 54.500px,transparent 54.500px 107px),repeating-linear-gradient(0deg,transparent 0 3px,rgba(60,28,8,.16) 3px 4px),linear-gradient(#6e4424,#a8713e 55%,#c08a52);box-shadow:0 -1.500px 0 #2d1506,0 -7px 9px -2px rgba(10,4,0,.42)}
@@ -2969,7 +2979,7 @@ function renderShop(){
     if(R.t!==t||R.lk||R.e!==enL(i)){R.t=t;R.e=enL(i);R.lk=false;R.badge.innerHTML=iconHTML(i,t)+enStars(enL(i));styleBadge(R.badge,t);}
     setTx(R.nm,t>=3?g.names[t].replace(TADJ,''):g.names[t]);R.el.style.setProperty('--rk',TIER[t].c);setTx(R.lv,detail(i));setHT(R.lvs,'<span class="lvp">Niv </span>'+S.lv[i]);
     const maxed=S.lv[i]>=lvMax(i),ovc=!maxed&&S.lv[i]>=lvCap(i),[k,c]=bulk(i);
-    setHT(R.co,maxed?'max':(ovc?'<span class="ovp">▲</span>':'')+(k>1?'×'+k+' · ':'')+fmt(c));R.el.classList.toggle('capd',false);R.el.classList.toggle('ovc',ovc);R.el.classList.toggle('mx',!maxed&&k>1);
+    setHT(R.co,maxed?'max':(ovc?'<span class="ovp">▲</span>':'')+(k>1?'×'+k+' · ':'')+fmt(c));R.el.classList.toggle('capd',false);R.el.classList.toggle('ovc',ovc);R.el.classList.toggle('mx',!maxed&&k>1);{const L=maxed?0:(k>1?4+String(k).length:0)+fmt(c).length;R.el.classList.toggle('mx3',L>10);R.el.classList.toggle('mx4',L>12);}
     R.el.classList.toggle('ok',!maxed&&S.n>=c);
     const nx=msNext(S.lv[i]),pv=nx>1000?nx-100:MS[MS.indexOf(nx)-1]||0;
     R.bar.style.width=(i===3&&S.boost>0?S.boost/dur()*100:Math.max(0,Math.min(100,(S.lv[i]-pv)/(nx-pv)*100)))+'%';
@@ -5073,11 +5083,13 @@ function renderChl(){
     setTx(R.l,(l?'Bonus : '+c.r(l)+' · ':'')+(l>=3?'Hardcore réussi !':act?'En cours ('+CDN[l]+') : '+fmt(S.run)+' / '+fmt(chGoal(i)):!op?'Hardcore : s’ouvre quand le boss '+WDU[c.w]+' est vaincu':CDN[l]+' : '+fmt(chGoalAt(i,l))+' d’élixir · récompense : '+c.r(l+1)+(l===2?' et un œuf':'')));
     R.b.disabled=!ok||l>=3||!op&&!act||(S.chl>=0&&!act);setTx(R.b,act?'Abandonner':chConf===i?'Confirmer ?':l>=3?'Terminé':!op?'Verrouillé':'Lancer');});
 }
-var chbVis=null;function renderChb(){const el=$('#chb'),v=S.chl>=0;{const dd=v?Math.min(2,S.dfi[S.chl]):-1;document.body.classList.toggle('chd1',dd===1);document.body.classList.toggle('chd2',dd===2);}if(v!==chbVis){chbVis=v;el.style.display=v?'':'none';setHdr();}if(!v)return;
-  const g=chGoal(S.chl),p=Math.min(100,Math.log10(1+S.run)/Math.log10(g)*100);
-  el.dataset.d=Math.min(2,S.dfi[S.chl]);
-  setHT(el,'⚔ '+CHL[S.chl].nm+' ('+CDN[Math.min(2,S.dfi[S.chl])]+') · '+fmt(S.run)+' / '+fmt(g)+'<i><b style="width:'+p.toFixed(1)+'%"></b></i>');}
-$('#chb').addEventListener('pointerdown',e=>{e.preventDefault();setView('renais');const bs=[...$('#rmodes').children];bs[3].dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));});
+var chbVis=null;function renderChb(){const el=$('#chb'),v=S.chl>=0;{const dd=v?Math.min(2,S.dfi[S.chl]):-1;document.body.classList.toggle('chd1',dd===1);document.body.classList.toggle('chd2',dd===2);}if(v!==chbVis){chbVis=v;el.style.display=v?'':'none';setHdr();renderGoal();}if(!v)return;
+  el.dataset.d=Math.min(2,S.dfi[S.chl]);const [t,q,p]=chTx();
+  setHT(el,t+' <b>'+q+'</b><i><b style="width:'+p+'%"></b></i>');}
+/* 8.1 : au labo, le défi en cours prend la place de l’objectif sous les fioles (l’objectif reste lisible dans le grimoire) ; #chb ne sert plus que sur les autres pages. Rend [nom, avancée, % sur échelle logarithmique] */
+function chTx(){const g=chGoal(S.chl);return[ICN('xsword')+' '+CHL[S.chl].nm+' <em>'+CDN[Math.min(2,S.dfi[S.chl])]+'</em>',fmt(S.run)+' / '+fmt(g),Math.min(100,Math.log10(1+S.run)/Math.log10(g)*100).toFixed(1)];}
+function chGo(){setView('renais');const bs=[...$('#rmodes').children];bs[3].dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));}
+$('#chb').addEventListener('pointerdown',e=>{e.preventDefault();chGo();});
 /* ---------- Moments : nouveau palier ---------- */
 const TNAMES=['Émeraude','Azur','Améthyste','Rose sorcière','Or liquide','Rubis','Venin','Ambre','Lumière pure','Menthe glaciale','Saphir','Corail','Lavande','Jade','Lagon','Grenat','Citrine','Indigo','Magma','Aurore','Nébuleuse','Abysse','éternel'];
 function tierCine(t){
@@ -5166,8 +5178,9 @@ function renderEnch(){
   enA.style.display=ok.length>1?'':'none';enB.parentNode.classList.toggle('vid',(x.st==='m'||x.st==='v')&&ok.length<2);setTx(enA,'Tout allumer ('+ok.length+')');
 }
 /* ---------- Notes de version ---------- */
-const VER=123,VERS='8.0';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
+const VER=124,VERS='8.1';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
+ [124,'8.1','Sur les petits écrans, la fenêtre du labo laisse mieux voir dehors. Le défi en cours s’affiche sur l’étiquette sous les fioles.'],
  [123,'8.0','Trois objets, un petit chaudron, et… on verra bien. Tes trouvailles remplissent un herbier.','De petits papiers scellés se cachent entre les pages du grimoire.','Au labo, chaque objet a reçu sa vieille étiquette, et les pages du grimoire se tournent.','Du cuivre, du cuir, du verre et du bois un peu partout. Tends l’oreille, aussi.','Grand-mère a refait la décoration de son labo, astiqué tous ses chaudrons et ressorti ses décorations de Noël. Un drôle de compteur s’allume au-dessus de la fenêtre. Et un vieux livre attend d’être ouvert au lancement.'],
  [122,'7.2','Le grimoire a pris de l’âge : toutes les pages et les fenêtres sont maintenant sur du vieux papier.','Les menus Ascension et Familiers sont illustrés… à toi de regarder de près.'],
  [120,'7.1','Les objets les plus avancés portent un petit emblème à la place des flammes.','Le traîneau de Noël réagit quand on le touche… et ses paquets montrent ce qu’ils cachent.','L’étoile mystère n’est plus dans « À faire » : à toi de choisir le bon moment.'],
@@ -6076,8 +6089,9 @@ function renderGri(){
 }
 const goal=$('#goal');
 function renderGoal(){
-  const q=QUESTS[S.q];
-  goal.classList.toggle('hide',!q);
+  const q=QUESTS[S.q],ch=S.chl>=0;
+  goal.classList.toggle('hide',!q&&!ch);goal.classList.toggle('gch',ch);
+  if(ch){const [t,n,p]=chTx();goal.dataset.d=Math.min(2,S.dfi[S.chl]);setHT($('#gt'),t);setTx($('#gp'),n);$('#goal i b').style.width=p+'%';return;}
   if(!q)return;
   const c=Math.min(q.cur(),q.g);
   setHT($('#gt'),ICN('scroll')+' '+q.d);setTx($('#gp'),(q.f||fmt)(c)+' / '+(q.f||fmt)(q.g));
@@ -6166,7 +6180,7 @@ function render(){
 function goTo(v,k){setView(v);if(k===undefined)return;const m={spells:'#smodes',renais:'#rmodes',gri:'#gmodes',plus:'#pmodes'}[v];const b=m&&$(m).children[k];if(b)b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));}
 const VIEWS=['labo','spells','renais','gri','plus'];
 function setView(v){
-  view=v;document.body.classList.toggle('inlab',v==='labo');if(v==='labo')setTimeout(fitWin,30);if(v!=='labo')noteEl.querySelectorAll('.tst:not(.out)').forEach(tOut);
+  view=v;document.body.classList.toggle('inlab',v==='labo');if(v==='labo')setTimeout(fitWin,30);if(S.chl>=0)setHdr();if(v!=='labo')noteEl.querySelectorAll('.tst:not(.out)').forEach(tOut);
   VIEWS.forEach(n=>{$('#v-'+n).classList.toggle('on',n===v);$('#t-'+n).classList.toggle('on',n===v);});
   if(v==='gri'&&gsub===0)qnew=false;if(v==='plus')plNew=false;if(v==='spells')spNew=false;
   if(v==='labo')blip(440,.06);render();pgTurn();
@@ -6259,7 +6273,7 @@ function hubRender(v,force){const H=HUBS[v];if(!H||!hubSt[v])return;const bs=[..
   const k=v+bs.map(b=>getComputedStyle(b).display+(b.querySelector('.ic')?'l':'')+(b.classList.contains('nw')?'n':'')).join()+H.c.map(c=>{try{return c.st();}catch(e){return'';}}).join('|');
   if(!force&&k===hubKey)return;hubKey=k;if(v==='plus'){/* les familiers dessinés sont ceux du joueur : équipés d’abord */const L=[...new Set(S.pe.concat(P.map((p,i)=>i).filter(i=>S.pt[i]>0&&!P[i].ret).reverse()))].filter(i=>P[i]&&S.pt[i]>0).slice(0,3),q=L.map(i=>i+'.'+(S.ps[i]|0)).join();if(H.pq!==q){H.pq=q;H.el[0].querySelector('.hubi').innerHTML=HUV('pcat',L.map(i=>petSym(P[i].ic,Math.max(0,Math.min(3,S.ps[i]|0)))));}}
   H.el.forEach((c,i)=>{const b=bs[i];c.style.display=getComputedStyle(b).display==='none'?'none':'';const lk=!!b.querySelector('.ic');c.classList.toggle('lock',lk);c.classList.toggle('nw',b.classList.contains('nw'));setTx(c.querySelector('b'),b.textContent);let t='';try{t=H.c[i].st();}catch(e){}setHT(c.querySelector('em'),(lk?ICN('lock')+' ':'')+t);});}
-goal.addEventListener('click',()=>{if(!ulOn('gri')){blip(150,.12,'square',.04);say('Réussis cet objectif pour ouvrir le grimoire de grand-mère');return;}goTo('gri',0);});
+goal.addEventListener('click',()=>{if(S.chl>=0){chGo();return;}if(!ulOn('gri')){blip(150,.12,'square',.04);say('Réussis cet objectif pour ouvrir le grimoire de grand-mère');return;}goTo('gri',0);});
 $('#chip').addEventListener('pointerdown',e=>{e.preventDefault();openWal();});
 const sh=$('#sheet');
 $('#gear').addEventListener('pointerdown',e=>{e.preventDefault();cloudTxt();applyOpt();sndIcon();$('#rstc').hidden=true;rs.hidden=false;setTx($('#ver'),GNAME+' · version '+VERS);sh.classList.add('on');});
@@ -6532,7 +6546,7 @@ const ROO=(()=>{const {K,mx,lt,dk,rg,lg,hg,gl,b,l,e,s,G,mir,tp,star,st5,dot}=PF,
 let rmK='';
 function roomFit(){const st=stgEl,sc=$('#scene');if(!winEl||!st||!st.clientHeight||!pot.offsetWidth)return;
   const z=st.getBoundingClientRect(),w=pot.offsetWidth,h=pot.offsetHeight,pt=pot.offsetTop,sW=st.clientWidth,sb=$('#spellbar'),sp=st.classList.contains('hasSp')&&sb.offsetHeight>0;
-  const sol=pt+h*.965,R=Math.min(w*.86,sW/2-62,(sol-2)/1.46),cy=Math.max(R+2,pt+h*.24),cut=cy+R-sol;/* écran court : la fenêtre reste grande, son bas passe derrière le muret (cut) et s’appuie sur une tablette de bois */
+  const sol=pt+h*.965,nar=innerWidth<=400,R=Math.min(w*(nar?1.12:.86),sW/2-(nar?46:62),(sol-2)/1.46),cy=Math.max(R+2,pt+h*.24),cut=cy+R-sol;/* écran court : la fenêtre reste grande, son bas passe derrière le muret (cut) et s’appuie sur une tablette de bois */
   const low=q=>{let y=0;document.querySelectorAll(q).forEach(e=>{if(e.offsetParent!==null&&e.offsetHeight){const f=e.querySelector('.fzc');y=Math.max(y,e.offsetTop+e.offsetHeight+(f&&f.textContent&&f.offsetHeight?17:3));}});return y+8;};
   const yl=low('.scol.sl>button'),yr=low('.scol.sr>button'),k=[z.left,z.top,R,cy,sol,yl,yr,sp,st.clientHeight].map(v=>Math.round(+v)).join('|');if(k===rmK)return;rmK=k;
   winEl.style.cssText='width:'+2*R+'px;top:'+(cy-pt)+'px;--cut:'+Math.max(-14,cut).toFixed(1)+'px;--sa:'+(cut>0?Math.sqrt(R*R-(sol-cy)*(sol-cy))+7:0).toFixed(1)+'px';

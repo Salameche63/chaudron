@@ -471,3 +471,7 @@
 - Avant publication : les dernières parties des 4 téléphones ouvertes dans la nouvelle version et comparées champ par champ. Rien de perdu ; seuls changent ce qui bouge normalement (œuf éclos, achats automatiques, quêtes du jour renouvelées). Aucune erreur JS.
 - La prochaine modification de la bêta prendra `VER=124`, `VERS='8.1'` et une nouvelle entrée dans `PN`.
 - En attente : une musique d’écran titre plus douce (proposée), le retour de l’utilisateur sur la fluidité de l’ouverture du livre, l’ancienne clé `chaudron-saves` (deux téléphones encore en 5.0).
+
+## 2026-12-23 (22 h) — version 8.1 (bêta)
+- Captures de l’utilisateur (iPhone) et de son ami (S25), tous les deux en plein défi : « il a une petite fenêtre laissant peu voir le décor ». Cause : écran moins haut, et bandeau du défi qui prenait encore 37 points. Fenêtre agrandie sur les petits écrans, défi en cours affiché sur l’étiquette sous les fioles, dans le style du labo.
+- Vu aussi sur ces captures et corrigé : nom du défi et montant coupés (les deux téléphones), niveau des objets coupé chez l’ami (« 4.. »), rectangle rouge aux bords nets par-dessus la pièce, bulle blanche du chaudron.
