@@ -15,6 +15,11 @@ def check(s=None):
     s=s or master();js=max(re.findall(r'<script>(.*?)</script>',s,re.S),key=len)
     open('/tmp/x.js','w').write(js);r=subprocess.run(['node','--check','/tmp/x.js']);
     if r.returncode:sys.exit('ERREUR de syntaxe JS')
+    # deux éléments fixes avec le même id : le jeu ne trouve que le premier, l'autre casse en silence
+    h=re.sub(r'<(script|style)\b.*?</\1>','',s,flags=re.S);n={}
+    for k in re.findall(r'\sid="([^"]+)"',h):n[k]=n.get(k,0)+1
+    d=[k for k,v in n.items() if v>1]
+    if d:sys.exit('ERREUR : id en double dans la page : '+', '.join(d))
     print('syntaxe OK')
 def test():
     s=master();i=s.find("/* ---------- Démarrage ---------- */");assert i>0
