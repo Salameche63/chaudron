@@ -509,3 +509,10 @@
 - Passage 8.1 → 8.2 répété avec les vrais fichiers sur un petit serveur : nouvelle version dès le premier lancement, partie gardée, ouverture sans réseau. Retour en arrière : `index.html` et `sw.js` du commit `5552461`.
 - La prochaine modification de la bêta prendra `VER=126`, `VERS='8.3'` et une nouvelle entrée dans `PN`.
 - En attente : ressenti sur la chauffe et la musique sur les vrais téléphones, capture du S25 pour la fenêtre agrandie, équilibrage Palais/Néant à proposer, lettre de Noël (texte et cadeau à donner), suppression de l’ancienne clé GitHub par l’utilisateur.
+
+## 2026-12-24 (matin) — passage quotidien
+- Parties : rien de nouveau depuis la mise en officiel de la nuit (dernier envoi d’une partie : l’ami, le 23/12 à 22 h 06). L’utilisateur aux Abysses (grade 7, jour 8), l’ami au Palais (grade 9, jour 8, siège 3 %), `260c35m8` à la Forêt (grade 5, jour 7). Aucune erreur JS récente (seulement celles du 18/12 chez l’ami, déjà connues). Pas de valeur aberrante.
+- Batterie complète (8.2) : un seul échec, `t94` (« dispatchEvent » sur un élément absent), avec la simulation lancée en même temps. Relancé seul 3 fois : tout est bon. Même cause que déjà notée : ne pas lancer la batterie pendant une simulation.
+- Simulation joueur normal 15 j : Cosmos au jour 14,5, comme les simulations de la 8.0 (12,9 à 14,5). Rien d’aberrant.
+- Rien corrigé, bêta inchangée (toujours identique à l’officiel 8.2).
+- Toujours en attente : réglage Palais/Néant (proposé), ressenti chauffe et musique sur les vrais téléphones, lettre de Noël (c’est le 24 : texte et cadeau à donner par l’utilisateur).
