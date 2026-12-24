@@ -34,14 +34,20 @@ def icones(d,mf):
     # icônes de dev/icones (fabriquées par dev/icone.js) : la bêta a les siennes, celles du jeu officiel ne changent qu'avec « release »
     for f in sorted(os.listdir(os.path.join(D,'icones'))):
         if f.endswith('.png') or (mf and f.endswith('.webmanifest')):shutil.copyfile(os.path.join(D,'icones',f),os.path.join(d,f))
+def sw(d,p,n,mf):
+    # dev/sw.js -> sw.js (officiel) ou beta/sw.js : chacun son nom de copie, pour ne jamais effacer celle de l'autre
+    w=open(os.path.join(D,'sw.js'),encoding='utf8').read()
+    for a,b in [("const P = 'chaudron-v', CACHE = P + '0';","const P = '%s', CACHE = P + '%s';"%(p,n)),("'./manifest.webmanifest'","'%s'"%mf)]:
+        assert w.count(a)==1,a;w=w.replace(a,b)
+    open(os.path.join(d,'sw.js'),'w',encoding='utf8').write(w)
 def beta():
     s=master();check(s)
     for a,b in [('<title>','<title>[BETA] '),('href="manifest.webmanifest"','href="../manifest.webmanifest"'),("const KEY='chaudron-v2',","const KEY='chaudron-beta',"),("fetch('saves/'+t.toLowerCase()","fetch('../saves/'+t.toLowerCase()"),("const CRF='courrier.json'","const CRF='../courrier.json'")]:
         assert s.count(a)==1,a;s=s.replace(a,b)
     s=s.replace('<script>\n(()=>{',open(os.path.join(D,'beta_inject.html'),encoding='utf8').read()+'<script>\n(()=>{')
-    open(os.path.join(R,'beta','index.html'),'w',encoding='utf8').write(s);icones(os.path.join(R,'beta'),False);print('beta/index.html écrit')
+    open(os.path.join(R,'beta','index.html'),'w',encoding='utf8').write(s);icones(os.path.join(R,'beta'),False);sw(os.path.join(R,'beta'),'chaudron-beta-',re.search(r'const VER=(\d+)',s).group(1),'../manifest.webmanifest');print('beta/index.html écrit')
 def release():
     s=master();check(s);open(os.path.join(R,'index.html'),'w',encoding='utf8').write(s);icones(R,True)
-    sw=os.path.join(R,'sw.js');w=open(sw).read();m=re.search(r"chaudron-v(\d+)",w);w=w.replace(m.group(0),'chaudron-v'+str(int(m.group(1))+1),1);open(sw,'w').write(w)
-    print('index.html écrit, cache',m.group(0),'->','chaudron-v'+str(int(m.group(1))+1))
+    w=open(os.path.join(R,'sw.js'),encoding='utf8').read();m=re.search(r"chaudron-v(\d+)'|CACHE = P \+ '(\d+)'",w);n=int(m.group(1) or m.group(2))
+    sw(R,'chaudron-v',n+1,'./manifest.webmanifest');print('index.html écrit, cache chaudron-v%d -> chaudron-v%d'%(n,n+1))
 {'check':check,'test':test,'beta':beta,'release':release}[sys.argv[1] if len(sys.argv)>1 else 'check']()

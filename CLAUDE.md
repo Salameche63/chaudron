@@ -8,6 +8,7 @@ Nom d’auteur affiché : **Pandakoda** (en un seul mot), « Tous droits réserv
 ## Où est quoi
 - `dev/master.txt` : **la source unique du jeu** (c'est le HTML complet). On ne modifie QUE ce fichier.
 - `beta/index.html` : la bêta (https://salameche63.github.io/chaudron/beta/), générée depuis le master. Sauvegarde séparée `chaudron-beta`, partie de test injectée (`?seed` la remet, `?wipe` simule un nouveau joueur).
+- `dev/sw.js` : source du fichier de lancement hors connexion, recopiée dans `beta/sw.js` et `sw.js` par `build.py`.
 - `index.html` + `sw.js` : le **jeu officiel**. Généré par `dev/build.py release` UNIQUEMENT.
 - `dev/NOTES.md` : mémo technique (structure du code, économie, grades, rythme visé). À lire avant de toucher à l'équilibrage.
 - `dev/JOURNAL.md` : journal des passages quotidiens (à lire en premier, à compléter à la fin).
@@ -45,6 +46,7 @@ Nom d’auteur affiché : **Pandakoda** (en un seul mot), « Tous droits réserv
 - Objets du labo, menu du bas (8.0) : dessinés par `dev/objets.js` (puis `--ecrire`), jamais à la main dans le master ; dessus de table, murs et sols par `dev/table.py --ecrire` ; test `t870`.
 - Écran titre (8.0) : grimoire fermé puis ouvert, maison de papier ; la scène est fabriquée par `dev/titre.js` et rangée dans le master entre `<!--TITRE-->` et `<!--/TITRE-->`. Pour la changer : modifier `dev/titre.js` puis `node dev/titre.js --ecrire` (ne pas retoucher le résultat à la main). Pas de spoiler dessus : seulement des premières formes de familiers et des silhouettes. Icône de l’appli : `node dev/icone.js` (dossier `dev/icones/`, copié à la racine seulement par `release`).
 - Musique de l’écran titre (8.2) : boîte à musique, bloc `MUS` du master, préparée par petits morceaux pour ne pas gêner l’ouverture du livre ; test `t900`. L’utilisateur ne voulait plus du son « vieille console ».
+- Chauffe (8.2) : ne jamais animer une variable de `:root`/`body`, ni une couleur (`hue-rotate`), ni laisser tourner un `requestAnimationFrame` permanent ; au calme (`body.calme`) rien ne doit bouger en boucle. L’utilisateur ne tient pas au « RGB ». Test `t910`, détails dans NOTES.
 - Effets « réduits » / pause au repos : ne jamais faire dépendre la suppression d’un élément de `animationend` seul (minuterie de secours, ou vérifier `getAnimations()` comme pour les étoiles).
 - Défilement au doigt : un `touchmove` global bloque le glissement hors des zones qui défilent vraiment (overflow auto/scroll + contenu plus grand). Une fenêtre qui défile doit donc avoir `overflow-y:auto` sur son conteneur. Tester avec de vrais gestes tactiles (CDP `Input.dispatchTouchEvent`), pas en réglant `scrollTop`.
 - Une fenêtre redessinée par `render()` (ex. menu des grades) ne doit être reconstruite que si son contenu change (sinon le défilement casse sur iPhone).

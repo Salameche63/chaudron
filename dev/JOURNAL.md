@@ -486,3 +486,19 @@
 - Nouveau test `t900`. Batterie complète : « tout est bon ». Pas écouté à l’oreille ici (mesures seulement) : à faire confirmer par l’utilisateur sur les deux téléphones.
 - Ouverture du livre : **confirmée** par l’utilisateur (« c’est ok »).
 - Téléphone `34rzb63b` : **à oublier**, ce joueur ne jouera plus. Les trois autres envoient en 8.0 par le relais : l’ancienne clé GitHub de `chaudron-saves` peut être supprimée par l’utilisateur (celle créée vers le 17/12, surtout pas la nouvelle du 22/12, qui est dans le relais).
+
+## 2026-12-24 (nuit) — 8.2 (bêta) : le jeu chauffe moins, et s’ouvre avec un mauvais réseau
+- « Qu’est-ce que tu proposes pour optimiser encore + ? », puis « optimise au mieux pour que nos téléphones surchauffent le moins possible, on peut éviter le RGB sans soucis ».
+- Mesuré avec les vraies parties du 23/12, effets réduits, au labo. Travail = temps processeur total du navigateur (100 = un cœur occupé en permanence, machine de test) :
+  | Situation | Utilisateur, avant → après | Ami, avant → après |
+  |---|---|---|
+  | On tape | 72 → 60 | 128 → 62 |
+  | 20 s sans toucher | 44 → 9 | 118 → 16 |
+  | 90 s sans toucher | 37 → 15 | 108 → 14 |
+  Avec un processeur ralenti 4 fois, le labo de l’ami en Surcharge passait de 4 à 48 images par seconde dès la première correction.
+- Causes : couleur de Surcharge changée 4 fois par seconde sur toute la page ; attrape-étoiles qui simulait des touchers et empêchait le repos ; lueurs qui échappaient aux effets réduits ; boucle vide à chaque image ; arc-en-ciel et couleurs qui tournent ; écran complet redessiné à chaque tap. Détails dans NOTES.
+- Lancement : au bout de 2 s sans réponse du réseau, le jeu s’ouvre avec la copie du téléphone (`dev/sw.js`). Sur la bêta seulement ; le `sw.js` officiel ne change qu’au prochain `release`.
+- Règles, gains et sauvegardes inchangés. Trois vraies parties ouvertes dans la bêta : aucun champ perdu, aucune erreur.
+- Batterie complète : 3 tests en échec au premier passage, tous expliqués. `t770` réglait l’ancienne horloge de repos (test mis à jour). `t800` touchait un bouton pendant un glissement de page (l’horloge simulée ne l’attend pas) : en temps réel, ancienne et nouvelle version donnent le même résultat, 10 sur 11. `t910`, nouveau, comptait l’étoile qui passe. Relancés plusieurs fois : 0 échec.
+- Pas mesuré sur de vrais téléphones : à faire confirmer par l’utilisateur et son ami.
+- Vu aussi : l’ami est au Palais au jour 8 (visé : 28). Réglages d’équilibrage proposés, en attente de réponse.

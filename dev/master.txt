@@ -77,14 +77,14 @@ body.rage #glow{background:radial-gradient(circle,rgba(255,94,147,.5),transparen
 #stt{display:none;flex-direction:column;gap:3px;align-items:stretch;min-width:190px;padding:5px 14px 6px;border-radius:14px;background:rgba(18,10,36,.92);box-shadow:0 0 16px color-mix(in srgb,var(--sc) 55%,transparent),inset 0 0 0 1.5px var(--sc);color:var(--sc);font-weight:800;font-size:15px;text-align:center;font-variant-numeric:tabular-nums}
 body:not(.inlab) #stt,body:not(.inlab) #combo{display:none!important}
 #stt.on{display:flex;animation:tin .2s ease-out}#stt .sttg{font-size:11.5px;font-weight:700;opacity:.85;margin-top:-2px}#stt i{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}#stt i b{display:block;height:100%;background:var(--sc);transition:width .3s linear}
-body.ovr #pb>.pk:first-child{filter:drop-shadow(0 0 14px rgba(255,140,60,.75)) drop-shadow(0 0 30px rgba(255,60,130,.45))}
+/* 8.2 : lueur de Surcharge dans le halo du fond (un dégradé fixe) ; le flou posé sur le chaudron était recalculé à chaque image */body.ovr #glow{background:radial-gradient(circle,rgba(255,150,60,.85) 18%,rgba(255,84,96,.5) 42%,transparent 66%);opacity:.6}
 .tst{max-width:min(420px,100%);background:rgba(26,13,56,.95);color:var(--ink);padding:8px 14px;border-radius:14px;font-weight:700;font-size:14px;line-height:1.3;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 0 0 1.5px rgba(255,194,77,.5);animation:tin .25s ease-out;transition:opacity .3s,transform .3s}
 .tst.out{opacity:0;transform:translateY(-8px)}.tst .ic{width:1.15em;height:1.15em;vertical-align:-3px}
 @keyframes tin{from{opacity:0;transform:translateY(-8px) scale(.96)}}
 #spellbar{position:absolute;left:0;right:0;bottom:2px;display:flex;justify-content:center;gap:10px;z-index:6;pointer-events:none}
-@property --ra{syntax:'<angle>';inherits:false;initial-value:0deg}
-@keyframes rbwspin{to{--ra:360deg}}
-.spb.rbw,.sp.rbw{border-color:transparent;background:linear-gradient(var(--rbbg,rgba(20,10,45,.95)),var(--rbbg,rgba(20,10,45,.95))) padding-box,conic-gradient(from var(--ra),#ff4d6d,#ffb84d,#fff04d,#4dff88,#4dd2ff,#8a4dff,#ff4dd8,#ff4d6d) border-box;animation:rbwspin 3s linear infinite}
+:root{--arc:conic-gradient(from 200deg,#d9707c,#e2a95e,#dccb78,#7fbf8a,#6fb0c8,#9a82c8,#cf7fb0,#d9707c)}
+
+.spb.rbw,.sp.rbw{border-color:transparent;background:linear-gradient(var(--rbbg,rgba(20,10,45,.95)),var(--rbbg,rgba(20,10,45,.95))) padding-box,var(--arc) border-box}
 .sp.rbw{--rbbg:var(--bg2);border-width:2px}
 .spb.rbw{border-width:3px;box-shadow:0 0 12px rgba(255,255,255,.25)}
 .spb{width:52px;height:52px;border-radius:50%;border:2px solid var(--tc,#fff3);background:rgba(20,10,45,.9);display:none;place-items:center;font-size:24px;position:relative;overflow:hidden;pointer-events:auto;padding:0}
@@ -151,7 +151,7 @@ body:not(.u-ab) #mab{display:none!important}#mcp{display:inline-grid;place-items
 .sbo{animation:sbo 1.7s linear infinite}.sbo.d2{animation-delay:-.6s}.sbo.d3{animation-delay:-1.1s}@keyframes sbo{0%,9%{opacity:1}13%{opacity:.25}17%,28%{opacity:1}60%{opacity:.5}100%{opacity:1}}.sar{animation:sbo 1.7s linear infinite}
 .sfl{transform-box:fill-box;transform-origin:50% 100%;animation:sfl .62s ease-in-out infinite alternate}@keyframes sfl{from{transform:scale(.94,.9)}to{transform:scale(1.05,1.12)}}.sup{animation:sup 1.9s linear infinite}@keyframes sup{0%{transform:translateY(20px);opacity:0}25%,70%{opacity:1}100%{transform:translateY(-30px);opacity:0}}
 .sfa{animation:sfa 2.2s linear infinite}@keyframes sfa{0%{transform:translate(46px,-34px);opacity:0}18%,75%{opacity:1}100%{transform:translate(-34px,26px);opacity:0}}.shd{animation:evro 3s linear infinite}
-.lite .sart *{animation-iteration-count:5!important}
+.lite .sart *{animation-iteration-count:2!important}
 /* 7.0 : table d’enchantement */
 .ent{position:relative;flex:none;height:clamp(172px,27vh,262px);border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#3a2168,#170b30 78%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}.ensv,.encs{position:absolute;inset:0;width:100%;height:100%}.encz{transform-origin:160px 122px}.enob{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.enob .badge{width:76px;height:76px;border-radius:23px}.enob .badge .ic,.enob .badge>svg{width:54px;height:54px}.enob::before{content:'';position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(circle,var(--ec),transparent 68%);opacity:.45}.enob .badge{position:relative}
 .enr.nx{animation:ennx 1.6s ease-in-out infinite}@keyframes ennx{50%{opacity:.45}}.enfl{transform-box:fill-box;transform-origin:50% 100%;animation:sfl .7s ease-in-out infinite alternate}
@@ -355,7 +355,9 @@ body:not(.inlab) #flt,body:not(.inlab) #pot .swl{animation-play-state:paused!imp
 /* les animations en boucle ne jouent qu’un tour (les effets ponctuels — textes flottants, éclaboussures — se terminent normalement) */
 .lite *:not(#splash *):not(.gstar):not(.gstar *):not(#mgo):not(#mgo *):not(.ov):not(.ov *):not(.tst):not(.nxf):not(.nxq):not(.nxq *):not(.exa):not(.exf):not(.sart *){animation-iteration-count:1!important}
 .lite #shop .up,.lite #shop button{transition:none!important}
-body.idle #pot *,body.idle #pets *,body.idle #scene *,body.idle .spb,body.idle .rbw .ic,body.idle #shop .ic,body.idle #shop .badge,body.idle .gp,body.idle .float,body.idle #spoon,body.idle .sf,body.idle .tg,body.idle #my,body.idle #fz,body.idle .badge{animation-play-state:paused!important}.lite #pot svg.body .swl{animation:none}
+/* 8.2 : « calme » = 10 s sans toucher en effets réduits, 30 s sinon ; les lueurs dessinées en ::before/::after échappaient aux deux réglages */
+body.calme :is(#pot,#pets,#scene,.spb,.scol,#shop,#hud,.sart) *,body.calme :is(#pot,#pets,#scene,.spb,.scol,#shop) *::after,body.calme :is(.spb,#spoon,#flt,.gp,.sf,.tg,#grb,.nw,.exa,.exf,.map,.maf,.wcir,.wl0,.wl1,.wray,#nxs *,.nxq svg){animation-play-state:paused!important}
+.lite :is(#my,#fz).rdy::after,.lite .badge::after,.lite .cn.can::after{animation:none!important}.lite #pot svg.body .swl{animation:none}
 #bsb{position:absolute;right:11px;top:148px;width:44px;height:44px;border:0;padding:0;border-radius:14px;background:rgba(40,8,24,.82);display:grid;place-items:center;z-index:6;box-shadow:0 3px 8px rgba(0,0,0,.35),inset 0 0 0 1.5px rgba(255,94,147,.55)}
 #bsb .fi .ic{width:30px;height:30px}#bsb.rdy{animation:fzp 1.1s ease-in-out infinite;box-shadow:0 0 16px rgba(255,94,147,.85),inset 0 0 0 2px #ff5e93}
 #wmc{height:100%;max-height:740px;min-height:0}#wml{gap:8px}
@@ -423,7 +425,7 @@ body.idle #pot *,body.idle #pets *,body.idle #scene *,body.idle .spb,body.idle .
 #fz{position:absolute;right:8px;top:8px;width:50px;height:50px;border:0;padding:0;border-radius:50%;background:rgba(20,10,45,.72);display:grid;place-items:center;z-index:6;box-shadow:0 3px 8px rgba(0,0,0,.35)}
 #fz .fr{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
 #fz .trk{fill:none;stroke:rgba(255,255,255,.14);stroke-width:3}
-#fz .rg{fill:none;stroke:#d9823a;stroke-width:3;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:var(--o,100);transition:stroke-dashoffset .12s linear}
+#fz .rg{fill:none;stroke:#d9823a;stroke-width:3;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:var(--o,100)}
 #fz .fi .ic{width:26px;height:26px;filter:grayscale(.9) brightness(.8);transition:filter .3s}
 #fz .fzc{font-size:10px!important;position:absolute;top:52px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10.5px;font-weight:800;color:var(--ink);text-shadow:0 1px 3px #000,0 0 6px #000;white-space:nowrap;font-variant-numeric:tabular-nums}
 #fz.rdy .rg{stroke:var(--gold)}#fz.rdy .fi .ic{filter:none}#fz.rdy::after,#my.rdy::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:0 0 18px rgba(255,194,77,.95);animation:fzp 1.1s ease-in-out infinite;will-change:opacity}
@@ -454,10 +456,10 @@ body.idle #pot *,body.idle #pets *,body.idle #scene *,body.idle .spb,body.idle .
 #wres{min-height:44px;font-size:16px;font-weight:800;color:var(--gold)}
 #my .fr{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
 #my .trk{fill:none;stroke:rgba(255,255,255,.14);stroke-width:3}
-#my .rg{fill:none;stroke:#8e82b8;stroke-width:3;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:var(--o,100);transition:stroke-dashoffset 1s linear}
+#my .rg{fill:none;stroke:#8e82b8;stroke-width:3;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:var(--o,100)}
 #my .fi .ic,#qb .fi .ic{width:24px;height:24px}
 #my .fi .ic{filter:grayscale(.9) brightness(.8)}
-#my.rdy .fi .ic{filter:none;animation:hue 1.1s linear infinite}#my.rdy .rg{stroke:#c8a0ff}
+#my.rdy .fi .ic{filter:none}#my.rdy .rg{stroke:#c8a0ff}
 #my .fzc,#qb .fzc,#wb .fzc,#fz .fzc,#nxb .fzc,#bsb .fzc{background:rgba(14,6,32,.72);padding:1px 6px;border-radius:8px;position:absolute;top:46px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10.5px;font-weight:800;color:var(--ink);text-shadow:0 1px 3px #000,0 0 6px #000;white-space:nowrap}
 #qb .qd{position:absolute;right:-3px;top:-3px;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);display:none}#qb.n .qd{display:block}
 #qdc{max-height:100%;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;font-size:14px}
@@ -477,8 +479,8 @@ body:not(.inlab) .bub,body:not(.inlab) .stm,body:not(.inlab) #pets *,body:not(.i
 .pc.pr4 .pci{box-shadow:inset 0 0 0 2px #ff4d6d,0 0 16px rgba(255,77,109,.6),0 0 4px #ffd36a}
 .pc.pr4 .prt{background:linear-gradient(90deg,#ff4d6d,#c58cff,#58a6ff);color:#fff;border-color:transparent}
 .pc.pr5 .pci{box-shadow:inset 0 0 0 2px #ffe680,0 0 18px rgba(255,230,128,.75),0 0 6px #7fd7ff}
-.pc.pr5 .prt{background:linear-gradient(90deg,#ffe680,#fff,#7fd7ff,#ffe680);background-size:200% 100%;animation:dvs 3s linear infinite;color:#3a2600;border-color:transparent}
-@keyframes dvs{to{background-position:200% 0}}.prl.dv .ic{filter:drop-shadow(0 0 3px #fff6b0)}
+.pc.pr5 .prt{background:linear-gradient(90deg,#ffe680,#fff,#7fd7ff,#ffe680);color:#3a2600;border-color:transparent}
+.prl.dv .ic{filter:drop-shadow(0 0 3px #fff6b0)}
 #bgc{height:100%;max-height:680px;min-height:0}
 #bgact{flex:none}.pch{display:flex;flex-wrap:wrap;gap:6px}.pch span{display:inline-flex;align-items:center;gap:4px;padding:4px 9px 4px 5px;border-radius:12px;background:color-mix(in srgb,var(--pc) 22%,#1d1240);box-shadow:inset 0 0 0 1.5px var(--pc);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}.pch .ic{width:20px;height:20px;color:var(--pc)}
 .bgg{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
@@ -536,8 +538,8 @@ body:not(.inlab) .bub,body:not(.inlab) .stm,body:not(.inlab) #pets *,body:not(.i
 .fpb{display:block;width:100%;height:8px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden}.fpb b{display:block;height:100%;width:0;background:linear-gradient(90deg,#c58cff,#ff9ad5)}
 .fug2{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px;justify-items:center}
 .pc.fbk .pci b{font-size:24px;color:#fff6}
-.rbw .ic,.pci.rbw .ic,.fur.rbw .ic,#pets .pet.rbw .ic,.pc.rbw .pci .ic{animation:petrb 3s linear infinite}
-@keyframes petrb{to{filter:hue-rotate(360deg) saturate(1.4)}}
+/* 8.2 : l’arc-en-ciel ne tourne plus (un filtre de couleur animé redessine le familier à chaque image) : cadre fixe */:is(.pci.rbw,.pc.rbw .pci,.fur.rbw):not(#_){box-sizing:border-box;border:3px solid transparent;background:radial-gradient(circle at 50% 35%,#4a2a55,#25122c 78%) padding-box,var(--arc) border-box}
+
 .pc.rbw .pci,.fur.rbw,.fup.rbw{box-shadow:0 0 0 2px rgba(255,255,255,.5),0 0 14px rgba(255,154,213,.7)}
 .pc.rbw .prt::after{content:' · Arc-en-ciel';background:linear-gradient(90deg,#ff4d6d,#ffb84d,#4dff88,#4dd2ff,#ff4dd8);-webkit-background-clip:text;background-clip:text;color:transparent}
 .pci.fug{width:72px;height:72px;display:inline-grid;place-items:center}.pci.fug .ic{width:60px;height:60px}
@@ -598,14 +600,14 @@ body:not(.inlab) .bub,body:not(.inlab) .stm,body:not(.inlab) #pets *,body:not(.i
 .cdps em.cdp{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:3px;background:rgba(255,255,255,.14);vertical-align:1px}
 .cdp.k0.on{background:#7ef0c0}.cdp.k1.on{background:#ff5a5a}.cdp.k2.on{background:conic-gradient(#ff4d6d,#fff04d,#4dff88,#4dd2ff,#ff4dd8,#ff4d6d)}
 .pc.chc.dD{background:linear-gradient(135deg,rgba(150,20,35,.55),rgba(60,10,30,.55)),var(--bg2);box-shadow:inset 0 0 0 1.5px rgba(255,90,90,.45)}
-.pc.chc.dH{border:2px solid transparent;background:linear-gradient(135deg,#1d0f33,#120a24) padding-box,conic-gradient(from var(--ra),#ff4d6d,#ffb84d,#fff04d,#4dff88,#4dd2ff,#8a4dff,#ff4dd8,#ff4d6d) border-box;animation:rbwspin 4s linear infinite}
+.pc.chc.dH{border:2px solid transparent;background:linear-gradient(135deg,#1d0f33,#120a24) padding-box,var(--arc) border-box}
 .pc.chc.dH .aci{background:linear-gradient(135deg,rgba(255,77,109,.35),rgba(77,210,255,.35),rgba(138,77,255,.35))}
 .pc.chc.dF{box-shadow:inset 0 0 0 1.5px rgba(255,215,106,.5)}
 #chb[data-d="1"]{background:rgba(200,30,40,.25);box-shadow:inset 0 0 0 1px rgba(255,90,90,.7);color:#ffc6c6}
-#chb[data-d="2"]{background:linear-gradient(90deg,rgba(255,77,109,.25),rgba(255,240,77,.2),rgba(77,255,136,.2),rgba(77,210,255,.25),rgba(255,77,216,.25));box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);color:#fff;animation:chrgb 3s linear infinite}
+#chb[data-d="2"]{background:linear-gradient(90deg,rgba(255,77,109,.25),rgba(255,240,77,.2),rgba(77,255,136,.2),rgba(77,210,255,.25),rgba(255,77,216,.25));box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);color:#fff}
 #chb[data-d="2"] i b{background:linear-gradient(90deg,#ff4d6d,#fff04d,#4dff88,#4dd2ff,#ff4dd8)}
 #chb[data-d="1"] i b{background:#ff5a5a}
-@keyframes chrgb{to{filter:hue-rotate(360deg)}}
+
 /* défi difficile ou hardcore : la lueur est dans la vitre, plus de rectangle teinté par-dessus la pièce */
 body.chd1 .fnv::after,body.chd2 .fnv::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset 0 0 26px 5px rgba(255,58,30,.6)}
 body.chd2 .fnv::after{box-shadow:inset 8px 0 22px 2px rgba(255,77,109,.6),inset -8px 0 22px 2px rgba(77,210,255,.6),inset 0 8px 22px 2px rgba(255,216,77,.55),inset 0 -8px 22px 2px rgba(190,90,255,.6)}
@@ -656,7 +658,7 @@ textarea#exa{width:100%;background:rgba(0,0,0,.35);color:var(--ink);border:1px s
 .gstar.gs3 .ic{animation:flk .25s ease-in-out infinite alternate;width:74px;height:74px}.gstar.gs3:before{opacity:.7}
 .gstar.gs4 .ic{animation:astr 2.4s linear infinite;width:84px;height:84px}.gstar.gs4:before{inset:-30px;opacity:.85;background:radial-gradient(circle,#fff 8%,#8fdcff 30%,rgba(176,107,255,.55) 48%,transparent 69%)}
 @keyframes astr{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.12)}100%{transform:rotate(360deg) scale(1)}}
-@keyframes hue{to{filter:hue-rotate(360deg) saturate(1.8)}}@keyframes flk{to{transform:scale(1.1) rotate(4deg)}}
+@keyframes flk{to{transform:scale(1.1) rotate(4deg)}}
 #rtree{gap:0}
 #cbar{display:flex;gap:9px;margin-top:9px;flex:none}#cbar .pb{flex:1;white-space:nowrap;padding:11px 8px;font-size:14px}#cbar .ic{width:15px;height:15px;vertical-align:-2px}
 #cmap{position:relative;flex:1;min-height:250px;border-radius:22px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:radial-gradient(circle at 50% 50%,#1d2470 0%,#121345 48%,#070620 100%);border:2px solid rgba(201,154,78,.45)}
@@ -909,7 +911,7 @@ body:not(.inlab) #tlab{display:none}
 .spb .sau{display:none;position:absolute;top:3px;left:50%;transform:translateX(-50%);z-index:3;font-style:normal;font-size:7.5px;font-weight:900;letter-spacing:.4px;line-height:10px;padding:0 3px;border-radius:5px;background:var(--gold);color:#2a1500}
 .spb.au .sau{display:block}.spb.au{border-color:var(--gold)}
 .spb .slp{position:absolute;inset:0;border-radius:50%;z-index:4;pointer-events:none;background:conic-gradient(#ffe08a calc(var(--lpk,0)*360deg),transparent 0);-webkit-mask:radial-gradient(circle,transparent 58%,#000 61%);mask:radial-gradient(circle,transparent 58%,#000 61%);opacity:0;transition:opacity .15s}
-.spb.lp .slp{opacity:1}
+.spb.lp .slp{opacity:1}.spb:not(.lp) .slp{display:none}
 #modes button{background:rgba(22,12,44,.85);color:#cbbfe8;box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.12)}
 #modes button.on{background:linear-gradient(180deg,rgba(255,170,60,.24),rgba(120,50,10,.28));color:#ffd98a;box-shadow:inset 0 0 0 1.5px #ffb347,0 0 10px rgba(255,160,50,.3)}
 #modes #bgb{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:87px;margin-left:5px;color:#ffe6c2;background:linear-gradient(180deg,rgba(168,108,58,.62),rgba(86,48,26,.72));box-shadow:inset 0 0 0 1.5px #dca86e;font-variant-numeric:tabular-nums}#modes #bgb::before{content:'';position:absolute;inset:-8px -4px}#modes #bgb .ic{width:24px;height:24px;margin:-5px 0 -4px;vertical-align:0;opacity:1;display:block}#bgb .fzc{font-style:normal}
@@ -1133,7 +1135,7 @@ body:not(.u-td) #tdb{display:none}
 svg.pvn{overflow:visible}
 /* 7.0 : place des familiers au labo (perchoirs, tapis, baquets). Aucun `filter` sur ce qui bouge (.mv) : lueur du feu et ombre en dégradés */
 #pets{position:absolute;inset:0;z-index:5;pointer-events:none}
-#pets .pet{position:absolute;aspect-ratio:1;pointer-events:auto}#pets .mv{position:absolute;inset:0;transform-origin:50% 96%;animation:hop 2.4s ease-in-out infinite;animation-delay:calc(var(--n)*-.7s)}#pets .mv .ic{display:block;width:100%;height:100%;filter:none}#pets .pet.rbw .ic{animation:petrb 4s steps(32) infinite}/* arc-en-ciel : 8 teintes par seconde suffisent, à 60 le flou de couleur coûtait cher */
+#pets .pet{position:absolute;aspect-ratio:1;pointer-events:auto}#pets .mv{position:absolute;inset:0;transform-origin:50% 96%;animation:hop 2.4s ease-in-out infinite;animation-delay:calc(var(--n)*-.7s)}#pets .mv .ic{display:block;width:100%;height:100%;filter:none}
 #pets .gl,#pets .sh{position:absolute;border-radius:50%;pointer-events:none}#pets .gl{inset:-7%;background:radial-gradient(circle,color-mix(in srgb,var(--fire,#ff9a3d) 34%,#ffe2b0),transparent 68%);opacity:.4}#pets .sh{left:13%;right:13%;bottom:-1.5%;height:11%;background:radial-gradient(ellipse,rgba(10,2,24,.62),transparent 70%)}
 #pets .a{width:max(32%,47px);bottom:-3%;z-index:7}#pets .a.l{left:-11%}#pets .a.r{right:-11%}#pets .a.pdbl{width:max(29%,42px)}#pets .a.pdbl.l{left:-6%}#pets .a.pdbl.r{right:-6%}
 #pets .b{width:max(25%,37px);bottom:-.5%;z-index:6}#pets .b.l{left:-25%}#pets .b.r{right:-25%}
@@ -1149,8 +1151,8 @@ svg.pvn{overflow:visible}
 #evm.b .ev0{display:none}#evm.b .ev1{opacity:1;transform:none;transition:transform .5s cubic-bezier(.2,1.7,.4,1),opacity .15s}#evm.b .evf{opacity:0;transform:scale(1.7);transition:opacity .6s,transform .6s}#evm.b .evr{opacity:1;transition:opacity .5s;animation:evro 18s linear infinite}@keyframes evro{to{transform:rotate(360deg)}}
 .evt{display:flex;flex-direction:column;gap:3px;opacity:0;min-height:84px}.evt em{font-style:normal;color:var(--gold);font-size:20px;letter-spacing:4px}.evt b{font-size:23px;line-height:1.15}.evt small{color:var(--cy);font-size:14px}#evm.b .evt{opacity:1;transition:opacity .4s .15s}#evok{opacity:0;min-width:170px}#evm.b #evok{opacity:1;transition:opacity .3s .5s}
 /* ===== 7.0 : Noël ===== */
-.nxf{position:absolute;left:0;right:0;top:-240px;bottom:0;pointer-events:none;z-index:0;background-repeat:repeat;animation:nxf 15s linear infinite;will-change:transform}.nxf.f1{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='240'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='18' cy='30' r='1.6' opacity='.7'/%3E%3Ccircle cx='72' cy='96' r='1.3' opacity='.6'/%3E%3Ccircle cx='128' cy='22' r='1.8' opacity='.7'/%3E%3Ccircle cx='176' cy='130' r='1.4' opacity='.6'/%3E%3Ccircle cx='46' cy='170' r='1.7' opacity='.7'/%3E%3Ccircle cx='104' cy='206' r='1.3' opacity='.6'/%3E%3Ccircle cx='160' cy='224' r='1.6' opacity='.65'/%3E%3C/g%3E%3C/svg%3E")}.nxf.f2{z-index:5;animation-duration:9s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='240'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='40' cy='60' r='3' opacity='.75'/%3E%3Ccircle cx='150' cy='20' r='2.4' opacity='.7'/%3E%3Ccircle cx='214' cy='120' r='3.2' opacity='.7'/%3E%3Ccircle cx='96' cy='190' r='2.6' opacity='.75'/%3E%3C/g%3E%3C/svg%3E")}@keyframes nxf{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,240px,0)}}
-#stage>.nxf{display:none}body.noel #stage>.nxf{display:block}body.idle .nxf,body.idle .exa,body.idle .exf{animation-play-state:paused}#stage{--nx:1}
+.nxf{position:absolute;left:0;right:0;top:-240px;bottom:0;pointer-events:none;z-index:0;background-repeat:repeat;will-change:transform}.nxf.f1{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='240'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='18' cy='30' r='1.6' opacity='.7'/%3E%3Ccircle cx='72' cy='96' r='1.3' opacity='.6'/%3E%3Ccircle cx='128' cy='22' r='1.8' opacity='.7'/%3E%3Ccircle cx='176' cy='130' r='1.4' opacity='.6'/%3E%3Ccircle cx='46' cy='170' r='1.7' opacity='.7'/%3E%3Ccircle cx='104' cy='206' r='1.3' opacity='.6'/%3E%3Ccircle cx='160' cy='224' r='1.6' opacity='.65'/%3E%3C/g%3E%3C/svg%3E")}.nxf.f2{z-index:5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='240'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='40' cy='60' r='3' opacity='.75'/%3E%3Ccircle cx='150' cy='20' r='2.4' opacity='.7'/%3E%3Ccircle cx='214' cy='120' r='3.2' opacity='.7'/%3E%3Ccircle cx='96' cy='190' r='2.6' opacity='.75'/%3E%3C/g%3E%3C/svg%3E")}
+#stage>.nxf{display:none}body.noel #stage>.nxf{display:block}#stage{--nx:1}
 #nxl{display:none;position:absolute;left:0;right:0;top:-6px;height:48px;pointer-events:none;z-index:1}#nxl svg{width:100%;height:100%;display:block}body.noel #nxl{display:block}body.noel.fete #gld{top:26px}
 #nxr{display:none;position:absolute;inset:0;z-index:5;pointer-events:none}#nxr svg{width:100%;height:100%;overflow:visible;display:block}body.noel:not(.sk17) #nxr{display:block}.nxsp{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 #nxb{display:none;position:relative;border:0;padding:0;border-radius:16px;background:radial-gradient(circle at 50% 35%,#3f7a5a,#143a2c);box-shadow:0 2px 6px rgba(0,0,0,.45),inset 0 0 0 2px #8ff0b8}body.noel #nxb{display:grid;place-items:center}#nxb .ic{width:29px;height:29px;overflow:visible}#nxb .qd{position:absolute;right:-2px;top:-2px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);display:none}#nxb.n .qd{display:block}#stage.tight #nxb .ic{width:25px;height:25px}
@@ -2225,7 +2227,7 @@ const spTap=()=>(sOn(0)?.04+.01*spcLv(0):0)+(sMa(0)?.01:0),spOff=()=>(sOn(1)?1.7
 const spw=[1,1,1,1,1];/* force du sortilège en cours (lancé à la main par un Mage) */
 const CYM=3,cyM=()=>Math.pow(CYM,S.cy),CYH=8,cyH=()=>Math.pow(CYH,S.cy);
 const evM=()=>{let m=0;evs.forEach((t,k)=>{if(t>0)m+=STARM[k]*Math.max(1,evc[k]);});if(m&&sst>0)m*=2;if(m&&wmd(1))m*=2;return m||1;},evT=()=>Math.max(...evs);
-let brewSet=false;
+
 let combo=0,lastTap=0,tier=0,view='labo',qnew=false,spNew=false,skNew=false,gsub=0,rsub=0,selN=0,torAcc=0;
 const act=[0,0,0,0,0];
 let CF={},CFg={};
@@ -2591,7 +2593,9 @@ document.getElementById('hud').addEventListener('pointerdown',e=>{const c=e.targ
 var hdrLast=-1;function setHdr(){const v=Math.round(hdrEl.getBoundingClientRect().bottom+6);if(v!==hdrLast){hdrLast=v;document.documentElement.style.setProperty('--hdr',v+'px');}}
 setHdr();addEventListener('resize',setHdr);setTimeout(setHdr,500);
 function tOut(d){if(d.classList.contains('out'))return;d.classList.add('out');setTimeout(()=>d.remove(),320);}
-var lastAct=0;document.addEventListener('pointerdown',()=>{lastAct=performance.now();},true);
+var lastAct=0,lastDgt=0;/* 8.2 : lastDgt = dernier vrai toucher. L’attrape-étoiles simule un toucher à chaque étoile : avec lastAct seul, le téléphone ne se mettait jamais au repos */
+var calme=false;/* vrai après 10 s sans toucher (effets réduits) ou 30 s ; tenu à jour par la boucle principale */
+document.addEventListener('pointerdown',e=>{lastAct=performance.now();if(e._auto)return;lastDgt=lastAct;if(calme){calme=false;document.body.classList.remove('calme');}},true);
 function say(t){
   if(!document.body.classList.contains('inlab')&&performance.now()-lastAct>900)return;
   const tl=document.getElementById('tlab'),inL=tl&&document.body.classList.contains('inlab')&&view==='labo';let host=noteEl;
@@ -2603,7 +2607,7 @@ function say(t){
   setTimeout(()=>tOut(d),Math.min(5200,2300+String(t).replace(/<[^>]+>/g,'').length*35));
   const s2=document.getElementById('say2');if(s2)s2.classList.remove('on');
 }
-function spawn(x,y,txt,cls){
+function spawn(x,y,txt,cls){if(calme)return;
   if(fx.childElementCount>8)fx.firstChild.remove();x+=(Math.random()-.5)*40;y-=Math.random()*22;
   const el=document.createElement('div');
   el.className='float '+cls;el.textContent=txt;
@@ -2611,8 +2615,8 @@ function spawn(x,y,txt,cls){
   el.addEventListener('animationend',()=>el.remove());setTimeout(()=>el.remove(),3000);
   fx.appendChild(el);
 }
-function drops(x,y,crit,col){
-  const k=crit?7:3;
+function drops(x,y,crit,col){if(calme)return;/* 8.2 : au calme, plus personne ne regarde de près : ni gouttes, ni ondes, ni éclairs, ni textes flottants */
+  const k=S.lite?crit?4:2:crit?7:3;
   for(let i=0;i<k;i++){
     const d=document.createElement('div');
     d.className='drop'+(crit?' crit':'');
@@ -2625,20 +2629,20 @@ function drops(x,y,crit,col){
     fx.appendChild(d);
   }
 }
-function pulse(x,y,col){
+function pulse(x,y,col){if(calme)return;
   const p=document.createElement('div');p.className='pulse';
   p.style.left=x+'px';p.style.top=y+'px';p.style.width=p.style.height='240px';
   if(col)p.style.borderColor=col;
   p.addEventListener('animationend',()=>p.remove());setTimeout(()=>p.remove(),3000);fx.appendChild(p);
 }
 function centerBurst(col){const r=fx.getBoundingClientRect();pulse(r.width/2,r.height/2,col);drops(r.width/2,r.height/2,true);}
-function flash(c){
+function flash(c){if(calme)return;
   const f=$('#flash');f.style.background='radial-gradient(circle at 50% 40%,'+c+'88,transparent 65%)';
   f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
 }
 let evoT;
 function evolveFx(i,t){
-  S.st.evo++;
+  S.st.evo++;if(calme){jingle(t);return;}
   const T=TIER[t],e=$('#evo');
   e.innerHTML='<div class="badge big" data-t="'+t+'" style="--tg:'+T.bg+';--tm:'+T.m+';--tc:'+T.c+';--gl:'+(T.gl+12)+'px">'+iconHTML(i,t)+'</div><div>'+G[i].names[t]+'</div>';
   e.classList.remove('on');void e.offsetWidth;e.classList.add('on');
@@ -2723,34 +2727,21 @@ function updateSpoon(){
 }
 function applyTier(){
   const root=document.documentElement.style;
-  root.setProperty('--brew',COL[tier]);root.setProperty('--t',tier);
+  root.setProperty('--brew',brewC());root.setProperty('--t',tier);
   const eq=S.skin>=0?SKINS[S.skin]:null;
   const p=eq?eq.pal:SKIN[depT()];
   const s=pot.style;
   s.setProperty('--body',p.body);s.setProperty('--rim',p.rim);s.setProperty('--trim',p.trim);s.setProperty('--leg',p.leg);
-  s.setProperty('--fire',p.fire==='brew'?COL[tier]:p.fire);
+  s.setProperty('--fire',p.fire==='brew'?brewC():p.fire);
   $('#gems').style.display=(!eq&&tier>=3)?'':'none';setArt();
-  moteCol=COL[tier];brewFire=p.fire==='brew';if(tier>=TLAST)cycleBrew(true);
+  moteCol=brewC();
 }
-/* Élixir éternel : au dernier palier, la couleur ne s'arrête plus d'évoluer */
-var brewH=150,brewFire=false,ovr=false,ovrP=0;
-function cycleBrew(now){
-  if(document.hidden)return;
-  /* Surcharge : boost cumulé ≥ ×100, l'élixir s'embrase le temps du bonus */
-  if(boostM()>=100){
-    if(!ovr){ovr=true;document.body.classList.add('ovr');say('Surcharge ! L’élixir s’embrase (boost ×'+Math.round(boostM())+')');}
-    if(!now&&view!=='labo')return;
-    ovrP+=.25;const t=(Math.sin(ovrP*2.4)+1)/2,c='hsl('+(48-78*t).toFixed(1)+' 100% '+(60+8*(1-t)).toFixed(1)+'%)';
-    document.documentElement.style.setProperty('--brew',c);if(brewFire)pot.style.setProperty('--fire',c);moteCol=c;return;
-  }
-  if(ovr){ovr=false;document.body.classList.remove('ovr');applyTier();return;}
-  if(tier<TLAST||(!now&&view!=='labo'))return;
-  /* 2.5 : en effets réduits ou après 1 min sans toucher l’écran, la couleur arc-en-ciel ne tourne plus (recalcul de style de toute la page 4×/s) */
-  if(!now&&(S.lite||performance.now()-lastAct>60000)&&brewSet)return;brewSet=true;
-  brewH=(brewH+1.5)%360;const c='hsl('+brewH.toFixed(1)+' 92% 66%)';
-  document.documentElement.style.setProperty('--brew',c);if(brewFire)pot.style.setProperty('--fire',c);moteCol=c;
-}
-setInterval(cycleBrew,250);
+/* 8.2 : la couleur de l’élixir ne tourne plus. La changer 4 fois par seconde recalculait toute la page (7 600 éléments) : 4 images par seconde au lieu de 48 chez un joueur en Surcharge. Elle change une fois en entrant et une fois en sortant */
+var ovr=false;
+const brewC=()=>ovr?'hsl(24 100% 62%)':tier>=TLAST?'hsl(151.5 92% 66%)':COL[tier];
+/* Surcharge : boost cumulé ≥ ×100, l'élixir s'embrase le temps du bonus */
+function ovrTick(){if(document.hidden)return;const o=boostM()>=100;if(o===ovr)return;ovr=o;document.body.classList.toggle('ovr',o);applyTier();if(o)say('Surcharge ! L’élixir s’embrase (boost ×'+Math.round(boostM())+')');}
+setInterval(ovrTick,300);
 let gAcc=0,gAt=0,gAvg=0;/* 2.14 : vitesse moyenne réelle (taps et bonus compris) sur ~5 min, pour un temps restant du boss qui ne saute plus */
 function addN(v){
   gAcc+=v;if(S.wo.bh)siegeHit(v);else if(S.wo.fy)fyHit(v);S.n+=v;S.total+=v;S.run+=v;
@@ -2791,7 +2782,7 @@ function spawnGold(fk){
     b.remove();render();
   });
   $('#stage').appendChild(b);
-  if(up('kst'))setTimeout(()=>{if(!b.isConnected)return;const r=b.getBoundingClientRect();b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2}));},1300);
+  if(up('kst'))setTimeout(()=>{if(!b.isConnected)return;const r=b.getBoundingClientRect();const ev=new PointerEvent('pointerdown',{bubbles:true,cancelable:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2});ev._auto=1;b.dispatchEvent(ev);},1300);
 }
 function goldLoop(d){setTimeout(()=>{if(!document.hidden&&view==='labo')spawnGold();goldLoop((25000+Math.random()*35000)*(feteK()===0?.5:1)*(wmd(3)?2:1)*Math.max(.3,1-.06*up('con')-sk('g')-.05*en(9)-.08*ash('sta'))*(potA('enc')?.67:1)*(twk(2)?2:1)*(twk(4)?.5:1));},d);}
 
@@ -2864,7 +2855,7 @@ pot.addEventListener('pointerdown',e=>{
   potBody.animate([{transform:'scale(1)'},{transform:'scale(1.05,.95)'},{transform:'scale(.98,1.03)'},{transform:'scale(1)'}],{duration:crit?260:170,easing:'ease-out'});
   if(crit){tapSnd(true);if(navigator.vibrate)navigator.vibrate(12);potBody.animate([{transform:'translate(0,0)'},{transform:'translate(-4px,2px) scale(1.04,.96)'},{transform:'translate(4px,-2px) scale(.98,1.03)'},{transform:'translate(0,0)'}],{duration:200});cpF(260);}
   else tapSnd(false);
-  render();
+  cpTx(scoreTx());/* 8.2 : le reste de l’écran suit au prochain battement (0,3 s au plus) ; le redessiner à chaque tap doublait le travail */
 });
 
 /* ---------- Sortilèges : lancement et barre d’action ---------- */
@@ -2999,9 +2990,11 @@ function renderShop(){
 /* ---------- Bulle de boost (Étincelle) ---------- */
 const fzB=$('#fz'),fzC=fzB.querySelector('.fzc');fzB.querySelector('.fi').innerHTML=ICN('rocket');
 const mmss=t=>{t=Math.ceil(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');};
+/* 8.2 : l’anneau n’est touché que quand il change d’un pour cent */
+function ringO(b,v){v=Math.round(v);if(b._o!==v){b._o=v;b.style.setProperty('--o',v);}}
 function fzRing(){
   const on=S.boost>0,rdy=!on&&S.bcd<=0,p=on?S.boost/dur():1-S.bcd/cd();
-  fzB.style.setProperty('--o',(100-Math.max(0,Math.min(1,p))*100).toFixed(1));
+  ringO(fzB,100-Math.max(0,Math.min(1,p))*100);
   if(rdy&&!fzB.classList.contains('rdy')&&S.vib&&navigator.vibrate&&!document.hidden)navigator.vibrate(12);
   fzB.classList.toggle('rdy',rdy);fzB.classList.toggle('act',on);
   setTx(fzC,on?Math.ceil(S.boost)+' s':rdy?'Prêt !':mmss(S.bcd));
@@ -3027,7 +3020,7 @@ const myB=$('#my'),myC=myB.querySelector('.fzc'),MY3=3600*1000;if(S.mysT>Date.no
 const hm=ms=>{const m=Math.ceil(ms/60000);return m<60?m+' min':Math.floor(m/60)+'h'+String(m%60).padStart(2,'0');};
 function myRing(){
   const left=S.mysT-Date.now(),rdy=left<=0;
-  myB.style.setProperty('--o',(rdy?0:100-Math.max(0,Math.min(1,1-left/MY3))*100).toFixed(1));
+  ringO(myB,rdy?0:100-Math.max(0,Math.min(1,1-left/MY3))*100);
   myB.classList.toggle('rdy',rdy);setTx(myC,rdy?'Prêt !':hm(left));
 }
 myB.addEventListener('pointerdown',e=>{
@@ -4138,7 +4131,7 @@ let petHT=0;
 $('#pets').addEventListener('pointerdown',ev=>{const e=ev.target.closest('.pet'),t=performance.now();if(!e)return;if(t-petHT<240)return;petHT=t;petHop(e,0,1.15);
   const h=document.createElement('i');h.className='pcoe';h.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 20.500C5 15 2.500 11.500 2.500 8A5 5 0 0 1 12 5.500 5 5 0 0 1 21.500 8C21.500 11.500 19 15 12 20.500Z"/></svg>';e.appendChild(h);const x=(Math.random()*50-25).toFixed(0);
   h.animate([{transform:'translate(-50%,0) scale(.3)',opacity:0},{transform:'translate(calc(-50% + '+x/2+'%),-60%) scale(1.1)',opacity:1,offset:.3},{transform:'translate(calc(-50% + '+x+'%),-190%) scale(.9)',opacity:0}],{duration:900,easing:'ease-out'});setTimeout(()=>h.remove(),880);});
-document.addEventListener('pointerdown',()=>{if(petZ)petSleep(false);},true);
+document.addEventListener('pointerdown',e=>{if(petZ&&!e._auto)petSleep(false);},true);
 /* expéditions */
 const EXD=[{h:.5,pl:5,dia:0},{h:1,pl:5,dia:0},{h:3,pl:6,dia:1},{h:6,pl:6,dia:2},{h:10,pl:5,dia:4},{h:12,pl:5,dia:8}];
 const exD=d=>Math.max(0,Math.min(5,+d||0));
@@ -5190,7 +5183,7 @@ function renderEnch(){
 /* ---------- Notes de version ---------- */
 const VER=125,VERS='8.2';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
- [125,'8.2','Une musique plus douce accompagne l’ouverture du vieux livre.'],
+ [125,'8.2','Une musique plus douce accompagne l’ouverture du vieux livre.','Le jeu fait beaucoup moins chauffer le téléphone, surtout quand les boosts s’emballent. Quand tu n’y touches plus, le labo se repose, mais le chaudron continue de mijoter.','Avec un mauvais réseau, le jeu s’ouvre sans attendre.'],
  [124,'8.1','Sur les petits écrans, la fenêtre du labo laisse mieux voir dehors. Le défi en cours s’affiche sur l’étiquette sous les fioles.'],
  [123,'8.0','Trois objets, un petit chaudron, et… on verra bien. Tes trouvailles remplissent un herbier.','De petits papiers scellés se cachent entre les pages du grimoire.','Au labo, chaque objet a reçu sa vieille étiquette, et les pages du grimoire se tournent.','Du cuivre, du cuir, du verre et du bois un peu partout. Tends l’oreille, aussi.','Grand-mère a refait la décoration de son labo, astiqué tous ses chaudrons et ressorti ses décorations de Noël. Un drôle de compteur s’allume au-dessus de la fenêtre. Et un vieux livre attend d’être ouvert au lancement.'],
  [122,'7.2','Le grimoire a pris de l’âge : toutes les pages et les fenêtres sont maintenant sur du vieux papier.','Les menus Ascension et Familiers sont illustrés… à toi de regarder de près.'],
@@ -6380,9 +6373,9 @@ setInterval(()=>{
   if(act[0]>0){
     torAcc+=torS()*dt;const n=Math.floor(torAcc);
     if(n>0){torAcc-=n;const v=n*perTap()*mult()*ragM()*torE()*(chX('t')?0:1);addN(v);
-      if(tk%2===0){const pr=pot.getBoundingClientRect(),fr=fx.getBoundingClientRect();spawn(pr.left-fr.left+pr.width*(.3+Math.random()*.4),pr.top-fr.top+pr.height*.3,'+'+fmt(v),'');}}
+      if(tk%2===0&&!calme&&view==='labo'&&!document.hidden){const pr=pot.getBoundingClientRect(),fr=fx.getBoundingClientRect();spawn(pr.left-fr.left+pr.width*(.3+Math.random()*.4),pr.top-fr.top+pr.height*.3,'+'+fmt(v),'');}}
   }
-  if(view==='labo'&&!document.hidden&&autoT()>0){ghAcc+=Math.min(autoT(),S.lite?2:5)*dt;if(ghAcc>=1){ghAcc=ghAcc>3?0:ghAcc-1;ghostTap();}}else ghAcc=0;
+  if(view==='labo'&&!document.hidden&&!calme&&autoT()>0){ghAcc+=Math.min(autoT(),S.lite?1:3)*dt;if(ghAcc>=1){ghAcc=ghAcc>3?0:ghAcc-1;ghostTap();}}else ghAcc=0;
   for(let k=0;k<5;k++)if(act[k]>0)act[k]=Math.max(0,act[k]-dt);
   for(let k=0;k<5;k++)if(evs[k]>0)evs[k]=Math.max(0,evs[k]-dt);
   if(sst>0)sst=Math.max(0,sst-dt);
@@ -6394,8 +6387,9 @@ setInterval(()=>{
   fzRing();myRing();
   updSpellBar();
   sagTick(!document.hidden);if(tk%200===0)grDay();
-  {const z=performance.now()-lastAct>60000;document.body.classList.toggle('idle',z);if(z!==petZ)petSleep(z);}
-  if(++tk%2===0)render();else cpTx(scoreTx());
+  const q=performance.now()-lastDgt,z=q>60000;calme=q>(S.lite?10000:30000);document.body.classList.toggle('calme',calme);if(z!==petZ)petSleep(z);
+  /* 8.2 : écran complet 3 fois par seconde quand on joue, puis 1,5 fois au calme et 1 fois après une minute ; un toucher remet tout de suite le rythme normal */
+  if(++tk%(z?7:calme?4:2)===0)render();else if(!calme)cpTx(scoreTx());
 },150);
 function save(){if(window.__ns)return;try{S.t=Date.now();localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}cloudQ();}
 /* ---------- Sauvegarde en ligne (liée au compte Claude) ---------- */
@@ -6625,9 +6619,13 @@ function drawBG(t){
   cx.globalAlpha=1;
 }
 addEventListener('resize',sizeBG);
-let lf=0;
-function loopBG(t){requestAnimationFrame(loopBG);if(document.hidden)return;const idle=performance.now()-lastTap>20000;if(t-lf<(S.lite?500:idle?(performance.now()-lastAct>60000?250:70):42))return;lf=t;drawBG(t);}
-if(reduce)drawBG(0);else requestAnimationFrame(loopBG);
+/* 8.2 : minuterie, pas requestAnimationFrame : une boucle vide réveillait quand même le téléphone à chaque image (jusqu’à 120 fois par seconde) */
+function loopBG(){const t=performance.now(),off=document.hidden||view!=='labo';setTimeout(loopBG,off||calme?600:S.lite?500:t-lastTap>20000?90:50);if(!off&&!calme)drawBG(t);}
+/* neige derrière la vitre : un pas d’un à deux points, 12 fois par seconde ; elle s’arrête au calme et hors du labo */
+let nfT=0;const nfP=[0,0];
+function neige(){const on=nxDec&&view==='labo'&&!calme&&!document.hidden;setTimeout(neige,on?83:700);const t=performance.now(),d=Math.min(.2,(t-nfT)/1000);nfT=t;if(!on)return;
+  winEl.querySelectorAll('.nxf').forEach((e,i)=>{nfP[i]=(nfP[i]+d*(i?26.7:16))%240;e.style.transform='translate3d(0,'+nfP[i].toFixed(1)+'px,0)';});}
+if(reduce)drawBG(0);else{setTimeout(loopBG,60);setTimeout(neige,700);}
 
 
 /* ---------- Page développeur (outil de test du propriétaire, volontairement absente des notes de version) ---------- */
