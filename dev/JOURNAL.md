@@ -502,3 +502,10 @@
 - Batterie complète : 3 tests en échec au premier passage, tous expliqués. `t770` réglait l’ancienne horloge de repos (test mis à jour). `t800` touchait un bouton pendant un glissement de page (l’horloge simulée ne l’attend pas) : en temps réel, ancienne et nouvelle version donnent le même résultat, 10 sur 11. `t910`, nouveau, comptait l’étoile qui passe. Relancés plusieurs fois : 0 échec.
 - Pas mesuré sur de vrais téléphones : à faire confirmer par l’utilisateur et son ami.
 - Vu aussi : l’ami est au Palais au jour 8 (visé : 28). Réglages d’équilibrage proposés, en attente de réponse.
+
+## 2026-12-24 (1 h 25) — version 8.2 en officiel
+- « Passe en officiel » : la 8.2 remplace la 8.1 (cache `chaudron-v68`, nouveau `sw.js` fabriqué depuis `dev/sw.js`).
+- Avant publication : les dernières parties de l’utilisateur, de son ami et de `260c35m8` ouvertes dans la 8.1 et la 8.2, comparées champ par champ. Rien de perdu ; seuls changent ce qui bouge normalement (changement de jour, œufs éclos, quêtes). Aucune erreur JS.
+- Passage 8.1 → 8.2 répété avec les vrais fichiers sur un petit serveur : nouvelle version dès le premier lancement, partie gardée, ouverture sans réseau. Retour en arrière : `index.html` et `sw.js` du commit `5552461`.
+- La prochaine modification de la bêta prendra `VER=126`, `VERS='8.3'` et une nouvelle entrée dans `PN`.
+- En attente : ressenti sur la chauffe et la musique sur les vrais téléphones, capture du S25 pour la fenêtre agrandie, équilibrage Palais/Néant à proposer, lettre de Noël (texte et cadeau à donner), suppression de l’ancienne clé GitHub par l’utilisateur.
