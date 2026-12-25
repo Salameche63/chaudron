@@ -41,8 +41,9 @@ def sw(d,p,n,mf):
         assert w.count(a)==1,a;w=w.replace(a,b)
     open(os.path.join(d,'sw.js'),'w',encoding='utf8').write(w)
 def beta():
+    # beta/?nouveau : une partie toute neuve, rangée à part ; la partie de la bêta et celle du jeu officiel ne bougent pas
     s=master();check(s)
-    for a,b in [('<title>','<title>[BETA] '),('href="manifest.webmanifest"','href="../manifest.webmanifest"'),("const KEY='chaudron-v2',","const KEY='chaudron-beta',"),("fetch('saves/'+t.toLowerCase()","fetch('../saves/'+t.toLowerCase()"),("const CRF='courrier.json'","const CRF='../courrier.json'")]:
+    for a,b in [('<title>','<title>[BETA] '),('href="manifest.webmanifest"','href="../manifest.webmanifest"'),("const KEY='chaudron-v2',","const KEY=/[?&]nouveau\\b/.test(location.search)?'chaudron-beta-nouveau':'chaudron-beta',"),("fetch('saves/'+t.toLowerCase()","fetch('../saves/'+t.toLowerCase()"),("const CRF='courrier.json'","const CRF='../courrier.json'")]:
         assert s.count(a)==1,a;s=s.replace(a,b)
     s=s.replace('<script>\n(()=>{',open(os.path.join(D,'beta_inject.html'),encoding='utf8').read()+'<script>\n(()=>{')
     open(os.path.join(R,'beta','index.html'),'w',encoding='utf8').write(s);icones(os.path.join(R,'beta'),False);sw(os.path.join(R,'beta'),'chaudron-beta-',re.search(r'const VER=(\d+)',s).group(1),'../manifest.webmanifest');print('beta/index.html écrit')

@@ -7,7 +7,7 @@ Nom d’auteur affiché : **Pandakoda** (en un seul mot), « Tous droits réserv
 
 ## Où est quoi
 - `dev/master.txt` : **la source unique du jeu** (c'est le HTML complet). On ne modifie QUE ce fichier.
-- `beta/index.html` : la bêta (https://salameche63.github.io/chaudron/beta/), générée depuis le master. Sauvegarde séparée `chaudron-beta`, partie de test injectée (`?seed` la remet, `?wipe` simule un nouveau joueur).
+- `beta/index.html` : la bêta (https://salameche63.github.io/chaudron/beta/), générée depuis le master. Sauvegarde séparée `chaudron-beta`, partie de test injectée (`?seed` la remet, `?nouveau` ouvre une partie toute neuve rangée à part, `?wipe` efface la partie de la bêta).
 - `dev/sw.js` : source du fichier de lancement hors connexion, recopiée dans `beta/sw.js` et `sw.js` par `build.py`.
 - `index.html` + `sw.js` : le **jeu officiel**. Généré par `dev/build.py release` UNIQUEMENT.
 - `dev/NOTES.md` : mémo technique (structure du code, économie, grades, rythme visé). À lire avant de toucher à l'équilibrage.
@@ -34,7 +34,7 @@ Nom d’auteur affiché : **Pandakoda** (en un seul mot), « Tous droits réserv
 6. Ajouter une entrée datée à `dev/JOURNAL.md`, commit/push.
 7. Terminer par un rapport court en français pour l'utilisateur : ce qui a été vu, corrigé (sur la bêta), proposé. S'il n'y a rien de notable, le dire en 2 lignes.
 
-## À savoir avant de toucher au code (mis à jour le 24/12/2026, version 8.2 en officiel — l’état détaillé est en tête de `dev/NOTES.md`, l’historique dans `dev/JOURNAL.md`)
+## À savoir avant de toucher au code (mis à jour le 25/12/2026, version 8.2 en officiel, 8.3 en bêta — l’état détaillé est en tête de `dev/NOTES.md`, l’historique dans `dev/JOURNAL.md`)
 - Le téléphone `34rzb63b` ne joue plus : l’ignorer dans les analyses.
 - Joueurs : l’utilisateur (« Salameche », id `2tu314g2`, iPhone 17 Pro Max : 440×796 dans Safari, 440×956 en appli dont 62 points réservés en haut et 34 en bas) et son ami (« Monsterchaps », id `scx8xito`, Android ≈ 360×697). Toujours vérifier l’affichage sur ces deux tailles (captures Playwright).
 - Les listes indexées par position ne s’allongent **qu’à la fin** (sinon les sauvegardes se décalent) : `G` (objets, `S.lv`/`S.en`), `P` (familiers, `S.pt`…), `SKINS` + `ART` (même index), `CHL`, `FUS`, `DUO`, `UL`.
@@ -46,6 +46,7 @@ Nom d’auteur affiché : **Pandakoda** (en un seul mot), « Tous droits réserv
 - Objets du labo, menu du bas (8.0) : dessinés par `dev/objets.js` (puis `--ecrire`), jamais à la main dans le master ; dessus de table, murs et sols par `dev/table.py --ecrire` ; test `t870`.
 - Écran titre (8.0) : grimoire fermé puis ouvert, maison de papier ; la scène est fabriquée par `dev/titre.js` et rangée dans le master entre `<!--TITRE-->` et `<!--/TITRE-->`. Pour la changer : modifier `dev/titre.js` puis `node dev/titre.js --ecrire` (ne pas retoucher le résultat à la main). Pas de spoiler dessus : seulement des premières formes de familiers et des silhouettes. Icône de l’appli : `node dev/icone.js` (dossier `dev/icones/`, copié à la racine seulement par `release`).
 - Musique de l’écran titre (8.2) : boîte à musique, bloc `MUS` du master, préparée par petits morceaux pour ne pas gêner l’ouverture du livre ; test `t900`. L’utilisateur ne voulait plus du son « vieille console ».
+- Début de partie (8.3) : une annonce par minute et un seul signal à la fois avant la première Ultra Ascension (`deb()`, `ulCheck`, `ULP`, `sigOne`). Une nouvelle fonction pour débutants doit avoir sa place dans `ULP`. Test `t920`, détails dans NOTES.
 - Chauffe (8.2) : ne jamais animer une variable de `:root`/`body`, ni une couleur (`hue-rotate`), ni laisser tourner un `requestAnimationFrame` permanent ; au calme (`body.calme`) rien ne doit bouger en boucle. L’utilisateur ne tient pas au « RGB ». Test `t910`, détails dans NOTES.
 - Effets « réduits » / pause au repos : ne jamais faire dépendre la suppression d’un élément de `animationend` seul (minuterie de secours, ou vérifier `getAnimations()` comme pour les étoiles).
 - Défilement au doigt : un `touchmove` global bloque le glissement hors des zones qui défilent vraiment (overflow auto/scroll + contenu plus grand). Une fenêtre qui défile doit donc avoir `overflow-y:auto` sur son conteneur. Tester avec de vrais gestes tactiles (CDP `Input.dispatchTouchEvent`), pas en réglant `scrollTop`.

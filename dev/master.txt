@@ -5826,8 +5826,8 @@ const UL=[
  {k:'suc',sel:'#gmodes>:nth-child(2)',ic:'trophy',t:'Les succès',d:'Tes exploits sont notés dans le grimoire, et chacun augmente un peu tes gains.',c:()=>ACN>0,q:1,go:()=>goTo('gri',1)},
  {k:'app',sel:'#gmodes>:nth-child(3)',ic:'palette',t:'L’apparence',d:'Change le look de ton chaudron et de ton labo avec ce que tu as débloqué.',c:()=>S.sk.some(x=>x)||S.st.reb>=1,go:()=>goTo('gri',2)},
  {k:'bsb',sel:'#bsb',ic:'xsword',t:'Les mondes',d:'Affronte les gardiens et leur boss pour voyager vers un nouveau monde, bien plus riche.',c:()=>S.gr>=3||S.st.asc>=1||S.wo.w>0||S.wo.g>0,go:()=>grMap()},
- {k:'ami',ic:'nxgift',t:'Les voisins',d:'Rends visite aux autres alchimistes et offre-leur un cadeau par jour. Ton nom, ton labo et ta maison sont visibles par eux.',c:()=>S.wo&&(S.wo.w>=1||S.cy>0||KEY==='chaudron-beta'),go:()=>amShow()},
- {k:'mai',ic:'mai',t:'La maison de grand-mère',d:'Elle est à toi, maintenant. Elle aurait bien besoin d’un coup de balai, et tes familiers d’un toit. Tu la retrouveras dans le Grimoire.',c:()=>S.wo&&(S.wo.w>=1||S.cy>0||KEY==='chaudron-beta'),go:()=>maShow()},
+ {k:'ami',ic:'nxgift',t:'Les voisins',d:'Rends visite aux autres alchimistes et offre-leur un cadeau par jour. Ton nom, ton labo et ta maison sont visibles par eux.',c:()=>S.wo&&(S.wo.w>=1||S.cy>0||KEY==='chaudron-beta'&&!deb()),go:()=>amShow()},
+ {k:'mai',ic:'mai',t:'La maison de grand-mère',d:'Elle est à toi, maintenant. Elle aurait bien besoin d’un coup de balai, et tes familiers d’un toit. Tu la retrouveras dans le Grimoire.',c:()=>S.wo&&(S.wo.w>=1||S.cy>0||KEY==='chaudron-beta'&&!deb()),go:()=>maShow()},
 ];
 G.forEach((g,i)=>{if(i>14&&g.w)UL.push({k:'it'+i,ic:g.ic,t:'Un nouvel objet',d:'Quelque chose de nouveau attend tout en bas de la boutique du labo. Pour le débloquer : réussis les défis du monde précédent en Hardcore.',c:()=>S.wo&&S.wo.w>=g.w,go:()=>goTo('labo')});});
 const ULI={};UL.forEach(u=>ULI[u.k]=u);
