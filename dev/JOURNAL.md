@@ -516,3 +516,10 @@
 - Simulation joueur normal 15 j : Cosmos au jour 14,5, comme les simulations de la 8.0 (12,9 à 14,5). Rien d’aberrant.
 - Rien corrigé, bêta inchangée (toujours identique à l’officiel 8.2).
 - Toujours en attente : réglage Palais/Néant (proposé), ressenti chauffe et musique sur les vrais téléphones, lettre de Noël (c’est le 24 : texte et cadeau à donner par l’utilisateur).
+
+## 2026-12-25 (matin) — passage quotidien
+- Parties : l’utilisateur aux Abysses (grade 7, jour 9, envoi du 24/12) ; l’ami au Palais (grade 9, jour 9, siège passé de 3 % à 36 %) ; `260c35m8` est passé en 8.2 (envoi du 25/12) mais n’a pas joué (mêmes taps qu’au 23/12, Forêt, grade 5). Aucune erreur JS récente (toujours seulement celles du 18/12 chez l’ami). Pas de valeur aberrante.
+- Batterie complète (8.2), lancée seule : « BILAN : tout est bon ». Appels au relais refusés par le réseau du passage automatique, sans effet.
+- Simulation joueur normal 15 j : Forêt 2,5 · Volcan 5,9 · Abysses 7,8 · Cosmos 13,5 jours, dans la fourchette habituelle. Rien d’aberrant.
+- Rien corrigé, bêta inchangée (identique à l’officiel 8.2). Captures des tests mises à jour.
+- Toujours en attente : réglage Palais/Néant (proposé ; l’ami avance vite au Palais), ressenti chauffe et musique sur les vrais téléphones, lettre de Noël (texte et cadeau à donner par l’utilisateur).
