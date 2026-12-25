@@ -523,3 +523,13 @@
 - Simulation joueur normal 15 j : Forêt 2,5 · Volcan 5,9 · Abysses 7,8 · Cosmos 13,5 jours, dans la fourchette habituelle. Rien d’aberrant.
 - Rien corrigé, bêta inchangée (identique à l’officiel 8.2). Captures des tests mises à jour.
 - Toujours en attente : réglage Palais/Néant (proposé ; l’ami avance vite au Palais), ressenti chauffe et musique sur les vrais téléphones, lettre de Noël (texte et cadeau à donner par l’utilisateur).
+
+## 2026-12-25 (journée) — 8.3 (bêta) : un début plus doux
+- Question de l’utilisateur : « le jeu est-il adapté aux nouveaux joueurs ? ». Constat accepté, il a dit d’y aller sur la bêta. Détails techniques en tête de `NOTES.md`.
+- Robot débutant (écran 360×697, il tape, achète et lit chaque fenêtre), 8.2 → 8.3 : fenêtres en 2 minutes 8 → 3 (11 dans une première mesure de la 8.2), en 5 minutes 12 → 6, en 9 minutes 15 → 9 ou 10 ; signaux allumés en même temps 10 au plus → 1.
+- Découverte en chemin : à 10 M d’élixir, la première ascension ne rapportait qu’un diamant. Elle en offre 10 de plus, une seule fois.
+- Le dernier signal « équipe un familier » n’a pas été fait : le premier familier s’équipe tout seul. À la place, un objectif annonce son arrivée (1 000 taps).
+- Vraies parties (les 4, dernière copie) ouvertes en 8.2 puis 8.3 : tout est identique, sauf le numéro d’objectif (+2, soit +0,8 % de gains).
+- Simulation joueur normal, 6 jours, 8.2 et 8.3 : grades 2, 3 et 4 aux mêmes heures.
+- Batterie : 2 arrêts. `t221` donnait 3 ascensions à une partie neuve et attendait tout d’un coup : test adapté. `t810` a dépassé le temps pendant la batterie, puis est passé deux fois seul, sans changement du jeu. Nouveau test `t920`.
+- En attente : essai par un vrai débutant ; « passe en officiel ».

@@ -356,7 +356,7 @@ body:not(.inlab) #flt,body:not(.inlab) #pot .swl{animation-play-state:paused!imp
 .lite *:not(#splash *):not(.gstar):not(.gstar *):not(#mgo):not(#mgo *):not(.ov):not(.ov *):not(.tst):not(.nxf):not(.nxq):not(.nxq *):not(.exa):not(.exf):not(.sart *){animation-iteration-count:1!important}
 .lite #shop .up,.lite #shop button{transition:none!important}
 /* 8.2 : « calme » = 10 s sans toucher en effets réduits, 30 s sinon ; les lueurs dessinées en ::before/::after échappaient aux deux réglages */
-body.calme :is(#pot,#pets,#scene,.spb,.scol,#shop,#hud,.sart) *,body.calme :is(#pot,#pets,#scene,.spb,.scol,#shop) *::after,body.calme :is(.spb,#spoon,#flt,.gp,.sf,.tg,#grb,.nw,.exa,.exf,.map,.maf,.wcir,.wl0,.wl1,.wray,#nxs *,.nxq svg){animation-play-state:paused!important}
+body.calme :is(#pot,#pets,#scene,.spb,.scol,#shop,#hud,.sart) *,body.calme :is(#pot,#pets,#scene,.spb,.scol,#shop) *::after,body.calme :is(.spb,#spoon,#flt,.gp,.sf,.tg,#grb,.nw,.sg,.exa,.exf,.map,.maf,.wcir,.wl0,.wl1,.wray,#nxs *,.nxq svg){animation-play-state:paused!important}
 .lite :is(#my,#fz).rdy::after,.lite .badge::after,.lite .cn.can::after{animation:none!important}.lite #pot svg.body .swl{animation:none}
 #bsb{position:absolute;right:11px;top:148px;width:44px;height:44px;border:0;padding:0;border-radius:14px;background:rgba(40,8,24,.82);display:grid;place-items:center;z-index:6;box-shadow:0 3px 8px rgba(0,0,0,.35),inset 0 0 0 1.5px rgba(255,94,147,.55)}
 #bsb .fi .ic{width:30px;height:30px}#bsb.rdy{animation:fzp 1.1s ease-in-out infinite;box-shadow:0 0 16px rgba(255,94,147,.85),inset 0 0 0 2px #ff5e93}
@@ -816,8 +816,19 @@ body:not(.u-spells) #t-spells,body:not(.u-renais) #t-renais,body:not(.u-plus) #t
 body:not(.u-fz) #fz,body:not(.u-qb) #qb,body:not(.u-my) #my,body:not(.u-wb) #wb,body:not(.u-bgb) #bgb,body:not(.u-bsb) #bsb,body:not(.u-grade) #grb,body:not(.u-hb) #hb{display:none!important}
 body:not(.u-modes):not(.u-bgb) #modes{display:none}body:not(.u-modes) #modes>:not(#bgb){display:none!important}
 body:not(.u-exp) #pmodes>:nth-child(2),body:not(.u-mg) #pmodes>:nth-child(3),body:not(.u-prl) #pmodes>:nth-child(4),body:not(.u-fus) #pmodes>:nth-child(5),body:not(.u-en) #smodes>:nth-child(2),body:not(.u-asc) #rmodes>:nth-child(2),body:not(.u-suc) #gmodes>:nth-child(2),body:not(.u-app) #gmodes>:nth-child(3){display:none}
-.nw{animation:nwp 1.6s ease-in-out infinite}
-@keyframes nwp{0%,100%{box-shadow:0 0 0 0 rgba(255,215,106,0)}50%{box-shadow:0 0 0 4px rgba(255,215,106,.55),0 0 18px rgba(255,215,106,.55)}}
+/* 8.3 : une nouveauté s’éclaire comme sous une lampe (plus de cadre jaune) ; trois battements, puis lumière fixe */
+@keyframes nwp{50%{filter:brightness(1.35)}}
+.nw,.sg{animation:nwp .8s ease-in-out 3}
+nav button:is(.nw,.sg){background:radial-gradient(ellipse 52% 58% at 50% 46%,rgba(255,208,112,.62),rgba(255,190,90,.22) 55%,transparent 74%)}
+.scol :is(button).nw,.scol :is(button).sg,#grb.nw{box-shadow:0 0 0 1.2px #2d1506,0 0 11px 4px rgba(255,205,110,.8)!important}
+#modes.nw>button:not(#bgb),.modes>button.nw{box-shadow:0 0 0 1.3px #2d1506,0 0 9px 2px rgba(255,205,110,.8)}
+#spellbar .spb.sg{animation:none}#spellbar .spb.sg::before{content:'';position:absolute;inset:-8px -4px 6px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,120,.75),transparent);pointer-events:none;animation:sgl 1s ease-in-out 5}@keyframes sgl{50%{opacity:.35}}
+/* avant la première Ultra Ascension : un seul signal à la fois (voir sigOne) */
+body.deb nav button.dot:not(.sg)::after,body.deb #stage .n:not(.sg) .qd,body.deb #bgb.n:not(.sg) .qd,body.deb #gear.dot:not(.sg)::after{display:none}
+body.deb nav button.nw:not(.sg){background:none;animation:none}body.deb #stage .nw:not(.sg),body.deb #modes.nw:not(.sg)>button{box-shadow:none;animation:none}
+body.nxat #nxb{display:none!important}
+#qr .rgm{display:block;margin-top:5px;font-size:13.5px;line-height:1.4;font-weight:600;color:var(--ink)}
+#rb1 .card{gap:11px;text-align:center}#rb1 h3{margin:0;font-family:var(--sf);font-size:23px}#rb1 p{margin:0;font-size:14px;line-height:1.45}#rb1 .ual{text-align:left}#rb1 .rg{display:grid;gap:3px;font-size:14px}#rb1 .rg b{font-size:19px}#rb1 .rg .ic{width:20px;height:20px;vertical-align:-4px}
 #disc{position:fixed;left:12px;right:12px;bottom:90px;z-index:40;display:flex;align-items:center;gap:12px;padding:11px 10px 11px 12px;border-radius:20px;background:linear-gradient(180deg,rgba(52,30,104,.97),rgba(30,16,66,.97));box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 0 0 1.5px rgba(255,215,106,.45);transform:translateY(24px);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,1.3,.4,1),opacity .25s;max-width:520px;margin:0 auto}
 #disc.on{transform:none;opacity:1;pointer-events:auto}
 #dsi{width:42px;height:42px;border-radius:14px;flex:none;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffe9a8,#e0a030 70%);box-shadow:0 0 14px rgba(255,200,80,.5)}
@@ -1971,13 +1982,15 @@ const QUESTS=[
  {c:0,r:1,t:'Le chaudron s’éveille',d:'Brasse 100 fois',g:100,cur:()=>S.st.taps,s:'Sous la poussière, la vieille marmite de ta grand-mère frémit enfin. « Un chaudron, ça s’écoute », disait-elle.'},
  {c:0,r:1,t:'Première goutte',d:'Produis 5k d’élixir',g:5e3,cur:()=>S.total,s:'L’élixir fume dans la pénombre. Le grimoire de grand-mère s’ouvre de lui-même à la première page.'},
  {c:0,r:1,t:'Une paire de bras',d:'Apprenti niveau 10',g:10,cur:()=>S.lv[1],s:'Un garçon aux mains tachées d’encre frappe à la porte : « Votre grand-mère m’avait promis une place. »'},
- {c:0,r:1,t:'Du bois au bronze',d:'Cuillère niveau 10',g:10,cur:()=>S.lv[0],s:'À force de brasser, le manche de bois s’use… et laisse apparaître un éclat de bronze. La cuillère apprend son premier sortilège.'},
+ {c:0,r:1,m:1,t:'Du bois au bronze',d:'Cuillère niveau 10',g:10,cur:()=>S.lv[0],s:'À force de brasser, le manche de bois s’use… et laisse apparaître un éclat de bronze. La cuillère apprend son premier sortilège.'},
+ {c:1,r:1,k:'spells',el:'#spellbar .spb',ok:()=>true,m:1,t:'Premier sortilège',d:'Lance un sortilège : touche la fiole',g:1,cur:()=>S.st.casts,s:'Tu débouches la fiole. Le chaudron se met à tourner tout seul, comme s’il n’attendait que ça.'},
  {c:1,r:1,t:'Étoile filante',d:'Attrape 3 étoiles dorées',g:3,cur:()=>S.st.gold,s:'Une étoile traverse la pièce. Grand-mère en collectait une par nuit, dans un bocal.'},
  {c:1,r:1,t:'Le gardien nocturne',d:'Hibou niveau 10',g:10,cur:()=>S.lv[4],s:'Un hibou s’installe sur l’étagère. Il connaît chaque recette par cœur et n’en dit aucune.'},
  {c:1,r:1,t:'Le souffle du chaudron',d:'Enchaîne 40 taps sans pause',g:40,cur:()=>S.st.combo,s:'Tes doigts trouvent le rythme. Le chaudron répond par un grondement satisfait.'},
- {c:1,r:1,t:'Cent mille gouttes',d:'Produis 1M d’élixir',g:1e6,cur:()=>S.total,s:'Les fioles s’alignent sur les étagères. Le village commence à parler de ton laboratoire.'},
+ {c:1,r:1,t:'Un premier compagnon',d:'Brasse 1 000 fois : quelqu’un t’observe',g:1000,cur:()=>S.st.taps,s:'Il te regardait depuis le rebord de la fenêtre. Ce soir, il est entré, et il s’est installé comme chez lui.'},
+ {c:1,r:1,t:'Un million de gouttes',d:'Produis 1M d’élixir',g:1e6,cur:()=>S.total,s:'Les fioles s’alignent sur les étagères. Le village commence à parler de ton laboratoire.'},
  {c:2,r:1,t:'Les herbes qui chuchotent',d:'Jardin niveau 10',g:10,cur:()=>S.lv[5],s:'Derrière la maison, une porte condamnée. Tu l’ouvres : tout un jardin attendait ton retour.'},
- {c:2,r:1,t:'Plein gaz',d:'Lance le turbo 10 fois',g:10,cur:()=>S.st.fl||0,s:'Le feu sous le chaudron change de couleur. Il a faim, et il le fait savoir.'},
+ {c:2,r:1,k:'fz',el:'#fz',ok:()=>S.boost<=0&&S.bcd<=0,t:'Plein gaz',d:'Lance le turbo 2 fois : touche le piment',g:2,cur:()=>S.st.fl||0,s:'Le feu sous le chaudron change de couleur. Il a faim, et il le fait savoir.'},
  {c:2,r:1,t:'Chance du débutant',d:'Réussis 250 coups critiques',g:250,cur:()=>S.st.crits,s:'Une étincelle de chance dans chaque tap. Grand-mère jurait que le trèfle ne ment jamais.'},
  {c:2,r:1,t:'Cent millions de gouttes',d:'Produis 100M d’élixir',g:1e8,cur:()=>S.total,s:'Le chaudron déborde. Un marchand lointain t’envoie une lettre : « Je veux connaître vos secrets. »'},
  {c:3,r:2,t:'Boule de cristal',d:'Cristal niveau 15',g:15,cur:()=>S.lv[6],s:'Dans le cristal, tu aperçois une pièce cachée. Une silhouette y brasse un autre chaudron.'},
@@ -2191,8 +2204,13 @@ S.dfi=CHL.map((_,k)=>Math.min(3,+(Array.isArray(S.dfi)&&S.dfi[k])||0));S.chl=Num
 S.en=G.map((_,i)=>Math.min(18,+(Array.isArray(S.en)&&S.en[i])||0));S.ci=[0,1,2].map(k=>Math.max(0,+(Array.isArray(S.ci)&&S.ci[k])||0));S.pnv=+S.pnv||53;
 S.pl=[0,1,2,3,4,5].map(k=>+(Array.isArray(S.pl)&&S.pl[k])||0);if(+S.ing>0){S.pl[0]+=Math.floor(+S.ing);S.pl[1]+=Math.floor(+S.ing/3);}S.ing=0;S.ex=[0,1,2,3,4].map(k=>Array.isArray(S.ex)&&S.ex[k]&&S.ex[k].e?S.ex[k]:null);{const d={w:0,g:0,bh:null,cd:0,rel:[],gk:0,cu:0,pk:0,beat:false,done:false,tw:{f:1,best:0,cd:0}};S.wo=Object.assign(d,S.wo&&typeof S.wo==='object'?S.wo:{});S.wo.tw=Object.assign({f:1,best:0,cd:0},S.wo.tw||{});if(!Array.isArray(S.wo.rel))S.wo.rel=[];}S.bag=Array.isArray(S.bag)?S.bag.map(v=>Math.max(0,+v||0)):[];S.pot=S.pot&&typeof S.pot==='object'?S.pot:{};for(const k in S.pot)if(S.pot[k]>Date.now()+3600000)S.pot[k]=Date.now()+3600000;S.shc=Array.isArray(S.shc)?S.shc:[];if(!S.shc2){S.shc=S.shc.filter(k=>k!=='bg'&&k!=='snd');S.shc2=1;}S.vib=S.vib!==false;S.lite=!!S.lite;S.wbE=+S.wbE||0;S.wbM=+S.wbM||0;S.wd=S.wd||'';S.wt=+S.wt||0;S.mgx=Math.min(20,+S.mgx||0);S.wj=+S.wj||0;S.wr=S.wr||'';S.hq=!!S.hq;S.cbS=+S.cbS||0;S.cbG=+S.cbG||0;S.mysT=+S.mysT||0;S.dq=S.dq||null;S.wq=S.wq||null;S.boost=0;S.bcd=S.bcd===undefined?90:Math.max(0,+S.bcd||0);S.t=+S.t||Date.now();
 S.q=+S.q||0;if((S.qv|0)<2){if(S.q>27)S.q=27;S.qv=2;}
+/* 8.3 : deux objectifs ajoutés dans le chapitre 2 (places 4 et 8) : on décale ceux qui les ont dépassés */
+if(S.qv<3){if(S.q>=5)S.q+=S.q>=8?2:1;S.qv=3;}
 const ST0=()=>({taps:0,crits:0,gold:0,combo:0,reb:0,buys:0,evo:0,time:0,best:0,off:0,casts:0,asc:0,mx:G.map(()=>0),start:Date.now()});
 S.st=Object.assign(ST0(),S.st||{});
+/* 8.3 : deb = avant la première Ultra Ascension (rythme doux), nouv = avant la toute première ascension */
+const nouv=()=>S.st.reb<1&&S.st.asc<1,deb=()=>S.st.asc<1&&!(S.wo&&(S.wo.w>0||S.cy>0));
+S.ann=S.ann===undefined?-1e9:+S.ann||0;if(S.ann>(+S.st.time||0))S.ann=-1e9;
 S.st.mx=G.map((_,i)=>+(S.st.mx&&S.st.mx[i])||0);
 S.sk=SKINS.map((_,i)=>(S.sk&&S.sk[i])?1:0);
 S.skin=(S.skin===undefined||S.skin===null)?-1:+S.skin;
@@ -3130,7 +3148,7 @@ function ordBlock(B,reset){const n=B.q.filter(q=>q.o).length,done=n>=B.q.length;
   return h;}
 function qdCheck(){
   const dk=dayKey(),wk=weekKey();
-  if(!S.dq||S.dq.k!==dk||!S.dq.v6||!Array.isArray(S.dq.q)||S.dq.q.some(q=>!OT[q.id]||!VL[q.v])||(S.dq.n0&&S.q>=6))S.dq={k:dk,n0:S.q<6?1:0,q:genO(),o:S.dq&&S.dq.k===dk&&S.dq.o?1:0,v6:1};/* coffre déjà ouvert aujourd’hui avant la 6.0 : il reste ouvert ; n0 = tirées avant l’ouverture des commandes (nouveau joueur) : retirées à ce moment-là */
+  if(!S.dq||S.dq.k!==dk||!S.dq.v6||!Array.isArray(S.dq.q)||S.dq.q.some(q=>!OT[q.id]||!VL[q.v])||(S.dq.n0&&S.q>=7))S.dq={k:dk,n0:S.q<7?1:0,q:genO(),o:S.dq&&S.dq.k===dk&&S.dq.o?1:0,v6:1};/* coffre déjà ouvert aujourd’hui avant la 6.0 : il reste ouvert ; n0 = tirées avant l’ouverture des commandes (nouveau joueur) : retirées à ce moment-là */
   if(!S.wq||S.wq.k!==wk)S.wq={k:wk,q:genQ('w',7),o:0};
 }
 const qProg=q=>Math.max(0,Math.min(q.g,QPI[q.id].s()-q.b));
@@ -3282,7 +3300,7 @@ const ACH=[
  {nm:'Maître des objets',ic:'urn',s:()=>S.st.mx.filter((v,i)=>!G[i].dead&&v>=100).length,t:[1,3,6,10],f:g=>g+' objets au niveau 100'},
  {nm:'Millénaire',ic:'crown',s:()=>S.st.mx.filter((v,i)=>!G[i].dead&&v>=1000).length,t:[1,3,6,13],f:g=>g+' objet'+(g>1?'s':'')+' au niveau 1000'},
  {nm:'Ciel étoilé',ic:'constel',s:()=>{try{return CN.filter(n=>n.id!=='cor'&&cnL(n.id)>=n.max).length;}catch(e){return 0;}},t:[1,10,40,128],f:g=>g+' étoiles au maximum'},
- {nm:'Conteur',ic:'scroll',s:()=>S.q,t:[5,15,30,54],f:g=>g+' objectifs de l’histoire'},
+ {nm:'Conteur',ic:'scroll',s:()=>S.q,t:[5,15,30,56],f:g=>g+' objectifs de l’histoire'},
  {nm:'Mystère',ic:'moon',s:()=>S.st.mys||0,t:[1,5,20],f:g=>'Utilise l’étoile mystère '+g+' fois'},
  {nm:'Roue de la fortune',ic:'orb',s:()=>S.st.wheel||0,t:[1,7,30],f:g=>'Tourne la roue '+g+' fois'},
  {nm:'Chasseur de coffres',ic:'shard',s:()=>S.st.chests||0,t:[1,10,50],f:g=>'Ouvre '+g+' coffre'+(g>1?'s':'')},
@@ -5181,8 +5199,9 @@ function renderEnch(){
   enA.style.display=ok.length>1?'':'none';enB.parentNode.classList.toggle('vid',(x.st==='m'||x.st==='v')&&ok.length<2);setTx(enA,'Tout allumer ('+ok.length+')');
 }
 /* ---------- Notes de version ---------- */
-const VER=125,VERS='8.2';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
+const VER=126,VERS='8.3';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
+ [126,'8.3','Un début plus doux pour les nouveaux alchimistes : le labo se dévoile une chose à la fois.','Ce qui vient d’arriver s’éclaire comme sous une lampe, au lieu de s’entourer de jaune.'],
  [125,'8.2','Une musique plus douce accompagne l’ouverture du vieux livre.','Le jeu fait beaucoup moins chauffer le téléphone, surtout quand les boosts s’emballent. Quand tu n’y touches plus, le labo se repose, mais le chaudron continue de mijoter.','Avec un mauvais réseau, le jeu s’ouvre sans attendre.'],
  [124,'8.1','Sur les petits écrans, la fenêtre du labo laisse mieux voir dehors. Le défi en cours s’affiche sur l’étiquette sous les fioles.'],
  [123,'8.0','Trois objets, un petit chaudron, et… on verra bien. Tes trouvailles remplissent un herbier.','De petits papiers scellés se cachent entre les pages du grimoire.','Au labo, chaque objet a reçu sa vieille étiquette, et les pages du grimoire se tournent.','Du cuivre, du cuir, du verre et du bois un peu partout. Tends l’oreille, aussi.','Grand-mère a refait la décoration de son labo, astiqué tous ses chaudrons et ressorti ses décorations de Noël. Un drôle de compteur s’allume au-dessus de la fenêtre. Et un vieux livre attend d’être ouvert au lancement.'],
@@ -5642,7 +5661,7 @@ const PAS={t:{n:'Le temps qui passe',d:'1 par heure, 2 en jouant',q:30,ic:'moon'
  bo:{n:'Gardiens et boss',d:'25 par gardien, 60 par boss',ic:'xsword'},fy:{n:'Boss en furie',d:'de 5 à 30, puis +150 au 10e',ic:'flame'},df:{n:'Défis réussis',d:'15 par palier',ic:'trophy'},fe:{n:'Fêtes et Colosse',d:'15 à la fête, 40 par Colosse',ic:'crown'},wk:{n:'Coffre de la semaine',d:'10 points',ic:'urn'},mk:{n:'Marques et Hardcore',d:'1 par marque, 6 par Hardcore (36 max par monde)',ic:'spark'},ac:{n:'Achats',d:PABN0+' points par achat',ic:'coin'}};
 function paDay(){const k=todayK();if(!S.pad||S.pad.k!==k)S.pad={k:k,c:{},b:0,s:0};if(!S.pad.c)S.pad.c={};return S.pad;}
 function paGain(src,v){v=+v||0;if(!(v>0))return 0;const d=paDay(),Q=PAS[src]&&PAS[src].q;const g=Q?Math.max(0,Math.min(v,Q-(d.c[src]||0))):v;if(g<=0)return 0;d.c[src]=(d.c[src]||0)+g;const g2=g*(cp(4)?1.25:1);S.pa=(+S.pa||0)+g2;S.paT=(+S.paT||0)+g2;if(src!=='fe')cbAdd(2*g2);return g2;}
-const paTx=g=>g>=1?' · +'+Math.floor(g)+' point'+(g>=2?'s':'')+' d’alchimie':'';
+const paTx=g=>g>=1&&ulOn('grade')?' · +'+Math.floor(g)+' point'+(g>=2?'s':'')+' d’alchimie':'';
 function paStar(){const d=paDay();d.s=(d.s|0)+1;if(d.s%10===0)paGain('st',1);}
 function paPlace(n){const a=Math.floor(+S.pa||0);n=Math.min(a,n==null?a:n);if(n<=0)return 0;S.pa-=n;S.sag=(+S.sag||0)+n;return n;}
 const PABMAX=3,paBuyC=()=>Math.ceil(300*DWF()*Math.pow(2,paDay().b|0));
@@ -5785,20 +5804,20 @@ function renderGr(full){
 /* ---------- Découvertes : les fonctions du jeu s’ouvrent au fil de la partie ---------- */
 const UL=[
  {k:'spc',ic:'crown',t:'Les spécialités',d:'Tapeur, Dormeur, Dresseur ou Mage : choisis ta façon de jouer. Tu pourras en changer après chaque Ultra Ascension.',c:()=>spcOpen(),go:()=>spcShow()},
- {k:'gri',sel:'#t-gri',tab:'gri',ic:'book',t:'Le grimoire',d:'L’histoire de grand-mère et tes objectifs. Chaque objectif réussi rapporte un petit bonus.',c:()=>S.q>=1,go:()=>goTo('gri',0),h:'Réussis ton premier objectif'},
- {k:'fz',sel:'#fz',ic:'rocket',t:'Le turbo',d:'Touche-le pour booster tous tes gains quelques secondes. Il se recharge tout seul.',c:()=>S.lv[1]>=1||S.st.taps>=150},
- {k:'spells',sel:'#t-spells',tab:'spells',ic:'wand',t:'La magie',d:'Ton premier sortilège ! Lance-le avec le bouton sous le chaudron et améliore-le dans Magie.',c:()=>S.sp.some(x=>x>0),go:()=>goTo('spells',0),h:'Monte la Cuillère au niveau 10'},
+ {k:'gri',sel:'#t-gri',tab:'gri',ic:'book',t:'Le grimoire',d:'L’histoire de grand-mère et tes objectifs. Chaque objectif réussi rapporte un petit bonus.',c:()=>S.q>=1,q:2,go:()=>goTo('gri',0),h:'Réussis ton premier objectif'},
+ {k:'fz',sel:'#fz',ic:'rocket',t:'Le turbo',d:'Touche-le pour booster tous tes gains quelques secondes. Il se recharge tout seul.',c:()=>S.q>=5||S.st.reb>=1},
+ {k:'spells',sel:'#t-spells',tab:'spells',ic:'wand',t:'La magie',d:'Ton premier sortilège ! Touche la fiole sous le chaudron pour le lancer.',c:()=>S.sp.some(x=>x>0)&&(S.q>=4||S.st.reb>=1),go:()=>goTo('spells',0),h:'Monte la Cuillère au niveau 10'},
  {k:'plus',sel:'#t-plus',tab:'plus',ic:'pcat',t:'Les familiers',d:'Un familier te rejoint ! Chacun donne un bonus permanent, les autres arrivent en jouant.',c:()=>S.pt.some(x=>x>0),go:()=>goTo('plus',0),h:'Tape 1 000 fois sur le chaudron'},
- {k:'qb',sel:'#qb',ic:'scroll',t:'Commandes et quêtes',d:'Les villageois passent commande chaque jour, et des quêtes t’attendent pour la semaine. Tout remplir ouvre un coffre.',c:()=>S.q>=6},
- {k:'modes',sel:'#modes',ic:'coin',t:'Les achats groupés',d:'Achète tes objets par 10, par 50 ou au maximum, d’un seul geste.',c:()=>S.st.buys>=25},
+ {k:'qb',sel:'#qb',ic:'scroll',t:'Commandes et quêtes',d:'Les villageois passent commande chaque jour, et des quêtes t’attendent pour la semaine. Tout remplir ouvre un coffre.',c:()=>S.q>=7},
+ {k:'modes',sel:'#modes',ic:'coin',t:'Les achats groupés',d:'Achète tes objets par 10, par 50 ou au maximum, d’un seul geste.',c:()=>S.st.buys>=100&&S.q>=9||S.st.reb>=1},
  {k:'my',sel:'#my',ic:'gstar',t:'L’étoile mystère',d:'Une surprise t’attend toutes les heures : touche l’étoile quand elle brille.',c:()=>S.total>=2e7},
  {k:'wb',sel:'#wb',ic:'clover',t:'La roue du jour',d:'Un tour gratuit toutes les 6 heures, avec un gros lot à la clé.',c:()=>S.total>=2e8},
- {k:'renais',sel:'#t-renais',tab:'renais',ic:'dia',t:'L’ascension',d:'Recommence ta partie contre des diamants : ils rendent chaque nouvelle partie plus rapide.',c:()=>pg()>=1||S.st.reb>=1,go:()=>goTo('renais',0),h:'Produis 10 M d’élixir dans une même partie'},
+ {k:'renais',sel:'#t-renais',tab:'renais',ic:'dia',t:'L’ascension',d:'Vide ton chaudron pour le remplir bien plus vite : tu gardes tes familiers et tes sorts, et tu gagnes des diamants.',c:()=>pg()>=1||S.st.reb>=1,go:()=>goTo('renais',0),h:'Produis 10 M d’élixir dans une même partie'},
  {k:'grade',sel:'#grb',ic:'xpot',t:'Les grades',d:'Tes objets plafonnent au niveau 100. Réussis les épreuves de ton grade pour lever la limite.',c:()=>S.st.reb>=1,go:()=>grOpen()},
  {k:'exp',sel:'#pmodes>:nth-child(2)',ic:'portal',t:'Les expéditions',d:'Envoie tes apprentis en mission pendant que tu joues ou que tu dors : ils rapportent élixir, perles et objets.',c:()=>S.st.reb>=2&&S.pt.some(x=>x>0),go:()=>goTo('plus',1)},
  {k:'en',sel:'#smodes>:nth-child(2)',ic:'spark',t:'Les enchantements',d:'Dépense des diamants pour enchanter tes objets du labo une fois leur niveau atteint.',c:()=>S.st.reb>=3,go:()=>goTo('spells',1)},
  {k:'ab',sel:'#mab',ic:'coin',t:'L’achat automatique',d:'Touche « Auto » à côté de Max : le labo achète tout seul l’objet le plus rentable. Touche-le à nouveau pour l’arrêter.',c:()=>S.st.reb>=3},
- {k:'bgb',sel:'#bgb',ic:'xbag',t:'Le sac',d:'Les objets que tu trouves arrivent ici. Combine-les dans l’atelier pour fabriquer des potions.',c:()=>sumA(S.bag)>0||(S.st.craft|0)>0},
+ {k:'bgb',sel:'#bgb',ic:'xbag',t:'Le sac',d:'Les objets que tu trouves arrivent ici. Combine-les dans l’atelier pour fabriquer des potions.',c:()=>sumA(S.bag)>0&&(S.q>=10||S.st.reb>=1)||(S.st.craft|0)>0},
  {k:'prl',sel:'#pmodes>:nth-child(4)',ic:'pearl',t:'Perles et couveuse',d:'Les perles font monter tes familiers, et la couveuse fait éclore tes œufs.',c:()=>sumA(S.pl)>0||S.eggs>0||!!S.inc,go:()=>goTo('plus',3)},
  {k:'ygg',ic:'yggd',t:'Un nouvel objet',d:'Une graine venue d’un autre monde attend dans ton labo, tout en bas de la boutique. Pour la faire germer : réussis les défis du monde précédent en Hardcore.',c:()=>S.wo&&S.wo.w>=1,go:()=>goTo('labo')},
  {k:'fus',sel:'#pmodes>:nth-child(5)',ic:'alembic',t:'La fusion',d:'Certains familiers peuvent fusionner en une créature inédite… à toi de deviner lesquels ! Deux familiers chromatiques donnent une version arc-en-ciel.',c:()=>nPets()>=6&&S.wo&&S.wo.w>=1,go:()=>goTo('plus',4)},
@@ -5824,23 +5843,44 @@ function ulApply(){
   UL.forEach(u=>{const e=document.querySelector(u.sel);if(e)e.classList.toggle('nw',S.uln.includes(u.k));});
 }
 const dq=[];let dShow=false;
+/* 8.3 : un début plus doux. Avant la 1re Ultra Ascension (deb), une seule annonce à la fois (carte ou histoire), avec ANG secondes de jeu entre deux ;
+   le bouton n’apparaît qu’avec sa carte. ULP = ordre quand plusieurs attendent. S.ann = temps de jeu de la dernière annonce. nouv() = avant la toute 1re ascension. */
+const ANG=60,ULP=['spells','renais','grade','plus','fz','qb','exp','prl','en','asc','app','bgb','modes'];
+const ulR=u=>{const i=ULP.indexOf(u.k);return i<0?99:i;};
+const annOk=(d=ANG)=>!deb()||S.st.time-S.ann>=d;
+const libre=()=>!document.querySelector('.ov.on')&&!$('#splash');
+let stP=null,stW=null,annH=0;/* stP = histoire prête, montrée quand le doigt se pose (ou au bout de 6 s) ; stW = dernière histoire qui n’a pas trouvé sa place ; annH = 1 si la dernière annonce était une histoire */
 function ulCheck(silent){
-  let ch=false;
-  for(const u of UL){if(S.ul[u.k])continue;let ok=false;try{ok=u.c();}catch(e){}
-    if(ok){S.ul[u.k]=1;ch=true;if(!silent&&!u.q){S.uln.push(u.k);dq.push(u);}}}
+  let ch=false;const L=[];
+  for(const u of UL){if(S.ul[u.k])continue;let ok=false;try{ok=u.c();}catch(e){}if(ok)L.push(u);}
+  if(!silent&&deb()){
+    for(const u of L)if(u.q){S.ul[u.k]=1;ch=true;if(u.q===2)S.uln.push(u.k);}
+    const N=L.filter(u=>!u.q).sort((a,b)=>ulR(a)-ulR(b));
+    /* les nouveautés qui peuvent attendre (à partir des quêtes) laissent passer une histoire sur deux */
+    if(stW&&!stP&&!dq.length&&!dShow&&annOk()&&libre()&&(!N.length||ulR(N[0])>=5&&!annH)){stP=stW;stW=null;}
+    if(N.length&&!stP&&!dq.length&&!dShow&&annOk(N[0].k==='spells'?35:ANG)&&libre()){S.ul[N[0].k]=1;S.uln.push(N[0].k);dq.push(N[0]);S.ann=-1e9;ch=true;}
+  }else for(const u of L){S.ul[u.k]=1;ch=true;if(!silent&&!u.q){S.uln.push(u.k);dq.push(u);}}
   if(ch){ulApply();save();}
+  if(stP&&libre()&&!dShow){const n=performance.now();if(n-lastTap>700||n-stP.t>6000){const x=stP;stP=stW=null;annH=1;S.ann=S.st.time;showStory(...x.a);}}
   if(!dShow&&dq.length)discNext();
 }
 /* première vérification sans message : un joueur déjà avancé garde tout */
-ulCheck(true);ulApply();
+if(!deb()||S.total>0&&!Object.keys(S.ul).length)ulCheck(true);ulApply();
+/* 8.3 : au début, un seul signal allumé : ce que demande l’objectif en cours, sinon la dernière nouveauté, sinon la première pastille de la liste */
+let sgE=null;const SIG=['#t-renais','#t-gri','#t-plus','#t-spells','#qb','#wb','#nxb','#bgb','#gear'];
+function sigOne(){const on=deb();if(document.body.classList.contains('deb')!==on)document.body.classList.toggle('deb',on);let e=null;
+  if(on){const q=QUESTS[S.q],vu=x=>x&&x.offsetParent!==null;if(q&&q.el&&ulOn(q.k)&&q.ok()){const x=document.querySelector(q.el);if(vu(x))e=x;}
+    if(!e)for(const k of S.uln.slice().reverse()){const u=ULI[k],x=u&&u.sel&&document.querySelector(u.sel);if(vu(x)){e=x;break;}}
+    if(!e)for(const k of SIG){const x=$(k);if(vu(x)&&(x.classList.contains('dot')||x.classList.contains('n'))){e=x;break;}}}
+  if(e===sgE)return;if(sgE)sgE.classList.remove('sg');sgE=e;if(e)e.classList.add('sg');}
 /* carte « Nouveau » : discrète, au-dessus de la barre du bas */
 const dcard=$("#disc");let dT=0,dCur=null;
 function discPos(){const nv=document.querySelector('nav');const r=nv&&nv.offsetParent!==null?nv.getBoundingClientRect():null;
   dcard.style.bottom=(r&&document.body.classList.contains('u-nav')?(innerHeight-r.top+10):16)+'px';}
 function discNext(){
   if(!dq.length){dShow=false;return;}
-  if(document.querySelector('.ov.on')||$('#splash')){dShow=false;return;}
-  const u=dq.shift();
+  if(!libre()||!annOk()){dShow=false;return;}
+  const u=dq.shift();S.ann=S.st.time;annH=0;
   dShow=true;dCur=u;discPos();
   setHT($('#dsi'),ICN(u.ic));setTx($('#dsn'),u.t);setTx($('#dsd'),u.d);
   $('#dsg').style.display=u.go?'':'none';
@@ -6117,14 +6157,16 @@ function checkQuests(){
   if(!n)return;
   const pq=paGain('q',2*n);const w=Math.min(5,(S.wo&&S.wo.w)|0);S.sh+=sh;S.pl[w]+=pl;
   qnew=true;
-  showStory(CH[last.c],n>1?n+' objectifs accomplis':last.t,last.s,'+'+fmt(gain)+' '+DIA+(sh?' · +'+fmt(sh)+' '+SHD:'')+(pl?' · '+PRL(w)+' +'+pl:'')+paTx(pq));
+  const h0=S.q-n<1&&deb()?'<small class="rgm">Son grimoire s’ouvre, en bas à droite : l’histoire et tes objectifs t’y attendent.</small>':'';const A=[CH[last.c],n>1?n+' objectifs accomplis':last.t,last.s,'+'+fmt(gain)+' '+DIA+(sh?' · +'+fmt(sh)+' '+SHD:'')+(pl?' · '+PRL(w)+' +'+pl:'')+paTx(pq)+h0];
+  if(!deb()||window.__sim)showStory(...A);else{/* 8.3 : au début, l’histoire ne s’ouvre que si rien d’autre ne vient de s’afficher ; sinon elle attend dans le Grimoire */
+    if(!last.m&&!stP&&!dq.length&&!dShow&&annOk()){stP={a:A,t:performance.now()};}else{A[1]=last.t;A[3]='';if(!last.m)stW={a:A,t:performance.now()};say(ICN('check')+' '+(n>1?n+' objectifs réussis':last.t)+' · +'+fmt(gain)+' '+DIA);}}
   flash('#ffc24d');jingle(3);
   if(navigator.vibrate)navigator.vibrate([20,40,20]);
   save();
 }
 function checkUnlocks(){
   G.forEach((_,i)=>{if(S.lv[i]>S.st.mx[i])S.st.mx[i]=S.lv[i];});
-  SP.forEach((s,i)=>{if(!S.sp[i]&&S.st.mx[0]>=s.need){S.sp[i]=1;spNew=true;say('Nouveau sortilège : '+s.nm);jingle(2);}});
+  SP.forEach((s,i)=>{if(!S.sp[i]&&S.st.mx[0]>=s.need){S.sp[i]=1;spNew=true;if(ulOn('spells')){say('Nouveau sortilège : '+s.nm);jingle(2);}}});
   SKINS.forEach((s,i)=>{if(!S.sk[i]&&s.cur()>=s.g){S.sk[i]=1;skNew=true;say((s.secret?'Skin secret : ':'Nouveau skin : ')+s.nm);flash(RAR[s.r].c);jingle(s.r+1);save();}});
 }
 $('#qok').addEventListener('pointerdown',e=>{e.preventDefault();$('#qmodal').classList.remove('on');});
@@ -6170,6 +6212,7 @@ function render(){
   $('#t-gri').classList.toggle('dot',(qnew||skNew||acNew)&&view!=='gri');
   $('#t-plus').classList.toggle('dot',(plNew||exReady()||!!(S.inc&&Date.now()>=S.inc.e))&&view!=='plus');
   {const pn=(S.pnv||0)<VER,cr=crN()>0;$('#crb').classList.toggle('dot',cr);$('#gear').classList.toggle('dot',pn||cr);$('#pnb').classList.toggle('dot',pn);}
+  sigOne();
   renderChb();setHdr();renderFz();renderGoal();checkQuests();checkUnlocks();updateSpoon();
   if(view==='labo')renderShop();
   else if(view==='spells')renderMagie();
@@ -6184,6 +6227,7 @@ function render(){
 function goTo(v,k){setView(v);if(k===undefined)return;const m={spells:'#smodes',renais:'#rmodes',gri:'#gmodes',plus:'#pmodes'}[v];const b=m&&$(m).children[k];if(b)b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));}
 const VIEWS=['labo','spells','renais','gri','plus'];
 function setView(v){
+  try{if(dShow&&dCur&&dCur.tab===v){ulSeen(dCur.k);discHide();}}catch(e){}/* la carte « Nouveau » s’en va quand on ouvre sa page */
   view=v;document.body.classList.toggle('inlab',v==='labo');if(v==='labo')setTimeout(fitWin,30);if(S.chl>=0)setHdr();if(v!=='labo')noteEl.querySelectorAll('.tst:not(.out)').forEach(tOut);
   VIEWS.forEach(n=>{$('#v-'+n).classList.toggle('on',n===v);$('#t-'+n).classList.toggle('on',n===v);});
   if(v==='gri'&&gsub===0)qnew=false;if(v==='plus')plNew=false;if(v==='spells')spNew=false;
@@ -6322,17 +6366,24 @@ const rb=$('#reborn'),asb=$('#ascend'),rs=$('#rst');let rbT=0,asT=0,rsT=0;
 rb.addEventListener('pointerdown',e=>{
   e.preventDefault();
   const g=pg();if(g<1)return;
+  if(nouv()){if(pg()>=1)rb1();return;}
   if(!rbT){rb.textContent='Confirmer ?';rbT=setTimeout(()=>{rbT=0;rb.textContent='Ascension';},3000);return;}
   clearTimeout(rbT);rbT=0;rb.textContent='Ascension';
   doRebirth(false);
 });
 function startLv(){S.lv[0]=S.lv[1]=Math.round(2.5*up('her'));const h=10*ash('hed');if(h)for(let i=0;i<4;i++)S.lv[i]=Math.max(S.lv[i],Math.min(h,G[i].max||1e9));if(cp(0))G.forEach((g,i)=>{if(!g.dead&&gOk(i))S.lv[i]=Math.max(S.lv[i],Math.min(100,g.max||1e9));});}
+/* 8.3 : la toute première ascension est expliquée, et grand-mère laisse RB1 diamants en plus (une seule fois) : à 10 M d’élixir, l’ascension seule n’en rapporte qu’un */
+const RB1=10;
+function rb1(){const m=pgBox('rb1',(e,m)=>{const b=e.target.closest('button');if(!b)return;m.classList.remove('on');if(b.dataset.rb&&nouv()){doRebirth(false);S.ann=S.st.time;goTo('renais',0);}});if(dShow&&dCur&&dCur.k==='renais')discHide();ulSeen('renais');
+  m.innerHTML='<div class="card pap"><h3>Ta première ascension</h3><p>« On ne vide un chaudron que pour mieux le remplir », disait grand-mère.</p><div class="ual"><div><b>Repart de zéro</b><span>L’élixir</span><span>Les objets du labo</span></div><div class="k"><b>Tu gardes</b><span>Tes familiers</span><span>Tes sortilèges</span><span>Tes diamants</span><span>Tout le reste</span></div></div><div class="rg"><small class="mute">Tu gagnes</small><b>'+DIA+' +'+fmt(pg()+RB1)+'</b><small class="mute">dont '+RB1+' offerts par grand-mère. Dépense-les dans la Constellation : tu iras bien plus vite.</small></div><button class="pb gold" data-rb="1">Vider le chaudron</button><button class="pb sm" style="align-self:center">Pas encore</button></div>';
+  m._t=Date.now();m.classList.add('on');blip(440,.08);}
 function doRebirth(auto){
-  const g=pg();if(g<1)return false;
+  let g=pg();if(g<1)return false;const un=nouv();
   S.ess+=g;S.dia+=g;S.essA+=g;S.n=0;S.run=0;S.boost=0;evs.fill(0);combo=0;S.st.reb++;paGain('rb',1);
   S.lv=G.map(()=>0);startLv();runT0=performance.now();
   if(Math.random()<.3*loot())bagGive([[1,0]]);
   flash('#7ef0ff');if(!auto){centerBurst('#7ef0ff');blip(300,.5,'triangle',.1);jingle(3);}
+  if(un){S.dia+=RB1;g+=RB1;}
   say(DIA+' +'+g);save();render();return true;
 }
 asb.addEventListener('pointerdown',e=>{
@@ -6360,7 +6411,7 @@ $('#rstn').addEventListener('pointerdown',e=>{e.preventDefault();$('#rstc').hidd
 $('#rsty').addEventListener('pointerdown',e=>{
   e.preventDefault();$('#rstc').hidden=true;rs.hidden=false;
   S.n=0;S.offP=0;S.total=0;S.run=0;S.ess=0;S.dia=0;S.essA=0;S.stars=0;S.lv=G.map(()=>0);S.cn={};S.ci=[0,0,0];S.mas=0;S.mgx=0;S.bA=0;S.bAt=0;S.ugl=0;S.wh={};S.spc={on:[],xp:[0,0,0,0],free:0,l:null};S.cy=0;S.cp=[];S.cm=[];S.cyo=null;cyGR();S.cir=null;S.exl=null;S.exa=null;S.cbS=0;S.cbG=0;S.wx=0;S.dq=null;S.wq=null;S.vl=VL.map(()=>0);S.nb={p:{},ch:{},nw:[],d:null,cl:{}};S.fs={};S.fn=[];S.ft=null;S.cb=null;S.cbm=0;S.mai={l:MA.map(()=>0),b:null,d:{k:'',t:{}},z:0};S.nx=null;nxS();S.hb={d:HB.map(()=>0),e:HB.map(()=>0),h:HB.map(()=>0),t:[],a:[],k:'',n:0,q:{k:'',l:[]},c:0};S.gm=null;hbCalc();S.cpt=PXE.map(()=>0);S.exf=[-1,-1,-1,-1,-1];S.am={s:{},r:S.am.r,v:{},L:S.am.L,q:[],p:0,h:''};S.eqp=[[],[],[]];S.gr=0;S.days=1;S.sag=0;S.pa=0;S.pad=null;S.sav=[0,0,0];S.sagT=Date.now();S.dayK=todayK();S.dayT=Date.now();S.ul={};S.uln=[];S.boost=0;S.bcd=90;S.pt=P.map(()=>0);S.pe=[];S.ing=0;S.en=G.map(()=>0);S.auto={};S.spa=[0,0,0,0,0];S.dfi=CHL.map(()=>0);S.chl=-1;S.chG=0;S.ps=P.map(()=>0);S.ch=P.map(()=>0);S.rb=P.map(()=>0);S.fu=null;S.fud=FUS.map(()=>0);S.du=[];S.eggs=0;S.inc=null;S.wo={w:0,g:0,bh:null,cd:0,rel:[],gk:0,cu:0,pk:0,beat:false,done:false,tw:{f:1,best:0,cd:0}};S.mgb=[0,0,0,0];S.ex=[null,null,null,null,null];S.bag=IT.map(()=>0);S.pot={};S.pl=[0,0,0,0,0,0];S.cr={l:{},c:{}};S.wj=0;S.wd='';S.wbE=0;S.mode=0;evs.fill(0);combo=0;tier=0;
-  S.q=0;S.st=ST0();S.intro=0;initShop(true);bgSync();cfRe();setBG(0);S.sk=SKINS.map(()=>0);S.skin=-1;S.sp=SP.map(()=>0);S.spv=SP.map(()=>0);S.cd=SP.map(()=>0);act.fill(0);
+  S.q=0;S.st=ST0();S.ann=-1e9;stP=stW=null;S.intro=0;initShop(true);bgSync();cfRe();setBG(0);S.sk=SKINS.map(()=>0);S.skin=-1;S.sp=SP.map(()=>0);S.spv=SP.map(()=>0);S.cd=SP.map(()=>0);act.fill(0);
   rows.forEach(r=>{r.t=-1;r.lk=false;});spoonT=-1;
   applyTier();modeUI();ulApply();setView('labo');sh.classList.remove('on');save();cloudWrite(true);render();
 });
@@ -6904,13 +6955,13 @@ const NBC=[['Une place','Quelqu’un a frappé ce matin. Neuf ans, les mains ple
 const nbHas=id=>!!S.nb.p[id],nbN=()=>Object.keys(S.nb.p).length,nbMaxW=()=>S.cy>0||S.wo.done?6:S.wo.w;
 const nbKind={t:'taps',p:'production',s:'durée des étoiles',o:'gains hors ligne',b:'dégâts aux boss',g:'tous les gains'},nbCK=[['t','p'],['s','p'],['o','t'],['s','o'],['b','g'],['g','b'],['g','t']];
 function nbTitle(id){const m=/^(\d)-(\d)$/.exec(id);if(m)return NB[m[1]].p[m[2]][0];const k=+id.slice(id[1]==='-'?2:1);return id[0]==='v'?'Le souvenir de '+VL[k].n:id[0]==='s'?NBS[k][0]:(id[0]==='a'?NBA:id[0]==='b'?NBB:NBC)[k][0];}
-function nbAdd(id){if(!S.nb||S.nb.p[id])return false;S.nb.p[id]=1;S.nb.nw.push(id);S.st.nbp=(S.st.nbp|0)+1;say('Une page du carnet : « '+nbTitle(id)+' »');jingle(4);
+function nbAdd(id){if(!S.nb||S.nb.p[id])return false;S.nb.p[id]=1;S.nb.nw.push(id);S.st.nbp=(S.st.nbp|0)+1;if(ulOn('nb')||!nouv()){say('Une page du carnet : « '+nbTitle(id)+' »');jingle(4);}
   const m=/^(\d)-/.exec(id);if(m&&!S.nb.cl[m[1]]&&[0,1,2,3,4].every(i=>S.nb.p[m[1]+'-'+i])){const w=+m[1];S.nb.cl[w]=1;const r=qPr();S.pl[r]+=10;if(S.eggs<5)S.eggs++;setTimeout(()=>say('Chapitre « '+NB[w].n+' » complet : '+PRL(r)+' +10 et un œuf'),2600);}
   nbDot();save();return true;}
 /* page au hasard : la première qui manque dans les mondes déjà atteints ; 2 par jour au plus, sauf force */
 function nbFind(pr,force){if(!S.nb)return false;const k=todayK();if(!S.nb.d||S.nb.d.k!==k)S.nb.d={k,n:0};if(!force&&(S.nb.d.n>=2||Math.random()>=pr))return false;
   for(let w=0;w<=nbMaxW();w++)for(let i=0;i<5;i++)if(!nbHas(w+'-'+i)){if(!force)S.nb.d.n++;return nbAdd(w+'-'+i);}return false;}
-function nbDot(){const b=$('#nbk');if(b)b.classList.toggle('n',S.nb.nw.length>0);if(S.nb.nw.length&&view!=='gri')qnew=true;}
+function nbDot(){const b=$('#nbk');if(b)b.classList.toggle('n',S.nb.nw.length>0);if(S.nb.nw.length&&ulOn('nb')&&view!=='gri')qnew=true;}
 let nbC=0,nbSel=-1;
 const nbSecs=()=>{const L=NB.slice(0,nbMaxW()+1).map((c,w)=>({k:'w'+w,n:c.n,ids:[0,1,2,3,4].map(i=>w+'-'+i)}));L.push({k:'v',n:'Le village',ids:VL.map((_,i)=>'v'+i)},{k:'s',n:'Pages cachées',ids:NBS.map((_,i)=>'s'+i)});
   if(S.cy>0||nbHas('a-0'))L.push({k:'a',n:'À deux',ids:[0,1,2,3,4,5,6].flatMap(w=>['a-'+w,'b-'+w])});if(S.cy>1||nbHas('c-0'))L.push({k:'c',n:'Ce qu’on transmet',ids:[0,1,2,3,4,5,6].map(w=>'c-'+w)});return L;};
@@ -7026,7 +7077,9 @@ function nxHang(){const x=nxS(),n=x.n;if(n>=12||x.g<nxK(n))return;x.g-=nxK(n);x.
   save();render();nxDraw();nxDot();}
 /* bouton du labo, habillage */
 const nxB=document.createElement('button');nxB.id='nxb';nxB.setAttribute('aria-label','Noël au village');nxB.innerHTML=ICN('nxgift')+'<i class="qd"></i><em class="fzc">Noël</em>';document.querySelector('.scol.sl').insertBefore(nxB,$('#hb'));nxB.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();nxShow();});
-function nxDot(){const r=nxOn()?nxRdy():{};nxB.classList.toggle('n',!!(r.g||r.h));tdDot();}
+/* 8.3 : un tout nouveau joueur voit le décor de Noël, mais la fête (bouton, paquets, traîneau) attend sa première ascension */
+const nxAtt=()=>{const a=nouv()&&!nxS().v;document.body.classList.toggle('nxat',a);return a;};
+function nxDot(){nxAtt();const r=nxOn()?nxRdy():{};nxB.classList.toggle('n',!!(r.g||r.h));tdDot();}
 let nxDec=false,nxNext=0;
 function nxDress(){const on=nxOn();document.body.classList.toggle('noel',on);if(on===nxDec)return;nxDec=on;sideK='';
   if(on&&!$('#nxl')){const g=document.createElement('div');g.id='nxl';g.innerHTML=NXD.garl();stg.insertBefore(g,stg.firstChild);const p=document.createElement('div');p.id='nxr';p.innerHTML=NXD.pot();$('#pot').insertBefore(p,$('#pets'));for(const c of ['f1','f2']){const f=document.createElement('i');f.className='nxf '+c;stg.insertBefore(f,c==='f1'?$('#pot'):$('#fx'));}}
@@ -7045,7 +7098,7 @@ function nxSleigh(){const t=document.createElement('div');t.id='nxt';t.innerHTML
   t.lastChild.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(t._d)return;t._d=1;const q=stg.getBoundingClientRect(),z=t.firstChild.getBoundingClientRect();t.classList.add('hi');[0,90,180,270,400].forEach((d,k)=>setTimeout(()=>blip(1500+k*180,.09,'triangle',.06),d));if(S.vib&&navigator.vibrate)navigator.vibrate([10,30,10]);
     nxDrop(Math.max(16,Math.min(84,(z.left+z.width*.34-q.left)/q.width*100)).toFixed(1)+'%',Math.max(0,z.bottom-q.top-16),true);say('Ho ho ho ! Un paquet doré tombe du traîneau : attrape-le !');});
   setTimeout(()=>{if(view!=='labo'||document.hidden)return;nxDrop((28+Math.random()*36)+'%');},3600);}
-setInterval(()=>{nxDress();if(!nxDec)return;const n=performance.now(),act=!document.hidden&&n-lastAct<120000;
+setInterval(()=>{nxDress();if(!nxDec||nxAtt())return;const n=performance.now(),act=!document.hidden&&n-lastAct<120000;
   if(act){const x=nxS();x.tk=(x.tk|0)+1;if(x.tk%60===0)nxAdd('mn',1);
     if(!nxNext)nxNext=n+70000;else if(n>nxNext&&view==='labo'&&!BF&&!document.querySelector('.ov.on')&&!$('#splash')){nxNext=n+240000+Math.random()*180000;nxSleigh();}
     if(!x.v&&!$('#splash')){x.v=1;dq.push({k:'noel',ic:'nxgift',t:'Noël au village',d:'Un sapin à décorer et des paquets à ouvrir t’attendent sur la place, jusqu’au 6 janvier.',go:()=>nxShow()});if(!dShow)discNext();save();}}
@@ -7265,7 +7318,7 @@ function tdDraw(){const m=$('#tdm');if(!m||!m.classList.contains('on'))return;td
 $('#tdb').addEventListener('click',tdShow);
 setInterval(()=>{if(document.hidden||window.__sim)return;tdDot();if(!touchBusy())tdDraw();},2000);setTimeout(tdDot,600);
 UL.push({k:'td',sel:'#tdb',ic:'check',t:'À faire',d:'Tout ce qui t’attend est réuni sous le bouton « À faire », en haut à droite.',c:()=>UL.length>0&&cbOn()&&Object.keys(S.ul).length>=9||S.st.reb>=2&&Object.keys(S.ul).length>=9,go:()=>tdShow()},
- {k:'nb',sel:'#nbk',ic:'book',t:'Le carnet de grand-mère',d:'Tu as trouvé une page ! D’autres se cachent un peu partout. Le carnet se range dans le Grimoire.',c:()=>nbN()>0,go:()=>nbShow()},
+ {k:'nb',sel:'#nbk',ic:'book',t:'Le carnet de grand-mère',d:'Tu as trouvé une page ! D’autres se cachent un peu partout. Le carnet se range dans le Grimoire.',c:()=>nbN()>0&&!nouv(),go:()=>nbShow()},
  {k:'cb',ic:'golem',t:'Le Colosse de brume',d:'Chaque semaine, un géant que tous les joueurs affrontent ensemble. Trouve-le sur la carte des mondes.',c:()=>cbOn(),go:()=>cbShow()});
 UL.forEach(u=>ULI[u.k]=u);ulApply();
 
@@ -7550,7 +7603,7 @@ setInterval(()=>{if(gzA&&!touchBusy())gzDraw();},1000);
 })();
 sndIcon();modeUI();applyTier();updateSpoon();setBG(S.sel.bg);
 offline(T_LOAD,1);
-if(!S.intro){S.intro=1;if(WIPED)showStory('Version 1.0','Un nouveau départ','Le jeu a été entièrement refait et s’appelle désormais «\u00a0'+GNAME+'\u00a0». Pour le découvrir dans les meilleures conditions, tout le monde repart de zéro. Grand-mère a disparu en laissant son laboratoire… et un vieux chaudron muet. Tape dessus pour le réveiller\u00a0!','');else if(S.total<=0&&S.st.taps===0)showStory('Prologue','Le labo de grand-mère','Grand-mère a disparu en laissant son laboratoire… et un vieux chaudron muet. Tape dessus pour le réveiller : chaque objectif du grimoire racontera la suite.','');}
+if(!S.intro){S.intro=1;if(WIPED)showStory('Version 1.0','Un nouveau départ','Le jeu a été entièrement refait et s’appelle désormais «\u00a0'+GNAME+'\u00a0». Pour le découvrir dans les meilleures conditions, tout le monde repart de zéro. Grand-mère a disparu en laissant son laboratoire… et un vieux chaudron muet. Tape dessus pour le réveiller\u00a0!','');else if(S.total<=0&&S.st.taps===0){S.pnv=VER;showStory('Prologue','Le labo de grand-mère','Grand-mère a disparu en laissant son laboratoire… et un vieux chaudron muet. Tape dessus pour le réveiller : chaque objectif du grimoire racontera la suite.','');}}
 if(!S.v1){S.v1=1;if(S.total>0&&S.st.taps>0){const v1Show=()=>{if($('#splash')||document.querySelector('.ov.on'))return setTimeout(v1Show,800);showStory('Version 1.0','Le chaudron a changé','Pendant ton absence, le laboratoire de grand-mère a été entièrement repensé : beaucoup de choses ont été refaites ou ajoutées. Ta progression est conservée… à toi de découvrir le reste ! Nouveau nom du jeu : «\u00a0'+GNAME+'\u00a0».','');};setTimeout(v1Show,1200);}}
 goldLoop(15000);
 render();save();
