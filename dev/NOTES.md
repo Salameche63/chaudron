@@ -1,7 +1,7 @@
 # Mémo technique « Ça mijote ! »
 
-## ÉTAT ACTUEL (8.2 en officiel depuis le 24/12 à 1 h 25, 8.3 en bêta depuis le 25/12 ; refonte 3.0 du 19/12 puis ajouts listés ci-dessous, du plus récent au plus ancien) — à lire d’abord, le reste du fichier est l’historique
-- **8.3 (bêta), début plus doux** (question de l’utilisateur le 25/12 : « le jeu est-il adapté aux nouveaux joueurs ? » ; il a validé le constat : trop de fenêtres, trop tôt, trop de signaux). Rien ne change après la première Ultra Ascension.
+## ÉTAT ACTUEL (8.3 en officiel depuis le 25/12 à 12 h 26 ; refonte 3.0 du 19/12 puis ajouts listés ci-dessous, du plus récent au plus ancien) — à lire d’abord, le reste du fichier est l’historique
+- **8.3, début plus doux** (question de l’utilisateur le 25/12 : « le jeu est-il adapté aux nouveaux joueurs ? » ; il a validé le constat : trop de fenêtres, trop tôt, trop de signaux). Rien ne change après la première Ultra Ascension.
   - `nouv()` = avant la toute première ascension, `deb()` = avant la première Ultra Ascension (`body.deb`). Définis juste après `S.st=…`.
   - **Une annonce par minute de jeu** (`ANG` = 60 s, 35 s pour la magie) : `ulCheck` n’ouvre qu’une nouveauté à la fois, dans l’ordre `ULP` (les absentes de la liste viennent en dernier) ; le bouton apparaît avec sa carte. `S.ann` = temps de jeu de la dernière annonce. Une nouvelle fonction pour débutants doit avoir sa place dans `ULP`. `u.q===2` = ouverte sans carte mais éclairée (le grimoire, présenté par la première histoire).
   - **Histoires** : `checkQuests` donne la récompense tout de suite (étiquette de l’objectif) ; la fenêtre ne s’ouvre que si la place est libre (`stP`, au moment où le doigt se pose), sinon elle attend (`stW`) et passe une fois sur deux devant les nouveautés non urgentes. Les histoires non montrées se lisent dans le Grimoire. Un objectif avec `m:1` n’ouvre jamais de fenêtre.

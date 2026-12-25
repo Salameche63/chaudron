@@ -533,4 +533,5 @@
 - Simulation joueur normal, 6 jours, 8.2 et 8.3 : grades 2, 3 et 4 aux mêmes heures.
 - Batterie : 2 arrêts. `t221` donnait 3 ascensions à une partie neuve et attendait tout d’un coup : test adapté. `t810` a dépassé le temps pendant la batterie, puis est passé deux fois seul, sans changement du jeu. Nouveau test `t920`.
 - Pour essayer : `beta/?nouveau`, partie neuve rangée à part. En la testant : la bêta montrait « Les voisins » dès la première seconde (ouverture anticipée réservée à la bêta), corrigé.
-- En attente : essai par un vrai débutant ; « passe en officiel ».
+- 12 h 26 : **8.3 publiée en officiel** (« Passe en officiel »). Avant : dernières parties rouvertes trois fois de suite dans le fichier officiel, objectifs décalés une seule fois, rien ne baisse.
+- En attente : essai par un vrai débutant ; réglage Palais/Néant (proposé) ; lettre de Noël (texte et cadeau à donner par l’utilisateur).
