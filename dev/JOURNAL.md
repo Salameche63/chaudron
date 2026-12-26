@@ -544,3 +544,8 @@
 - Toujours en attente : réglage Palais/Néant (proposé ; l’ami est à 48 % du siège du Palais au jour 10, visé : arrivée au Palais vers le jour 28), essai par un vrai débutant.
 - Réponse de l’utilisateur : **pas de lettre de Noël** (sujet clos). Il demande ce que je suggère pour le Palais et le Néant. Simulations depuis les vraies parties du 25/12 (robot, à prendre avec prudence) : l’ami (11 h par jour) n’avance que de 5 % par jour au Palais (le robot boost moins que lui : ×250 au lieu de ×2000), alors qu’en vrai il a fait +33 % puis +12 % ; l’utilisateur (3 h par jour) battrait le boss des Abysses tout de suite, arriverait au Palais au jour 13 et au Néant au jour 20 (visé : 28 et 38). Propositions faites : rien, carapace plus forte (seulement les gros joueurs), ou PV du Cosmos et du Palais augmentés (tout le monde).
 - Réponse : « Non, on verra plus tard » pour le Palais et le Néant. Réglage **mis de côté** : ne plus le rappeler dans les rapports quotidiens, sauf si un joueur arrive au Néant ou si l’utilisateur en reparle.
+
+## 2026-12-26 — version 8.4 en officiel
+- « Passe en officiel » : la 8.4 remplace la 8.3 (cache `chaudron-v70`). Seul changement : les lampions de la fête du week-end se reposent au calme.
+- Avant publication : dernières parties de l’utilisateur, de son ami et de `260c35m8` ouvertes dans le fichier officiel (440×796 et 360×697) : aucune erreur JS, aucune valeur aberrante.
+- La prochaine modification de la bêta prendra `VER=128`, `VERS='8.5'` et une nouvelle entrée dans `PN`.
