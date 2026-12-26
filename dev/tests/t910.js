@@ -6,7 +6,7 @@ for(const [w,h,lite] of [[360,697,true],[440,796,true],[440,956,false]]){
  console.log('=====',w,h,lite?'effets réduits':'tous les effets');
  await p.addInitScript(()=>{window.__ns=1;const r=window.requestAnimationFrame;window.__raf=0;window.requestAnimationFrame=f=>{window.__raf++;return r(f);};});
  await p.goto('file:///tmp/test.html');await p.evaluate(s=>{localStorage.clear();localStorage['chaudron-v2']=s;},JSON.stringify({...s0,pnv:9999,v1:1,gz:9999,offP:0,hid:0,t:Date.now(),chl:-1,mute:true,lite}));await p.reload();await p.waitForSelector('#splash.rdy');
- await p.evaluate(()=>{document.getElementById('splash').remove();document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));});await E("S.q=QUESTS.length;dq.length=0;S.nxX=Date.now()+9e5;nxDress();lastAct=lastDgt=performance.now();0");await p.waitForTimeout(900);
+ await p.evaluate(()=>{document.getElementById('splash').remove();document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));});await E("S.q=QUESTS.length;dq.length=0;S.nxX=Date.now()+9e5;S.fetX={k:0,e:Date.now()+9e5};_fkT=0;document.body.classList.add('fete');nxDress();lastAct=lastDgt=performance.now();0");await p.waitForTimeout(900);
  // Surcharge : une seule couleur, posée une fois
  const teintes=async()=>p.evaluate(async()=>{const o=new Set();for(let i=0;i<16;i++){o.add(document.documentElement.style.getPropertyValue('--brew'));await new Promise(r=>setTimeout(r,120));}return[...o];});
  await E("evs[3]=evs[4]=60;evc[3]=evc[4]=3;evD[3]=evD[4]=60;0");await p.waitForTimeout(700);const a=await teintes();ok('Surcharge : la couleur ne tourne plus',a.length===1&&await E("ovr&&document.body.classList.contains('ovr')"),a.join(' '));

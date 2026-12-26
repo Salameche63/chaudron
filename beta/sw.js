@@ -1,6 +1,6 @@
 // Chaudron — service worker : la dernière version en ligne, et le jeu marche hors connexion.
 // Source : dev/sw.js. « build.py release » écrit sw.js (numéro + 1), « build.py beta » écrit beta/sw.js. Ne pas modifier les copies.
-const P = 'chaudron-beta-', CACHE = P + '126';
+const P = 'chaudron-beta-', CACHE = P + '127';
 const FILES = ['./', './index.html', '../manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 const ATTENTE = 2000; // au lancement : au-delà, le jeu s'ouvre avec la copie du téléphone et la nouvelle version arrive au lancement suivant
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });

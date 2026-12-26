@@ -535,3 +535,10 @@
 - Pour essayer : `beta/?nouveau`, partie neuve rangée à part. En la testant : la bêta montrait « Les voisins » dès la première seconde (ouverture anticipée réservée à la bêta), corrigé.
 - 12 h 26 : **8.3 publiée en officiel** (« Passe en officiel »). Avant : dernières parties rouvertes trois fois de suite dans le fichier officiel, objectifs décalés une seule fois, rien ne baisse.
 - En attente : essai par un vrai débutant ; réglage Palais/Néant (proposé) ; lettre de Noël (texte et cadeau à donner par l’utilisateur).
+
+## 2026-12-26 (matin) — passage quotidien, 8.4 (bêta)
+- Parties : l’utilisateur aux Abysses (grade 7, jour 10, siège 71 %, envoi du 25/12 en 8.3) ; l’ami au Palais (grade 9, jour 10, siège 36 % → 48 %, aucun tap le 25/12, le siège avance tout seul) ; `260c35m8` n’a plus joué depuis le 22/12 (Forêt, grade 5). Aucune erreur JS récente (toujours celles du 18/12 chez l’ami). Pas de valeur aberrante.
+- Batterie complète (8.3) : un seul échec, `t910` « repos : rien ne tourne en boucle : 8 », reproductible en « tous les effets ». **Vrai défaut, aussi en officiel depuis la 8.2** : les week-ends (fête du village, `body.fete`), les 8 lampions de la guirlande `#gld i` clignotaient en boucle même au repos (`body.calme`). Hier passait parce que c’était un vendredi. Corrigé : `#gld i` ajouté à la règle de pause de `body.calme`. `t910` force maintenant la fête (`S.fetX`), pour vérifier ce cas tous les jours ; il échoue bien sur l’ancienne version.
+- Bêta 8.4 (`VER=127`), note de version sans spoiler. Tests `t850`, `t890`, `t910`, `t920`, bêta : tout est bon.
+- Simulation joueur normal 15 j : Forêt 2,8 · Volcan 5,9 · Abysses 9,5 · Cosmos 14,9 jours, dans la fourchette habituelle (13,5 à 14,9). Rien d’aberrant.
+- Toujours en attente : réglage Palais/Néant (proposé ; l’ami est à 48 % du siège du Palais au jour 10, visé : arrivée au Palais vers le jour 28), essai par un vrai débutant, lettre de Noël.
