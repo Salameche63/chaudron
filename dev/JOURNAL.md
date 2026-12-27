@@ -549,3 +549,10 @@
 - « Passe en officiel » : la 8.4 remplace la 8.3 (cache `chaudron-v70`). Seul changement : les lampions de la fête du week-end se reposent au calme.
 - Avant publication : dernières parties de l’utilisateur, de son ami et de `260c35m8` ouvertes dans le fichier officiel (440×796 et 360×697) : aucune erreur JS, aucune valeur aberrante.
 - La prochaine modification de la bêta prendra `VER=128`, `VERS='8.5'` et une nouvelle entrée dans `PN`.
+
+## 2026-12-27 (matin) — passage quotidien
+- Parties : l’utilisateur passe grade 8 aux Abysses (jour 11, envoi du 26/12 en 8.4) ; l’ami au Palais (grade 9, jour 11, siège 48 % → 96 % : il devrait arriver au Néant très bientôt, visé : jour 38) ; `260c35m8` n’a plus joué depuis le 22/12 (Forêt, grade 5). Aucune erreur JS récente (toujours celles du 18/12 chez l’ami). Pas de valeur aberrante.
+- Batterie complète (8.4), lancée seule : « BILAN : tout est bon ». Appels au relais refusés par le réseau du passage automatique, sans effet. Captures des tests mises à jour.
+- Simulation joueur normal 15 j : Forêt 4,5 · Volcan 7,5 · Abysses 8,9 · Cosmos 13,9 jours, dans la fourchette habituelle (13,5 à 14,9). Rien d’aberrant.
+- Rien corrigé, bêta inchangée (identique à l’officiel 8.4).
+- Réglage Palais/Néant toujours mis de côté ; à rappeler quand l’ami arrive au Néant (siège du Palais à 96 %).
