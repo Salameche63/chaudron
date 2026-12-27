@@ -1,6 +1,11 @@
 # Mémo technique « Ça mijote ! »
 
-## ÉTAT ACTUEL (8.3 en officiel depuis le 25/12 à 12 h 26 ; refonte 3.0 du 19/12 puis ajouts listés ci-dessous, du plus récent au plus ancien) — à lire d’abord, le reste du fichier est l’historique
+## ÉTAT ACTUEL (8.4 en officiel depuis le 26/12, 8.5 en bêta depuis le 27/12 au soir ; refonte 3.0 du 19/12 puis ajouts listés ci-dessous, du plus récent au plus ancien) — à lire d’abord, le reste du fichier est l’historique
+- **8.5 (bêta), défis des mondes 6 et 7** (message de l’ami le 27/12 : « Ce défi est littéralement impossible », Exil au Palais). Il avait raison, et `dfw` (2 défis du monde en Difficile) en faisait un verrou pour le Néant. La table `CXL` donnait −7,2 pour `fc`, la vraie perte de sa partie est −10 (familiers `f` : −0,2 prévu, −2,4 réel ; étoiles bleues `c` : −7 prévu, −8,4 réel).
+  - `chLoss(c)` mesure la perte réelle : `auto()*gm()` avec et sans la contrainte, objets au plafond du grade, meilleure équipe de familiers trouvée une par une (la partie n’est pas modifiée : `finally`), ×1,05, plus `CXS` (`s`, `o` : −0,5 chacun, invisibles dans la production). Gardé 15 s en mémoire (≈1,5 ms par défi).
+  - Utilisé seulement à partir du Palais (`w>=5`) et seulement pour **baisser** l’objectif. Appliqué avant, il accélérait un peu le voyage en simulation.
+  - Un défi déjà lancé est corrigé au chargement (fin du script, avant `S.intro`). Test `t930`.
+  - Mesure sur la partie de l’ami (`measure.js`) : en 40 min on atteint 1,1e38 à 1,5e38 en Exil (il a fait 1,1e38 en vrai en 36 min de jeu). Objectif Normal 9,5e39 → 5,7e36, Difficile ≈ 3e37, Hardcore ≈ 1e38.
 - **8.3, début plus doux** (question de l’utilisateur le 25/12 : « le jeu est-il adapté aux nouveaux joueurs ? » ; il a validé le constat : trop de fenêtres, trop tôt, trop de signaux). Rien ne change après la première Ultra Ascension.
   - `nouv()` = avant la toute première ascension, `deb()` = avant la première Ultra Ascension (`body.deb`). Définis juste après `S.st=…`.
   - **Une annonce par minute de jeu** (`ANG` = 60 s, 35 s pour la magie) : `ulCheck` n’ouvre qu’une nouveauté à la fois, dans l’ordre `ULP` (les absentes de la liste viennent en dernier) ; le bouton apparaît avec sa carte. `S.ann` = temps de jeu de la dernière annonce. Une nouvelle fonction pour débutants doit avoir sa place dans `ULP`. `u.q===2` = ouverte sans carte mais éclairée (le grimoire, présenté par la première histoire).

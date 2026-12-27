@@ -2165,8 +2165,19 @@ const chX=k=>S.chl>=0&&CHL[S.chl]&&CHL[S.chl].x.includes(k);
 const dfB=k=>{let v=0;CHL.forEach((c,i)=>{if(c.rk===k)v+=RV[k]*((S.dfi&&S.dfi[i])||0);});return v;};
 /* 2.3 : le Hardcore s’ouvre dès que le boss du monde du défi est vaincu (avant : au monde suivant) */
 const chOpen=(c,l)=>{const w=S.wo?S.wo.w|0:0;return l<2?w>=CHL[c].w:(w>CHL[c].w||(w===CHL[c].w&&!!(S.wo&&(S.wo.beat||S.wo.done))));};
+/* 8.5 : perte RÉELLE du joueur sous la contrainte (log10). La table CXL date d’avant les familiers et la Constellation des mondes 5 et plus : au Palais, « Exil » coûtait 10 ordres de grandeur au lieu des 7,2 prévus (objectif hors d’atteinte, et il bloque le voyage).
+   On compare la production avec et sans la contrainte, tous les objets au plafond du grade, avec la meilleure équipe de familiers (sinon une équipe « boost » fausserait la mesure) ; CXS = contraintes qui ne se voient pas dans la production, mesurées avec dev/sim/measure.js. L’objectif ne peut que baisser par rapport à la table, et seulement à partir du Palais (w>=5) : avant, la table est juste et le rythme ne change pas. */
+const CXS={s:-.5,o:-.5},chLC={};
+function chLoss(c){const n=Date.now(),m=chLC[c];if(m&&n-m.t<15000&&n>=m.t)return m.v;
+  const x=CHL[c].x,k0=S.chl,l0=S.lv,p0=S.pe;let v=0;
+  if(/[cefg]/.test(x)){try{S.chl=-1;S.lv=G.map((g,i)=>g.dead?0:Math.min(lvMax(i),GR[S.gr].cap||300));const pr=()=>auto()*gm();
+      if(x.includes('f')){let T=[],best=0;S.pe=T;best=pr();const own=P.map((_,i)=>i).filter(i=>S.pt[i]>0);
+        for(let q=0;q<maxPe();q++){let bi=-1;for(const i of own){if(T.includes(i))continue;S.pe=[...T,i];const z=pr();if(z>best){best=z;bi=i;}}if(bi<0)break;T=[...T,bi];}S.pe=T;}
+      const a=pr();S.chl=c;const b=pr();v=Math.min(0,Math.log10(b/a)*1.05);if(!isFinite(v))v=0;
+    }catch(e){v=0;}finally{S.chl=k0;S.lv=l0;S.pe=p0;}}
+  for(const k of x)v+=CXS[k]||0;chLC[c]={t:n,v};return v;}
 /* objectif = une bonne partie de ~40 min (≈ 20 h de production de pointe du monde actuel) × difficulté × sévérité de la contrainte */
-const chGoalAt=(c,l)=>{const w=S.wo?S.wo.w|0:0,pk=Math.max((S.wo&&S.wo.pk)||0,typeof auto==='function'&&S.chl<0?auto()*gm():0);let g=pk*3600*20*CDF[Math.min(2,l)]*chSev(c,w);
+const chGoalAt=(c,l)=>{const w=S.wo?S.wo.w|0:0,pk=Math.max((S.wo&&S.wo.pk)||0,typeof auto==='function'&&S.chl<0?auto()*gm():0);let g=pk*3600*20*CDF[Math.min(2,l)]*(w>=5?Math.min(chSev(c,w),Math.pow(10,chLoss(c))):chSev(c,w));
   /* Labo désert : sans générateurs, ce qu’on peut faire croît bien moins vite que la production de pointe (≈ racine carrée). Recalé sur une partie réelle fin de Labo (1.6). */
   if(CHL[c].x==='g'&&pk>0)g=Math.min(g,Math.pow(10,9+.49*(Math.log10(pk)-7.57))*CDF[Math.min(2,l)]/CDF[0]);
   if(!CHL[c].x.includes('b'))g*=bF();
@@ -5201,8 +5212,9 @@ function renderEnch(){
   enA.style.display=ok.length>1?'':'none';enB.parentNode.classList.toggle('vid',(x.st==='m'||x.st==='v')&&ok.length<2);setTx(enA,'Tout allumer ('+ok.length+')');
 }
 /* ---------- Notes de version ---------- */
-const VER=127,VERS='8.4';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
+const VER=128,VERS='8.5';/* versions : +0.1 pour une mise à jour mineure, +1.0 pour une majeure */
 const PN=[
+ [128,'8.5','Des défis plus justes dans les mondes avancés : l’objectif suit maintenant ce que la contrainte t’enlève vraiment.'],
  [127,'8.4','Petites retouches : le labo se repose encore mieux quand tu n’y touches plus.'],
  [126,'8.3','Un début plus doux pour les nouveaux alchimistes : le labo se dévoile une chose à la fois.','Ce qui vient d’arriver s’éclaire comme sous une lampe, au lieu de s’entourer de jaune.'],
  [125,'8.2','Une musique plus douce accompagne l’ouverture du vieux livre.','Le jeu fait beaucoup moins chauffer le téléphone, surtout quand les boosts s’emballent. Quand tu n’y touches plus, le labo se repose, mais le chaudron continue de mijoter.','Avec un mauvais réseau, le jeu s’ouvre sans attendre.'],
@@ -7606,6 +7618,8 @@ setInterval(()=>{if(gzA&&!touchBusy())gzDraw();},1000);
 })();
 sndIcon();modeUI();applyTier();updateSpoon();setBG(S.sel.bg);
 offline(T_LOAD,1);
+/* 8.5 : un défi déjà lancé profite tout de suite de l’objectif corrigé */
+if(S.chl>=0&&S.chG>0)S.chG=Math.min(S.chG,chGoalAt(S.chl,Math.min(2,S.dfi[S.chl])));
 if(!S.intro){S.intro=1;if(WIPED)showStory('Version 1.0','Un nouveau départ','Le jeu a été entièrement refait et s’appelle désormais «\u00a0'+GNAME+'\u00a0». Pour le découvrir dans les meilleures conditions, tout le monde repart de zéro. Grand-mère a disparu en laissant son laboratoire… et un vieux chaudron muet. Tape dessus pour le réveiller\u00a0!','');else if(S.total<=0&&S.st.taps===0){S.pnv=VER;showStory('Prologue','Le labo de grand-mère','Grand-mère a disparu en laissant son laboratoire… et un vieux chaudron muet. Tape dessus pour le réveiller : chaque objectif du grimoire racontera la suite.','');}}
 if(!S.v1){S.v1=1;if(S.total>0&&S.st.taps>0){const v1Show=()=>{if($('#splash')||document.querySelector('.ov.on'))return setTimeout(v1Show,800);showStory('Version 1.0','Le chaudron a changé','Pendant ton absence, le laboratoire de grand-mère a été entièrement repensé : beaucoup de choses ont été refaites ou ajoutées. Ta progression est conservée… à toi de découvrir le reste ! Nouveau nom du jeu : «\u00a0'+GNAME+'\u00a0».','');};setTimeout(v1Show,1200);}}
 goldLoop(15000);

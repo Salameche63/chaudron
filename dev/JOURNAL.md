@@ -556,3 +556,11 @@
 - Simulation joueur normal 15 j : Forêt 4,5 · Volcan 7,5 · Abysses 8,9 · Cosmos 13,9 jours, dans la fourchette habituelle (13,5 à 14,9). Rien d’aberrant.
 - Rien corrigé, bêta inchangée (identique à l’officiel 8.4).
 - Réglage Palais/Néant toujours mis de côté ; à rappeler quand l’ami arrive au Néant (siège du Palais à 96 %).
+
+## 2026-12-27 (soir) — 8.5 (bêta) : le défi « Exil » était impossible
+- Capture envoyée par l’ami : Exil (Palais), 103Ud / 9,50Dd, « littéralement impossible ». Vérifié sur sa partie : il manquait un facteur 92 après une tentative de 36 min, et le robot arrive au même point que lui en 40 min. Le boss du Palais est battu et son grade suivant demande ce défi en Difficile : il était **bloqué** avant le Néant.
+- Corrigé (détails en tête de `NOTES.md`). Sa tentative en cours est validée au chargement si elle dépasse déjà le nouvel objectif (vérifié sur son envoi de 19 h 29).
+- « Silence total » (Néant) aurait eu le même défaut en Difficile et en Hardcore : corrigé aussi.
+- Robot parti de sa vraie partie : en 8.4, Exil jamais réussi en 2 jours ; en 8.5, Normal le premier soir, Difficile le lendemain, puis voyage.
+- Simulation joueur normal 20 j : la correction n’agit pas avant le Palais.
+
