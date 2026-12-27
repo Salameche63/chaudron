@@ -1,7 +1,7 @@
 # Mémo technique « Ça mijote ! »
 
-## ÉTAT ACTUEL (8.4 en officiel depuis le 26/12, 8.5 en bêta depuis le 27/12 au soir ; refonte 3.0 du 19/12 puis ajouts listés ci-dessous, du plus récent au plus ancien) — à lire d’abord, le reste du fichier est l’historique
-- **8.5 (bêta), défis des mondes 6 et 7** (message de l’ami le 27/12 : « Ce défi est littéralement impossible », Exil au Palais). Il avait raison, et `dfw` (2 défis du monde en Difficile) en faisait un verrou pour le Néant. La table `CXL` donnait −7,2 pour `fc`, la vraie perte de sa partie est −10 (familiers `f` : −0,2 prévu, −2,4 réel ; étoiles bleues `c` : −7 prévu, −8,4 réel).
+## ÉTAT ACTUEL (8.5 en officiel depuis le 27/12 à 23 h 11 ; refonte 3.0 du 19/12 puis ajouts listés ci-dessous, du plus récent au plus ancien) — à lire d’abord, le reste du fichier est l’historique
+- **8.5, défis des mondes 6 et 7** (message de l’ami le 27/12 : « Ce défi est littéralement impossible », Exil au Palais). Il avait raison, et `dfw` (2 défis du monde en Difficile) en faisait un verrou pour le Néant. La table `CXL` donnait −7,2 pour `fc`, la vraie perte de sa partie est −10 (familiers `f` : −0,2 prévu, −2,4 réel ; étoiles bleues `c` : −7 prévu, −8,4 réel).
   - `chLoss(c)` mesure la perte réelle : `auto()*gm()` avec et sans la contrainte, objets au plafond du grade, meilleure équipe de familiers trouvée une par une (la partie n’est pas modifiée : `finally`), ×1,05, plus `CXS` (`s`, `o` : −0,5 chacun, invisibles dans la production). Gardé 15 s en mémoire (≈1,5 ms par défi).
   - Utilisé seulement à partir du Palais (`w>=5`) et seulement pour **baisser** l’objectif. Appliqué avant, il accélérait un peu le voyage en simulation.
   - Un défi déjà lancé est corrigé au chargement (fin du script, avant `S.intro`). Test `t930`.

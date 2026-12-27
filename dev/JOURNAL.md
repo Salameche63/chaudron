@@ -563,4 +563,5 @@
 - « Silence total » (Néant) aurait eu le même défaut en Difficile et en Hardcore : corrigé aussi.
 - Robot parti de sa vraie partie : en 8.4, Exil jamais réussi en 2 jours ; en 8.5, Normal le premier soir, Difficile le lendemain, puis voyage.
 - Simulation joueur normal 20 j : la correction n’agit pas avant le Palais.
-
+- 23 h 11 : **8.5 publiée en officiel** (« Passe en officiel », cache `chaudron-v71`). Avant : dernières parties des trois joueurs rouvertes trois fois de suite dans le fichier officiel, rien ne change, aucune erreur. À vérifier au prochain passage : Exil validé chez l’ami.
+- La prochaine modification de la bêta prendra `VER=129`, `VERS='8.6'` et une nouvelle entrée dans `PN`.
