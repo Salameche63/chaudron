@@ -565,3 +565,10 @@
 - Simulation joueur normal 20 j : la correction n’agit pas avant le Palais.
 - 23 h 11 : **8.5 publiée en officiel** (« Passe en officiel », cache `chaudron-v71`). Avant : dernières parties des trois joueurs rouvertes trois fois de suite dans le fichier officiel, rien ne change, aucune erreur. À vérifier au prochain passage : Exil validé chez l’ami.
 - La prochaine modification de la bêta prendra `VER=129`, `VERS='8.6'` et une nouvelle entrée dans `PN`.
+
+## 2026-12-28 (matin) — passage quotidien
+- Parties : **l’ami arrive au Néant** (grade 10, jour 12, siège 2 %, envoi du 28/12 à 1 h 05 en 8.5) : Exil est bien passé avec la 8.5 (le grade 10 demandait ce défi en Difficile). Visé pour le Néant : jour 38. L’utilisateur : pas de nouvel envoi depuis le 26/12 (grade 8, Abysses, jour 11). `260c35m8` n’a plus joué depuis le 22/12 (Forêt, grade 5). Aucune erreur JS récente (toujours celles du 18/12 chez l’ami). Pas de valeur aberrante.
+- Batterie complète (8.5), lancée seule : « BILAN : tout est bon ». Appels au relais refusés par le réseau du passage automatique, sans effet.
+- Simulation joueur normal 17 j : Forêt 2,8 · Volcan 6,5 · Abysses 8,8 · Cosmos 14,9 jours, dans la fourchette habituelle. Rien d’aberrant.
+- Rien corrigé, bêta inchangée (identique à l’officiel 8.5).
+- Réglage Palais/Néant (mis de côté le 26/12) : **rappelé à l’utilisateur**, puisque l’ami est arrivé au Néant (condition notée). Ne plus le rappeler ensuite sauf s’il en reparle.
