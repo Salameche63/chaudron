@@ -572,3 +572,10 @@
 - Simulation joueur normal 17 j : Forêt 2,8 · Volcan 6,5 · Abysses 8,8 · Cosmos 14,9 jours, dans la fourchette habituelle. Rien d’aberrant.
 - Rien corrigé, bêta inchangée (identique à l’officiel 8.5).
 - Réglage Palais/Néant (mis de côté le 26/12) : **rappelé à l’utilisateur**, puisque l’ami est arrivé au Néant (condition notée). Ne plus le rappeler ensuite sauf s’il en reparle.
+
+## 2026-12-29 (matin) — passage quotidien
+- Parties : l’ami avance au Néant (grade 10, jour 13, siège 2 % → 20 %, envoi du 28/12 en 8.5 ; visé pour le Néant : jour 38). L’utilisateur : grade 8 aux Abysses (jour 12, envoi du 28/12 en 8.5). `260c35m8` n’a plus joué depuis le 22/12 (Forêt, grade 5). Aucune erreur JS récente (toujours celles du 18/12 chez l’ami). Pas de valeur aberrante.
+- Batterie complète (8.5), lancée seule en arrière-plan (plus de 10 min) : « BILAN : tout est bon ». Appels au relais refusés par le réseau du passage automatique, sans effet. Captures des tests mises à jour.
+- Simulations joueur normal : 15 j (Forêt 2,5 · Volcan 6,5 · Abysses 10,5) et 17 j (Forêt 2,5 · Volcan 5,8 · Abysses 7,9 · Cosmos 13,8), dans la fourchette habituelle (variance normale). Rien d’aberrant.
+- Rien corrigé, bêta inchangée (identique à l’officiel 8.5).
+- Réglage Palais/Néant : déjà rappelé le 28/12, plus de rappel sauf si l’utilisateur en reparle.
